@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-18
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - llm
@@ -29,6 +29,7 @@ source_ids:
   - src-2026-11-06-doubleai-llms-redesign-themselves
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
   - src-2026-11-15-lewis-won-triton-to-cute-flashattention
+  - src-2026-11-26-shiwei-liu-compression-to-looped-transformers
 status: active
 ---
 
@@ -116,6 +117,28 @@ A methodological caution attaches: MoR's comparison of expert-choice against tok
 importance of running some experiments at scale."
 
 Fuller treatment in [[Recursive Architectures]].
+
+## Deep Pre-LN layers under-use their depth, and the residual path decides whether depth pays
+
+[[Shiwei Liu - From Model Compression to Looped Transformers]] gives a mechanism for why deep Pre-LN
+stacks under-use their depth. Liu's group calls it the **Curse of Depth**. Residual-stream variance
+grows with depth, so the normalized branch loses influence and, under the analysed growth
+conditions, the block Jacobian approaches the identity (Jℓ ≈ I).
+- **Evidence.** In controlled LLaMA-130M experiments, deeper Pre-LN layers changed the
+  representation less than Post-LN layers did. This matches the compression finding that deep
+  layers prune more easily (see [[Model Quantization and Efficiency]]).
+- **The fix.** **LayerNorm Scaling** multiplies the branch input by 1/√ℓ.
+- **DepthBench.** At about **400M** fixed parameters, Full Attention Residuals (Kimi) and
+  Hyper-Connections benefited from deeper, narrower shapes "much more consistently" than Pre-LN,
+  which "gained little—or became worse".
+- **Caveats.** Full and Block AttnRes "behaved differently", and fixed parameters "do not make all
+  costs identical".
+
+Liu concludes that "the residual connection helps determine whether depth is a productive scaling
+axis at all". These are first-party results. They give the depth-as-addressable-dimension direction
+flagged in the synthesis above some measured support. Liu's group carries the argument into looped
+models, where the residual again decides whether reused layers do useful work; see
+[[Recursive Architectures]].
 
 ## Classification does not require an autoregressive output loop
 
@@ -312,3 +335,4 @@ from what the model can compute. The wider argument is on [[AI Consciousness and
 - [[Latent-Space Reasoning]]
 - [[Sebastian Raschka]]
 - [[Lewis Won - Rewriting My Triton FlashAttention Kernel in CuTe DSL, One Optimisation at a Time]]
+- [[Shiwei Liu - From Model Compression to Looped Transformers]]

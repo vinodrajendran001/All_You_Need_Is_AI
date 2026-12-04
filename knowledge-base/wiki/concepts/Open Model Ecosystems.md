@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-24
-updated: 2026-11-27
+updated: 2026-12-04
 tags: [concept, open-models, ecosystems, inference]
 source_ids:
   - src-2026-08-18-hugging-face-state-open-models-summer-2026
@@ -14,6 +14,8 @@ source_ids:
   - src-2026-11-06-nous-arete-27b
   - src-2026-11-12-will-depue-checkpoint-forensics
   - src-2026-11-24-uncensored-ai-free-model-catalog
+  - src-2026-11-30-ai2-olmicro
+  - src-2026-12-02-rnikhil-inkling-2-mini
 status: active
 ---
 
@@ -56,6 +58,20 @@ capability claims are weak evidence while the methodology is directly reusable.
 The release also illustrates a **capability ladder within one family**: identical method and
 infrastructure across all three sizes, with the smallest model simply stopping earlier in the
 training chain. See [[Staged Reinforcement Learning Curriculum]] and [[Small Language Models]].
+
+[[Ai2 - Introducing Olmicro]] pushes method openness further than Granite does. [[Ai2]] releases
+"all five models, intermediate checkpoints, training data and code, and evaluation results". The
+**1,707** checkpoints are saved every **1,000** steps across all three training stages (every
+**5,000** during long-context extension for the models below 2.7B). Ai2 frames this as an answer to
+researchers who asked for "small, open models they can study on modest hardware".
+- **Cost.** Pretraining the 275M takes "about a day on a single eight-GPU NVIDIA B300 node".
+- **Recipe.** The same recipe across sizes made the 2.7B's score predictable from the smaller
+  models.
+
+Where Granite shows a capability ladder within one family, Olmicro adds something it lacks:
+checkpoints that let outsiders replay how capabilities emerged. Olmicro is the first of Ai2's four
+"Beyond the Model" releases. Its capability numbers are self-reported; the base-model scores
+use Ai2's own OlmoBaseEval suite.
 
 ## Openness of the post-training story
 
@@ -173,6 +189,25 @@ catalog's main score folds knowledge and willingness to answer into one number, 
 evaluation, and whether each derivative's licence permits redistribution is left to the user. The
 site is anonymous and promotional. See [[Defensive Deception for Open Models]].
 
+## A hosted fine-tune that ends up local
+
+[[Nikhil - Playing with Inkling-2-Mini]] is a small, concrete case of an open MoE moving from a
+hosted training service to a laptop.
+- **The starting point.** A third party shared only a Tinker checkpoint of an Inkling-2-Mini LoRA,
+  not weights. Tinker is the fine-tuning API of [[Thinking Machines]].
+- **The retrain.** The author retrained it from the published data and recipe for "about $0.80" and
+  saved a downloadable adapter.
+- **Local deployment.** He merged and quantized it and published a GGUF that runs in "~31GB of RAM"
+  at "about 27 tok/sec" on a 48GB M5 Pro. The base is "26B parameters, but only ~3.5-5B are active
+  per token".
+- **The takeaway.** The author's own opinion is that he had underrated "how far the local small
+  model ecosystem has come in the last 2 years".
+
+On the vault's reading, the case shows that openness of the base weights is what makes a hosted
+fine-tune portable: the merge-and-convert path needs them. It is anecdotal, single-user evidence,
+and the capture does not name Inkling-2-Mini's maker. The training side is on
+[[Parameter-Efficient Fine-Tuning]].
+
 ## Open questions
 
 - Which metrics distinguish genuine deployment from automated download noise?
@@ -220,3 +255,8 @@ site is anonymous and promotional. See [[Defensive Deception for Open Models]].
 - [[DeepSeek]]
 - [[NVIDIA]]
 - [[Uncensored AI Free - Every Free Uncensored AI Model on the Internet]]
+- [[Ai2 - Introducing Olmicro]]
+- [[Ai2]]
+- [[Nikhil - Playing with Inkling-2-Mini]]
+- [[Thinking Machines]]
+- [[Parameter-Efficient Fine-Tuning]]

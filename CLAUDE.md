@@ -97,6 +97,25 @@ do not repackage ByteByteGo evidence through a concept page or another roundup. 
 filter to archived candidates too. This restriction is for Post only: preserve existing wiki
 evidence, raw captures, and historical posts.
 
+**Voice preference (user, 2026-12-04):** Each post is the vault owner's own explanation of what
+they read, not a report of who said what.
+- **Opening hook:** the LinkedIn opening is a scroll-stopping, curiosity-driven hook for all
+  kinds of readers, technical or not. Clickbait energy is welcome; clickbait dishonesty is not.
+  The hook must be true, traceable, and answered by the post.
+- **First-person explainer:** write the body as "here is how I understand it", in the owner's
+  words, for the reader.
+- **No author names:** do not name the author, byline, or publication in the post bodies. The
+  source link carries attribution, and every post body ends with it. Name a product, model, or
+  method only when the reader needs it to follow the idea.
+- **Ending:** end with **My takeaway** for the reader and, when the vault supports one,
+  **My opinion**: what could be done further, better, or improved.
+- **Honest first person:** use it only for reading, understanding, takeaway, and opinion. Never
+  invent experiences, experiments, or results. Ground the opinion in the vault's tensions, open
+  questions, limitations, or cross-source observations, and record that basis in the draft. If
+  nothing supports an opinion, omit it rather than invent one.
+
+Earlier posts keep their original style.
+
 1. **Orient.** Read `knowledge-base/wiki/posts/Post Archive.md` first: the posts table, the topics covered, and
    the spine pages still in cooldown.
 2. **Compute the window.** For a normal run, `covers_from` is the `covers_through` date of the newest
@@ -114,20 +133,25 @@ evidence, raw captures, and historical posts.
    one that can be taught through one primary example and at most one supporting example. A dense synthesis that
    requires three product explanations is not a post; "Company X released model Y" is not one either.
 5. **Draft both variants** from `knowledge-base/templates/social-post.md` into `knowledge-base/wiki/posts/`, following
-   the anatomy and voice rules in that template. Optimize for a cold reader, not for density: establish the
-   real-world situation, state one claim, explain one worked example, show the mechanism, state the limitation,
-   and complete the practical takeaway. LinkedIn normally runs 300-450 words; never remove context merely to meet
+   the anatomy and voice rules in that template and the voice preference above. Optimize for a cold reader, not for
+   density: open with an honest curiosity hook, establish the real-world situation, explain in the first person
+   one claim through one worked example and its mechanism, state the limitation, then close with **My takeaway**
+   and, where grounded, **My opinion** on what could be improved, followed by the source link. LinkedIn normally runs 300-450 words; never remove context merely to meet
    a target. The X variant contains a complete standalone post and a connected 5-7 post thread. Plain-language
    meaning comes before technical names, every acronym is expanded or removed, and every specialist metric is
-   translated. Record the shortlist and scores under `## Why this topic`.
+   translated. Record the shortlist and scores under `## Why this topic` and the vault evidence behind the
+   takeaway and opinion under `## Takeaway and opinion basis`.
 6. **Run the reader check.** Read only the public LinkedIn and X bodies. A reader unfamiliar with the sources must
    be able to state: the problem, the single claim, the supporting example, why it happened, where it can fail,
-   and what to do differently. Check that every paragraph follows logically, no unexplained term remains, and the
-   conclusion completes the argument before the engagement question. If any answer is missing, rewrite the post;
+   the writer's takeaway, and (if present) what the writer thinks could be improved. Check that the hook would make
+   a non-specialist stop and that the post pays it off, that the post reads as the writer's own explanation, that no
+   author or publication is named in the bodies, that every paragraph follows logically, and that no unexplained
+   term remains. If any answer is missing, rewrite the post;
    notes do not compensate for unclear public prose.
 7. **Fact-check both variants before marking `ready`.** Trace every factual sentence to a page in `pages_used`, match
-   every number to the vault verbatim, match every attribution to the source summary's `source_author`, and hedge in
-   the post bodies anything the vault records as uncertain, self-reported, unablated, or contradicted. Run the
+   every number to the vault verbatim, confirm the source link matches the summary's `source_url` and that the
+   bodies name no author or publication, confirm the hook is true and paid off, confirm opinion sentences add no new
+   facts and match `## Takeaway and opinion basis`, and hedge in the post bodies anything the vault records as uncertain, self-reported, unablated, or contradicted. Run the
    compression and comprehension checks explicitly: confirm the X variant dropped neither a qualifier that changes
    truth nor the setup, mechanism, or conclusion that makes the fact meaningful. Cut unverifiable claims rather
    than softening them, and record what was cut.
@@ -139,7 +163,8 @@ evidence, raw captures, and historical posts.
 
 Posts are derived output, not evidence: they declare no `source_id`s, they are never cited by concept, entity, or
 synthesis pages, and they do not participate in source-ID parity or traceability checks. Attribution lives in
-`pages_used` and the draft's `## Attribution` section. Draw only on tracked pages — `wiki/queries/` is local-only
+`pages_used`, the draft's `## Attribution` section (author and URL, kept for traceability), and the source link
+at the end of each post body. Draw only on tracked pages — `wiki/queries/` is local-only
 and must not reach a public post.
 
 ### Lint

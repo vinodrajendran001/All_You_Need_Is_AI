@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-05
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - ai-agents
@@ -36,6 +36,7 @@ source_ids:
   - src-2026-11-18-ioma8-llm-reverse-engineering
   - src-2026-11-13-william-hu-always-on-agents
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
+  - src-2026-12-02-arjun-kumar-bitter-lesson-agent-memory
 status: active
 ---
 
@@ -587,6 +588,39 @@ a skill on each machine that syncs with it. Memory then stays consistent across 
 Claude.md file", so precision builds up across many short prompts. Both accounts are single-author
 reports with no measured effect.
 
+## Searching an immutable log, with no memory writer at all
+
+[[Arjun Kumar - The Bitter Lesson for Agent Memory]] removes the writer this page keeps finding to
+be the weak point. Every turn is appended verbatim to an immutable SQLite event log, and the agent
+retrieves with read-only SQL and FTS5 full-text search; nothing is extracted or consolidated. On
+DolphinBench with GPT-5.6 Luna this scored **85.7% at $4.73**, against Mem0's **70.7% at $96.21**
+and Graphon V1's self-reported **84.0% at $11.84**, with competitor figures taken from the
+benchmark's leaderboard files. With GPT-6 Luna, GPT-6.1 Terra, and GPT-6.1 Sol it scored **87.2%**,
+**90.5%**, and **93.8%**. On BEAM the Luna-to-Sol gain grew from **+6.4** points at 100K tokens to
+**+13.8** at 10M, though not monotonically (the post's chart shows **+4.9** at BEAM-500K), because
+"Stronger models are better at writing SQL queries". The argument is that extraction compresses
+history before the question is known, while search "defers compression until query time".
+
+This points the other way from MemCurrent's "Derived memory does most of the work" (**66.1%**
+against **35.8%** for raw episodic traces) and agrees with MemoryTax's **99%** for Pi searching a
+raw conversation, here over histories up to 10M tokens rather than one LoCoMo conversation. The
+section above left the distilled-over-raw reading standing for MemCurrent's long histories; this
+source reports the opposite on long histories, but it is first-party and on different benchmarks, so
+the two results are recorded as a disagreement rather than one settling the other. A difference that
+may matter: MemCurrent's episodic memory was searched in only about one-third of internal test
+cases, while here search is the only route. The post proposes keeping memory only as a cache (L0)
+and an index (L1) over the lossless log (L2), but has not built it, and it gives no latency figures,
+although it concedes that searching on every query may be impractical where latency matters. All
+figures are first-party. On LongMemEval V2 it trails AgentRunbook-C (**79.8%** versus **81.2%**),
+which also searches raw transcripts, despite the capture's description claiming state of the art on
+all major memory benchmarks.
+
+The post's after-task "dreaming" arm, a reflection agent modelled after "Anthropic's approach" that
+writes wiki pages from the log, is a fourth use of that word after the PostHog, Databricks, and Hu
+uses recorded above, and is closest to Databricks' consolidation of one agent's own sessions. Its
+measured effect, a gain for weaker models and none for the strongest, is recorded in
+[[Continual Learning for Agents]] and [[Persistent Wiki]].
+
 ## Open questions
 
 - At what memory store size does simple "get all" retrieval break down and semantic retrieval become necessary?
@@ -617,7 +651,12 @@ reports with no measured effect.
   reproduced them, and no cross-model or cross-agent portability experiment is reported.
 - The MemoryTax history fit inside every model's context window. Does model-directed search over the
   raw record keep its accuracy and cost edge once a history outgrows the window, where MemCurrent's
-  internal benchmark had to fall back to gold-memory injection as its ceiling?
+  internal benchmark had to fall back to gold-memory injection as its ceiling? The Hatchery study
+  above says raw-log search "leads" on BEAM histories up to 10M tokens, but it is first-party, gives
+  no competitor BEAM figures in the capture, and reports no latency.
+- Raw-log search reportedly beat extraction-based stores on DolphinBench and BEAM in one first-party study,
+  while MemCurrent found raw episodic traces the weaker mechanism. Is the difference the retrieval
+  tool (SQL and FTS5 versus `search_memory`), how often the agent chooses to search, or the model?
 
 ## Related pages
 
@@ -671,3 +710,4 @@ reports with no measured effect.
 - [[ioma8 - LLM Assisted Reverse Engineering]]
 - [[William Hu - Building Always-On Agents]]
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
+- [[Arjun Kumar - The Bitter Lesson for Agent Memory]]

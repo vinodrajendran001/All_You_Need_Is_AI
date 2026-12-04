@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-18
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - llm
@@ -54,6 +54,7 @@ source_ids:
   - src-2026-11-12-nathan-barry-detllm-integer-inference
   - src-2026-11-05-intelligentlearn-inference-trade-offs-part-1
   - src-2026-11-24-intelligentlearn-inference-systems-part-4
+  - src-2026-11-26-shiwei-liu-compression-to-looped-transformers
 status: active
 ---
 
@@ -270,6 +271,25 @@ distillation-based healing** is asserted rather than measured here. It also sits
 the damage profile recorded above, where compression preferentially damages **multi-step logic**
 while fluency survives: MMLU retention at half depth speaks to knowledge recall, not to the failure
 mode this page says to watch.
+
+## Compressibility as a diagnostic, not only an opportunity
+
+[[Shiwei Liu - From Model Compression to Looped Transformers]] reads layerwise pruning results the
+other way round.
+- **OWL.** OWL (Outlier Weighed Layerwise Sparsity) allocates sparsity by each layer's outlier
+  distribution. Many later interior layers tolerate more pruning, though "the pattern is not
+  strictly monotonic: the final layers can be sensitive again".
+- **The question.** Liu asks, "If the deeper layers are so easy to remove, what did we gain by
+  putting them there?" His answer is the Curse of Depth: deeper Pre-LN layers tend to change the
+  representation less (see [[Transformer Architecture]]). He adds that compressibility "does not
+  prove that a layer is useless".
+- **FlashLoop.** Liu's group then brings compression back into looped models. FlashLoop is
+  training-free: it combines token-sparse updates, loop-aware sparse attention and KV-residual
+  quantization. It reports "up to **1.64× end-to-end speedup**" and "roughly **6× KV-cache memory
+  reduction**" while "largely preserving accuracy" (see [[Recursive Architectures]]).
+
+Liu's open question is whether compression and recurrence can be co-designed, since shared weights
+applied repeatedly "may also compound approximation errors". All results are first-party.
 
 ## Conversion changes the memory architecture, not just precision or layer count
 
@@ -538,3 +558,5 @@ conclusions.
 - [[intelligentLearn - From Symptoms to Fixes - Part 1 - Start with the Machine]]
 - [[intelligentLearn - Designing LLM Inference Systems, Part 4 - Putting It to Work]]
 - [[intelligentLearn]]
+- [[Shiwei Liu - From Model Compression to Looped Transformers]]
+- [[Recursive Architectures]]

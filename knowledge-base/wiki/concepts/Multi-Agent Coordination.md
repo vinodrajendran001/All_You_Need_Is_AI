@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-06
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - ai-agents
@@ -23,6 +23,7 @@ source_ids:
   - src-2026-11-10-mollick-fable-5-2-jagged-agi
   - src-2026-11-09-tillman-two-kinds-test-time-scaling
   - src-2026-11-24-zanichelli-swarms-raise-the-roof
+  - src-2026-12-02-the-beach-agent-team-not-org-chart
 status: active
 ---
 
@@ -303,6 +304,27 @@ position is that topology can be learned, designed or emergent. In every case, a
 and ownership of external effects need enforcement outside the agents' conversation. See
 [[Agent Delegation]] and [[Agent Security and Governance]].
 
+### Role-based teams are popular, which is not evidence they are mature
+
+[[The Beach - Your Agent Team Is Not an Org Chart]] criticizes a common enterprise design: a
+requirements, architecture, developer, testing and security agent passing work in departmental order,
+which "risks rebuilding yesterday's handoffs with more expensive technology". It relays evidence the
+vault had not cited. A 2026 study of **106** papers on multi-agent systems for software engineering
+found role-based cooperation the most frequent design pattern, which the author says shows popularity,
+not "the natural maturity endpoint". "Why Do Multi-Agent LLM Systems Fail?" assembled "more than
+1,600" annotated traces across **seven** frameworks and a taxonomy of **14** failure modes (system
+design, inter-agent misalignment, task verification), and observes that gains on popular benchmarks
+"are often minimal". Against that, a 2026 evaluation across **12** real-world Java projects found
+agentic approaches with reflective assessment gave better structure and scenario representation on
+medium and complex systems, though they "could also over-engineer simple applications". Both 2026
+studies are unnamed in the capture, and the vault has read none of the three.
+
+The essay's default (one generalist on a vertical slice, adding agents for independent verification,
+parallel investigation, restricted authority or context limits) fits Naam's and Zanichelli's readings
+above, but it is argued rather than tested. It concedes that long contexts degrade; Zanichelli's
+restarted single agent suggests that in practice "one generalist" may need fresh sessions, which are
+handoffs to itself.
+
 ## Open questions
 
 - Raindrop's channel cut duplicates, and until the 2026-11-27 ingest no study here measured task
@@ -364,3 +386,4 @@ and ownership of external effects need enforcement outside the agents' conversat
 - [[Niccolò Zanichelli - Swarms Do Not Yet Raise the Roof]]
 - [[Benchmark Optimization]]
 - [[Context Engineering]]
+- [[The Beach - Your Agent Team Is Not an Org Chart]]

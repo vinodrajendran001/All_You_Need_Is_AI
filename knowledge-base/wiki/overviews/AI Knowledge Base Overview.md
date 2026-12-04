@@ -1,7 +1,7 @@
 ---
 type: overview
 created: 2026-05-08
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - overview
   - ai
@@ -476,6 +476,19 @@ source_ids:
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
   - src-2026-11-23-alphasignal-e-means-rag
   - src-2026-11-15-lewis-won-triton-to-cute-flashattention
+  - src-2026-11-03-addy-osmani-critical-thinking-agents
+  - src-2026-11-25-cheng-platos-key
+  - src-2026-11-25-nebius-layerstream
+  - src-2026-11-26-philipp-schmid-mcp-2027
+  - src-2026-11-26-shiwei-liu-compression-to-looped-transformers
+  - src-2026-11-30-ai2-olmicro
+  - src-2026-12-01-david-maciver-ai-and-mathematics
+  - src-2026-12-01-epochal-time-portal-forecasting
+  - src-2026-12-01-shashank-shekhar-post-training-systems
+  - src-2026-12-02-arjun-kumar-bitter-lesson-agent-memory
+  - src-2026-12-02-rnikhil-inkling-2-mini
+  - src-2026-12-02-the-beach-agent-team-not-org-chart
+  - src-2026-12-03-yc-software-qm-readme
 status: active
 ---
 
@@ -487,9 +500,9 @@ This wiki is the persistent knowledge layer for the `All_You_Need_Is_AI` vault. 
 
 ## Current picture
 
-As of November 27, 2026, the wiki has **775 typed pages**, including **443 source summaries**
-owning **469 source IDs**, **149 concepts**, and **110 entities**; page totals exclude git-ignored
-local query files. The raw collection contains **475 top-level captures** and **545 files in
+As of December 4, 2026, the wiki has **791 typed pages**, including **456 source summaries**
+owning **482 source IDs**, **149 concepts**, and **111 entities**; page totals exclude git-ignored
+local query files. The raw collection contains **489 top-level captures** and **559 files in
 total**, not counting the four Obsidian settings files under `raw/sources/.obsidian/`;
 recaptures and equivalent clippings remain preserved without being counted as independent
 evidence. One off-domain capture, a smart-TV privacy guide clipped on October 27, is deferred
@@ -2007,6 +2020,60 @@ training a model's self-beliefs has side effects.
 e-means, a k-means replacement shipped in Faiss 1.16.0, for cheaper balanced index rebuilds and
 deduplication; it names no paper. [[Approximate Nearest-Neighbor Search]] and
 [[Retrieval-Augmented Generation]] carry it.
+
+## December 4 additions
+
+Thirteen new captures under `raw/sources/` were ingested, and one recapture of the Instinct teardown
+(same article text; formatting and link targets differ) was attached to its existing summary without
+a new source ID. They add one entity, [[Ai2]]. The off-domain smart-TV privacy capture clipped on
+October 27 remains deferred.
+
+**Small open models and cheaper training.** [[Ai2 - Introducing Olmicro]] releases five fully open
+hybrid base models from **275M** to **2.7B** parameters, **80%** Gated DeltaNet and **20%** attention
+layers with no positional encodings, together with checkpoints, data, and code; its evaluations are
+self-reported. [[Di Jin and Dylan Bristot - LayerStream MoE Fine-Tuning]] is a Nebius vendor post that
+keeps MoE optimizer state and activations in host memory and reports **1.08x to 3.15x** throughput over
+its own Megatron-based trainer; both GLM comparisons use a baseline run on different data.
+[[Nikhil - Playing with Inkling-2-Mini]] retrains a third party's human-sounding tweet LoRA through
+Tinker and runs it locally; it is a single anecdote scored by one checker.
+[[Shiwei Liu - From Model Compression to Looped Transformers]] traces one group's path from pruning
+through the Curse of Depth to looped Transformers. Its TRM Sudoku-Extreme figure (**62.2%** peak)
+differs from the **87.4%** that [[Recursive Architectures]] already records, and both are kept.
+
+**Post-training as a systems problem.** [[Shashank Shekhar - The State of Post-Training Systems]]
+reports a roundtable view that GRPO-style RL, verifiable rewards, and on-policy distillation are now
+commodities, while idle trainers, asynchronous rollouts, and build-versus-buy choices separate teams.
+Its library comparison rests on Bay Labs' review of public documentation, and the post spells the
+firm both "Bay Lab" and "Bay Labs".
+[[Epochal - Training Agents to Predict the Future with Time Portal]] trains forecasting agents on
+already-resolved events behind a time-gated web view. In one vendor-reported run, Qwen3.5-9B's skill
+score on **600** later events rose from **12.4** to **24.0**; the post does not say how page dates are
+checked or whether the base model already knew the outcomes. [[RL Environment Design]] carries both
+sources, and [[Reward Design for RL]] carries the Time Portal run.
+
+**Do models share a representation?** [[Vivien Cheng et al - Plato's Key]] tests the Platonic
+Representation Hypothesis functionally: one model's hidden state, rotated and scaled in closed form,
+replaces another model's state and flips its answer. The capture lacks the method's equations, and
+per-pair results are read from figure labels. [[Mechanistic Interpretability]],
+[[Interpretability Evaluation]], and [[Latent-Space Reasoning]] carry it.
+
+**Agent memory, protocols, and team harnesses.** [[Arjun Kumar - The Bitter Lesson for Agent Memory]]
+argues that agents should keep every turn in an immutable log and search it with SQL and full-text
+search at question time instead of writing memories. It reports wins or ties on five benchmarks, all
+from its own runs, and trails one system on LongMemEval V2 (**79.8%** against **81.2%**).
+[[Philipp Schmid - Why I'm Bullish on MCP for 2027]] forecasts MCP as the harness integration layer
+through Code Mode, served Skills, Events, and Apps; the adoption figures are relayed, and the author
+works at Google DeepMind, whose Antigravity he names as a client.
+[[Y Combinator Software - QM Multiplayer Agent Harness for Teams]] is a README for a team harness that
+scopes memory, files, keys, permissions, and sandboxes per person and per room; nothing is measured.
+
+**Judgment when agents do the work.** [[Addy Osmani - Critical Thinking When Agents Do the Work]]
+argues that mostly correct agent output stops demanding review and offers self-checks and routines,
+without measurements. [[The Beach - Your Agent Team Is Not an Org Chart]] argues against agent
+pipelines that copy team handoffs and favors one generalist agent with a shared record and human
+accountability. [[David R. MacIver - Some Thoughts on AI and Mathematics]] argues that AI made
+answering mathematical questions far easier than asking them. It also reports, without a source, that
+the Riemann Hypothesis was proved; the vault treats that as an unverified claim.
 
 ## Related pages
 

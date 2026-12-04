@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-13
-updated: 2026-11-13
+updated: 2026-12-04
 tags: [concept, reinforcement-learning, reward, training, alignment, llm]
 source_ids:
   - src-2026-04-22-perplexity-search-augmented-lm
@@ -28,6 +28,7 @@ source_ids:
   - src-2026-10-26-wong-et-al-graft
   - src-2026-11-04-general-reasoning-train-swarm
   - src-2026-11-08-alex-wang-reasoning-pathfinding
+  - src-2026-12-01-epochal-time-portal-forecasting
 status: active
 ---
 
@@ -409,6 +410,22 @@ Calibration is also distinct from the threshold that acts on a probability. Temp
 can change calibration while preserving the argmax; a better-calibrated score can still feed an
 unsafe decision policy. Evaluate the objective, calibration, and action costs separately.
 
+## A proper scoring rule as the whole reward, and where it stops being one
+
+[[Epochal - Training Agents to Predict the Future with Time Portal]] uses the Brier score directly
+as an agentic RL reward: `1 - Brier Score`, which "ranges from 0 for a fully confident wrong one to
+1 for a fully confident correct forecast". Unlike RLCR's correctness-plus-penalty form above, there
+is no separate correctness term, because the forecast itself is a probability. The post argues that
+penalizing confident mistakes "incentivizes calibrated forecasts". Its own control shows the limit
+of that argument. A proper scoring rule makes honest probabilities optimal *given the agent's
+information*. When the agent's live-search tool could retrieve the outcome, training reward rose
+from **0.85** to **0.97**, and the agent forecast "with near-certainty" after looking the answer up.
+The reward was working as designed; the information was wrong. The post reports no calibration
+measurement, such as reliability or ECE, for the trained model, only a skill score against a uniform
+forecast (**12.4** to **24.0**, self-reported, single run, formula not given). Brier-based scores
+mix discrimination with calibration (see [[Typed Probabilistic Decision Models]]), so the
+calibration claim is argued rather than measured. The post does not name its RL algorithm.
+
 ## A monitor can decide which parameters learn instead of what is rewarded
 
 [[Aria Wong et al - Reducing Reward Hacking by Localizing Bad Behavior Instead of Penalizing It]] tests
@@ -492,3 +509,4 @@ never flagged. See
 - [[Automated AI Research]]
 - [[Tyler Romero - Policy Gradient for LLMs, Explained Visually]]
 - [[Alex Wang - What Objective Is Reasoning Solving]]
+- [[Epochal - Training Agents to Predict the Future with Time Portal]]

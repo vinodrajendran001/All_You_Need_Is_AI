@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-05
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - ai-agents
@@ -23,6 +23,7 @@ source_ids:
   - src-2026-10-09-dickson-agent-stack-optimization
   - src-2026-07-20-0xcodez-graph-engineering-roadmap
   - src-2026-10-31-l1vsun-five-levels-ai-engineering
+  - src-2026-12-02-the-beach-agent-team-not-org-chart
 status: active
 ---
 
@@ -143,6 +144,24 @@ writes the plan as a JavaScript script and runs "tens to hundreds" of subagents 
 a second secondary account of the feature, not Anthropic documentation. Like the course, it reports no
 results and does not say how a long workflow resumes after a crash, so the checkpointing gap remains.
 
+## Specialise the constraint, not the job title
+
+[[The Beach - Your Agent Team Is Not an Org Chart]] gives this page's "When a graph earns its cost"
+list a sharper test. Separate agents are justified by engineering reasons (independent test design
+that avoids shared assumptions, a security reviewer needing different context and permissions,
+genuinely parallel investigation, work that exceeds a practical context window, tools or data that
+only a tightly constrained participant should hold), not because "we have a QA department, so we need
+a QA agent". The essay separates four things diagrams bundle: **activity** (what needs doing),
+**context** (what a participant can see), **authority** (what it may change or approve) and
+**accountability** (who answers for the outcome). One agent can perform several activities under
+restricted authority; two can share a model but see different evidence. "Separation of duties may
+require separate approval, but it does not automatically require a cast of permanent personas." See
+[[Agent Delegation]] for the related point that a topology is not a contract.
+
+Its rule, "Use the simplest topology that completes the work safely", matches this page's, and it adds
+that a node should answer an observed failure: "Do not begin with the org chart and then search for
+work to keep it busy." The essay is argument, not measurement.
+
 ## Open questions
 
 - What benchmarks reveal the point where specialization exceeds coordination overhead?
@@ -174,3 +193,4 @@ results and does not say how a long workflow resumes after a crash, so the check
 - [[Alyona Vert - 13 Frameworks and SDKs for Building AI Agents]]
 - [[@L1vsun - Prompt, Context, Harness, Loop, Graph - The 5 Levels of AI Engineering]]
 - [[Model Routing]]
+- [[The Beach - Your Agent Team Is Not an Org Chart]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-03
-updated: 2026-11-20
+updated: 2026-12-04
 tags:
   - concept
   - training
@@ -22,6 +22,7 @@ source_ids:
   - src-2026-11-01-xuewen-yang-parallelism-by-hand
   - src-2026-11-05-huggingface-moe-training-handbook
   - src-2026-11-13-thinking-machines-end-to-end-4-bit-training
+  - src-2026-11-25-nebius-layerstream
 status: active
 ---
 
@@ -267,6 +268,24 @@ compute-islands case above also compressed what it exchanged between sites, ther
 rounding plus error feedback. The results are first-party, with no
 per-component timing breakdown. See [[Low-Precision Training]].
 
+[[Di Jin and Dylan Bristot - LayerStream MoE Fine-Tuning]] is a vendor case that follows the
+handbook's rule to keep expert traffic inside a node. Its answer to the memory wall is offload
+rather than sharding. LayerStream keeps optimizer state and saved activations in host memory. It
+builds each layer's 16-bit working weights on the GPU only while that layer runs, and applies the
+AdamW update during the backward pass.
+
+Two consequences matter for this page:
+- **Fewer, cheaper GPUs.** A 313B MoE could be fine-tuned on **16** B300 instead of 24, or on **32**
+  H100. MFU rose from **5.3%** to **23.2%** and **27.5%** respectively, though Nebius notes that part
+  of the H100 gain "comes from the H100's lower peak".
+- **No global clipping.** Because each layer updates before the full-model gradient norm exists,
+  "exact global gradient clipping is not supported".
+
+Nebius's memory estimate is "about 18 bytes per parameter" under "the conventional layout used for
+our memory estimate". That differs from the **16** bytes recorded above and is given without a
+breakdown. All results are first-party. The GLM baseline is a configuration comparison on different
+data, not a controlled one. See [[Mixture of Experts]].
+
 ## Open questions
 
 - What are the crossover points at which one parallelism axis should replace or augment another for a given model shape, context length, and cluster?
@@ -315,3 +334,4 @@ per-component timing breakdown. See [[Low-Precision Training]].
 - [[Low-Precision Training]]
 - [[Thinking Machines]]
 - [[Thinking Machines - End-to-End 4-Bit Training]]
+- [[Di Jin and Dylan Bristot - LayerStream MoE Fine-Tuning]]

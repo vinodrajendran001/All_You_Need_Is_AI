@@ -1,7 +1,7 @@
 ---
 type: log
 created: 2026-05-08
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - log
 source_ids:
@@ -474,6 +474,19 @@ source_ids:
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
   - src-2026-11-23-alphasignal-e-means-rag
   - src-2026-11-15-lewis-won-triton-to-cute-flashattention
+  - src-2026-11-03-addy-osmani-critical-thinking-agents
+  - src-2026-11-25-cheng-platos-key
+  - src-2026-11-25-nebius-layerstream
+  - src-2026-11-26-philipp-schmid-mcp-2027
+  - src-2026-11-26-shiwei-liu-compression-to-looped-transformers
+  - src-2026-11-30-ai2-olmicro
+  - src-2026-12-01-david-maciver-ai-and-mathematics
+  - src-2026-12-01-epochal-time-portal-forecasting
+  - src-2026-12-01-shashank-shekhar-post-training-systems
+  - src-2026-12-02-arjun-kumar-bitter-lesson-agent-memory
+  - src-2026-12-02-rnikhil-inkling-2-mini
+  - src-2026-12-02-the-beach-agent-team-not-org-chart
+  - src-2026-12-03-yc-software-qm-readme
 status: active
 ---
 
@@ -3407,3 +3420,166 @@ Index and overview totals advance to **775 typed wiki pages**; **443 source summ
 The new post declares no source IDs. Raw captures, evidence pages, templates, earlier posts,
 and lint reports were not edited. Nothing was staged, committed, pushed, or published by
 this run.
+
+## [2026-12-04] ingest | Open Small Models, Raw-Log Memory, and Forecasts Behind a Time Gate
+
+Ingested 13 new captures under `raw/sources/` as 13 source summaries and created one new entity,
+[[Ai2]]. Integrated the evidence into 45 existing concept and entity pages (40 concepts, 5
+entities). A fourteenth new raw file, `I reverse-engineered Instinct. Here's the whole machine 1`, is
+a November 28 recapture of an already summarized X article with the same text. It was attached to
+[[@nizzyabi - I Reverse-Engineered Instinct - Here's the Whole Machine]] as a second raw capture
+without a new source ID. Two earlier summaries changed: that one, and
+[[AI Builder Club - YC QM Agent Harness - A Source-Code Read]], which gained two affected pages.
+
+- [[Ai2 - Introducing Olmicro]] adds five fully open hybrid base models (275M to 2.7B) with 80% Gated
+  DeltaNet layers and no positional encodings. Every evaluation is Ai2's own. It starts [[Ai2]],
+  which cites only this source.
+- [[Di Jin and Dylan Bristot - LayerStream MoE Fine-Tuning]] is a Nebius vendor post. Its baseline
+  is Nebius's own Megatron-based trainer, and the GLM comparison used different data and an RL loss,
+  so it is not controlled. It assumes 18 bytes per parameter where the vault uses 16. The sales
+  section was excluded.
+- [[Nikhil - Playing with Inkling-2-Mini]] has no byline beyond the first name on the site's About
+  page, and the capture never names the model's maker. Its roughly 1.4GB adapter differs from the
+  "tens of megabytes" that the post-training source gives for Tinker adapters.
+- [[Shiwei Liu - From Model Compression to Looped Transformers]] reports only results from the
+  author's own group. Its 62.2% TRM Sudoku-Extreme peak conflicts with the 87.4% recorded on
+  [[Recursive Architectures]]; both are kept.
+- [[Shashank Shekhar - The State of Post-Training Systems]] names a second author only in the
+  footer. It spells the lab both "Bay Lab" and "Bay Labs", credits its 16-library survey to both
+  Hugging Face and Bay Labs, and gives rollout counts that differ between the TL;DR and the body.
+- [[Vivien Cheng et al - Plato's Key]] had no byline or date in the capture. The authors and the
+  November 25 date were recovered from the canonical page; no figures were taken from the web. The
+  capture lacks the main-findings list and the method's equations, and per-pair results are read
+  from figure labels.
+- [[Epochal - Training Agents to Predict the Future with Time Portal]] is first-party, with one run
+  per condition and no intervals. Its "three times its size" comparison sets a trained 9B model
+  against an untrained 27B. Chart and text disagree on the number of training environments (about
+  12,700 versus about 10,000). The live-search run's chart has no values; the vault's readings of it
+  are marked approximate.
+- [[Arjun Kumar - The Bitter Lesson for Agent Memory]] reports results that are all the authors'
+  own. Its "SOTA in all major memory benchmarks" description overstates a table where LongMemEval V2
+  trails (79.8% versus 81.2%). The vault computed the cost ratios from the chart (9.6x, 7.5x, 8.5x),
+  which shows that Terra falls outside both the "roughly a tenth" and the "~8-10x" statements.
+- [[Philipp Schmid - Why I'm Bullish on MCP for 2027]] relays adoption figures that were not
+  checked, and it is unclear which company "~2.4M/week" belongs to. The author works at Google
+  DeepMind and names Google Antigravity among the clients.
+- [[Y Combinator Software - QM Multiplayer Agent Harness for Teams]] is a README with no author or
+  date, so its ID uses the capture date. It names only Pi as the agent loop, whereas the earlier
+  source-code read described several coding agents behind a shared interface.
+- [[Addy Osmani - Critical Thinking When Agents Do the Work]] is an opinion essay with no
+  measurements of its own. The vault set its self-checks beside the Anthropic deferral study, which
+  the essay does not cite.
+- [[David R. MacIver - Some Thoughts on AI and Mathematics]] has its byline confirmed from the body
+  and the canonical page header. Its statement that "Alpoge and Claude proved the Riemann
+  Hypothesis" is unsourced and recorded only as his unverified report. The capture lost its footnote
+  markers.
+- [[The Beach - Your Agent Team Is Not an Org Chart]] is unsigned. A possible author suggested by
+  the site's social handles was not confirmed, so the site name is used.
+
+The inventory is **789 typed pages**, including **456 source summaries**, **149 concepts**, **111
+entities**, and **49 lint reports**, with **482 source IDs**. The raw collection has **489 top-level
+captures / 559 files**, excluding four Obsidian settings files. The off-domain smart-TV privacy capture
+of October 27 remains deferred. The Kinference write-up that was restored locally after the November 30
+remote history rewrite is already summarized and was not re-ingested. No post, local query, synthesis,
+or lint report was created.
+
+All raw files are byte-identical to this ingest's baseline. The historical log body, templates,
+posts, queries, syntheses, and lint reports are unchanged. This ingest did not stage, commit, or push.
+
+## [2026-12-04] lint | Quotes, Scopes, and a Recount After the December 4 Ingest
+
+The fiftieth pass checked the whole wiki's structure, then had four read-only reviewers compare
+the 13 December 4 summaries, the new [[Ai2]] entity, the Instinct recapture note, and every
+consumer edit of the ingest with the raw captures. The graph was clean: all 790 pages are
+reachable, parity holds at 482 IDs, and body-citation reciprocity is C 0. Only the two valid
+same-page heading links and the deferred Tristan0x capture remain flagged. The report is
+[[2026-12-04 Lint Pass]].
+
+- Review confirmed 41 findings: 20 errors, 12 overclaims, 6 missing qualifiers, and 3
+  misattributions. None was rejected on recheck, and all were fixed. The propagation scan found
+  two more copies, on [[Open Model Ecosystems]] and [[Agent Memory]], and fixed them.
+- Seven quotations were not verbatim, in the Liu, Shekhar, Epochal, Bitter Lesson, QM, and
+  Osmani chains.
+- Olmicro's results were placed on Ai2's own suite, although HELMET, RULER, MATH-500, and AIME are
+  third-party. An "only" and "newer hybrids" were tightened to Ai2's wording.
+- Liu's Curse of Depth was stated as the cause of prunability. Looping, rather than uncontrolled
+  residual accumulation, was blamed for variance growth.
+- Time Portal's Alcaraz report is now dated only "may" on the cutoff day. [[RL Environment Design]]
+  no longer treats any rising reward as a leak.
+- Plato's Key is no longer the vault's first gradient-free mapping.
+- The QM README neither calls self-run routes hosted nor says authority is re-derived each turn.
+- Osmani recommends a fresh-context self-critique rather than reporting one.
+- The December 4 ingest entry above says Shekhar's rollout counts and survey attribution are
+  inconsistent. They are not: 300 concurrent rollouts sit inside the 96-to-360 case, and the
+  comparison table credits both Bay Labs and the Hugging Face survey. That entry stays as
+  written; the overview and the summary now say so.
+- The overview's "body-identical" Instinct recapture is now described as having the same article
+  text with different formatting and link targets.
+- The publisher check gives 73 one-way pairs, 59 of them AI Builder Club. The previous pass's 63
+  counted summaries, not one-way pairs, so the November 20 figure was right.
+
+Fixes touched 30 content pages (15 concepts, 12 summaries, and 3 entities), the index, and the
+overview. The inventory is now **790 typed pages**, including **456 source summaries**, **149
+concepts**, **111 entities**, and **50 lint reports**, with **482 source IDs**. Standing buckets are
+unchanged, and raw metadata was not normalized.
+
+All raw files are byte-identical to the lint baseline, and the historical log is an exact prefix
+of this log. This pass did not stage, commit, or push.
+
+## [2026-12-04] post | First-Person Explainer Voice and Curiosity Hooks
+
+The vault owner asked for a new Post writing style. Starting with the next run, posts are the
+owner's own reading of the article, explained to readers, rather than a report of who said what.
+The rules changed in the root `CLAUDE.md` Post workflow, `templates/social-post.md`, and the
+editorial preferences of [[Post Archive]].
+
+- The LinkedIn opening is now an honest curiosity hook aimed at every kind of reader, technical
+  or not. It may be bold or click-worthy, but it must be true, traceable, and paid off by the post.
+- Post bodies are written in the first person ("how I understand it") and name no author,
+  byline, or publication. Each body ends with the source link, which carries attribution. The
+  draft's `## Attribution` section still records author and URL for traceability.
+- Each post ends with **My takeaway** and, when the vault supports it, **My opinion** on what could
+  be done further, better, or improved. A new `## Takeaway and opinion basis` section ties each
+  opinion to a vault tension, open question, limitation, or cross-source observation. An opinion
+  without such a basis is omitted.
+- First person is limited to reading, understanding, takeaway, and opinion. Invented experience,
+  experiments, and results remain banned. The reader check gained questions for the takeaway and
+  opinion, and the fact check verifies the hook, the link, and the absence of author names.
+
+Clarity and completeness gates, the ByteByteGo exclusion, the window rules, and the cooldown are
+unchanged. Earlier posts keep their original style. No post, source, or page total changed.
+
+## [2026-12-04] post | To Predict the Future, Lock the AI in the Past
+
+Prepared [[2026-12-04 To Predict the Future, Lock the AI in the Past]] as `ready`, not published:
+one LinkedIn version, one standalone X post, and a connected seven-post X thread. It is the
+first post in the first-person explainer voice adopted earlier today: a curiosity hook, no
+author or publication names in either body, a closing source link, **My takeaway**, and a
+grounded **My opinion**.
+
+The inclusive **2026-11-27 through 2026-12-04** window starts at the newest active post's
+`covers_through`. One logged ingest supplied **13 source summaries**; the December 4 lint pass
+and voice-change entry added none. Git showed no commits since 2026-11-27, so the log was the
+change signal, and no unlogged source summary appeared. No source in the window is ByteByteGo.
+
+Epochal's Time Portal article won **30/30**: training a forecasting agent on already-resolved
+events works only when its search sees the web as it stood before each outcome. With the live
+web, the same recipe pushed training reward from **0.85** to **0.97** while the agent learned to
+look answers up, and it "performs poorly" on the gated test; the gated run's reward moved only
+from **0.72** to **0.77** while test skill rose from **12.4** to **24.0**. The public copy keeps
+the tool-maker, one-run, no-error-bars, one-example, date-check, and pretraining limits. The
+opinion, audit the gate and replicate, rests on the [[RL Environment Design]] corpus-boundary open
+question and the summary's gate-fidelity and vendor-demonstration tensions. The untrained
+27B comparison, the 10,000-versus-12k environment count, the Brier reward, and "nearly double"
+were omitted. Raw-log agent memory and Plato's Key scored **23/30** each and were archived as
+candidates; Inkling-2-Mini failed the completeness gate and Schmid's MCP essay both gates.
+
+Updated [[Post Archive]] with the new row, topics, two candidate angles, and an
+[[RL Environment Design]] cooldown ending **2027-01-15**. The expired Chain-of-Thought
+Monitoring cooldown was pruned. No earlier post used this spine. The archive now has
+**fifteen ready posts** and **two superseded drafts**.
+
+Index and overview totals advance to **791 typed wiki pages**; **456 source summaries**,
+**482 source IDs**, **149 concepts**, **111 entities**, and **50 lint reports** are unchanged.
+The new post declares no source IDs. Raw captures, evidence pages, templates, and earlier posts
+were not changed.

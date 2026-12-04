@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-07-03
-updated: 2026-11-20
+updated: 2026-12-04
 entity_kind: organization
 tags:
   - entity
@@ -19,6 +19,8 @@ source_ids:
   - src-2026-11-06-nous-arete-27b
   - src-2026-11-13-thinking-machines-end-to-end-4-bit-training
   - src-2026-11-12-nathan-barry-detllm-integer-inference
+  - src-2026-12-01-shashank-shekhar-post-training-systems
+  - src-2026-12-02-rnikhil-inkling-2-mini
 status: active
 ---
 
@@ -35,7 +37,8 @@ Thinking Machines is the subject of [[ByteByteGo - Inside Thinking Machines Inte
 Two later sources add a training and numerics side to that profile. A first-party post describes a
 4-bit training recipe for its own Inkling 2 Small, and a third-party post credits the lab with a
 widely cited diagnosis of inference nondeterminism. See [[Low-Precision Training]] and
-[[Inference Determinism]].
+[[Inference Determinism]]. Two December sources describe its hosted fine-tuning API, **Tinker**,
+from the outside; see the Notes.
 
 ## Notes
 
@@ -62,6 +65,39 @@ widely cited diagnosis of inference nondeterminism. See [[Low-Precision Training
   truly on-policy. The vault previously carried the ~80-completions figure on [[LLM Inference]] and
   [[Multi-Turn Evaluation]] without this attribution; this is its likely origin. All of it is
   secondhand through Barry; the original post is not in the vault. See [[Inference Determinism]].
+- [[Shashank Shekhar - The State of Post-Training Systems]] gives the vault's fullest description of
+  **Tinker**.
+  - It reached general availability in December 2025.
+  - Users write their own loop and call four primitives: `forward_backward`, `optim_step`, `sample`
+    and `save_state`.
+  - Bases go up to "roughly 1T-parameter MoE models billed by active parameters".
+  - It is LoRA-only, with exportable adapters "measured in tens of megabytes".
+  - On June 12, 2026, the Llama lineup and most original Qwen3 models "were reportedly retired".
+  - skyrl-tx reimplements the API as open source.
+
+  The post also relays three lab results:
+  - On-policy distillation needed "7 to 10 times fewer gradient steps" (see
+    [[Multi-Teacher On-Policy Distillation]]).
+  - LoRA Without Regret found that LoRA on all layers at about **10×** the learning rate matches full
+    fine-tuning, and that rank-1 adapters suffice for RL. The post says Hugging Face replicated this.
+  - A Bridgewater case on six financial-judgment tasks scored **84.7** percent against **78.2**
+    for the best expert-prompted frontier model, at **13.8×** lower inference cost. These are the
+    two companies' "own testing", have "not been independently verified", and reflect one task
+    set, not a general result.
+- [[Nikhil - Playing with Inkling-2-Mini]] is the vault's first outside use of Tinker from end to
+  end, and its first mention of **Inkling-2-Mini**. Following a third party's published recipe, the
+  author trained a LoRA for tweet writing for **3** passes over **619** pairs. He then sampled drafts
+  from that party's non-downloadable Tinker checkpoint, kept the **567** that passed a slop checker,
+  and trained **2** more passes on them mixed with the real tweets. The run cost "about $0.80" in
+  credits.
+  - The base is "26B parameters, but only ~3.5-5B are active per token".
+  - After merging, GGUF conversion and Q8 quantization, it ran at "about 27 tok/sec" on a 48GB M5
+    Pro.
+  - The capture does not name Inkling-2-Mini's maker. The attribution rests on Tinker and on the
+    Inkling notes above, and how "Mini" relates to Inkling 2 Small is unstated.
+  - This is one anecdotal user. The adapter was "about 1.4GB", against the "tens of megabytes"
+    Shekhar's post gives for Tinker LoRA adapters; neither source explains the gap. See
+    [[Parameter-Efficient Fine-Tuning]].
 
 ## Related pages
 
@@ -80,3 +116,8 @@ widely cited diagnosis of inference nondeterminism. See [[Low-Precision Training
 - [[Model Quantization and Efficiency]]
 - [[Distributed Training Parallelism]]
 - [[LLM Training Pipeline]]
+- [[Shashank Shekhar - The State of Post-Training Systems]]
+- [[Nikhil - Playing with Inkling-2-Mini]]
+- [[Parameter-Efficient Fine-Tuning]]
+- [[Multi-Teacher On-Policy Distillation]]
+- [[Agentic Reinforcement Learning]]

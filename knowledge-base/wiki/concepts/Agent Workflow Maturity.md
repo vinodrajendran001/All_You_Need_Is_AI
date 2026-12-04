@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-25
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - ai-agents
@@ -22,6 +22,7 @@ source_ids:
   - src-2026-10-31-l1vsun-five-levels-ai-engineering
   - src-2026-11-23-bas-nijholt-orchestrating-orchestrators
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
+  - src-2026-12-02-the-beach-agent-team-not-org-chart
 status: active
 ---
 
@@ -244,6 +245,24 @@ long unattended runs unnatural because he iterates, and his one five-agent exper
 weekly allocation. His choice is consistent with the architecture decision rule above: on a fixed
 subscription, the bottleneck is quota and the owner's iteration, not routing.
 
+## A maturity model that refuses to count agents
+
+[[The Beach - Your Agent Team Is Not an Org Chart]] proposes four capabilities instead of a role
+ladder: complete a vertical slice (including tests, documentation and operational updates); "produce
+evidence, not just output" (what was addressed, run, failed, changed and remains uncertain); adapt the
+topology to the work; and improve the delivery system, so that failures yield better tests, contracts,
+tools and feedback loops rather than "another agent and another prompt". Its measures are lead time to
+a verified change, rework, change failures, review effort, recovery time, cost and how often important
+context is lost: "The number of agents is an implementation detail."
+
+It is closest to this page's anchor ladder (evidence gating autonomy) and to the section above that
+says the ladder measures assurance rather than an organization chart. It cites the 2025 DORA report as
+describing AI as "an amplifier" of an organisation's strengths and weaknesses, with more adoption
+associated with both higher throughput and more instability; the vault has not read DORA. Unlike
+Nijholt's capability argument above, the author says the Bitter Lesson "is not a theorem about
+software organisations" and treats it only as a warning. Like the other ladders here, it is
+prescriptive and unvalidated.
+
 ## Open questions
 
 - **The anchor ladder has not been validated.** Its source is entirely prescriptive: no evaluation, baseline, or reported deployment outcome. Later observations and software-factory case reports add context, not a controlled test of these rungs.
@@ -287,3 +306,4 @@ subscription, the bottleneck is quota and the owner's iteration, not routing.
 - [[@L1vsun - Prompt, Context, Harness, Loop, Graph - The 5 Levels of AI Engineering]]
 - [[Bas Nijholt - I Used to Orchestrate Agents, Now I Orchestrate Orchestrators]]
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
+- [[The Beach - Your Agent Team Is Not an Org Chart]]

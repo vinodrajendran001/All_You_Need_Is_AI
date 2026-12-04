@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-03
-updated: 2026-11-13
+updated: 2026-12-04
 tags: [concept, transformers, attention, memory]
 source_ids:
   - src-2026-07-27-neural-avb-looped-transformers
@@ -17,6 +17,7 @@ source_ids:
   - src-2026-10-22-agrawal-qwenputer
   - src-2026-11-03-bytebytego-nemotron
   - src-2026-11-10-alphasignal-latent-sparse-attention
+  - src-2026-11-30-ai2-olmicro
 status: active
 ---
 
@@ -244,10 +245,31 @@ The capture may mean that the model's attention layers are full rather than spar
 a different variant, or one source may be wrong. The vault cannot settle this, so both claims stay
 on record. The capture is an unsigned newsletter item whose links are newsletter trackers.
 
+## A 4:1 ratio, from a lab that also released the checkpoints
+
+[[Ai2 - Introducing Olmicro]] adds a shipped operating point beyond the 3:1 recorded above for
+Qwen3.8 and for Kimi K3's macrocycles. [[Ai2]]'s **Olmicro** suite (five fully open base models,
+**275M** to **2.7B**) uses **80%** recurrent Gated DeltaNet layers and **20%** full attention. It
+repeats a block of four Gated DeltaNet layers and one full-attention layer, so Ai2 raised its
+earlier Olmo Hybrid ratio "from 3:1 to 4:1". As with Qwen3.8's 3:1 and Nanbeige's ×2, the post
+gives no ablation explaining the choice, and it does not say what the move from 3:1 cost or gained.
+
+Two details are new here.
+- **No positional encodings.** The recurrent layers process tokens in sequence, so Ai2 drops RoPE
+  and argues that context extension then needs no rescaling. The architecture stays the same through
+  pretraining, mid-training and the extension to **64k**.
+- **Checkpoints.** The release includes **1,707** intermediate checkpoints, data and code, so an
+  outside lab could in principle study what the ratio does.
+
+At **32,768** tokens, Ai2 concedes that Qwen3.5, Gemma 4 and Granite 4.0 H "achieve higher aggregate
+long-context scores at similar or lower memory costs". Olmicro 2.7B leads Qwen3.5 4B and Gemma 4 E4B
+on long-document question answering and in-context learning. The memory estimate behind the
+ratio is on [[KV Cache]]. All results are first-party.
+
 ## Open questions
 
 - What determines the right full-attention ratio in a hybrid, and does it depend on task, sequence length, or
-  scale? Qwen's 3:1 is a datapoint without a curve.
+  scale? Qwen's 3:1 and Olmicro's 4:1 are datapoints without a curve.
 - Does a recurrent state degrade gracefully or sharply as history exceeds what it can hold? The failure profile
   matters more for deployment than the average-case benchmark.
 - Is `preserve_thinking`-style retention a net win on a linear-attention backbone specifically, where retained
@@ -290,3 +312,6 @@ on record. The capture is an unsigned newsletter item whose links are newsletter
 - [[ByteByteGo - How Nvidia's New Nemotron Model Works]]
 - [[Alpha Signal - How Latent Sparse Attention Tackles the Search Bottleneck in Long-Context AI]]
 - [[Sparse Attention]]
+- [[Ai2 - Introducing Olmicro]]
+- [[Ai2]]
+- [[Small Language Models]]

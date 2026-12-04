@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-26
-updated: 2026-10-30
+updated: 2026-12-04
 tags:
   - concept
   - llm
@@ -22,6 +22,7 @@ source_ids:
   - src-2026-09-09-bytebytego-model-routing
   - src-2026-09-21-tiene-pruning-llms-ising
   - src-2026-10-27-bytebytego-apple-on-device
+  - src-2026-11-30-ai2-olmicro
 status: active
 ---
 
@@ -258,6 +259,32 @@ The source is a secondary explainer without battery, thermal, or latency measure
 closing AFM 3 specifications lack claim-specific supporting references. Small weight storage
 does not by itself establish either interactive performance or general reasoning capability.
 
+## A fully open small-model suite as a post-training testbed
+
+[[Ai2 - Introducing Olmicro]] releases five base models from **275M** to **2.7B**. [[Ai2]] presents
+them as an updated Pythia: one recipe across sizes, with **1,707** intermediate checkpoints. The
+architecture is a 4:1 recurrent-to-attention hybrid (see [[Linear Attention and Recurrent Memory]]).
+
+- **Base model.** Olmicro 2.7B averages **56.5** on Ai2's OlmoBaseEval, against **56.7** for SmolLM3
+  3B, while using **5.27 trillion** training tokens versus **11.2 trillion**. A fit to the four
+  smaller models predicts the 2.7B score "to within 0.3 points".
+- **RL from the base.** RL with rewards for correct math answers, and no instruction tuning, "at
+  least doubled" MATH-500 accuracy at every size within **400** steps. The 2.7B went from **37.4%**
+  to **77.3%**, and runs up to 1.4B took "under seven hours on a single GPU node".
+  - The figure shows the best run per size.
+  - The 275M and 450M runs filter constant-reward groups.
+  - Prompt pools differ by size.
+- **SFT.** After SFT, the 2.7B scores **35%** on AIME 2026, against **38.9%** for Qwen3.5 4B. The
+  810M beats the 1.4B on several math benchmarks, an exception to the size trend that Ai2 does not
+  explain.
+
+All results are first-party; the base-model scores are on Ai2's own OlmoBaseEval suite. Ai2
+concedes that Olmicro "trails some base models trained with a greater emphasis on math and code".
+The RL numbers are best runs with size-specific filtering and prompt pools, not a controlled scaling
+comparison. On the vault's
+reading, and against the scale threshold above, they show a sub-3B base improving on single-answer
+math, not on the multi-turn agentic trajectories that threshold concerns.
+
 ## Open questions
 
 - What is the right confidence signal for deciding when an SLM should escalate to a larger model?
@@ -304,3 +331,7 @@ does not by itself establish either interactive performance or general reasoning
 - [[ByteByteGo - How Smart Model Routing Can Cut LLM Costs by 10X]]
 - [[ByteByteGo]]
 - [[Antonio Tiene et al - Pruning LLMs Like a Physicist]]
+- [[Ai2 - Introducing Olmicro]]
+- [[Ai2]]
+- [[Linear Attention and Recurrent Memory]]
+- [[Open Model Ecosystems]]

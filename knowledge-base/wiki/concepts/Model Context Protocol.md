@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-13
-updated: 2026-11-27
+updated: 2026-12-04
 tags: [concept, mcp, protocol, tool-use, ai-agents, anthropic]
 source_ids:
   - src-2026-05-04-bytebytego-llm-tool-use-mcp
@@ -22,6 +22,7 @@ source_ids:
   - src-2026-10-10-0xcodila-rea-reverse-engineering
   - src-2026-11-11-openrouter-mcp-cli-skills
   - src-2026-11-24-uber-agent-skill-evals
+  - src-2026-11-26-philipp-schmid-mcp-2027
 status: active
 ---
 
@@ -257,6 +258,30 @@ gives no measured savings for Code Mode and labels its Figure 14 token counts as
 earlier [[Uber]] material on this page is a secondhand account of the gateway; this one is
 first-party.
 
+## Extensions turn the protocol into a runtime: skills, events, tasks, and UI
+
+[[Philipp Schmid - Why I'm Bullish on MCP for 2027]] argues the case against residency differently
+from the sections above: keep MCP, but let clients use it better. He reports that the 2026-07-28
+specification "dropped stateful sessions and added official extensions", and describes four. The
+Skills extension serves `SKILL.md` files at `skill://` URIs with SHA-256 digests, so updated skills
+reach clients automatically (see [[Agent Skill]]). Events ("now in beta") lets a server wake an
+agent by webhook, push stream, or poll, with the client tracking a `cursor` and deduplicating by
+`eventId`. Tasks carries async work, and MCP Apps return sandboxed interactive HTML (see
+[[Generative User Interface]]). He also claims two advantages over CLIs: typed `structuredContent`
+alongside image, audio, or resource blocks, and per-user OAuth 2.1 login with scoped permissions
+handled by the client "outside the sandbox", instead of API keys on disk. He predicts that harnesses
+"will win on their MCP integration" and should themselves be MCP servers, but that ordinary servers
+should expose "tools for agents, not agents as tools".
+
+The adoption figures he cites, including Atlassian's "over 5M tool calls per workday" with "44% of
+those users" outside software teams, come from the companies' own posts and were not checked. The
+essay does not say whether `outputSchema`, which his earlier essay linked in the **draft**
+specification (see the function-calling section above), is part of the 2026-07-28 release. It gives
+no token measurement for its Code Mode route, so the CLI-versus-MCP gap measured above by OpenRouter
+(**1,421** versus **59,417** tokens on one task) remains the only number. His own gap list adds new
+injection channels: "Untrusted webhook payloads, Code Mode sandboxes, and embedded UI iframes all
+widen the prompt-injection surface."
+
 ## Related pages
 
 - [[Philipp Schmid - Why Agents Are Soon Only Going to Have 1 Tool]]
@@ -291,3 +316,4 @@ first-party.
 - [[@0xCodila - Reverse Engineering with REA and Opus 5.5 (Full Course)]]
 - [[OpenRouter - MCP vs CLI vs Skills - What Each Costs in Context]]
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
+- [[Philipp Schmid - Why I'm Bullish on MCP for 2027]]

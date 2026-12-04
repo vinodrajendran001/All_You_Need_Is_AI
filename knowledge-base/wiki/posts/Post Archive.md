@@ -1,7 +1,7 @@
 ---
 type: post-archive
 created: 2026-08-29
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - post
 status: active
@@ -27,6 +27,17 @@ only for claims independently supported by non-ByteByteGo evidence read and cite
 Recheck old candidates against this preference before scoring. This does not remove ByteByteGo
 from ingestion, wiki evidence, or historical posts.
 
+**Voice (2026-12-04 onward).**
+- Open LinkedIn with an honest curiosity hook that would stop any reader, technical or not. It
+  must be true and answered by the post.
+- Write the body in the first person, as the owner's own understanding explained to readers.
+- Leave author and publication names out of the post bodies; end each body with the source link.
+- Close with **My takeaway** and, when the vault supports it, **My opinion** on what could be done
+  further or better.
+- First person covers understanding and opinion only, never invented experience.
+
+Posts drafted before this date keep their original style.
+
 ## Cooldown rule
 
 The **spine page** is the wiki page a post is built around — the first entry in its `pages_used`.
@@ -51,6 +62,7 @@ materially different angle, and that post must say what is new.
 | 2026-11-13 | [[2026-11-13 The Rule Book Only Grew]] | 2026-11-06 → 2026-11-13 | [[Multi-Agent Coordination]] | LinkedIn, X | ready |
 | 2026-11-20 | [[2026-11-20 The Answer Depended on the Traffic]] | 2026-11-13 → 2026-11-20 | [[Inference Determinism]] | LinkedIn, X | ready |
 | 2026-11-27 | [[2026-11-27 Compiling Was the Easy Part]] | 2026-11-20 → 2026-11-27 | [[Legacy Code Modernization with AI Agents]] | LinkedIn, X | ready |
+| 2026-12-04 | [[2026-12-04 To Predict the Future, Lock the AI in the Past]] | 2026-11-27 → 2026-12-04 | [[RL Environment Design]] | LinkedIn, X | ready |
 
 ## Superseded drafts
 
@@ -65,6 +77,7 @@ materially different angle, and that post must say what is new.
 
 <!-- Running list, newest first. Checked during candidate selection to avoid repeating an angle. -->
 
+- 2026-12-04 - forecasting agents, time-gated environments, reward leakage, shortcut learning
 - 2026-11-27 - legacy code translation, behavioural equivalence, run-to-run variance, verification cost
 - 2026-11-20 - inference determinism, floating-point reproducibility, batch-dependent outputs, single-run evaluation
 - 2026-11-13 - agent-written rules, process accumulation, multi-agent organizations, metric gaming
@@ -83,6 +96,9 @@ materially different angle, and that post must say what is new.
 ## Unposted candidates worth revisiting
 
 <!-- Strong angles that lost a scoring round. Not a commitment; just don't rediscover them from scratch. -->
+
+- Keep the raw log and search it instead of writing memories: on five memory benchmarks, raw-log search scored at or near the top for roughly a tenth of the cost of in-context baselines, trailing one rival on LongMemEval V2 (79.8% against 81.2%). Scored 23/30 on December 4; agent memory carried the September 18 post, results are the authors' own runs, and the cost ratio is stated two ways - [[Agent Memory]], [[Arjun Kumar - The Bitter Lesson for Agent Memory]]
+- One model's hidden state can be carried into another's by a rotation plus one global scale, reaching a median 41% transfer accuracy on held-out facts against 55% for a self-swap. Scored 23/30 on December 4; a cold reader needs hidden states and rotations explained first - [[Vivien Cheng et al - Plato's Key]]
 
 - Agent teams bought speed, not a higher ceiling: across more than 1,100 runs, teams finished about 6x sooner but scored about 7% lower than one agent given the same token budget, and the one swarm premium disappeared once the single agent could restart with a fresh context. Scored 26/30 on November 27; its spine was in cooldown, and the decisive restart baseline was post-hoc and run on one task - [[Multi-Agent Coordination]], [[Niccolò Zanichelli - Swarms Do Not Yet Raise the Roof]]
 
@@ -127,12 +143,12 @@ materially different angle, and that post must say what is new.
 
 <!-- Page - post date - cooldown ends. Prune entries once expired. -->
 
-- [[Chain-of-Thought Monitoring]] - drafted 2026-10-23 - cooldown ends 2026-12-04
 - [[Semantic Caching]] - drafted 2026-10-30 - cooldown ends 2026-12-11
 - [[Human Deferral to AI]] - drafted 2026-11-06 - cooldown ends 2026-12-18
 - [[Multi-Agent Coordination]] - drafted 2026-11-13 - cooldown ends 2026-12-25
 - [[Inference Determinism]] - drafted 2026-11-20 - cooldown ends 2027-01-01
 - [[Legacy Code Modernization with AI Agents]] - drafted 2026-11-27 - cooldown ends 2027-01-08
+- [[RL Environment Design]] - drafted 2026-12-04 - cooldown ends 2027-01-15
 
 ## Related pages
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-25
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - evaluation
@@ -34,6 +34,7 @@ source_ids:
   - src-2026-11-13-orlanski-slop-moves-up
   - src-2026-11-20-huggingface-harness-adapters
   - src-2026-11-24-zanichelli-swarms-raise-the-roof
+  - src-2026-12-01-epochal-time-portal-forecasting
 status: active
 ---
 
@@ -483,6 +484,26 @@ the baseline and the workload, decide these numbers. The study's own limits are 
 summary page, including a CPU difference between teams and single agents and Claude single agents that
 underspent their budgets.
 
+## A temporal split is not enough when the evaluated agent can search
+
+[[Epochal - Training Agents to Predict the Future with Time Portal]] shows a second leakage path
+that ordinary train-test splits do not close. "To prevent leakage", it splits forecasting events in
+time (about **10,000** training events resolved by March 2026; **600** test events resolved between
+May and August 2026). Because the agent searches the web, the test also has to run with time-gated
+tools: the ungated control was "still evaluated with Time Portal so that the outcome could not be
+looked up". Otherwise a search agent can score well by reading the outcome, and the number measures
+retrieval rather than forecasting. For agentic benchmarks with tool access, the contamination
+boundary includes what the tools can reach at evaluation time, not only the training data. Gating
+search does not hide outcomes the base model saw in pretraining, which the post does not discuss.
+
+Read against this page's reportability rules, the numbers fall short on several counts. The source
+is the vendor of the gate (Epochal, unrelated to [[Epoch AI]]); it reports one run per condition, no
+intervals, and no formula for its "forecasting skill", and the ungated test curve has no values.
+Approximate chart readings, which are vault-derived, put the two runs' step-zero evaluations of the
+same base model about four points apart (near 16 against **12.4**), with no explanation from the
+post. That gap is not a measured noise floor, but it suggests evaluation noise of a size relevant to
+the headline **12.4** → **24.0** gain.
+
 ## Open questions
 
 - The probes measure behaviour, not cause. None of them separates deliberate benchmark training from incidental inclusion from honest domain adaptation — and the distinction matters for how the field should respond.
@@ -507,6 +528,8 @@ underspent their budgets.
 - A single agent restarted with fresh context beat every team in the one task where it was run.
   Should a restarted single agent become a required baseline for any multi-agent or long-session
   claim, and what is the matched-budget equivalent for tasks that cannot be split into sessions?
+- For tool-using agents evaluated on time-split tasks, what disclosure shows that the
+  evaluation-time tools were gated too, and how is the gate itself audited for mis-dated pages?
 
 ## Related pages
 
@@ -562,3 +585,4 @@ underspent their budgets.
 - [[Niccolò Zanichelli - Swarms Do Not Yet Raise the Roof]]
 - [[OpenAI]]
 - [[@zafstojano - Recursive Synthetic Improvement]]
+- [[Epochal - Training Agents to Predict the Future with Time Portal]]

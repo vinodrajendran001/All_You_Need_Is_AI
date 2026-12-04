@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-17
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - kv-cache
@@ -44,6 +44,7 @@ source_ids:
   - src-2026-11-24-vllm-gr-announcement
   - src-2026-11-05-intelligentlearn-inference-trade-offs-part-1
   - src-2026-11-14-intelligentlearn-inference-systems-part-2
+  - src-2026-11-30-ai2-olmicro
 status: active
 ---
 
@@ -480,6 +481,19 @@ This is a vendor explainer, and its limits are specific. The remaining-SRAM figu
 check the ceiling, and no measured concurrency is reported. The 256k average request is an assumption
 of the illustration rather than an observed traffic mix, and the post is undated.
 
+[[Ai2 - Introducing Olmicro]] gives the same layer-mix lever as a single memory figure. Olmicro
+repeats four Gated DeltaNet layers and one full-attention layer, so "only one in five layers requires
+a growing KV cache".
+- **The estimate.** At **65,536** tokens, Ai2 *estimates* that Olmicro 2.7B needs **1.55 GiB** of
+  context memory. That compares with **7.50 GiB** for an equivalent all-attention model, **4.50 GiB**
+  for SmolLM3 3B and **7.00 GiB** for Llama 3.2 3B. A figure calls it "79% less"; the prose says
+  "roughly a fifth".
+- **Cache versus weights.** At that length the context memory is smaller than the model's weights.
+  Ai2 argues that this leaves room for more parallel responses during RL on limited GPU memory.
+- **Caveats.** These are first-party estimates, not measured serving footprints. Newer hybrid or
+  sliding-window models (Qwen3.5, Gemma 4, Granite 4.0 H) score higher on aggregate long-context
+  benchmarks at 32,768 tokens for similar or lower memory.
+
 ## Designed cross-layer sharing is not arbitrary cache reuse across repeated passes
 
 [[ByteByteGo - How Apple Fits an LLM on Your iPhone]] describes a **5:3** depth split:
@@ -638,3 +652,5 @@ by one author, and Google says nothing about its TTL, which "can shift under loa
 - [[intelligentLearn - From Symptoms to Fixes - Part 1 - Start with the Machine]]
 - [[intelligentLearn - Designing LLM Inference Systems, Part 2 - Six Layers to Investigate]]
 - [[intelligentLearn]]
+- [[Ai2 - Introducing Olmicro]]
+- [[Ai2]]

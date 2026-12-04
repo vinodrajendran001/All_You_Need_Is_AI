@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - interpretability
@@ -15,6 +15,7 @@ source_ids:
   - src-2026-11-10-goodfire-neurons-interpretable-basis
   - src-2026-11-06-doubleai-llms-redesign-themselves
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
+  - src-2026-11-25-cheng-platos-key
 status: active
 ---
 
@@ -140,6 +141,23 @@ include CHIVE's transcript-only baseline or counterfactual behavioral questions.
 tested activation oracles, natural-language autoencoders, and sparse autoencoders, not
 native-neuron explanations. Whether neuron-level readings would beat a transcript reader is
 untested in this vault. See [[Mechanistic Interpretability]].
+
+## Geometric similarity chose the wrong layers for a functional test
+
+[[Vivien Cheng et al - Plato's Key]] contrasts two ways of choosing where two models' representations
+correspond. One is mutual nearest-neighbour similarity (mKNN), "the primary metric in the PRH paper".
+The other is a functional test: whether a rotated hidden state swapped from one model makes the other
+model give the donor's answer. On the same validation set, layers selected by mKNN gave a **median
+4.5%** transfer accuracy, "about a tenth" of what selecting by transfer accuracy achieves. mKNN
+"usually peaks within the first **5%** of the recipient’s depth, while transfer accuracy peaks at
+**22–38%**."
+
+The authors conclude that "representations can be geometrically similar without being functionally
+interchangeable". This is the same lesson this page records for detectors and labels: a similarity
+reading is not evidence of causal use until a test that can lose confirms it. The caveat is
+first-party work on factual recall only. The functional selector is also tuned on the outcome it is
+scored by, although it is chosen on validation facts and reported on held-out test facts. See
+[[Mechanistic Interpretability]].
 
 ## Neuron descriptions at population scale, with chance and ceilings stated
 
@@ -315,3 +333,5 @@ bar yet. See [[AI Consciousness and Moral Patienthood]].
 - [[Agent Security and Governance]]
 - [[Anthropic]]
 - [[Anthropic - Would This Change Your Answer (CHIVE)]]
+- [[Vivien Cheng et al - Plato's Key]]
+- [[Latent-Space Reasoning]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-18
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - architecture
@@ -16,6 +16,7 @@ source_ids:
   - src-2026-09-09-raschka-astra-looped-hidden-reasoning
   - src-2026-09-12-zhang-recurrent-looped-transformer
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
+  - src-2026-11-26-shiwei-liu-compression-to-looped-transformers
 status: active
 ---
 
@@ -132,6 +133,42 @@ needs a compute-matched result rather than a parameter-count win.
 On the monitorability claim attached to looping in press coverage, see
 [[Chain-of-Thought Monitoring]] — the architecture is not established as the cause.
 
+## Residual design decides whether loops do useful work
+
+[[Shiwei Liu - From Model Compression to Looped Transformers]] argues that "parameter reuse does not
+automatically imply useful computation reuse". In Liu's experiments, uncontrolled residual
+accumulation in looped models amplified variance growth and representation drift, and in MoE models
+"shared routers could repeatedly choose similar experts". The depth-side mechanism, the Curse of
+Depth, is on [[Transformer Architecture]].
+
+**LOOM** replaces the loop residual with a normalized EMA (fixed β = 0.5, global plus per-loop
+memory). At **700M** parameters and **10B** tokens, active experts were cut as loops were added to
+hold per-token compute roughly constant.
+- Five loops cut perplexity from **18.36 to 16.54** and raised zero-shot accuracy from **38.84% to
+  39.53%**, using "about 7% more" compute than the baseline under the FLOP proxy.
+- Four loops matched that **39.53%** at an exactly matched FLOP proxy.
+- The gains "belong to the complete recipe", which also includes residual scaling, embedding
+  re-injection and loop-specific routers.
+
+It is another compute-matched win alongside SMELT, but it trades experts for loops rather than
+model size for loops, so it does not answer the dense "N× larger versus N loops" baseline above.
+
+**Latent overthinking**: extra loops can overwrite a solution already found, because the newest
+state is the one carried forward. On Sudoku-Extreme:
+- TRM peaks at **62.2%** exact accuracy at **468** executed layers, then falls to **58.1%** at
+  **1,872**.
+- InfiLoop, with learned decay and content weights, reaches **90.9%** at that depth.
+
+This conflicts with the **87.4%** TRM figure recorded above from
+[[Alpha Signal - The Return of Recursion]], probably a different setting, metric or variant. Neither
+source reconciles them.
+
+**FlashLoop** reports a training-free "roughly **6× KV-cache memory reduction**" across loops. That
+qualifies the "no KV-cache saving" heading above, but by a different mechanism from Nanbeige's
+failed cache sharing: token-sparse updates, loop-aware sparse attention and KV-residual
+quantization, with accuracy described only as "largely preserving". All results are from the
+author's group, with no outside replication. See [[Model Quantization and Efficiency]].
+
 ## Recurrence across the prefill-decode boundary
 
 [[Yifan Zhang - Recurrent Looped Transformer]] proposes a different recurrence axis from repeated
@@ -182,3 +219,7 @@ capability. See [[AI Consciousness and Moral Patienthood]] and [[Neural Network 
 - [[Erik Hoel - Qualiaphobic Artificial Neural Networks]]
 - [[AI Consciousness and Moral Patienthood]]
 - [[Neural Network Fundamentals]]
+- [[Shiwei Liu - From Model Compression to Looped Transformers]]
+- [[Transformer Architecture]]
+- [[Model Quantization and Efficiency]]
+- [[Mixture of Experts]]

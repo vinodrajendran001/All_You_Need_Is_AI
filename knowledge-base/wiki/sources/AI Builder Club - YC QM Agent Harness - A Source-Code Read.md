@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-08-05
-updated: 2026-08-26
+updated: 2026-12-04
 source_id: src-2026-08-05-aibuilderclub-yc-qm-agent-harness-source-read
 source_title: "YC QM Agent Harness: A Source-Code Read"
 source_author: AI Builder Club
@@ -47,6 +47,8 @@ QM expands [[AI Agents in Production]] beyond single-user agent quality into org
 
 - [[AI Builder Club - Build AI Agents]]
 - [[Coding Agent Harness]]
+- [[Multi-Tenant Agent Architecture]]
+- [[Y Combinator]]
 
 ## Citations
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-03
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - llm
@@ -27,6 +27,7 @@ source_ids:
   - src-2026-11-01-xuewen-yang-parallelism-by-hand
   - src-2026-11-10-goodfire-neurons-interpretable-basis
   - src-2026-11-27-modaic-jev-latency-fingerprint
+  - src-2026-11-25-nebius-layerstream
 status: active
 ---
 
@@ -272,6 +273,31 @@ Both sources therefore agree on the default: keep expert tensor parallelism at 1
 parallelism inside a node where possible. The post's numbers are estimates it calls "good to maybe
 ±30%". See [[Distributed Training Parallelism]].
 
+## Fine-tuning a sparse model is sized by memory, not compute
+
+[[Di Jin and Dylan Bristot - LayerStream MoE Fine-Tuning]] restates for training the point made
+above for inference: sparsity saves compute per token but not stored state. Nebius's estimate is
+"about 18 bytes per parameter", which comes to "about 5.6 TB" for a **313B** model before
+activations.
+
+Its LayerStream engine keeps optimizer state and saved activations in host memory and streams each
+layer's state through the GPU. It applies AdamW updates during the backward pass. It keeps token
+traffic to experts inside a node, so cross-node traffic is "fixed size per layer, whatever the
+batch".
+
+Against Nebius's own tuned Megatron-based trainer it reports:
+- **Qwen3.8-Flash-Next** (177B, 512 experts): **3.15×** throughput on the same 16 H200, at **68%**
+  lower GPU cost per token.
+- **GLM-5.3-Flash** (313B): **2.97×** on 16 B300 versus 24, at **78%** lower cost per token.
+- **MiniMax-M3.1-Flash** (427B): **1.08×** on 32 H100 versus 32 B300, at **56%** lower cost per
+  token.
+
+These are vendor, first-party results at Nebius's own GPU prices. The GLM baseline used "different
+data with an RL loss" and different batch sizes. A matched-data check over one epoch (**18** steps)
+kept loss within **0.003** from the first update on (**0.005** before it). It does not establish
+downstream quality, and exact global gradient clipping "is not supported". The parallelism side is
+on [[Distributed Training Parallelism]].
+
 ## Open questions
 
 - When does the routing overhead outweigh the compute saved by sparsity?
@@ -289,6 +315,8 @@ parallelism inside a node where possible. The post's numbers are estimates it ca
 - Can a throughput curve identify an MoE's active-parameter count, or only whether a model is
   sparse? The one recorded attempt could not separate two Qwen generations of the same shape and did
   not test a Gemma MoE.
+- Does layer-streamed, clip-free MoE fine-tuning hold quality over long runs, and how much of
+  LayerStream's reported speed-up reflects baselines at 5.2-12.6% MFU?
 
 ## Related pages
 
@@ -320,3 +348,4 @@ parallelism inside a node where possible. The post's numbers are estimates it ca
 - [[LLM Training Pipeline]]
 - [[Curt Tigges et al - Neurons as an Interpretable Basis]]
 - [[Modaic - Latency Doesn't Lie - Jev Is (Probably) Qwen3.5-35B-A3B]]
+- [[Di Jin and Dylan Bristot - LayerStream MoE Fine-Tuning]]

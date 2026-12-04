@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-18
-updated: 2026-11-13
+updated: 2026-12-04
 tags: [concept, ai-agents, multi-tenancy, security, cost]
 source_ids:
   - src-2026-09-12-cheruku-patel-multitenant-agentic-ai
@@ -14,6 +14,8 @@ source_ids:
   - src-2026-10-19-vercel-durable-harness
   - src-2026-10-25-rastogi-agentcore-enterprise
   - src-2026-11-08-rastogi-agentcore-enterprise-part-2
+  - src-2026-12-03-yc-software-qm-readme
+  - src-2026-08-05-aibuilderclub-yc-qm-agent-harness-source-read
 status: active
 ---
 
@@ -216,6 +218,27 @@ helpdesk agent carries `code_interpreter` access it never uses. Rastogi's rule i
 needing "its own scaling, owner or IAM boundary" should be its own runtime reached over A2A. As in Part
 1, the repository reports no isolation test.
 
+## Person and room as scopes inside one organization
+
+[[Y Combinator Software - QM Multiplayer Agent Harness for Teams]] draws the boundary that PostHog's
+users reached for, per person, inside one organization, and adds rooms (channels, group messages,
+projects) as scopes. Each scope gets its own memory, files, keychain view, permissions, crons, web
+apps, and durable sandbox. Two settings decide reads across scopes. Under an **Isolated** sharing
+posture saved for an organization, person, or room, a person's DM cannot recall that room, though
+"The deployment default alone does not" impose this. Under **Open**, a person's opted-in personal
+files, artifacts, and skills may be read in an opted-in shared room on an authenticated turn
+carrying that person's authority, and "Shared rooms cannot read personal memory." A DM never
+searches another person's DM, and leaving a room stops new searches, though "earlier replies stay in
+the conversation".
+
+This partly answers the open question below about the unit of tenancy: inside one organization, QM
+binds scope to the person and the room, and allows a cross-scope read only on an authenticated
+internal turn that carries the person's authority. It is a README's design statement with no
+tests. The earlier
+[[AI Builder Club - YC QM Agent Harness - A Source-Code Read]] recorded QM's own documentation that
+it is not a hardened public multi-tenant boundary, so these are scopes inside one trusted
+organization, not between customers.
+
 ## Open questions
 
 - Which tenant claims can be verified independently at every agent and tool boundary?
@@ -258,3 +281,5 @@ needing "its own scaling, owner or IAM boundary" should be its own runtime reach
 - [[Inference Efficiency Frontier]]
 - [[AI Agents in Production]]
 - [[Institutional Knowledge Agents]]
+- [[Y Combinator Software - QM Multiplayer Agent Harness for Teams]]
+- [[AI Builder Club - YC QM Agent Harness - A Source-Code Read]]

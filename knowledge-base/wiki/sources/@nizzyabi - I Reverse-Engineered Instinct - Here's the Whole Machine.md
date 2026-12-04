@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-04
 source_id: src-2026-11-10-nizzyabi-instinct-teardown
 source_title: "I reverse-engineered Instinct. Here's the whole machine"
 source_author: "@nizzyabi"
@@ -151,6 +151,8 @@ versioning. The receipt problem is proposed for [[Agent Observability]].
 ## Raw capture
 
 - [[knowledge-base/raw/sources/I reverse-engineered Instinct. Here's the whole machine]]
+- [[knowledge-base/raw/sources/I reverse-engineered Instinct. Here's the whole machine 1]]
+  (recapture of November 28, 2026; same article text)
 
 ## Citations
 
@@ -158,6 +160,11 @@ versioning. The receipt problem is proposed for [[Agent Observability]].
 - By @nizzyabi on X, published November 10, 2026; captured November 12, 2026 via a newsletter link
   (tracking parameters removed). The post describes itself as independent commentary not endorsed by
   Instinct.
+- A second capture made on November 28, 2026 through another newsletter link has the same
+  article text. Only the formatting differs: table and code markup, image links, and blockquotes.
+  It gives the published date as November 11 rather than November 10. Its reference list links the
+  cited pages directly, whereas the first capture shows them as broken `x.com/nizzyabi/status/...`
+  paths. The recapture adds no new claims and no new source ID.
 
 ## Related pages
 

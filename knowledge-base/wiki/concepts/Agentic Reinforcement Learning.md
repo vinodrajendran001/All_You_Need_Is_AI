@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-23
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - reinforcement-learning
@@ -23,6 +23,7 @@ source_ids:
   - src-2026-11-04-general-reasoning-train-swarm
   - src-2026-11-20-huggingface-harness-adapters
   - src-2026-11-24-zanichelli-swarms-raise-the-roof
+  - src-2026-12-01-shashank-shekhar-post-training-systems
 status: active
 ---
 
@@ -227,6 +228,31 @@ Qwen3.8 was trained in a setting where past thinking blocks stay in context, and
 prior reasoning as **working memory** rather than as discarded scratch. That is a behaviour learned from the
 context regime rather than from the reward.
 
+[[Shashank Shekhar - The State of Post-Training Systems]] states the systems version of this
+section's claim: algorithms "are largely a commodity now", and post-training has become "a
+distributed-systems problem".
+
+Its account of the loop treats it as a queue. A March 2026 Hugging Face survey of **16** async RL
+libraries found the same shape everywhere: disaggregated generation and training pools, a bounded,
+version-tagged rollout buffer, and a separate weight-sync channel. These are the rollout patterns
+listed under "Rollouts become a systems problem" above. In that framing "consumer lag is policy
+staleness".
+
+The figures it reports:
+- **Sync training.** The trainer is busy about **18** percent of the time, and idle over **95**
+  percent at 32K-token rollouts.
+- **Qwen3-235B.** A production agentic coding run waited **30** percent of the time at **10.5**
+  percent MFU.
+- **GLM-5.** A run hit **74** percent trainer wait (see [[Group Relative Policy Optimization]]).
+- **Staleness.** Production limits of **4 to 16** policy versions "come from trial and error, not
+  theory".
+- **Sandboxes.** Open-R1's sandboxes "reportedly broke going from 96 to 360 parallel rollouts" (see
+  [[RL Environment Design]]).
+
+Most figures come from an unpublished Bay Labs review relayed through a roundtable write-up, without
+run-level sources. The recommended health metrics are queue depth, version lag, acceptance rate and
+trainer idle time.
+
 ## The policy can be a collective
 
 Almost everything above trains one agent; the OpenAI incident above records multi-agent training only
@@ -328,6 +354,9 @@ reported, though Zanichelli ran it post-hoc and on one task only. See [[Multi-Ag
   found GPT-6.2 Sol teams further behind a single agent than GPT-6.1 Sol's, with no restart baseline.
   What matched-budget evaluation, including a restarted single agent, should a trained collective
   report?
+- What staleness bound should asynchronous agentic RL use? The production limits of 4 to 16 policy
+  versions relayed by [[Shashank Shekhar - The State of Post-Training Systems]] "come from trial and
+  error, not theory".
 
 ## Related pages
 
@@ -372,3 +401,6 @@ reported, though Zanichelli ran it post-hoc and on one task only. See [[Multi-Ag
 - [[OpenAI]]
 - [[Harness Optimization]]
 - [[Parameter-Efficient Fine-Tuning]]
+- [[Shashank Shekhar - The State of Post-Training Systems]]
+- [[Thinking Machines]]
+- [[Multi-Teacher On-Policy Distillation]]

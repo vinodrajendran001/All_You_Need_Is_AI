@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-02
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - ai-agents
@@ -31,6 +31,7 @@ source_ids:
   - src-2026-11-18-meta-ads-technique-propagation
   - src-2026-11-22-zhang-li-recursive-self-editing
   - src-2026-11-20-ankit-gupta-vibecoding-inference-chip
+  - src-2026-12-01-david-maciver-ai-and-mathematics
 status: active
 ---
 
@@ -359,6 +360,25 @@ correctness looks like, and the agents are great to manage the exploration." Thi
 project. The account of what was adopted is the agent's own retrospective, the 33× is measured against
 its own naive starting point, and the token figure excludes instance hours.
 
+## When answering gets cheap, the incentive structure breaks before taste does
+
+[[David R. MacIver - Some Thoughts on AI and Mathematics]] states this page's execution-versus-taste
+split from mathematics, with an institutional twist. It "used to be the case that it was easier to ask
+interesting questions than it was to answer them"; now answering "got vastly easier" while asking
+"didn't get much easier". Because the field "tied mathematical status to answering questions", it is
+"strip mining" a "previous surplus of open interesting questions" and losing its old incentive
+structure. He expects an equilibrium once the backlog runs out and progress depends on people
+"metabolising enough of the mathematical output to start asking new questions". He thinks LLMs could
+automate question-asking too ("Yup, definitely"), but "not ... the entirety of it", and a footnote
+(whose attachment point the capture lost) says he has an LLM "partially automating that" over "a
+very narrow domain".
+
+This is opinion, and the speed-up in answering is asserted rather than measured. It bears on the open
+question below about when the bottleneck shifts from execution to choosing directions, and it adds a
+point the page lacked: when execution gets cheap, the first thing to break may be how credit is
+assigned, not research capability. See [[AI for Mathematical Discovery]] for his formalization
+project.
+
 ## Open questions
 
 - What evaluation signal best measures progress for research agents: paper quality, benchmark gains, reproducibility, or something else?
@@ -441,3 +461,4 @@ its own naive starting point, and the token figure excludes instance hours.
 - [[Benchmark Optimization]]
 - [[Linghua Zhang and Yunhe Li - Recursive Self-Editing - LLMs Program Their Own Weight Edits]]
 - [[Ankit Gupta - Vibecoding an Inference Chip]]
+- [[David R. MacIver - Some Thoughts on AI and Mathematics]]

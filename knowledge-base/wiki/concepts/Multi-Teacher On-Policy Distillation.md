@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-17
-updated: 2026-11-06
+updated: 2026-12-04
 tags:
   - concept
   - post-training
@@ -15,6 +15,7 @@ source_ids:
   - src-2026-09-09-zafstojano-recursive-synthetic-improvement
   - src-2026-10-15-li-gradient-is-covariance
   - src-2026-11-03-bytebytego-nemotron
+  - src-2026-12-01-shashank-shekhar-post-training-systems
 status: active
 ---
 
@@ -94,6 +95,22 @@ learning from attempts the current student generates. It presents the technique 
 Ultra but gives no teacher count, domains, or ablation, so it corroborates the recipe's shape, not the
 10+ teacher figure above.
 
+[[Shashank Shekhar - The State of Post-Training Systems]] calls multi-teacher on-policy distillation
+"the frontier recipe" of 2026, "which is how DeepSeek V4, Nemotron 3, and GLM-5 were built after
+monolithic RL got too costly". That adds GLM-5 to this page's list without detail.
+- **Same pipeline, different scorer.** The student still generates rollouts, but "a frozen teacher
+  scores every token with its own logprobs in a single forward pass" and the trainer minimizes
+  reverse KL.
+- **Infrastructure.** The buffer, weight sync and staleness handling transfer unchanged from RL (see
+  [[Agentic Reinforcement Learning]]).
+- **Cost.** It relays [[Thinking Machines]]' report of "7 to 10 times fewer gradient steps". It also
+  says Qwen3's small models took "roughly a tenth of the GPU-hours of full RL", which corroborates
+  the 10% figure above.
+- **Why distillation.** The roundtable offered a hypothesis that merging expert weights "might be
+  less robust for RL than for SFT", as part of why distillation is preferred.
+
+All of this is secondhand.
+
 ## On-policy sampling is also what makes the update analyzable
 
 [[Yingru Li - The Gradient Is a Covariance]] cites Zhang, Mukherjee & Peng (2026) for the claim
@@ -132,3 +149,6 @@ addressed.
 - [[Knowledge Distillation]]
 - [[@zafstojano]]
 - [[ByteByteGo - How Nvidia's New Nemotron Model Works]]
+- [[Shashank Shekhar - The State of Post-Training Systems]]
+- [[Thinking Machines]]
+- [[Agentic Reinforcement Learning]]

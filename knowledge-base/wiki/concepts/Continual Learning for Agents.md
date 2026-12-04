@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-07
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - ai-agents
@@ -17,6 +17,7 @@ source_ids:
   - src-2026-06-11-0xcodez-fable-5-self-improving-agents
   - src-2026-11-13-william-hu-always-on-agents
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
+  - src-2026-12-02-arjun-kumar-bitter-lesson-agent-memory
 status: active
 ---
 
@@ -190,6 +191,24 @@ for re-deriving the to-do list; the gates are his own pruning and the test suite
 something to explore, not something he has tried. Neither source has a held-out regression check or a
 rollback path for what the model writes into its own files, the gap this page's open questions name.
 
+## A measured "dreaming" arm: consolidation helped weak models and not strong ones
+
+[[Arjun Kumar - The Bitter Lesson for Agent Memory]] gives the optional dreaming step above its
+first per-model measurement. On Continual Learning Bench's `database_exploration` suite (40 SQL
+episodes with a mid-run schema migration, medium effort, means over 5 runs, 3 for Sonnet 5.5 raw
+logs), a reflection agent modelled after "Anthropic's approach" wrote wiki pages, with citations
+back to the event log, after every task. Raw logs alone lifted mean reward from a stateless **0.422
+to 0.768** on Opus 5.5 and **0.282 to 0.727** on GPT-6.1 Terra. On top of raw logs, the wiki then
+added **+0.227** on Sonnet 5.5, **+0.134** on Haiku 5.5, and **+0.118** on GPT-6 Luna, but
+**+0.039** on GPT-6.1 Sol ("within run-to-run spread"), **-0.004** on Terra, and **-0.011** on Opus
+5.5. The authors' reading: "Wikis act as a scaffold for weaker models."
+
+That qualifies MemCurrent's **63.5%** versus **53.9%** result for background consolidation. Whether
+offline consolidation pays may depend on the model reading the store, so a text update surface could
+lose its value at the next model upgrade, which is one concrete form of the open question below
+about whether a store learned under one model stays useful under another. The run is first-party, on
+one suite, and the post says it compared against Anthropic's results without giving them.
+
 ## Open questions
 
 - How should rewards be normalized across tasks with different difficulty and value?
@@ -233,3 +252,4 @@ rollback path for what the model writes into its own files, the gap this page's 
 - [[LLM-as-a-Judge]]
 - [[William Hu - Building Always-On Agents]]
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
+- [[Arjun Kumar - The Bitter Lesson for Agent Memory]]

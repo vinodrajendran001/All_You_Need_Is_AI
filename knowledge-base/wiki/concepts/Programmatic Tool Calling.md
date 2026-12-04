@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-26
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - ai-agents
@@ -16,6 +16,7 @@ source_ids:
   - src-2026-11-19-paul-kinlan-chrome-extensions-prompts
   - src-2026-11-24-uber-agent-skill-evals
   - src-2026-11-23-tomassetti-legacy-modernization-measured
+  - src-2026-11-26-philipp-schmid-mcp-2027
 status: active
 ---
 
@@ -125,6 +126,17 @@ so the vault keeps Factory's own figures and grading. Schmid
 closes with "Not necessarily" to his title: tools, CLIs, and Agent Skills built for `bash` and
 human-readable text may need rework before they fit a typed code surface.
 
+Schmid's follow-up, [[Philipp Schmid - Why I'm Bullish on MCP for 2027]], widens the adoption claim.
+His November 1 essay said Pi, Factory Droid, and OpenAI Codex "now ship with or default to Code
+Mode"; the follow-up says Code Mode is "already becoming the default in OpenCode 2.0, Claude Code,
+OpenAI Codex, Pi, and Factory Droid", adding two harnesses while softening the claim to "becoming
+the default". Apart from the earlier essay's note that Factory switched Droid 1.0 to Code Mode,
+neither essay documents the defaults. The follow-up also says why the code surface
+needs typed outputs: with an MCP `outputSchema`, the client generates typed stubs and returns
+`structuredContent` directly, so the model can filter and join two servers' results inside one
+script and "Only the joined summary enters model context". His example joins Linear priority-1
+issues with Sentry error counts. It is illustrative, with no token or latency figures.
+
 ## Saving a generated script turns a prompt into a program
 
 [[Paul Kinlan - My Chrome Extensions Are Just Prompts]] adds a browser-side Code Mode. Reading 50 tabs
@@ -211,3 +223,4 @@ finding comes from two models measuring the files, not from human review.
 - [[Uber]]
 - [[Cloudflare]]
 - [[Federico Tomassetti - Legacy Modernization with LLMs, Measured]]
+- [[Philipp Schmid - Why I'm Bullish on MCP for 2027]]

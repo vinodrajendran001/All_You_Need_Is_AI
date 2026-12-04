@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-02
-updated: 2026-11-20
+updated: 2026-12-04
 tags:
   - concept
   - retrieval
@@ -12,6 +12,7 @@ source_ids:
   - src-2026-06-02-alphasignal-look-past-rag-pipeline
   - src-2026-10-26-alphasignal-memory-tax
   - src-2026-11-16-alphasignal-short-contexts
+  - src-2026-12-02-arjun-kumar-bitter-lesson-agent-memory
 status: active
 ---
 
@@ -43,6 +44,16 @@ DCI matters when retrieval depends on exact strings, file paths, error codes, ve
   named or linked, and per-benchmark figures for the long-input tasks are not given. Its advice is to
   store sources externally for document processing, but to use full context "when the input is
   manageable" if a task needs exact information.
+- [[Arjun Kumar - The Bitter Lesson for Agent Memory]] moves direct interaction from files to an
+  event table. The agent's history is an immutable SQLite log, and its retrieval tools are FTS5
+  full-text search (ranked snippets) and read-only SQL, plus a `describe` tool for event schemas or
+  tools to list and read past sessions. The authors report that it "beats or matches" specialised
+  memory systems; on LongMemEval V2, though, it trails AgentRunbook-C, which also searches raw
+  transcripts (**79.8%** versus **81.2%**). They also report that gains from a stronger model widen
+  with history size, though not monotonically, to **+13.8** points at BEAM-10M. They frame search snippets, query results, and
+  table names as "information scent", cues that cut the hops a search needs and keep the agent from
+  giving up too early, which gives one answer to this page's question about corpus organisation.
+  Results are first-party, and no latency figures are given.
 
 ## Open questions
 
@@ -63,3 +74,4 @@ DCI matters when retrieval depends on exact strings, file paths, error codes, ve
 - [[Agent Memory]]
 - [[Alpha Signal - Why AI Agents Don't Always Need Long Contexts]]
 - [[Context Engineering]]
+- [[Arjun Kumar - The Bitter Lesson for Agent Memory]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-13
-updated: 2026-11-27
+updated: 2026-12-04
 tags: [concept, reinforcement-learning, optimization, grpo, llm, training]
 source_ids:
   - src-2026-04-22-perplexity-search-augmented-lm
@@ -17,6 +17,7 @@ source_ids:
   - src-2026-08-20-radixark-miles-v0-1
   - src-2026-11-11-nvidia-gr00t-2
   - src-2026-11-20-huggingface-harness-adapters
+  - src-2026-12-01-shashank-shekhar-post-training-systems
 status: active
 ---
 
@@ -225,6 +226,22 @@ reward is verifier correctness plus a **0.1** tool-efficiency bonus, so two atte
 the same correctness can still differ in reward by how efficiently they used tools. The evidence is
 first-party; the full recipe is on [[Agentic Reinforcement Learning]].
 
+[[Shashank Shekhar - The State of Post-Training Systems]] adds a production cost to silent groups,
+and an instance of the drift noted above, where a task qualified at the start becomes all-pass. It
+cites a GLM-5 run that "hit 74 percent trainer wait because the curriculum had drifted too easy: 55
+percent of groups solved at 100 percent, which means zero advantage and no gradient". Its rule is
+that "curriculum difficulty and advantage filtering are throughput knobs, not just data-quality
+knobs", and it advises keeping tasks "near a 50 percent solve rate".
+
+The same failure occurs at the bottom of the difficulty range. RLVR on a 1B model for writing GPU
+kernels "reportedly failed outright", because scoring zero across 8 or 16 rollouts "gives standard
+RL nothing to exploit". The post also says that deleting the critic "halved the trainable memory
+relative to PPO".
+
+These figures come from Bay Labs' review and the roundtable, without run-level citations. They agree
+with Hugging Face's pre-training filter above, which treats the same problem as a data-quality issue
+rather than a throughput one.
+
 ## Related pages
 
 - [[Yingru Li - The Gradient Is a Covariance]]
@@ -256,3 +273,4 @@ first-party; the full recipe is on [[Agentic Reinforcement Learning]].
 - [[Hugging Face - Introducing Harness Adapters]]
 - [[Hugging Face]]
 - [[RL Environment Design]]
+- [[Shashank Shekhar - The State of Post-Training Systems]]

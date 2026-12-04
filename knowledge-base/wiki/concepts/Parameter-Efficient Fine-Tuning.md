@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-25
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - fine-tuning
@@ -16,6 +16,8 @@ source_ids:
   - src-2026-11-17-bytebytego-instacart-query-understanding
   - src-2026-11-20-huggingface-harness-adapters
   - src-2026-11-22-zhang-li-recursive-self-editing
+  - src-2026-12-02-rnikhil-inkling-2-mini
+  - src-2026-12-01-shashank-shekhar-post-training-systems
 status: active
 ---
 
@@ -155,6 +157,26 @@ This complements the separate-versus-merged choice above: Apple and Instacart we
 adapter apart from the base against merging it in, while here three adapters are merged with one
 another into a single adapter.
 
+## A hosted LoRA, distilled through sampling and exported to a laptop
+
+[[Nikhil - Playing with Inkling-2-Mini]] shows the full life of a small LoRA outside a lab.
+- **Training.** The author trained on **619** rough-notes-to-tweet pairs through
+  [[Thinking Machines]]' Tinker API. The original author's adapter could be sampled but not
+  downloaded. So he kept the **567** sampled drafts that passed a slop checker and trained **2** more
+  passes on them mixed with the real tweets, an informal distillation from a closed checkpoint.
+- **Deployment.** The "about 1.4GB" adapter would not load in Ollama natively. It had to be merged
+  into the base, converted to GGUF and quantized to Q8. This is the merge-for-deployment path noted
+  above, forced by tooling rather than chosen.
+- **Results.** **58** of **71** test tweets from unseen authors passed the checker, against **62**
+  for the original. It "does sometimes make up facts", and it is good only at short text.
+
+The evidence is anecdotal. The post refers only to "the checker", which in context is most likely
+the slop checker used to filter the training data, so it is probably not an independent measure.
+Compare the "tens of megabytes" adapter size given in
+[[Shashank Shekhar - The State of Post-Training Systems]] (and for Apple's rank-16 adapters above).
+That post also relays Thinking Machines' claim that LoRA on all layers at about **10×** the learning
+rate matches full fine-tuning, which it says Hugging Face replicated.
+
 ## Open questions
 
 - How should adapter rank and target modules be selected under a fixed data and compute budget?
@@ -169,6 +191,8 @@ another into a single adapter.
 - Hugging Face's three harness adapters were nearly orthogonal (cosine about 0.01-0.02), yet after
   merging the specialists still led on four of six pairs. Does weight-space cosine predict how much
   a merge loses, or does the loss come mainly from the shared scaling weight?
+- Why would one Tinker LoRA adapter be "about 1.4GB" when the service's adapters are described as
+  "tens of megabytes"? Rank, target modules or save format could explain it; neither source says.
 
 ## Related pages
 
@@ -193,3 +217,7 @@ another into a single adapter.
 - [[Harness Optimization]]
 - [[Qwen]]
 - [[Linghua Zhang and Yunhe Li - Recursive Self-Editing - LLMs Program Their Own Weight Edits]]
+- [[Nikhil - Playing with Inkling-2-Mini]]
+- [[Shashank Shekhar - The State of Post-Training Systems]]
+- [[Thinking Machines]]
+- [[Open Model Ecosystems]]

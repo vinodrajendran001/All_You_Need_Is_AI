@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-25
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - sdlc
@@ -28,6 +28,7 @@ source_ids:
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
   - src-2026-11-23-bas-nijholt-orchestrating-orchestrators
   - src-2026-11-25-goofyfish-make-your-own-game
+  - src-2026-12-02-the-beach-agent-team-not-org-chart
 status: active
 ---
 
@@ -384,6 +385,23 @@ Claude Code through a repository-supplied `/game` command, plays the result, and
 pull request; the maintainers "play it" before publishing. The specification is a visitor's
 description, and the acceptance test is the maintainers playing the game. The page gives no numbers.
 
+## The stages are responsibilities, not a staffing plan
+
+[[The Beach - Your Agent Team Is Not an Org Chart]] separates this page's stage model from the
+question of how many agents run it. Using GitHub's Spec Kit (specification, plan, tasks,
+implementation, convergence) as the example, it says "nothing in that model requires a separate
+permanent agent for every stage": the same coding agent can work throughout while a human reviews the
+artifacts and evidence. "The SDLC describes responsibilities and feedback loops. It does not tell us
+how many participants we need." This fits the committed-artifact mechanism above, since `intent.md`,
+`spec.md` and `plan.md` coordinate whoever acts on them, and it warns against reading the stage table
+as an org chart of a requirements agent, design agent, build agent and test agent.
+
+Its reason is the handoff tax: features fail when an assumption is lost between stages, and "every
+handoff creates another opportunity for that to happen". The essay concedes that long contexts degrade
+and that generated tests "can repeat the same misunderstanding as the code", so independent
+verification may still need a separate participant. It is argument with cited research, not a measured
+comparison. See [[Multi-Agent Coordination]] for the evidence it relays.
+
 ## Open questions
 
 - Which parts survive translation off Claude Code? The artifact loop and act-time enforcement look portable; the specific `CLAUDE.md`/hooks/subagent surface does not.
@@ -436,3 +454,5 @@ description, and the acceptance test is the maintainers playing the game. The pa
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
 - [[Bas Nijholt - I Used to Orchestrate Agents, Now I Orchestrate Orchestrators]]
 - [[Goofy Fish - Make Your Own Game]]
+- [[The Beach - Your Agent Team Is Not an Org Chart]]
+- [[Multi-Agent Coordination]]

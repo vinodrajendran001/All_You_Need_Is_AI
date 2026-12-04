@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-03
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - coding-agents
@@ -47,6 +47,7 @@ source_ids:
   - src-2026-11-25-goofyfish-make-your-own-game
   - src-2026-11-20-huggingface-harness-adapters
   - src-2026-11-24-uber-agent-skill-evals
+  - src-2026-12-03-yc-software-qm-readme
 status: active
 ---
 
@@ -139,6 +140,8 @@ The collection's source reads and extension guides reinforce a security tradeoff
 - **Review instructions are themselves a committed file.** A `REVIEW.md` defining passes, what "important" means, a nit cap, and a do-not-report list makes agentic review auditable and tunable rather than a prompt someone typed.
 
 The consequence for harness selection: token efficiency and permission model are no longer the only differentiators. **Whether a harness can express policy as executable, version-controlled configuration** becomes decisive at organizational scale. See [[AI-Native Software Development Lifecycle]].
+
+[[Y Combinator Software - QM Multiplayer Agent Harness for Teams]] is an open-source harness built around that organizational layer. Its README names Pi as the agent loop and puts the product in what surrounds it: a generic core with identity, policy, and a scheduler; Postgres for sessions, memory, and a queue; a durable sandbox per person or room reached through "a small, fixed tool surface" whose `execute` tool runs commands there; and a deployment directory holding everything specific to one organization. Skills are owned by a scope, shared by grant, and promoted org-wide only through an admin gate. The vault's earlier [[AI Builder Club - YC QM Agent Harness - A Source-Code Read]] of version 0.1.0 described Claude Code, Codex, OpenCode, and Pi behind a shared harness interface; the README names only Pi as the loop and mentions the others only as models for its security approach, and it does not say whether they were dropped. It is a product description, with no measurements.
 
 ## The action space is an optimization surface
 
@@ -604,3 +607,5 @@ agent's result belongs to the harness rather than the model. See [[Harness Optim
 - [[Goofy Fish - Make Your Own Game]]
 - [[Hugging Face - Introducing Harness Adapters]]
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
+- [[Y Combinator Software - QM Multiplayer Agent Harness for Teams]]
+- [[AI Builder Club - YC QM Agent Harness - A Source-Code Read]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-13
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - code-review
@@ -19,6 +19,7 @@ source_ids:
   - src-2026-11-23-tomassetti-legacy-modernization-measured
   - src-2026-11-23-bas-nijholt-orchestrating-orchestrators
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
+  - src-2026-11-03-addy-osmani-critical-thinking-agents
 status: active
 ---
 
@@ -238,6 +239,26 @@ the rest, reviews critical code himself, and posts only a trimmed, validated mod
 external contributions. Neither reports review accuracy or a defect rate, and Rousseau notes that
 outside researchers sent three reports of security holes his audits missed.
 
+### The reviewer's own failure mode: reviewing only for what you expected
+
+[[Addy Osmani - Critical Thinking When Agents Do the Work]] describes the human side of review once
+agent output is usually right. In his example, a 600-line pull request gets a structural skim,
+reasonable names and passing tests, and is approved while "a subtle ordering change in a transaction
+boundary, or a flipped default on an edge case" goes through: "You did review it, I guess, but only
+for what you already knew you'd find." His countermeasures are to read "the diff as if the AI didn't
+write it", to look past the diff at what the agent decided (defaults, scope, which clashing
+requirement was reinterpreted), to have it list "the decisions and assumptions it made", to quiz
+yourself on random lines, and to cap volume. He calls the gap "between what your agents generate and
+what you'd feel comfortable putting your name on" the **orchestration tax**: "When you're producing
+more than you can stand behind, you're no longer reviewing. You're hoping." He also quotes a rule from
+the Claude Code review write-up summarized in
+[[Addy Osmani - How the Claude Code Team Does Code Review]]: "If you can't say what the checks would
+miss, ask for a real review rather than a quick approval."
+
+This is first-person advice without measurement. It contrasts with Nijholt, above, who no longer reads
+code line by line, and his suggestion to have more than one model argue the opposite side has the
+limit recorded under comparison above: models that share a blind spot will not argue against it.
+
 ## Open questions
 
 - How correlated are "independent" reviewers' errors when they share base models, rules, or
@@ -281,3 +302,4 @@ outside researchers sent three reports of security holes his audits missed.
 - [[Human Deferral to AI]]
 - [[Bas Nijholt - I Used to Orchestrate Agents, Now I Orchestrate Orchestrators]]
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
+- [[Addy Osmani - Critical Thinking When Agents Do the Work]]

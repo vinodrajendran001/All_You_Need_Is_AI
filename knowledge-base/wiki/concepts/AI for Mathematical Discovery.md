@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-13
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - mathematics
@@ -16,6 +16,7 @@ source_ids:
   - src-2026-08-28-philipp-schmid-recursive-self-improvement
   - src-2026-07-23-latent-space-eiso-kant-poolside-model-factory
   - src-2026-11-22-nikolas-goebel-informal-verification
+  - src-2026-12-01-david-maciver-ai-and-mathematics
 status: active
 ---
 
@@ -49,7 +50,9 @@ The vault's cases, ordered roughly by how strongly the result has been checked:
 | 48-multiplication algorithm for 4x4 complex matrices ([[Philipp Schmid - Recursive Self-Improvement]]) | AlphaEvolve's automated search | The result is a concrete algorithm, one multiplication fewer than Strassen's **49** | Reported through a survey |
 | Formal-math benchmarks ([[Ramez Naam - Can a Million AI Agents Create Superintelligence]]) | Agent teams on predeclared theorem statements | Scored tasks: Opus 5.5 on **49** weighted statements; a Lean speed exponent | Measures scaling, not discovery |
 | Navier-Stokes ([[Ramez Naam - Can a Million AI Agents Create Superintelligence]], [[Ethan Mollick - The Dot and the Swarm]]) | OpenAI, about **10,000** agents over **88** hours; Mollick describes roughly **2.7 million** messages | Mollick says there has been no formal acceptance yet, though the Clay Institute appears to think it is settled | No single-agent control; Noam Brown attributes "not even 10%" to multi-agent scaling |
+| Literature corrections and exhaustive topology results ([[David R. MacIver - Some Thoughts on AI and Mathematics]]) | LLMs directed by MacIver | Lean for the formalized results (the project is "about 9MB" of Lean code); how the Enflo refutation was checked is not stated | Self-reported and unreviewed; mostly "trivial" theorems; statement fidelity not shown |
 | Erdős 397 ([[Latent Space - Inside the Model Factory - Eiso Kant, Poolside AI]]) | Poolside's Laguna S, per Eiso Kant | None recorded | Launch-day self-report |
+| Riemann Hypothesis, reported only ([[David R. MacIver - Some Thoughts on AI and Mathematics]]) | Per MacIver, "Alpoge and Claude" | None recorded in the vault | Unverified: mentioned in passing with no link, checker, or description; the vault holds no source for the proof itself, and one other raw capture mentions only a "recently announced" proof |
 
 The table records what each source says, not whether the result is correct.
 
@@ -115,6 +118,29 @@ a human chose the problem. The Navier-Stokes record cuts the other way for agent
 attribution, and the absence of a single-agent control, mean the vault has no evidence that the
 number of agents was what mattered (see [[Multi-Agent Coordination]]).
 
+### Volume formalization: dull theorems, old errors
+
+[[David R. MacIver - Some Thoughts on AI and Mathematics]] adds a different kind of case: exhaustive
+projects in which most results are minor and the value lies in coverage. The Equational Theories
+project "requires proving 22,028,942 theorems". MacIver's own LLM-driven project tries to settle which
+assignments of pi-base's **245** topological properties can occur. **1,179,534,787,416,790**
+assignments are currently consistent with the theorems he knows, and he expects the true number to be
+"*much* lower". He calls most of its theorems "trivial" and many of the rest "tedious".
+
+Its reported payoff is error detection. Formalizing the literature found that Misra's 1971
+construction of a Hausdorff connected P-space in fact yields a totally disconnected space (one he says
+can be repaired), an error that "has gone unremarked in the literature for over 50 years" "as far as I
+can tell". He also says Enflo's proof of the invariant subspace conjecture for Hilbert spaces is "as
+expected, wrong", without saying in the capture how that was established. He expects it to become
+"reasonable to expect for every published paper to be formalised", and he keeps a human at the end of
+the work: "a human has to understand the result or it's not really doing mathematics any more". All of
+this is one author's self-report, and the statement-gap requirement above applies to each correction:
+whether the Lean statements match the original papers' claims is not shown.
+
+The same essay states, in passing, that "Alpoge and Claude proved the Riemann Hypothesis". The vault
+has no source for that claim and records it only as MacIver's unverified report (see the table above
+and the open questions below).
+
 ## Open questions
 
 - How much of the PSI result came from the model, how much from the system design, and how much from
@@ -132,6 +158,9 @@ number of agents was what mattered (see [[Multi-Agent Coordination]]).
   only figure in the vault, about 38 of 290 OpenAI theorems, is a quotation in
   [[Nikolas Göbel - Informal Verification]] from a post the vault has not read, and PSI's capture does
   not show its statement.
+- MacIver writes that "Alpoge and Claude proved the Riemann Hypothesis" without a link or a
+  description of any check. What checked it, and has it been formalized or reviewed? Until a source
+  answers, the vault records it as reported only.
 
 ## Related pages
 
@@ -152,3 +181,4 @@ number of agents was what mattered (see [[Multi-Agent Coordination]]).
 - [[Ethan Mollick]]
 - [[Google DeepMind]]
 - [[Nikolas Göbel - Informal Verification]]
+- [[David R. MacIver - Some Thoughts on AI and Mathematics]]

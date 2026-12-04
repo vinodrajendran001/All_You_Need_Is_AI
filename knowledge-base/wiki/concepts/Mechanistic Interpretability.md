@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-19
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - interpretability
@@ -21,6 +21,7 @@ source_ids:
   - src-2026-11-18-toumbourou-wsp-1990s-researcher
   - src-2026-11-22-zhang-li-recursive-self-editing
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
+  - src-2026-11-25-cheng-platos-key
 status: active
 ---
 
@@ -319,6 +320,22 @@ that has moved elsewhere, not just for the missing original circuit; see
 [[#Explanations need tests that can lose]]. The vault has not read the Anthropic study. The result
 reaches it only through Hoel's citation, and he does not name a Claude version.
 
+### A swap between models tests whether a representation is used, not just similar
+
+[[Vivien Cheng et al - Plato's Key]] treats factual recall as a key–value lookup. A key is built at
+the last subject token in early-to-middle layers, and later layers retrieve the value. The test is an
+intervention: a donor model's key is rotated and scaled, then swapped into another model, and the
+experiment checks whether the answer changes. Rotated keys flip the answer in a **median 41%** of
+held-out swaps across **20** model pairs, while the best of **11** controls reaches at most
+**2.2%**. Rotated keys also recover **267** of **1,463** "dark memories", facts the recipient stores
+but fails to recall (**18%**). No control recovers more than **1.1%** and no weights are updated.
+
+The authors infer that "some failures of factual recall can be rescued by changing the key rather
+than the weights." This is first-party work, limited to base models and single-hop facts, and the
+dark-memory label rests on three behavioural checks. The layer-selection result, where geometric
+similarity picked layers that transferred about a tenth as well, is on
+[[Interpretability Evaluation]].
+
 ## Open questions
 
 - Would native-neuron explanations beat a transcript-only predictor at CHIVE-style counterfactual
@@ -344,6 +361,9 @@ reaches it only through Hoel's citation, and he does not name a Claude version.
   prompt suggests building them from activation contrasts.
 - When a hypothesized workspace or circuit is ablated and capability largely survives, how should a
   verifier tell real removal apart from self-repair that moves the function elsewhere?
+- Do cross-model key swaps that recover "dark memories" work because the donor supplies a better
+  key, or because they bias the recipient toward the donor's answer? What control would separate the
+  two beyond random and shuffled rotations?
 
 ## Related pages
 
@@ -377,3 +397,5 @@ reaches it only through Hoel's citation, and he does not name a Claude version.
 - [[Linghua Zhang and Yunhe Li - Recursive Self-Editing - LLMs Program Their Own Weight Edits]]
 - [[Erik Hoel - Qualiaphobic Artificial Neural Networks]]
 - [[AI Consciousness and Moral Patienthood]]
+- [[Vivien Cheng et al - Plato's Key]]
+- [[Latent-Space Reasoning]]

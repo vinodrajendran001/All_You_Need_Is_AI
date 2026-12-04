@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-03
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - evaluation
@@ -34,6 +34,7 @@ source_ids:
   - src-2026-11-23-jan-miksovsky-watching-users
   - src-2026-10-31-l1vsun-five-levels-ai-engineering
   - src-2026-11-24-uber-agent-skill-evals
+  - src-2026-11-03-addy-osmani-critical-thinking-agents
 status: active
 ---
 
@@ -466,6 +467,24 @@ Both habits are first-party, and nothing is quantified beyond those counts. The 
 defect rates, no false-report rate and no comparison with human-filed bugs. See [[Agent Skill]] and
 [[Agent Observability]].
 
+## A green check proves one property, and verification can be surrendered too
+
+[[Addy Osmani - Critical Thinking When Agents Do the Work]] restates this page's oracle problem from
+the reviewer's chair. Agents make tests so cheap that "you'll see a lot of green", but "If the test is
+written with the same mistake as the feature, it'll pass", and "a green check only conveys one
+property." The human question "Is there evidence that supports my conclusion?" can quietly become "Did
+the check turn green?" His rules: "When a check goes green, ask what it proved. Then ask what it
+didn't"; "Define 'verified' upfront, because post-facto, you'll rationalize any outcome"; make the
+finish line a test, a screenshot, a log or a trace; and read the command the agent ran and its output
+before its summary. He also recommends baking a fresh-context subagent self-critique into the loop,
+and he asks "Did I miss anything?", which he says usually returns "two or three more things" (an
+unmeasured anecdote; whether those were real defects is not reported).
+
+The advice is practitioner opinion. It agrees with the protected-test and "test your tests" cases
+above, and it qualifies the Stop hook above, where "done" means the suite passes: that gate is only as
+good as what the suite checks. Its addition is that the human reading a green result is part of the
+oracle, and can stop checking it.
+
 ## Open questions
 
 - If the model is kept out of CI, what maintains the suite as the application drifts? The repair loop is
@@ -549,3 +568,4 @@ defect rates, no false-report rate and no comparison with human-filed bugs. See 
 - [[@L1vsun - Prompt, Context, Harness, Loop, Graph - The 5 Levels of AI Engineering]]
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
 - [[Agent Skill]]
+- [[Addy Osmani - Critical Thinking When Agents Do the Work]]

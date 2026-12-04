@@ -1,7 +1,7 @@
 ---
 type: index
 created: 2026-05-08
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - index
 source_ids:
@@ -474,6 +474,19 @@ source_ids:
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
   - src-2026-11-23-alphasignal-e-means-rag
   - src-2026-11-15-lewis-won-triton-to-cute-flashattention
+  - src-2026-11-03-addy-osmani-critical-thinking-agents
+  - src-2026-11-25-cheng-platos-key
+  - src-2026-11-25-nebius-layerstream
+  - src-2026-11-26-philipp-schmid-mcp-2027
+  - src-2026-11-26-shiwei-liu-compression-to-looped-transformers
+  - src-2026-11-30-ai2-olmicro
+  - src-2026-12-01-david-maciver-ai-and-mathematics
+  - src-2026-12-01-epochal-time-portal-forecasting
+  - src-2026-12-01-shashank-shekhar-post-training-systems
+  - src-2026-12-02-arjun-kumar-bitter-lesson-agent-memory
+  - src-2026-12-02-rnikhil-inkling-2-mini
+  - src-2026-12-02-the-beach-agent-team-not-org-chart
+  - src-2026-12-03-yc-software-qm-readme
 status: active
 ---
 
@@ -481,8 +494,8 @@ status: active
 
 Start here. This file is the content-oriented routing layer for the wiki.
 
-As of November 27, 2026: **775 typed wiki pages**, including **443 source summaries**
-representing **469 source IDs**, **149 concepts**, **110 entities**, and **49 lint reports**.
+As of December 4, 2026: **791 typed wiki pages**, including **456 source summaries**
+representing **482 source IDs**, **149 concepts**, **111 entities**, and **50 lint reports**.
 Duplicate captures
 do not create additional evidence sources. Page totals are counted from the working tree and
 exclude git-ignored local query files.
@@ -647,6 +660,7 @@ exclude git-ignored local query files.
 
 ## Entities
 
+- [[Ai2]] - Allen Institute for AI, publisher of the fully open Olmicro hybrid small-model suite (models, checkpoints, data, and code); known to the vault through its own release post.
 - [[Antithesis]] - Software testing company behind the Amnesia disk fault injector and the Bombadil and Hegel property-testing libraries, known to the vault only through first-party posts and an employee's talk.
 - [[intelligentLearn]] - Medium author (@wszjzhang) of an evidence-graded, four-part series on diagnosing and evaluating LLM inference-serving changes; matters as a careful secondary reader of primary serving papers.
 - [[Kubernetes]] - Container orchestrator under much of the vault's GPU serving and fleet evidence; inference routing built above the Service, GPU placement, and whether agents need something else.
@@ -1292,13 +1306,29 @@ its unchanged article body adds no source ID or independent estimate.
 - [[Alpha Signal - RAG Gets a 70-Year Upgrade with Meta's e-means Algorithm]] - Newsletter relay of Meta FAIR's e-means k-means replacement, shipped in Faiss 1.16.0, for cheaper balanced IVF index rebuilds and data deduplication; no paper, byline, date, or URL.
 - [[Lewis Won - Rewriting My Triton FlashAttention Kernel in CuTe DSL, One Optimisation at a Time]] - Practitioner port of a tuned Triton FlashAttention-2 forward kernel to NVIDIA's CuTe DSL on one RTX 4070 SUPER, re-adding Triton's automatic choices (swizzled layout, ldmatrix, cp.async, tiles) one profiled round at a time; self-reported.
 
+### December 4, 2026 batch
+
+- [[Ai2 - Introducing Olmicro]] - Ai2's fully open suite of five hybrid base models (275M to 2.7B) with 80% Gated DeltaNet and 20% attention layers, no positional encodings, and all checkpoints and data released; self-reported evaluations.
+- [[Di Jin and Dylan Bristot - LayerStream MoE Fine-Tuning]] - Nebius vendor post on streaming MoE optimizer state and activations from host memory; 1.08x to 3.15x throughput over its own Megatron-based trainer, with one baseline trained on different data.
+- [[Nikhil - Playing with Inkling-2-Mini]] - Anecdotal retrain of a third party's human-sounding tweet LoRA through Tinker, then merged, quantized, and run locally on a Mac; one task, one detector, a small test set.
+- [[Shiwei Liu - From Model Compression to Looped Transformers]] - First-person account of a research line from LLM pruning through the Curse of Depth to looped Transformers; first-party results throughout, and a TRM figure that differs from the vault's.
+- [[Shashank Shekhar - The State of Post-Training Systems]] - Roundtable field report arguing post-training algorithms are a commodity and the systems around them are not: idle trainers, async rollouts, and a build-versus-buy ladder.
+- [[Vivien Cheng et al - Plato's Key]] - Hazy Research test of the Platonic Representation Hypothesis by swapping one donor model's hidden state into another after a closed-form rotation and scale; per-pair results read from figure labels, missing equations.
+- [[Epochal - Training Agents to Predict the Future with Time Portal]] - Vendor demonstration of time-gated web search for forecasting RL: Qwen3.5-9B's skill score on 600 later events rose from 12.4 to 24.0 in one run, with leakage checks unstated.
+- [[Arjun Kumar - The Bitter Lesson for Agent Memory]] - Hatchery argues agents should search an immutable raw event log with SQL and full-text search instead of writing memories; self-reported wins or ties across five benchmarks though it trails on LongMemEval V2, with stated cost ratios that one model misses.
+- [[Philipp Schmid - Why I'm Bullish on MCP for 2027]] - Opinion forecast that MCP becomes the agent-harness integration layer through Code Mode, served Skills, Events, and Apps; relayed adoption figures and three open gaps.
+- [[Y Combinator Software - QM Multiplayer Agent Harness for Teams]] - README of YC's open-source team agent harness with per-person and per-room scopes for memory, files, keys, permissions, and sandboxes; first-party description, nothing measured.
+- [[Addy Osmani - Critical Thinking When Agents Do the Work]] - Practitioner essay on keeping judgment when agent output is mostly correct: offloading, deferral, and surrender, plus self-check questions and review routines; no measurements.
+- [[David R. MacIver - Some Thoughts on AI and Mathematics]] - Personal essay arguing AI made answering mathematical questions far easier but not asking them, with formalization and exhaustive-search uses; relays an unverified Riemann Hypothesis claim.
+- [[The Beach - Your Agent Team Is Not an Org Chart]] - Unsigned essay against SDLC agent pipelines that mirror team handoffs; recommends one generalist agent on a vertical slice with a shared record and clear human accountability.
+
 ## Syntheses
 
 - [[AI Builder Club - Build AI Agents]] - Cross-source synthesis of the 63-lesson curriculum: prompt, context, harness, loop, graph, evaluation, security, and governance.
 
 ## Posts
 
-- [[Post Archive]] - LinkedIn and X drafts, covered windows, source exclusions, and spine cooldowns; latest active draft: [[2026-11-27 Compiling Was the Easy Part]].
+- [[Post Archive]] - LinkedIn and X drafts, covered windows, source exclusions, and spine cooldowns; latest active draft: [[2026-12-04 To Predict the Future, Lock the AI in the Past]].
 
 ## Queries
 
@@ -1357,6 +1387,7 @@ its unchanged article body adds no source ID or independent estimate.
 - [[2026-11-13 Lint Pass]] - Forty-seventh pass: fixed 36 claims across the 24 November 13 chains, including neuron-ablation and Tornado results stated without their problem selection and corpus, chrome-capture figures tied to the wrong resolution, six misattributions, and overstated checks on the PSI proof. All 704 pages reachable at 413-ID parity.
 - [[2026-11-20 Lint Pass]] - Forty-eighth pass: fixed 46 claims across the 30 November 20 chains, including forensic readings given wider reach than the report claims, an integer-inference cushion presented as typical, compaction and tool-deferral results stretched beyond their test conditions, and a TorchTPU byline credited to the publishing account instead of the team. All 743 pages reachable at 443-ID parity.
 - [[2026-11-27 Lint Pass]] - Forty-ninth pass: fixed 66 claims across the 26 November 27 chains, including a prompting technique and a GPU stall order read backwards, harness-adapter and inference-chip comparisons stated beyond their tables, dropped "can't prove" and "may" hedges, a competitor described as selling models it builds, and a self-editing capture description that missed a footnote and a caption-only figure. All 774 pages reachable at 469-ID parity.
+- [[2026-12-04 Lint Pass]] - Fiftieth pass: fixed 41 claims across the 13 December 4 chains, including seven non-verbatim quotations, Olmicro benchmarks wrongly placed on Ai2's own suite, a Curse of Depth link stated as a cause, a Shekhar "inconsistency" that was not one, and a "body-identical" recapture whose formatting differs; also corrects the previous pass's publisher recount.
 
 ## Control files
 

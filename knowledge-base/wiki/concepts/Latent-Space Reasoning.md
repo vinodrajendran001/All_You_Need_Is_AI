@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-18
-updated: 2026-11-20
+updated: 2026-12-04
 tags:
   - concept
   - reasoning
@@ -17,6 +17,7 @@ source_ids:
   - src-2026-10-14-dickson-kv-cache-handoffs
   - src-2026-10-19-alphasignal-next-concept-modeling
   - src-2026-11-12-schulz-tvb-filler-token-reasoning
+  - src-2026-11-25-cheng-platos-key
 status: active
 ---
 
@@ -146,6 +147,23 @@ text-plus-fusion result suggests that readable messages and representations may 
 one another. Latent communication does not inherently carry an inspectable explanation,
 provenance, or authority contract.
 
+## A rotation is enough to move one factual key between models
+
+[[Vivien Cheng et al - Plato's Key]] tests a far smaller payload than a session cache: a single
+hidden state at a subject token. A donor model's state is mapped with "a **rotation and one global
+scale**, fit in closed form" on "fewer than 5,000 training facts", then swapped into a frozen
+recipient. Across **20** pairs of **12** base models (1.5B–27B), the recipient produced the donor's
+answer in a **median 41%** of held-out swaps, against **55%** when the model swapped in its own key.
+Chaining two rotations through a third model kept a **median 99%** of the direct rotation's accuracy.
+Fitting in **256** principal components kept a **median 74%**.
+
+The authors list "communicating directly through latent representations (*Neuralese*)" and "reusing
+each other’s hidden states for cheaper inference" as future directions. Neither is measured. The
+evidence is first-party, factual recall only, base models only. It strengthens the case that
+cross-model state can be mapped cheaply, compared with the calibrated or trained mappings in
+[[Ben Dickson - Cross-Model KV Cache Handoffs]]. It does not show that latent messages carry the
+provenance or inspectability this page already says they lack.
+
 ## Committing to a coarse latent plan is a generation order, not hidden reasoning
 
 [[Alpha Signal - How Next-Concept Modeling Rethinks AI Text Generation]] describes a model that
@@ -193,3 +211,6 @@ parameters.
 - [[Sebastian Raschka]]
 - [[Sebastian Raschka - GPT-6 Astra, Looped Transformers, and Hidden Reasoning]]
 - [[Wuschel Schulz and tvb - LLMs Can Learn (Some) Multi-Step Reasoning on Filler Tokens]]
+- [[Vivien Cheng et al - Plato's Key]]
+- [[Mechanistic Interpretability]]
+- [[Interpretability Evaluation]]

@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-08-30
-updated: 2026-10-23
+updated: 2026-12-04
 entity_kind: person
 tags:
   - entity
@@ -12,6 +12,7 @@ tags:
 source_ids:
   - src-2026-08-30-addy-osmani-audit-agent-files
   - src-2026-10-15-osmani-claude-code-review
+  - src-2026-11-03-addy-osmani-critical-thinking-agents
 status: active
 ---
 
@@ -25,8 +26,9 @@ with coding agents.
 
 ## Why it matters here
 
-The vault now holds two Osmani sources with **different evidential standing**, and the distinction is
-worth keeping: the first assembles studies, the second reports another organisation's process.
+The vault now holds three Osmani sources with **different evidential standing**, and the distinction
+is worth keeping: the first assembles studies, the second reports another organisation's process,
+and the third (see below) prescribes habits without new evidence.
 
 [[Addy Osmani - Audit your Agent files]] is the vault's principal source of *counter-evidence* on
 context files. Where most agent material assumes richer instructions help, Osmani assembles studies
@@ -80,6 +82,24 @@ context file help a model get the answer right* to *does a committed policy file
 converging*. Those are different questions and the vault holds evidence for neither answering the
 other.
 
+## As a prescriber: critical thinking when agents do the work
+
+[[Addy Osmani - Critical Thinking When Agents Do the Work]] (an X article, 2026-11-03) is a third
+mode: first-person prescription with no new evidence. He argues that better models make vigilance
+harder, because "the percentage of obvious errors is lower" while "you still only have one pair of
+eyes on the outputs." He lays out a spectrum from cognitive offloading through deferral to cognitive
+surrender, verification habits ("When a check goes green, ask what it proved. Then ask what it
+didn't"), and review habits aimed at what he calls the orchestration tax. His closing line is that
+"You may offload the work and much of the auditing, but not the accountability."
+
+It connects his two earlier sources. The agent-files piece asked whether context earns its place
+against an eval; this essay asks the same of the human reviewer. It also relays the Claude Code team's
+practice of rebuilding understanding "on demand", citing the same write-up as
+[[Addy Osmani - How the Claude Code Team Does Code Review]], whose summary records the practice as
+Claude-generated explainers. The essay quotes many outside terms secondhand (Shaw and Nave,
+Storey, Twei, Shihipar, Cherny, Clark) and does not cite the vault's randomized deferral study, which
+tests some of his self-checks (see [[Human Deferral to AI]]).
+
 ## Open questions
 
 - Does `REVIEW.md` earn its place against an eval, by Osmani's own standard from the agent-files
@@ -89,6 +109,9 @@ other.
   flags, risk classifiers, and daily eval sets behind it?
 - Neither source speaks to review **recall** — what agent reviewers miss — only to volume, noise, and
   convergence.
+- His main ownership test, whether you can explain an answer "even by way of your agent", relies on
+  self-assessment. Would it detect deferral that the randomized study found analysts could not detect
+  in themselves?
 
 ## Related pages
 
@@ -102,3 +125,6 @@ other.
 - [[Agent Memory]]
 - [[Harness Optimization]]
 - [[Addy Osmani - Audit your Agent files]]
+- [[Addy Osmani - Critical Thinking When Agents Do the Work]]
+- [[Human Deferral to AI]]
+- [[AI Code Review]]

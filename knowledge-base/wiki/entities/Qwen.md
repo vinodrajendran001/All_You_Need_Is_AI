@@ -2,7 +2,7 @@
 type: entity
 entity_kind: model-family
 created: 2026-09-03
-updated: 2026-11-27
+updated: 2026-12-04
 tags: [entity, open-models, china, reasoning, architecture]
 source_ids:
   - src-2026-08-30-adlrocha-base-models-bottleneck
@@ -27,6 +27,7 @@ source_ids:
   - src-2026-11-27-modaic-jev-latency-fingerprint
   - src-2026-11-24-uncensored-ai-free-model-catalog
   - src-2026-11-20-huggingface-harness-adapters
+  - src-2026-12-01-epochal-time-portal-forecasting
 status: active
 ---
 
@@ -298,6 +299,18 @@ the specialists lead on four of the six. The results are first-party and single-
 comparable only within a harness, because pi compacts context and the other two harnesses do not.
 See [[Harness Optimization]] and [[Parameter-Efficient Fine-Tuning]].
 
+## A small Qwen3.5 trained to forecast, compared with a larger untrained one
+
+[[Epochal - Training Agents to Predict the Future with Time Portal]] trains **Qwen3.5-9B** with RL
+on about **10,000** time-gated forecasting environments built from past prediction-market events. It
+reports forecasting skill on **600** later test events rising from **12.4** to **24.0**, above
+**Qwen3.5-27B**'s **20.7** with the same tools. The comparison is between a trained 9B model and an
+untrained 27B baseline, not between two models trained the same way. The figures are first-party
+from Epochal, which sells the tool, and come from one run without intervals. As elsewhere on this
+page, the result describes one derived checkpoint and its training environment, not the Qwen family.
+It adds forecasting RL to the uses of Qwen3.5-9B recorded above, alongside Microsoft-Decision-1's
+and Base Labs' decision-model backbones.
+
 ## Related pages
 
 - [[Divyansh Agrawal - Qwenputer - A Deterministic RISC-V CPU Inside Qwen3.5]]
@@ -344,3 +357,5 @@ See [[Harness Optimization]] and [[Parameter-Efficient Fine-Tuning]].
 - [[Uncensored AI Free - Every Free Uncensored AI Model on the Internet]]
 - [[TypeSafe AI]]
 - [[Hugging Face - Introducing Harness Adapters]]
+- [[Epochal - Training Agents to Predict the Future with Time Portal]]
+- [[Ai2]]

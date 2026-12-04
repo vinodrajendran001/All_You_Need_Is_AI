@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-22
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - ai-agents
@@ -38,6 +38,7 @@ source_ids:
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
   - src-2026-11-23-bas-nijholt-orchestrating-orchestrators
   - src-2026-11-25-goofyfish-make-your-own-game
+  - src-2026-11-26-philipp-schmid-mcp-2027
 status: active
 ---
 
@@ -93,6 +94,8 @@ lint removes this page's earlier "precisely because" inference. See [[Coding Age
 The AI Builder Club skill cluster treats skills as context-efficient packages whose short metadata is always discoverable while full procedures load only when relevant. This progressive disclosure is the main advantage over permanently exposing every instruction or integration.
 
 The collection also cautions against collapsing skills and MCP into one winner. Skills encode procedures and context; MCP standardizes executable tool access. A portable skill can still depend on host-specific hooks, permissions, or tool names, so portability claims need runtime tests rather than file-format compatibility alone.
+
+[[Philipp Schmid - Why I'm Bullish on MCP for 2027]] reports a protocol answer to the collection's caution against collapsing skills and MCP into one winner: the Skills extension (`io.modelcontextprotocol/skills`) lets an MCP server serve skills itself. Each skill has a `skill://` URI, parsed YAML frontmatter, and a file manifest with SHA-256 digests. Progressive disclosure is kept: on connect the harness calls `skills/list` and injects only `name` and `description`, then loads the full `SKILL.md` through `resources/read` (or `skills/get` for unlisted skills) when needed, or caches files keyed by digest. The digest addresses distribution, a problem this page has not covered: when a vendor changes a skill, "the digest changes and clients pull the new version automatically", replacing manual file syncs. Schmid says Anthropic shipped Skills over MCP in public beta across Claude and Claude Code, letting servers such as Shopify, HubSpot, and Atlassian serve playbooks tailored to each logged-in user's account or organization. That makes a skill's content vary by user, which bears on the verification question below: an evaluation of one served version may not hold for another. It is an opinion essay; no usage or quality data are given.
 
 ### Skills need operational verifiers
 
@@ -450,3 +453,5 @@ reports.
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
 - [[Bas Nijholt - I Used to Orchestrate Agents, Now I Orchestrate Orchestrators]]
 - [[Goofy Fish - Make Your Own Game]]
+- [[Philipp Schmid - Why I'm Bullish on MCP for 2027]]
+- [[Model Context Protocol]]

@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-08-30
-updated: 2026-11-13
+updated: 2026-12-04
 entity_kind: person
 tags:
   - entity
@@ -12,6 +12,7 @@ tags:
 source_ids:
   - src-2026-08-28-philipp-schmid-recursive-self-improvement
   - src-2026-11-01-philipp-schmid-code-mode
+  - src-2026-11-26-philipp-schmid-mcp-2027
 status: active
 ---
 
@@ -50,6 +51,18 @@ host bridge that can inject OAuth tokens outside the sandbox, validate schemas, 
 confirmation on destructive calls. Asked whether every agent will soon have only a single `exec` tool,
 he answers "Not necessarily", and the essay reports no measurement of its own.
 
+His third piece, [[Philipp Schmid - Why I'm Bullish on MCP for 2027]], extends the Code Mode
+argument from the harness to the protocol. He writes that when Skills arrived "most developers moved
+to CLIs and progressive disclosure instead. I never believed in that", which is consistent with the
+"no CLI exploration tax" argument in his earlier essay. His case for [[Model Context Protocol]]
+rests on typed `outputSchema` for Code Mode, client-side OAuth instead of keys on disk, skills
+served over MCP with content digests, always-on Events, and MCP Apps. He predicts that "the best
+agent harnesses in 2027 will win on their MCP integration". As before, it is a forecast without
+measurements of its own, and its adoption figures are relayed from company posts. It sits against
+the vault's one measured comparison, in which a CLI used far fewer tokens than an MCP server on one
+task (recorded on [[Model Context Protocol]]). Google Antigravity, a Google product, is among the
+MCP Apps clients he names, and he works at Google DeepMind.
+
 ## Notes
 
 - Two lines from him recur across this vault's pages: **"Reward hacking is the default behavior of a
@@ -79,3 +92,5 @@ he answers "Not necessarily", and the essay reports no measurement of its own.
 - [[Benchmark Optimization]]
 - [[Philipp Schmid - Recursive Self-Improvement]]
 - [[Factory Research - Droid 1.0 - Building a Frontier Harness]]
+- [[Philipp Schmid - Why I'm Bullish on MCP for 2027]]
+- [[Model Context Protocol]]

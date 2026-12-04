@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-05
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - ai-agents
@@ -66,6 +66,7 @@ source_ids:
   - src-2026-11-13-william-hu-always-on-agents
   - src-2026-11-24-uber-agent-skill-evals
   - src-2026-11-20-huggingface-harness-adapters
+  - src-2026-12-03-yc-software-qm-readme
 status: active
 ---
 
@@ -907,6 +908,24 @@ answer returns as an inbox event. Prompt-injection checks move from the intake h
 but are not specified. It is first-party guidance with no measured block rates, false positives, or
 injection results.
 
+## Postures that scopes can only tighten, and rules that hold in every posture
+
+[[Y Combinator Software - QM Multiplayer Agent Harness for Teams]] describes a team agent that "acts
+as the person it's working for, with their credentials and permissions, and everything it does is
+audited". An organization sets one posture that "narrower scopes can only tighten": **Strict**,
+where every tool call pauses for approval "except the two no-effect turn enders"; **Auto**, the
+default, which "blocks private-network access"; or **Dangerous**, with no approval gates. Admin
+command rules, such as approvals or hard denials for recursive deletes or destructive SQL, "apply in
+every posture, Dangerous included", which keeps a floor beneath the most permissive setting. Content
+screening of external content can `observe` (log verdicts) or `enforce` (quarantine pending
+release), using a built-in model classifier or an external proxy.
+
+The defaults matter more than the menu: screening is `off` by default, command policy "ships with no
+rules", and the README does not say which calls, if any, need approval under Auto. As with the
+screening-model section above, a classifier that quarantines content is a filter, not the boundary;
+under Dangerous, screening "only observes". "Everything it does is audited" is a logging claim, not
+a containment claim. This is first-party documentation with no detection or incident data.
+
 ## Open questions
 
 - If payment proves key control rather than identity, which layer of the hierarchy above is supposed to
@@ -1053,3 +1072,4 @@ injection results.
 - [[William Hu - Building Always-On Agents]]
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
 - [[Hugging Face - Introducing Harness Adapters]]
+- [[Y Combinator Software - QM Multiplayer Agent Harness for Teams]]

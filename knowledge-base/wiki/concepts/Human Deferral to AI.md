@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-06
-updated: 2026-11-27
+updated: 2026-12-04
 tags:
   - concept
   - human-oversight
@@ -12,6 +12,7 @@ source_ids:
   - src-2026-11-04-x-town-square-rebuild
   - src-2026-11-23-tomassetti-legacy-modernization-measured
   - src-2026-11-22-nikolas-goebel-informal-verification
+  - src-2026-11-03-addy-osmani-critical-thinking-agents
 status: active
 ---
 
@@ -110,6 +111,26 @@ those premises or that property were the right ones to examine, and like a human
 facts it considers too obvious to state, which is where the agent's framing and the reviewer's
 assumptions can coincide. Göbel reports no study of reviewers using such proofs.
 
+## A practitioner's spectrum, and why its self-test may not be enough
+
+[[Addy Osmani - Critical Thinking When Agents Do the Work]] gives this page a practitioner vocabulary.
+**Cognitive offloading** delegates a task while "maintaining ownership of the result"; **deferral** is
+where "the output of the tool becomes your new input; the result has ceased to be a hypothesis"; and
+**cognitive surrender** (a term he credits to Steven Shaw and Gideon Nave at Wharton) is where "the
+AI's output quietly becomes your own". People "drift down the spectrum" gradually, and "the transition
+is rarely observed". His remedies: form a hypothesis before asking, ask "What would have to be true
+for this to be wrong?", have the agent list "the decisions and assumptions it made", and treat
+inability to explain an answer "even by way of your agent" as ceded ownership.
+
+The essay is opinion with no measurement, and it does not cite the randomized study above, which bears
+on two of its premises. Analysts who felt the result was more their own shifted about as much as
+others, so a felt sense of ownership is a weak detector. In **38** cases where analysts stated a
+preference first, they still switched **60%** of the time when the agent disagreed, so a prior
+hypothesis is not by itself a defence. Being able to explain a choice is also not the same as having
+made it: on a judgment call with several defensible answers, an engineer can explain and defend the
+option the agent picked. Osmani's decision-listing practice targets the unasked-decision problem
+recorded from Tomassetti above, but it surfaces only the decisions the agent reports.
+
 ## Current synthesis
 
 - **Verification and judgment need different controls.** Tests, parity checks, and judges catch
@@ -153,3 +174,5 @@ assumptions can coincide. Göbel reports no study of reviewers using such proofs
 - [[Sri Polkampally et al - LLM-as-Judge When It Works and When It Misleads]]
 - [[Federico Tomassetti - Legacy Modernization with LLMs, Measured]]
 - [[Nikolas Göbel - Informal Verification]]
+- [[Addy Osmani - Critical Thinking When Agents Do the Work]]
+- [[Addy Osmani]]

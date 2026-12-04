@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-08
-updated: 2026-11-06
+updated: 2026-12-04
 tags:
   - concept
   - wiki
@@ -14,6 +14,7 @@ source_ids:
   - src-2026-11-04-axjns-agents-share-work
   - src-2026-11-04-axjns-synthetic-membrane-paper
   - src-2026-11-04-bytebytego-netflix-performance-agents
+  - src-2026-12-02-arjun-kumar-bitter-lesson-agent-memory
 status: active
 ---
 
@@ -133,6 +134,22 @@ complex search infrastructure". That is a capability claim, not a reported catal
 account relays a conference talk without measuring the catalog's effect. Its useful addition is the
 reader: here the wiki is consumed by CI tooling and injected into prompts, not only queried by people.
 
+## A model-written wiki did not help the strongest models on one benchmark
+
+[[Arjun Kumar - The Bitter Lesson for Agent Memory]] tests a version of this page's premise: an
+agent that, after each task, writes and links wiki pages citing the events they came from, and reads
+them on the next task. On a 40-episode SQL benchmark the wiki added **+0.227** mean reward for
+Sonnet 5.5 but **-0.011** for Opus 5.5 and **-0.004** for GPT-6.1 Terra, relative to letting the
+model search its raw event log alone. The authors conclude that "stronger models reconstruct what
+they need better from the raw event log", and in their worked example Sonnet's notes had not
+recorded the post-migration column it needed.
+
+Two limits keep this from settling the question for this vault. The wiki there was written by a
+companion reflection agent for the task agent's own next task, not curated for human readers, and
+the raw log was always available underneath; this vault keeps raw captures too. The post itself
+proposes retaining summaries as an index into the log rather than discarding them. The result is
+first-party and on one suite.
+
 ## Open questions
 
 - When should a new idea extend an existing concept page versus creating a fresh one?
@@ -166,3 +183,4 @@ reader: here the wiki is consumed by CI tooling and injected into prompts, not o
 - [[Retrieval-Augmented Generation]]
 - [[Context Engineering]]
 - [[ByteByteGo - How Netflix Uses AI Agents for Performance Engineering]]
+- [[Arjun Kumar - The Bitter Lesson for Agent Memory]]

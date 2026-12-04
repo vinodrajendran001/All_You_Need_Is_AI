@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-13
-updated: 2026-06-23
+updated: 2026-12-04
 tags: [concept, search, rag, ai-agents, llm, retrieval]
 source_ids:
   - src-2026-04-22-perplexity-search-augmented-lm
@@ -11,6 +11,7 @@ source_ids:
   - src-2026-05-21-bytebytego-batch
   - src-2026-05-28-doordash-llm-judge
   - src-2026-06-22-cameron-wolfe-agentic-rl-frameworks
+  - src-2026-12-01-epochal-time-portal-forecasting
 status: active
 ---
 
@@ -46,6 +47,10 @@ Perplexity's pipeline is one specialized application of a broader post-training 
 - **Tool-use efficiency** — more tool calls have diminishing returns (plateaus around budget=7 across benchmarks). Anchored penalties regularise tool use relative to successful solutions rather than imposing hard limits.
 - **Reward hacking** — without gating, strong preference signals can compensate for factual failures.
 - **Training-inference mismatch** — KL divergence drifts upward at extended training steps; token-level importance sampling helps but may not scale indefinitely.
+
+## Search tools that depend on time
+
+[[Epochal - Training Agents to Predict the Future with Time Portal]] adds a variant this page has not covered: a search tool whose index is fixed to a timestamp. Epochal's Time Portal returns only pages that existed by a chosen cutoff, and its fetch returns "the archived version from that moment". This lets resolved events serve as forecasting tasks without the answer being searchable. The trained agent's behaviour changes are about *when* evidence dates from, not about how much it searches. After training, Qwen3.5-9B looked for "the latest news instead of only general background" and trusted "the newest evidence over stale reports". In one worked example, it found an injury withdrawal and moved a forecast from Yes **7%** to Yes **72%** on an event that resolved yes. This extends the multi-objective picture above: for forecasting, freshness of evidence is itself a learned retrieval policy. The results are vendor-reported, from a single run and one chosen example, and the post does not say how page dates are established. The decisive report in that example may have been published on the cutoff day, near the edge of the gate.
 
 ## Relationship to RAG
 
@@ -87,3 +92,4 @@ Search is a specific instance of [[Tool Use and Function Calling]]. The model is
 - [[Agentic Loop]]
 - [[Retrieval-Augmented Generation]]
 - [[Perplexity]]
+- [[Epochal - Training Agents to Predict the Future with Time Portal]]

@@ -240,8 +240,8 @@ numbers, limits, takeaway, opinion. No number needs these notes to make sense.
 
 - **Takeaway ("put bait wherever they should never be, and check for it before the model reads
   its next step"):** the summary's "Why it matters": the control "turns a sandbox-escape *signal*
-  into an automatic *stop*, and it does so at the inference layer", and [[Agent Security and
-  Governance]]: "the alert becomes the stop". Placement wording follows the raw list of
+  into an automatic *stop*, and it does so at the inference layer", and [[Agent Security and Governance]]:
+  "the alert becomes the stop". Placement wording follows the raw list of
   "places where agents should not operate".
 - **Opinion, "a tripwire behind the fence, not the fence ... pair it with tight permissions":**
   the summary places it "in the hierarchy on [[Agent Security and Governance]] as a tripwire

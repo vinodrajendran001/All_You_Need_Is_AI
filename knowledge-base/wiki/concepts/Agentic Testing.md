@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-03
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - evaluation
@@ -35,6 +35,8 @@ source_ids:
   - src-2026-10-31-l1vsun-five-levels-ai-engineering
   - src-2026-11-24-uber-agent-skill-evals
   - src-2026-11-03-addy-osmani-critical-thinking-agents
+  - src-2026-12-07-avi-chawla-ai-software-factory
+  - src-2026-12-08-ryan-mccue-tokens-verification
 status: active
 ---
 
@@ -485,6 +487,34 @@ above, and it qualifies the Stop hook above, where "done" means the suite passes
 good as what the suite checks. Its addition is that the human reading a green result is part of the
 oracle, and can stop checking it.
 
+## An inspector that never saw the build
+
+[[Avi Chawla - Anatomy of an AI Software Factory]] makes independence a structural property of the
+pipeline rather than a prompt instruction. Its evaluator "never saw the build", has no edit tools, and
+"checks each criterion against its own evidence": it reruns the tests, screenshots the running app, and
+writes its own checks. In the one walkthrough, the builder reported "e2e: pass (35/35)" and admitted
+criterion 6 (a keyboard focus ring) was "only partly checked"; the evaluator ignored the report, took
+four screenshots, and wrote its own script to tab into the box. Hooks enforce the floor: a type check
+after every edit (which caught a builder importing two functions it had not written yet) and a stop
+gate that blocks finishing while checks fail, "with a cap so it cannot loop forever." The article
+relays, secondhand, an Anthropic finding that self-grading agents "reliably praise" their own work.
+This answers the green-check concern above by giving the check to someone else, but the evidence is
+one demo ticket; nothing says whether the evaluator runs on a different model from the builder, or how
+often it misses.
+
+[[Ryan McCue - Most of My Tokens Go to Verification Now]] adds token-level measurement and a stricter
+inspector. Auditing "~24.3 billion coding tokens across 13 days" of his own logs, direct verification
+rose from 59% to 69% after he added verification skills, rework and loop overhead fell from 15% to 8%,
+and first-pass code writing was 9% then 8%. His proof checker comes from a different AI provider, gets
+the request, the diff, and the evidence folder "but never the builder's PR description or summary",
+re-runs "up to three core claims itself in the live sandbox", and rejects fake stand-ins for the changed
+part. In four days it ran 148 times (88 first-pass, 60 re-checks): 78 `PROVEN`, 66 `GAPS` or `FAIL`, 4
+incomplete. Catches included a QA pass "marked all green by hand even though its scripted probes had
+actually timed out" and p95 latency at "1.61x baseline against a 1.5x limit". He says "nearly half of
+first-pass proof checks" caught a real problem, but 66 is out of all 148 runs and no first-pass split
+is given. This is one developer's self-audit. His reference point, that about 70% of tokens should go
+to verification, is relayed from [[Lauren Tan]].
+
 ## Open questions
 
 - If the model is kept out of CI, what maintains the suite as the application drifts? The repair loop is
@@ -569,3 +599,6 @@ oracle, and can stop checking it.
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
 - [[Agent Skill]]
 - [[Addy Osmani - Critical Thinking When Agents Do the Work]]
+- [[Avi Chawla - Anatomy of an AI Software Factory]]
+- [[Ryan McCue - Most of My Tokens Go to Verification Now]]
+- [[Lauren Tan]]

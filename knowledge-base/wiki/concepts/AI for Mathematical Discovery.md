@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-13
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - mathematics
@@ -17,6 +17,10 @@ source_ids:
   - src-2026-07-23-latent-space-eiso-kant-poolside-model-factory
   - src-2026-11-22-nikolas-goebel-informal-verification
   - src-2026-12-01-david-maciver-ai-and-mathematics
+  - src-2026-12-09-charlie-wood-ai-yang-mills
+  - src-2026-12-05-zvi-mowshowitz-ai-cryptography
+  - src-2026-12-07-vitalik-buterin-sub-n-log-n-multiplication
+  - src-2026-12-08-benjamin-todd-verifiable-tasks
 status: active
 ---
 
@@ -47,12 +51,14 @@ The vault's cases, ordered roughly by how strongly the result has been checked:
 | Case | Who did the work | What checked it | Caveat |
 | --- | --- | --- | --- |
 | Aaronson-Ambainis conjecture, open since 2008 ([[PSI Research - A Proof of the Aaronson-Ambainis Conjecture]]) | PSI's internal research system, using a non-public Anthropic model. A human scoped, ran, and reviewed the work. | Lean accepted the proof, and later an improved version. An advisor audited the proof. Stanford researchers are reading it. | First-party; no peer review recorded; the Lean statement and code are not shown |
+| Yang-Mills construction, short-distance step only ([[Charlie Wood - AI Comes for Quantum Field Theory]]) | Two groups: OpenAI, announced October 26 and handed to a committee of physicist "shepherds"; separately Ethan Sussman and Levent Alpöge (Anthropic) with Claude, extending Tadeusz Balaban's 1980s program | OpenAI: Lean code that "runs to over 1 million lines". Sussman-Alpöge: a 1,400-page proof plus a Lean version described as "certifying its correctness". Named experts assessed the short-distance step | Partial: neither construction controls long distances, and OpenAI's "proof made no progress on the mass gap"; OpenAI's long-distance step is "a bit of a cop-out" (Imbrie); who checked that the Lean statements match the claimed theorems is not reported |
 | 48-multiplication algorithm for 4x4 complex matrices ([[Philipp Schmid - Recursive Self-Improvement]]) | AlphaEvolve's automated search | The result is a concrete algorithm, one multiplication fewer than Strassen's **49** | Reported through a survey |
 | Formal-math benchmarks ([[Ramez Naam - Can a Million AI Agents Create Superintelligence]]) | Agent teams on predeclared theorem statements | Scored tasks: Opus 5.5 on **49** weighted statements; a Lean speed exponent | Measures scaling, not discovery |
-| Navier-Stokes ([[Ramez Naam - Can a Million AI Agents Create Superintelligence]], [[Ethan Mollick - The Dot and the Swarm]]) | OpenAI, about **10,000** agents over **88** hours; Mollick describes roughly **2.7 million** messages | Mollick says there has been no formal acceptance yet, though the Clay Institute appears to think it is settled | No single-agent control; Noam Brown attributes "not even 10%" to multi-agent scaling |
+| Navier-Stokes ([[Ramez Naam - Can a Million AI Agents Create Superintelligence]], [[Ethan Mollick - The Dot and the Swarm]], [[Charlie Wood - AI Comes for Quantum Field Theory]], [[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]]) | OpenAI. Naam and Mollick: about **10,000** agents over **88** hours; Mollick describes roughly **2.7 million** messages. Quanta: OpenAI announced on September 8 that "one of its AI models" had solved it, and "narrowly beat" Tristan Buckmaster and Alpöge, who were using Claude. Todd: "a team of AI agents constructed a proof about 100 pages long" | Mollick says there has been no formal acceptance yet, though the Clay Institute appears to think it is settled; Quanta and Todd describe no check | No single-agent control; Noam Brown attributes "not even 10%" to multi-agent scaling. Quanta describes the result as showing the fluid equations "could fail in certain highly contrived circumstances". The sources describe the run differently (an agent count and hours, "one of its AI models", "a team of AI agents"); the figures are not merged here |
+| Sigma model with a mass gap ([[Charlie Wood - AI Comes for Quantum Field Theory]]) | OpenAI, among "more than 350 major mathematical results" released October 6 | A 250-page "slop proof", which an open group led by Roland Bauerschmidt is decoding with AI help; no formal check described | Understanding it in detail "will take months", Bauerschmidt estimates |
 | Literature corrections and exhaustive topology results ([[David R. MacIver - Some Thoughts on AI and Mathematics]]) | LLMs directed by MacIver | Lean for the formalized results (the project is "about 9MB" of Lean code); how the Enflo refutation was checked is not stated | Self-reported and unreviewed; mostly "trivial" theorems; statement fidelity not shown |
 | Erdős 397 ([[Latent Space - Inside the Model Factory - Eiso Kant, Poolside AI]]) | Poolside's Laguna S, per Eiso Kant | None recorded | Launch-day self-report |
-| Riemann Hypothesis, reported only ([[David R. MacIver - Some Thoughts on AI and Mathematics]]) | Per MacIver, "Alpoge and Claude" | None recorded in the vault | Unverified: mentioned in passing with no link, checker, or description; the vault holds no source for the proof itself, and one other raw capture mentions only a "recently announced" proof |
+| Riemann Hypothesis, reported only ([[David R. MacIver - Some Thoughts on AI and Mathematics]], [[Charlie Wood - AI Comes for Quantum Field Theory]], [[Zvi Mowshowitz - AI Makes Breakthroughs in Cryptography]]) | Per MacIver, "Alpoge and Claude". Per Quanta, Alpöge posted "a solution" about two months after September 8. Zvi links an earlier post of his whose URL reads "claude-and-levent-alpoge-prove-the" | None recorded in the vault | Unverified: none of the three sources describes a checker, formalization, or expert assessment; MacIver mentions it in passing with no link; the vault holds no source for the proof itself, and one other raw capture mentions only a "recently announced" proof |
 
 The table records what each source says, not whether the result is correct.
 
@@ -74,6 +80,15 @@ It moves trust to two other places:
 
 [[Reward Design for RL]] already notes that math rewards are checked either by matching a boxed
 answer or by a Lean proof. The difference matters more for discovery than for training.
+
+[[Charlie Wood - AI Comes for Quantum Field Theory]] (Quanta) shows the second of those places becoming the bottleneck once a checker has
+run. OpenAI's Yang-Mills Lean code "runs to over 1 million lines". Scott Armstrong set "teams of
+dozens of agents" on it and within "a few days" had a 287-page English "slop" proof, which Martin
+Hairer's project is trying to "humanize" further. For the 250-page sigma-model proof, Roland
+Bauerschmidt's open group meets weekly; "You definitely have to use agents to decode what's written,"
+he says. The article reports researchers' assessments and checks no proof. Who checked that the Lean
+statements match the claimed theorems is not reported, which is the gap described in the next
+subsection.
 
 ### The statement gap is reported, not hypothetical
 
@@ -104,6 +119,25 @@ fastest where outcomes can be checked. PSI's run fits the long-run pattern. The 
 the third day, and the system went on to improve the result twice. However, PSI reports no compute
 figures, so it cannot be used to measure Tillman's ceiling or slope (see [[Test-Time Scaling]]).
 
+The checkability that favors mathematics also covers cryptanalysis. [[Zvi Mowshowitz - AI Makes Breakthroughs in Cryptography]] writes, citing Eliezer
+Yudkowsky on the Riemann Hypothesis, that "AI will be very good at anything you can definitely test",
+and adds: "Cryptography counts." The
+undisclosed findings reportedly behind an NSA advisory are the vault's first case of AI mathematics
+apparently changing deployed systems: Chrome intends to stop trusting ECDSA P-256 CA keys
+"As of March 15, 2027", though Google did not explain why. The late-2026 lattice papers are not that
+case: Anthropic's own statement, as quoted by Zvi, says "The results do not have practical, real-world
+consequences for today’s security systems." Everything there is secondhand through Zvi. See
+[[AI-Discovered Cryptographic Attacks]].
+
+[[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]] agrees that mathematics leads but disputes how far. He cites maths time horizons "maybe doubling
+every 1-2 months", and [[METR]]'s TH2, where more-verifiable tasks doubled "every 1.6 months, compared
+to 2.8 months" for an extended version of the original benchmark (TH1.1). Yet he finds the link
+between verifiability and improvement speed weak: most tasks double every 2-5 months, and the least
+verifiable "perhaps" every 3-10, "though we don't have a good measure". On this view mathematics is
+ahead on the same road, not on a different one. He also says AI "just delivered 25 years of
+mathematical results in under six months". These figures are his readings of linked sources; his
+Navier-Stokes description is recorded in the table above.
+
 ### Division of labor
 
 The clearest case keeps humans at both ends of the work.
@@ -117,6 +151,27 @@ This matches the execution-versus-taste split in [[Automated AI Research]]: the 
 a human chose the problem. The Navier-Stokes record cuts the other way for agent count. Brown's
 attribution, and the absence of a single-agent control, mean the vault has no evidence that the
 number of agents was what mattered (see [[Multi-Agent Coordination]]).
+
+The Yang-Mills cases in [[Charlie Wood - AI Comes for Quantum Field Theory]] raise the same question from the prior-work side. Sussman credits
+Balaban with "a giant chunk of the ideas, maybe all the key ones", and Claude's 1,000-page outline was
+built from Balaban's work and its modern rewritings. OpenAI's internal process is not described.
+
+### What AI-found algorithms look like
+
+[[Vitalik Buterin - What AI Math Is Like]] works through one AI result, a sub-n-log-n integer multiplication algorithm from an OpenAI
+preprint, to show what AI mathematics is like. The algorithm is "made up of building blocks that have
+existed for decades" (in his words, "the fundamental trick behind Karatsuba and Strassen"),
+stacked into a far more complicated construction: FFTs built from Walsh transforms, then shears,
+go-between wires, cube tensoring, and recursion. His analogy: humans keep "5-9 objects in our heads
+at once", while AI keeps "6089", a rhetorical figure rather than a measurement. He argues the
+complexity is both why humans missed it and why it is "galactic", with constant factors too large to
+matter at practical sizes. Matrix multiplication is his example of diminishing returns: AI's
+O(n<sup>2.25</sup>) followed earlier gains, "but in reality, only Strassen ended up useful". He
+expects progress to feel like acceleration but stay "ultimately continuous". The post calls itself
+"a very opinionated take", and it is internally inconsistent about the bound: its lessons section
+cites O(n·log(n)<sup>0.5+ε</sup>) for "the latest result", while its explainer derives an exponent of
+about 1−2<sup>−182</sup>. The capture does not settle which bound the preprint proves, and the post
+does not say whether the preprint was formally checked.
 
 ### Volume formalization: dull theorems, old errors
 
@@ -160,7 +215,8 @@ and the open questions below).
   not show its statement.
 - MacIver writes that "Alpoge and Claude proved the Riemann Hypothesis" without a link or a
   description of any check. What checked it, and has it been formalized or reviewed? Until a source
-  answers, the vault records it as reported only.
+  answers, the vault records it as reported only. [[Charlie Wood - AI Comes for Quantum Field Theory]] adds that Alpöge was
+  "posting a solution", and [[Zvi Mowshowitz - AI Makes Breakthroughs in Cryptography]] links an earlier Zvi post on it; neither describes a check.
 
 ## Related pages
 
@@ -182,3 +238,10 @@ and the open questions below).
 - [[Google DeepMind]]
 - [[Nikolas Göbel - Informal Verification]]
 - [[David R. MacIver - Some Thoughts on AI and Mathematics]]
+- [[Charlie Wood - AI Comes for Quantum Field Theory]]
+- [[Zvi Mowshowitz - AI Makes Breakthroughs in Cryptography]]
+- [[Vitalik Buterin - What AI Math Is Like]]
+- [[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]]
+- [[AI-Discovered Cryptographic Attacks]]
+- [[OpenAI]]
+- [[METR]]

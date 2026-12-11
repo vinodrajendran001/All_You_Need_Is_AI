@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-24
-updated: 2026-12-04
+updated: 2026-12-11
 tags: [concept, open-models, ecosystems, inference]
 source_ids:
   - src-2026-08-18-hugging-face-state-open-models-summer-2026
@@ -16,6 +16,9 @@ source_ids:
   - src-2026-11-24-uncensored-ai-free-model-catalog
   - src-2026-11-30-ai2-olmicro
   - src-2026-12-02-rnikhil-inkling-2-mini
+  - src-2026-12-06-eric-hartford-local-ai-daily-driver
+  - src-2026-12-09-will-vincent-1m-token-ceiling
+  - src-2026-12-08-weightspacelabs-theta
 status: active
 ---
 
@@ -128,6 +131,28 @@ n-gram table meant to sit on SSD. Open weights therefore become local use only t
 quantization, and hardware markets that the license does not control. The figures are relayed from
 third-party roundups and are a snapshot from November 2026.
 
+[[Eric Hartford - Local AI Is Going to Be the Daily Driver]] puts the ceiling in time rather than
+hardware. Relaying [[Epoch AI]], the 2025 open-versus-closed lag was **3.5 months** (90% CI
+**1.1–5.3**), "roughly four months since January 2026", while reaching a single consumer GPU took
+longer (6.3 to 12.4 months by benchmark), which is why he warns "Open weights and local inference
+aren't the same thing". On cost he shows that break-even depends on use: with **$1,500** of hardware
+over three years, a million locally generated tokens costs **$416.75** at 100K tokens a month but
+**$1.47** at 30M ("If you barely touch AI, a cheap API wins"), ignoring "idle power, cooling, and
+prompt processing". He lists what could undo the thesis: a stretching lag, open releases drying up,
+hardware price spikes, or cloud APIs so cheap that most people "stop caring". These are secondhand
+figures and labelled calculations, not new measurements.
+
+Context length has its own version of this gap. [[Will Vincent - Why Is 1M Tokens the New Ceiling]]
+notes that open-weight developers "can publish a context limit and leave serving costs to whoever
+hosts the model". Meta "trained Llama 4 Scout at 256K tokens, lists 10M as its supported context
+length, and reports a 10M-token code modeling test", while Vercel's AI Gateway lists Scout at
+**131,072** tokens: "The context you can use depends on the host." Vincent argues this is also where
+open models can specialize. A firm could fine-tune an open model for long-document recall and run it
+on its own hardware "with a long request at a time", accepting weaker general skills; he notes that
+Harvey "is already post-training open-weight models for legal agent work". The specialization case
+is argued, not demonstrated, and on Context Arena's eight-needle MRCR v2 a closed model, Gemini 3.7
+Flash, still "led the 512K and 1M context bins".
+
 ## Openness to values adjustment
 
 [[Nous Research - Introducing Arete-27B - Qwen3.8-27B Post-Trained to Reinforce Western Values]]
@@ -208,6 +233,20 @@ fine-tune portable: the merge-and-convert path needs them. It is anecdotal, sing
 and the capture does not name Inkling-2-Mini's maker. The training side is on
 [[Parameter-Efficient Fine-Tuning]].
 
+## The Hub measured as a population of weights
+
+[[Weight Space Labs - Introducing Theta]] counts the [[Hugging Face]] Hub from a weight-space view:
+more than **3.2 million** models in a November 11, 2026 snapshot. New models per year are "leveling
+off" (**1.10M** in 2025, about **1.13M** projected for 2026), but uploaded weights, in tokens of 256
+weights, went from **0.4T** (2023) to **3.3T** (2024), **7.5T** (2025) and about **20T** projected
+for 2026. The median model with safetensors weights grew from **125M** parameters (2022) to **1.5B**
+(2026). **29%** of models declare a parent: **11.5%** fine-tunes, **10.4%** adapters, **6.3%**
+quantized copies and **0.5%** merges. The derivative layer this page describes is therefore large
+and partly machine-readable. Theta's label-free embeddings put a model's nearest neighbour in the
+same family **90.9%** of the time, though raw weights already reach **86.0%** "because fine-tunes of
+the same base model sit next to each other in any space". These are first-party counts from one
+snapshot, and the 2026 figures are projections.
+
 ## Open questions
 
 - Which metrics distinguish genuine deployment from automated download noise?
@@ -260,3 +299,10 @@ and the capture does not name Inkling-2-Mini's maker. The training side is on
 - [[Nikhil - Playing with Inkling-2-Mini]]
 - [[Thinking Machines]]
 - [[Parameter-Efficient Fine-Tuning]]
+- [[Eric Hartford - Local AI Is Going to Be the Daily Driver]]
+- [[Will Vincent - Why Is 1M Tokens the New Ceiling]]
+- [[Weight Space Labs - Introducing Theta]]
+- [[Epoch AI]]
+- [[Hugging Face]]
+- [[Context Engineering]]
+- [[Weight-Space Programming]]

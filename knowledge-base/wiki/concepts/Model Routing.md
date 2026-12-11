@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-10
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - routing
@@ -35,6 +35,10 @@ source_ids:
   - src-2026-11-03-william-morgan-kinference-launch
   - src-2026-11-24-uber-agent-skill-evals
   - src-2026-11-23-bas-nijholt-orchestrating-orchestrators
+  - src-2026-12-06-eric-zhang-inference-routing
+  - src-2026-11-25-cheng-platos-key
+  - src-2026-12-06-eric-hartford-local-ai-daily-driver
+  - src-2026-12-07-mikael-klabbet-local-llm-development
 status: active
 ---
 
@@ -249,6 +253,19 @@ quality risk separately. The approximately **25x** Qwen3 14B-to-32B handoff resu
 neither internal KV access nor a trained conversion, and a scoring probability still does
 not authorize the selected action.
 
+[[Eric Zhang - Inference Routing]] adds a cache argument for *when* to switch models. RouteLLM's
+request-level classifier ignores "the *dependent* *context* shared earlier in the conversation", and
+Zhang places [[OpenRouter]] Auto, which classifies each request with Jev, in the same request-level
+family. A mid-session switch also discards the prefix cache that agentic traffic depends on. Even
+within one model, reasoning effort is not a free knob:
+"**Changing the reasoning effort will invalidate the KV cache for almost all models**".
+Zhang calls Devin Fusion's approach, switching at context compaction "when the rewritten prompt
+would already need a fresh prefill", "probably the best way to really do model routing". That is his
+opinion, not a measured comparison. He also relays [[Vivien Cheng et al - Plato's Key]]: in
+factual-recall tests across "20 model pairs", a rotated hidden-state swap made the receiving model
+produce the donor's answer "41% of the time at the median", which might let a model switch reuse some
+of the first model's work. Whether that pays off is "still too early to tell".
+
 ## Downgrade only when it is less work
 
 [[William Morgan - Kinference Inference Control Plane for Kubernetes]] names the cost of tier routing in
@@ -455,6 +472,19 @@ orchestrates; here it is an escalation route for authoring, and the rule adds a 
 on reviewers. He reports "$50,000 to $100,000 a month in model usage" that he does not pay, gives no
 per-route cost or accuracy, and says "The exact mix changes almost by the day".
 
+## Local first, frontier on escalation
+
+Two December 2026 sources route between a local model and a hosted frontier model.
+[[Eric Hartford - Local AI Is Going to Be the Daily Driver]] proposes "Local First. Frontier When
+Needed.": personal memory, summarization, routine coding, tool calls and private data stay local,
+while hard reasoning, repo-wide debugging, high concurrency and second opinions escalate. "The
+router doesn't have to be magic. Use tests, validators, tool feedback, and basic risk policies", and
+escalation should "send only the context needed, and ask before sensitive data leaves the box."
+[[Mikael - Local LLM Development Is Here]] arrives at a role split from one hands-on task: "Use GPT
+for planning and Qwen4 for implementation", because the local model generated code as well but was
+"worse in guessing what I really wanted" (**10** corrections against GPT's **4**). Neither reports a
+measured router. Hartford's case is argued from cost and privacy, and Mikael's comes from one run.
+
 ## Open questions
 
 - A typed router's latency advantage assumes one shot at a bounded option set. What happens to the
@@ -547,3 +577,4 @@ per-route cost or accuracy, and says "The exact mix changes almost by the day".
 - [[Agent Skill]]
 - [[Tool Roster Economics]]
 - [[Bas Nijholt - I Used to Orchestrate Agents, Now I Orchestrate Orchestrators]]
+- [[OpenRouter]]

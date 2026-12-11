@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-13
-updated: 2026-12-04
+updated: 2026-12-11
 tags: [concept, mcp, protocol, tool-use, ai-agents, anthropic]
 source_ids:
   - src-2026-05-04-bytebytego-llm-tool-use-mcp
@@ -23,6 +23,7 @@ source_ids:
   - src-2026-11-11-openrouter-mcp-cli-skills
   - src-2026-11-24-uber-agent-skill-evals
   - src-2026-11-26-philipp-schmid-mcp-2027
+  - src-2026-10-14-jeremy-daly-context-assembly
 status: active
 ---
 
@@ -282,6 +283,19 @@ no token measurement for its Code Mode route, so the CLI-versus-MCP gap measured
 injection channels: "Untrusted webhook payloads, Code Mode sandboxes, and embedded UI iframes all
 widen the prompt-injection surface."
 
+## A memory server should expose the manager, not the database
+
+[[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]] puts an MCP server in front of a
+Memory Manager rather than the database. Every tool maps to a manager method; tools are generated
+from scoped `toolbox_memory` rows, each call rechecks the active row, and "Tool arguments cannot
+select a tenant." The four tools are `search_memory`, `lookup_entity`, `expand` (only for a memory
+issued in the caller's current window), and `clarify`, which can use MCP elicitation. Guidelines and
+persona can be MCP resources read into the static prefix without a model tool call. SQLcl MCP, which
+exposes database queries, is judged too broad because the agent needs tools that preserve retrieval
+and scope checks. Tool results share a loop reserve, capped by `max_rounds` 3 and
+`max_tool_result_tokens` 1000. The companion uses FastMCP 4.0.10; this is a vendor design, not a
+security evaluation.
+
 ## Related pages
 
 - [[Philipp Schmid - Why Agents Are Soon Only Going to Have 1 Tool]]
@@ -317,3 +331,5 @@ widen the prompt-injection surface."
 - [[OpenRouter - MCP vs CLI vs Skills - What Each Costs in Context]]
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
 - [[Philipp Schmid - Why I'm Bullish on MCP for 2027]]
+- [[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]]
+- [[OpenRouter]]

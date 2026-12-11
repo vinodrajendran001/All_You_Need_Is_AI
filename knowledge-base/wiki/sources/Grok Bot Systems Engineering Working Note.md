@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-08-25
-updated: 2026-08-26
+updated: 2026-12-11
 source_id: src-2026-08-22-grok-bot-systems-engineering-working-note
 source_title: 2026 Working Note on GrokBot Systems Engineering Practice
 source_author: Unattributed working note
@@ -56,6 +56,7 @@ This is the vault's most systematic statement of *operations* for multi-agent sy
 - [[Agent Skill]]
 - [[Agent Workflow Maturity]]
 - [[Grok Bot]]
+- [[Lauren Tan]]
 
 ## Citations
 

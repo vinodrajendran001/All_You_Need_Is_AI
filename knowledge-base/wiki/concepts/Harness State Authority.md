@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-04
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - ai-agents
@@ -14,6 +14,7 @@ source_ids:
   - src-2026-11-04-axjns-celln-execution-lease
   - src-2026-11-04-axjns-post-kubernetes-genai
   - src-2026-11-13-william-hu-always-on-agents
+  - src-2026-12-09-alexander-osmonov-harness-plugins
 status: active
 ---
 
@@ -189,6 +190,20 @@ the past-messages memory could be sent again, and a follow-up marked done before
 could be lost. One worker per inbox removes contention within one user's inbox; it does not make the
 writes atomic.
 
+## Persistence as a replaceable service slot
+
+[[Alexander Osmonov - What Every Agent Harness Is Missing]] treats where session state lives as a
+pluggable service. In his Pydis harness, `persistence` "is just a service slot". An `EncryptedSessions`
+plugin provides it, requires `sessions`, encrypts serialized session events with a team-controlled
+KMS data key on save, and restores them through `ctx.sessions.restore` on load. The motivating case is
+an M&A team whose payloads "can't live in the shared database at all". He argues that a tool cannot
+do this "as it requires refactoring how the runtime persists state".
+
+This makes the state authority configurable per team on a shared harness. It leaves the authority
+questions on this page open. If a team's plugin owns the store, the post does not say who can replay
+or audit those sessions, or how the shared runtime recovers them after a crash. The account is a
+vendor opinion piece with code but no measurements.
+
 ## Open questions
 
 - **Does a single authoritative tree survive contention?** The design targets many agents in one workspace, but
@@ -243,3 +258,4 @@ writes atomic.
 - [[AI Agents in Production]]
 - [[Can Bölük]]
 - [[William Hu - Building Always-On Agents]]
+- [[Alexander Osmonov - What Every Agent Harness Is Missing]]

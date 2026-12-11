@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-24
-updated: 2026-11-27
+updated: 2026-12-11
 tags: [concept, inference, serving, llm-systems]
 source_ids:
   - src-2026-08-24-bytebytego-ollama-vllm-sglang
@@ -34,6 +34,9 @@ source_ids:
   - src-2026-11-25-vinod-kv-cache-aware-routing-reproduction
   - src-2026-11-24-vllm-gr-announcement
   - src-2026-11-14-intelligentlearn-inference-systems-part-2
+  - src-2026-12-06-eric-zhang-inference-routing
+  - src-2026-12-07-oguz-yarimtepe-llm-inference-stack-laptop
+  - src-2026-12-07-zhixin-huo-vllm-sleep-whole-gpu
 status: active
 ---
 
@@ -243,6 +246,19 @@ No performance figure is supplied. The Gateway API Inference Extension was exper
 GKE Inference Gateway was Preview/Pre-GA, so claims of improved TTFT, throughput, utilization, and
 cost remain promotional until measured on a stated workload.
 
+[[Eric Zhang - Inference Routing]] gives the load-balancing baseline under the cache term. Sending
+1000 requests to 20 engines at random gives "a range of [37, 64] concurrency", against "[48, 51]"
+for power-of-two choices. Plain least-load can cause "herd behavior". Cache-aware routers then need
+an overload threshold ("sticky until saturated", from llm-d), a policy for unmatched prefixes, and a
+way to add workers without flooding them with uncached prefill. Across regions, GMSR (EC '25) routes
+each request to minimize 1/μ′(N) of a pool's processing-rate function, and Google's DLB ('26) adds a
+round-trip term, cost = 1/μ′ⱼ(Nⱼ) + 2τᵢⱼ. Zhang reads [[OpenRouter]]'s provider routing, which folds
+errors into a weighted "cost" and sends the rest of the traffic by "exponential falloff", as
+"GMSR-like". A relayed conference anecdote says OpenAI's feedback loop "would thrash requests
+between regions if not tuned well, which broke KV cache hit rate". The concurrency ranges are the
+author's illustration. The optimality result assumes each pool's μ(N) is known, and the post gives
+no evidence of how well production routers estimate it.
+
 ## A second Kubernetes routing layer widens the decision into policy
 
 [[William Morgan - Kinference Inference Control Plane for Kubernetes]] is Buoyant's vendor launch of
@@ -286,6 +302,17 @@ cost was about **+29 ms** of TTFT with the real model in a one-pod-per-pool setu
 not help, against a mean Pick time of **103 ms**. The author says tokenization partly overlaps work vLLM
 would do anyway, which is asserted rather than measured. Kinference ran as a single alpha replica, so
 with fail-closed it is also a component whose outage stops traffic.
+
+A GPU-free lab, [[Oğuz Yarımtepe - Running an LLM Inference Stack on My Laptop]], configures the
+opposite failure mode. Its `InferencePool` is `FailOpen`, so "If the EPP goes down, Envoy still sends
+traffic to a pool pod, just without the smart routing", whereas
+[[Vinod - KV-Cache-Aware LLM Routing on Kubernetes]] sets `failureMode: Closed`. Fail-open trades
+cache locality and load awareness for availability, and neither source measures the trade. With
+`prefix-cache-affinity-filter` and `token-load-scorer` plugins, **10** shared-prefix requests split
+**10 / 0** across two simulated pods and **10** unrelated prompts split **5 / 5**. That shows
+affinity working, not measurable prefill saved. Observability notes: Envoy's `x-request-id`
+reappears as vLLM's `cmpl-…` ID, and "Log order isn't event order" because Envoy and vLLM log after
+the response. Versions are pinned to llm-d **v1.0** and KServe **v0.21.0**.
 
 ## Connector modes change the router's job
 
@@ -516,6 +543,20 @@ revision SGLang's specialised MXFP4 decode-MoE switch defaults to false and its 
 `None`; vLLM has an opt-in `latency_specialized` backend. The author concludes the code "does not
 establish a TPS ranking". The comparison is between configurations, not engines.
 
+## Sleeping an engine turns its fast paths into compatibility problems
+
+[[Zhixin Huo et al - vLLM Sleep Now Gives the Trainer the Whole GPU]] checkpoints each vLLM worker's
+GPU memory to host RAM and restores it "at the same addresses, so captured graphs keep working". A
+checkpoint cannot contain "links" into another process, GPU, or NIC. So the merged
+`CUDACheckpointExecutor` (vllm#64186) turns off custom all-reduce, NVLS, and symmetric memory, and
+that has a measured price: it "makes TP4 decode 41% slower at concurrency 1 (6.02 vs 4.26 ms per
+token)". Fork patches restore custom all-reduce (5.03 ms) and the fused kernel ("matching the
+default (4.20 ms)"), but they are not on main. On MiniMax-M3.1-Flash, "Turning off the fused
+finalize kernel costs 5.8–6.1% output throughput". DP+EP, cross-node IB/RoCE, MNNVL, and driver
+580 each broke checkpoint differently. "This is an in-place sleep on the same host, not migration."
+These are first-party results on one hardware family (GB300/Grace), and the slow-first-wake
+mechanism is specific to Grace page tables.
+
 ## Open questions
 
 - The DeepInfer account supplies no measurement of any kind. Its benchmark configurations are reported
@@ -600,3 +641,4 @@ establish a TPS ranking". The comparison is between configurations, not engines.
 - [[vLLM-GR Team - Announcing vLLM-GR]]
 - [[intelligentLearn - Designing LLM Inference Systems, Part 2 - Six Layers to Investigate]]
 - [[intelligentLearn]]
+- [[OpenRouter]]

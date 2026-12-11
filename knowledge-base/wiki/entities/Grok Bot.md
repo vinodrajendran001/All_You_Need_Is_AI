@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-08-25
-updated: 2026-08-25
+updated: 2026-12-11
 entity_kind: product
 tags:
   - entity
@@ -11,6 +11,7 @@ tags:
   - automation
 source_ids:
   - src-2026-08-22-grok-bot-systems-engineering-working-note
+  - src-2026-12-03-greg-isenberg-dangerously-good-agents
 status: active
 ---
 
@@ -31,6 +32,14 @@ That makes it a useful test of whether the operational discipline in this vault 
 - **Attribution caution.** The vault's source is an unattributed independent synthesis of the public Grok Bot workshop and public Cursor documentation. It explicitly disclaims official SpaceXAI, xAI, SpaceX, or Cursor status, and notes that product behaviour may change while Grok Bot remains in beta.
 - Claims about internal engineering practice are limited to what workshop speakers publicly described; the templates, pseudocode, and decision rules are the note author's adaptation.
 - The vault holds no first-party Grok Bot documentation, so nothing here should be treated as a product specification.
+- **A user's account.** [[Greg Isenberg - How to Get Dangerously Good with AI Agents]] calls Grok Bot
+  his "personal fav" among cloud agents and maps a file-based setup onto it: `AGENTS.md` rules go in the
+  bot's description, "each bot keeps its own memory while skills are shared across all of your bots"
+  (so shared facts must be given to each bot or kept in a shared file), schedules are called routines,
+  and a parallel setup becomes a group chat "with one bot that routes the work and one whose only job
+  is to check it". He also says it "can also watch you do a task in the browser once and draft the
+  skill from what it saw". This is a secondhand user description, not first-party documentation, and
+  the per-bot memory and browser-learning features are not confirmed by any other vault source.
 
 ## Related pages
 
@@ -41,3 +50,5 @@ That makes it a useful test of whether the operational discipline in this vault 
 - [[Agent Security and Governance]]
 - [[Agentic Loop]]
 - [[AI Knowledge Base Overview]]
+- [[Greg Isenberg - How to Get Dangerously Good with AI Agents]]
+- [[Lauren Tan]]

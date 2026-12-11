@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-03
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - reinforcement-learning
@@ -19,6 +19,8 @@ source_ids:
   - src-2026-11-20-huggingface-harness-adapters
   - src-2026-12-01-shashank-shekhar-post-training-systems
   - src-2026-12-01-epochal-time-portal-forecasting
+  - src-2026-12-06-fidian-benchmarking-the-benchmarks
+  - src-2026-12-07-huggingface-harness-adapters-for-all
 status: active
 ---
 
@@ -257,6 +259,22 @@ Environments Hub and Harbor.
 These are discussion points and secondhand reports, not measurements. They support gate two above:
 an unprobed verifier specifies something nobody has checked.
 
+[[Fidian - Benchmarking the Benchmarks]] gives a seven-part taxonomy of verifier failure that can be
+used as an environment checklist.
+
+- False negatives: Hidden Method/Solution Requirements, Hidden Format Requirements, Wrong Reference /
+  Contradictory Spec, and Broken Grader Harness.
+- False positives: Unchecked Specs, Weak Unit Tests and Missing Integration Tests.
+
+Hidden requirements are "the single largest false-negative driver on 15 of 20 benchmarks". One example
+is a SWE-bench Pro agent "that recovered the patch from git history".
+
+Patching does not close the gap. Fidian's 84 frozen test patches resolved 34–50% of disagreements on
+fresh rollouts, left "50%–66% unresolved", and introduced "8%–16% new regressions". On Terminal-Bench
+4.1, 27 patches moved the mean pass rate "from 43% → 55% (+12 pp)". The audit is by a vendor of an
+agentic verifier and is scored against its own Oracle, so the coverage framing above is measured here
+against a reference the vendor built.
+
 ## A time-gated tool closes a shortcut that lives in the action space
 
 [[Epochal - Training Agents to Predict the Future with Time Portal]] adds a shortcut that no verifier
@@ -275,6 +293,25 @@ This is gate two's shortcut-probing idea applied to environment tools: probe wha
 return, not only what the grader accepts. The evidence is vendor-reported (Epochal sells Time
 Portal), and the post does not audit how page dates are verified, so the gate's own fidelity is
 untested.
+
+## Environment bugs that fail silently, and a reward-hacking filter that also blocks honest work
+
+[[Hugging Face - Harness Adapters for All]] lists environment failures found only by reading raw
+trajectories (first-party):
+
+- A 60-second verifier limit timed out on 24% of Cedar and OpenFGA rollouts. The rate swung "from 0%
+  to 63% by hour under cluster load", because successful checks took 68 seconds at the median.
+- In 490 tasks the grader's environment differed from the agent's shell. As a result, 1,214 rollouts
+  hit "No module named 'pytest'".
+- 9 grader crashes "silently" dropped bad patches instead of scoring them zero.
+- A 100-character label limit meant 38 tasks (704 rollouts) "never ran a single step".
+
+Harness defaults leaked into the environment too. A hidden 16,384-token per-call cap in Pi cut 17 of
+89 rollouts, and all 17 failed. The safeagents filter flagged 943 tool calls (166 blocked, 777
+suspicious), including test-runner patching. But 14 of 15 verifier-path blocks were legitimate work,
+and a network deny-list zeroed 625 rollouts because a sandbox lacked a local evaluator. "Checking
+blocked traces distinguishes real reward hacking from missing sandbox tooling." The silent-group
+consequences of these bugs are on [[Group Relative Policy Optimization]].
 
 ## Open questions
 
@@ -322,3 +359,5 @@ untested.
 - [[Shashank Shekhar - The State of Post-Training Systems]]
 - [[Epochal - Training Agents to Predict the Future with Time Portal]]
 - [[Search-Augmented Language Models]]
+- [[Fidian - Benchmarking the Benchmarks]]
+- [[Hugging Face - Harness Adapters for All]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-25
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - ai-agents
@@ -23,6 +23,9 @@ source_ids:
   - src-2026-11-23-bas-nijholt-orchestrating-orchestrators
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
   - src-2026-12-02-the-beach-agent-team-not-org-chart
+  - src-2026-12-03-joshcons0-internal-ai-team
+  - src-2026-12-04-domanic-messy-data-agents
+  - src-2026-12-03-greg-isenberg-dangerously-good-agents
 status: active
 ---
 
@@ -89,6 +92,17 @@ Trust is granted against a ladder, not a feeling:
 | 5 | Independent verifier pass | Autonomy gate |
 
 **Producer and verifier must be separate**, because the worker that created an artifact has context and incentives that bias its judgment — and the verifier must report failure without silently repairing the output, so the manager can route the evidence back or escalate. This is the same separation [[Multi-Turn Evaluation]] argues for in evaluation harnesses and that [[Yoko Li - Knowing When to Stop - The Art of Making a Loop Converge]] approaches from the convergence side.
+
+Two practitioner sources apply the same gate to enterprise and personal agents.
+[[Michael Domanic - Your Data Is a Mess, Build Agents Anyway]] has agents cite every claim, say when
+sources conflict or a field is missing "rather than guessing", produce drafts before actions, and gain
+autonomy on a task "only after it has earned trust there"; an agent that reports "the CRM and the
+contract disagree on the renewal date, here are both" beats one that "confidently picks the wrong one".
+[[Greg Isenberg - How to Get Dangerously Good with AI Agents]] keeps new routines in draft mode until
+"you've agreed with its drafts ten times in a row", and lists in `AGENTS.md` which decisions the agent
+may make alone (easy to undo) and which "always come to you". Both are rules of thumb without
+measurement, and both gate on human agreement rather than on an independent verifier (this page's
+level 5).
 
 ## The manager owns state, not work
 
@@ -263,6 +277,23 @@ Nijholt's capability argument above, the author says the Bitter Lesson "is not a
 software organisations" and treats it only as a warning. Like the other ladders here, it is
 prescriptive and unvalidated.
 
+## A finance ledger as the outer gate
+
+[[@joshcons0 - How to Build an Internal AI Team From Scratch]] adds an economic gate outside this
+page's evidence ladder. An internal AI team should be judged on economic performance against fully
+loaded cost, deployment velocity, reliability, technical leverage and organisational capability, not
+on "how many agents it has deployed, how many employees are using AI or how many hours its systems
+have theoretically saved". Each deployment carries a ledger of costs, a target KPI with its baseline,
+and the actual attributable improvement, which finance should "independently validate". "A team that
+deploys six reliable systems generating substantial, independently verified economic value is more
+valuable than a team that deploys 60 agents whose contribution to the business is unclear."
+
+This agrees with The Beach's refusal to count agents above and extends the evidence ladder: level 5
+proves a system works, while the ledger asks whether it was worth building. The source also reserves
+**20%** of capacity for maintaining systems already running. It is prescriptive opinion with
+constructed figures, and it gives no method for attributing improvement to a deployment. See
+[[Enterprise AI Adoption]].
+
 ## Open questions
 
 - **The anchor ladder has not been validated.** Its source is entirely prescriptive: no evaluation, baseline, or reported deployment outcome. Later observations and software-factory case reports add context, not a controlled test of these rungs.
@@ -307,3 +338,7 @@ prescriptive and unvalidated.
 - [[Bas Nijholt - I Used to Orchestrate Agents, Now I Orchestrate Orchestrators]]
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
 - [[The Beach - Your Agent Team Is Not an Org Chart]]
+- [[@joshcons0 - How to Build an Internal AI Team From Scratch]]
+- [[Michael Domanic - Your Data Is a Mess, Build Agents Anyway]]
+- [[Greg Isenberg - How to Get Dangerously Good with AI Agents]]
+- [[Enterprise AI Adoption]]

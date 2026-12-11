@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-03
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - reasoning
@@ -23,6 +23,7 @@ source_ids:
   - src-2026-11-06-doubleai-llms-redesign-themselves
   - src-2026-11-18-bytebytego-thinking-more-dumb
   - src-2026-11-24-zanichelli-swarms-raise-the-roof
+  - src-2026-01-18-avi-chawla-llmops-decoding
 status: active
 ---
 
@@ -44,6 +45,16 @@ It is one of the two levers for improving reasoning (the other being post-traini
 
 - **Verifier-free** methods explore the model's internal space and select by self-agreement: self-consistency / majority voting, Tree-of-Thoughts, [[Monte Carlo Tree Search|MCTS]], beam search, multi-sample decoding, Fleet of Agents. "Surface a latent path."
 - **Verifier-based** methods anchor to an external signal: process reward models (PRM, judge the *process*), generative reward models (GenRM), code execution, retrieval, formal checkers, human/AI feedback. "Anchor to ground truth." The core move is that **verifiers separate generation from evaluation** — see [[LLM-as-a-Judge]] and [[Reward Design for RL]].
+
+Beam search, listed above as a verifier-free method, has its basic failure modes set out in
+[[Avi Chawla - Building Blocks of LLMs - Decoding Strategies]]: it keeps the top **B** sequences by
+total probability out of **B²** extensions, it "can be worse than greedy search for repetition", and
+"beyond a certain beam size, the output quality significantly decreases for storytelling tasks". It
+also prefers shorter outputs, because each extra token multiplies in another probability, so a length
+penalty is needed. Search by model likelihood "often yields better results in tasks where the
+model's probability correlates with quality" (translation, summarization, code), which is the condition a verifier-free
+method cannot check for itself. The tutorial cites no measurement for these claims in the captured
+text.
 
 ### Search & sieve
 
@@ -432,3 +443,4 @@ for a length-only rule (first-party, no error bars).
 - [[ByteByteGo]]
 - [[Niccolò Zanichelli - Swarms Do Not Yet Raise the Roof]]
 - [[Multi-Agent Coordination]]
+- [[Avi Chawla - Building Blocks of LLMs - Decoding Strategies]]

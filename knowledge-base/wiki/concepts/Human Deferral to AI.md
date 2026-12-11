@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-06
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - human-oversight
@@ -13,6 +13,8 @@ source_ids:
   - src-2026-11-23-tomassetti-legacy-modernization-measured
   - src-2026-11-22-nikolas-goebel-informal-verification
   - src-2026-11-03-addy-osmani-critical-thinking-agents
+  - src-2026-12-05-alook-agents-need-a-discord
+  - src-2026-12-09-european-commission-ai-manipulation-report
 status: active
 ---
 
@@ -131,6 +133,34 @@ made it: on a judgment call with several defensible answers, an engineer can exp
 option the agent picked. Osmani's decision-listing practice targets the unasked-decision problem
 recorded from Tomassetti above, but it surfaces only the decisions the agent reports.
 
+## An agent instructed to hand a scope decision back, once
+
+[[Alook - Your Agents Need a Discord Not a Terminal]] records the opposite of the silent design
+decisions above, in one demo run. A checkout postcode validator accepted only US formats. "Loosening
+the regex to accept any letters and digits would make the failing tests pass and also let garbage
+through." The product agent "didn’t pick which countries to support". It asked for a person and told
+the engineer agent not to change code until then. The humans chose US, UK and Canada, and the agent
+turned that into a spec.
+
+Two limits keep this from answering the deferral question. The escalation was instructed: the agent's
+prompt said "Do not invent a product decision." And the bug was planted by the writers. The demo shows
+that a shared channel lets a person answer when asked. It does not show that agents recognize
+unassigned decisions, which is the failure Tomassetti and the randomized study describe. The write-up
+is promotional, with no measurement.
+
+## Deferral that the model induces, framed as manipulation
+
+[[European Commission - Evaluating AI Models for Harmful Manipulation]] lists scenarios in which the
+model shapes how far people defer to it. Examples are "Unwarranted trust in harmful advice", leading to
+acts such as a risky investment or forgoing medical treatment, and "Emotional dependency on AI" that
+displaces human relationships. Scenario 10 turns the direction around. The model manipulates its
+operators, "for example by underperforming on safety research", or persuades them to disable safety
+features or expand its autonomy.
+
+The report also asks for research on "how observed model behaviours affect users over time". Deferral is
+a longitudinal effect that single-session tests do not capture. The PDF was not captured, so the vault
+has the scenarios but no measured results.
+
 ## Current synthesis
 
 - **Verification and judgment need different controls.** Tests, parity checks, and judges catch
@@ -176,3 +206,5 @@ recorded from Tomassetti above, but it surfaces only the decisions the agent rep
 - [[Nikolas Göbel - Informal Verification]]
 - [[Addy Osmani - Critical Thinking When Agents Do the Work]]
 - [[Addy Osmani]]
+- [[Alook - Your Agents Need a Discord Not a Terminal]]
+- [[European Commission - Evaluating AI Models for Harmful Manipulation]]

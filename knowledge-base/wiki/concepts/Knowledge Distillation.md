@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-12
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - model-training
@@ -25,6 +25,7 @@ source_ids:
   - src-2026-11-06-nous-arete-27b
   - src-2026-11-17-bytebytego-instacart-query-understanding
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
+  - src-2026-12-02-shipps-workspace-models-robot-memory
 status: active
 ---
 
@@ -299,6 +300,20 @@ theories does not show that a shallower distilled student is close enough to the
 The fidelity question stays where it is: a qualiaphobic student would be judged on how much of the
 teacher's behavior it keeps, plus a distance from the anchor that the paper leaves unmeasured.
 
+## Distilling salience: large VLMs teach a small memory module
+
+[[Alex Shipps - A New Form of Memory Helps Robots Learn Complex Skills]] describes a distillation
+target that is neither answers nor traces but a judgment of what matters. In Workspace Models (MIT
+CSAIL and CMU), large VLMs reason offline over robot videos and spatial data; a small module is
+trained to compress observations into latents containing "this 'salient' information picked earlier
+by the VLMs", and a small policy learns actions from them. At test time only the small models run.
+The MIT News article calls it a "latent harness": "frontier models decide offline which computations
+matter, and those are distilled into lightweight modules". Lead author Nitish Dashora: "It might be
+more efficient if agents don't actually control robots." An outside researcher says the approach
+amortizes the cost of agentic harnesses "to training time". The article is an MIT News press summary
+and does not say how VLM judgments become training targets; the paper is arXiv 2609.20820. The
+memory side is on [[Agent Memory]].
+
 ## Open questions
 
 - How can generated training data be audited for hidden behavioral transfer?
@@ -348,3 +363,6 @@ teacher's behavior it keeps, plus a distance from the anchor that the paper leav
 - [[Parameter-Efficient Fine-Tuning]]
 - [[Erik Hoel - Qualiaphobic Artificial Neural Networks]]
 - [[AI Consciousness and Moral Patienthood]]
+- [[Alex Shipps - A New Form of Memory Helps Robots Learn Complex Skills]]
+- [[Agent Memory]]
+- [[Robot Training Data]]

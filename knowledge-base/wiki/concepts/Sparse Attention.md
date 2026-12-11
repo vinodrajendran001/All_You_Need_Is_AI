@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-11
 tags:
   - concept
   - attention
@@ -12,6 +12,8 @@ source_ids:
   - src-2026-08-14-changyi-yang-mla-mtp-arithmetic-intensity
   - src-2026-09-14-alphasignal-deepseek-v4-1-flash
   - src-2026-10-13-zancato-model-priming
+  - src-2026-12-04-huggingface-welcome-qwen4
+  - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
 status: active
 ---
 
@@ -85,6 +87,16 @@ account gives a matching caution: its gains "become much smaller in shorter cont
 tasks". The common reading, inferred here rather than stated by either source, is that sparse
 attention is a long-context tool. Below some length, the bookkeeping costs more than it saves.
 
+The threshold also marks where reproducibility can change. In
+[[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]], Qwen4's indexer reads its top
+**512** blocks of 4 tokens, so nothing is dropped until position **2,052**, "the first time the
+indexer has to leave one out". From there vLLM's top-k kernel returned the same blocks in a new
+order on every run, and with tied scores a different set, so greedy outputs diverged at 4K tokens
+and beyond. A stable top-k removed the cold-run differences but is slower than the kernel. For
+sparse-attention models, selection order and tie-breaking are therefore part of the numerics, not
+only of quality, and tests below the selection budget will not see the effect. This is one model,
+one GPU and one vLLM build; see [[Inference Determinism]].
+
 ### Selection is not storage
 
 Reading fewer keys does not by itself store fewer. This separates sparse attention from the
@@ -123,6 +135,17 @@ records Qwen3.8-27B as a 3:1 hybrid of Gated DeltaNet and Gated Attention blocks
 [[Linear Attention and Recurrent Memory]]). The likely reading is that its attention layers are
 dense rather than sparse. The capture does not say whether LSA replaced all of them.
 
+Qwen4-35B-A3B is the first shipped Qwen hybrid in the vault whose attention quarter is itself
+sparse, so it does combine the two in one released model. Per
+[[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]], three of every four layers
+are Gated DeltaNet, and the fourth uses Qwen Sparse Attention: a small indexer groups tokens in
+fours, averages their keys, and for each query picks up to **512** groups, so attention reads "up to
+2,048 selected tokens and at most three more at the end". On the vault's arithmetic (512 groups of
+4), nothing is left out below about 2K tokens of context, so the design's selection cost and
+behaviour sit entirely past a threshold, in line with "Sparsity pays only past a threshold" above.
+The post reports no ablation against dense attention, and its quality claims rest on a benchmark
+image.
+
 ## Open questions
 
 - Does sparse selection keep its quality at 10 million tokens across model families? The one
@@ -133,6 +156,9 @@ dense rather than sparse. The capture does not say whether LSA replaced all of t
   threshold is for DSA kernels, not LSA.
 - Can a natively trained sparse model at frontier scale match full attention? The only native
   result is a 500M model.
+
+- Can a sparse selector's top-k be made order- and tie-stable at kernel speed? In the one Qwen4
+  test, a stable top-k fixed cold runs but was slower, and a cold-versus-cached split remained.
 
 ## Related pages
 
@@ -150,3 +176,8 @@ dense rather than sparse. The capture does not say whether LSA replaced all of t
 - [[Prefill-Decode Disaggregation]]
 - [[DeepSeek]]
 - [[Alpha Signal]]
+- [[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]]
+- [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]]
+- [[Qwen]]
+- [[Inference Determinism]]
+- [[Mixture of Experts]]

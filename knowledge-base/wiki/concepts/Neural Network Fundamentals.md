@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-18
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - neural-networks
@@ -24,6 +24,7 @@ source_ids:
   - src-2026-11-17-strauss-weight-space-experiments
   - src-2026-11-18-toumbourou-wsp-1990s-researcher
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
+  - src-2026-12-08-weightspacelabs-theta
 status: active
 ---
 
@@ -168,6 +169,17 @@ The cross-source pattern, that writing succeeds where a compact human-known algo
 gradient descent ties or wins where performance rests on many statistical regularities, is collected
 on [[Weight-Space Programming]].
 
+The second writer on Takehi's list, a network trained to write weights, now has a large example.
+[[Weight Space Labs - Introducing Theta]] trains a transformer autoencoder on **50,000** open-weight
+models, cutting each weight matrix "row by row, that is neuron by neuron" into **256**-weight tokens
+and compressing each to a **128**-d latent. Weights can then be written as
+`w = w0 + dec(z) − dec(z0)`, running Adam on latents `z` through the frozen decoder with the task's
+own loss. On a small CIFAR-10 CNN this reached 66% in **2,822** steps against **7,934** for Adam on
+the weights at the published rate (**5,804** tuned); with a fixed random decoder it was level with
+or slower than tuned Adam, so "the trained decoder is what helps". The gains are in steps, "not
+time": a latent step costs **4–6×** an Adam step with Theta-200M and about **40×** with the 3B.
+First-party, three small tasks, median of 10 seeds.
+
 ## Activation gradients and architecture edits during training
 
 [[DoubleAI - Can LLMs Redesign Themselves as They Train]] uses two textbook pieces of the training
@@ -272,3 +284,4 @@ frontier models "speculation at this point". The wider argument is on
 - [[AI Consciousness and Moral Patienthood]]
 - [[Knowledge Distillation]]
 - [[Recursive Architectures]]
+- [[Weight Space Labs - Introducing Theta]]

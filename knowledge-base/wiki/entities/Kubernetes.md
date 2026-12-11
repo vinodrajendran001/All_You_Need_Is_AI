@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-11-20
-updated: 2026-11-27
+updated: 2026-12-11
 entity_kind: tool
 tags:
   - entity
@@ -19,6 +19,7 @@ source_ids:
   - src-2026-11-04-axjns-post-kubernetes-genai
   - src-2026-07-03-bytebytego-openai-voice
   - src-2026-11-25-vinod-kv-cache-aware-routing-reproduction
+  - src-2026-12-07-oguz-yarimtepe-llm-inference-stack-laptop
 status: active
 ---
 
@@ -76,6 +77,17 @@ and its claimed improvements were unquantified. Kinference, in
 tenants, model classes, idle-only batch work, overflow to external providers and PII. Its claim that
 such policies "did not seem to exist anywhere in the Kubernetes inference ecosystem" sits awkwardly
 next to the GKE priorities. See [[Inference Serving Engines]] and [[KV Cache]].
+
+[[Oğuz Yarımtepe - Running an LLM Inference Stack on My Laptop]] builds the whole path in one kind
+cluster without a GPU: Envoy Gateway, the llm-d Endpoint Picker (EPP), vLLM, and optionally KServe,
+which creates the vLLM deployment, EPP, `InferencePool` and `HTTPRoute` from one
+`LLMInferenceService`. The author's key correction is that "the router doesn't proxy". Envoy sends
+each request to the EPP over gRPC with its ext_proc filter, the EPP replies "with a single header
+naming the pod", and Envoy calls that pod itself. The contract comes from the Gateway API Inference
+Extension, so "any compliant gateway can work with any compliant endpoint picker". Practical traps:
+Envoy's **32 KiB** default buffer had to be raised to **50 MiB**, RBAC for InferencePools must exist
+before the controller starts, and kind has no LoadBalancer. It is a learning lab (simulated pods and
+`facebook/opt-125m` on CPU), not a benchmark.
 
 ### GPU capacity is a placement problem, not a count
 

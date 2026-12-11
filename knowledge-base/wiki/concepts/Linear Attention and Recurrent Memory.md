@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-03
-updated: 2026-12-04
+updated: 2026-12-11
 tags: [concept, transformers, attention, memory]
 source_ids:
   - src-2026-07-27-neural-avb-looped-transformers
@@ -18,6 +18,8 @@ source_ids:
   - src-2026-11-03-bytebytego-nemotron
   - src-2026-11-10-alphasignal-latent-sparse-attention
   - src-2026-11-30-ai2-olmicro
+  - src-2026-12-04-huggingface-welcome-qwen4
+  - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
 status: active
 ---
 
@@ -266,6 +268,24 @@ long-context scores at similar or lower memory costs". Olmicro 2.7B leads Qwen3.
 on long-document question answering and in-context learning. The memory estimate behind the
 ratio is on [[KV Cache]]. All results are first-party.
 
+## Qwen4 keeps the 3:1 ratio and makes the attention layer selective
+
+[[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]] describes Qwen4-35B-A3B's
+text decoder as one four-layer pattern repeated ten times: three **Gated DeltaNet** layers, which
+update "a fixed-size memory as it reads each token", and one **Qwen Sparse Attention** layer that
+can reach individual tokens anywhere in a **1M-token** context, up to 2,048 selected tokens per
+query. That is the same 3:1 recurrent-to-attention ratio recorded above for Qwen3.8-27B, so the
+generational change is in the attention quarter, not the ratio (see [[Sparse Attention]]). It is
+also the first shipped case for the open question below about hybrids whose exact-attention layers
+are sparse: the lab kept 3:1, but the post reports no ablation, so it does not show whether fewer or
+more such layers would do.
+
+Two practical side effects show that recurrent layers still limit which serving features apply.
+SageMaker deployment disables LMCache because "the hybrid attention layers of Qwen4-35B-A3B aren't
+supported by it", and an independent test found that vLLM's batch-invariant mode "is not supported
+for GDN_ATTN" ([[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]]); see
+[[Inference Determinism]].
+
 ## Open questions
 
 - What determines the right full-attention ratio in a hybrid, and does it depend on task, sequence length, or
@@ -315,3 +335,6 @@ ratio is on [[KV Cache]]. All results are first-party.
 - [[Ai2 - Introducing Olmicro]]
 - [[Ai2]]
 - [[Small Language Models]]
+- [[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]]
+- [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]]
+- [[Inference Determinism]]

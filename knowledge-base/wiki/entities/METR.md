@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-11
 entity_kind: organization
 tags:
   - entity
@@ -13,6 +13,7 @@ source_ids:
   - src-2026-11-09-tillman-two-kinds-test-time-scaling
   - src-2026-08-30-openai-hugging-face-incident
   - src-2026-09-30-apollo-embedded-evaluations
+  - src-2026-12-08-benjamin-todd-verifiable-tasks
 status: active
 ---
 
@@ -50,6 +51,17 @@ UK AISI chart (see [[Test-Time Scaling]]).
 **Incident investigator.** [[OpenAI - The Hugging Face Incident and the Road Ahead]] reports that
 METR and [[Redwood Research]] published an independent investigation of the incident's alignment
 issues on the same day as OpenAI's report. That investigation is not captured.
+
+**Cross-domain yardstick, as others read it.** [[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]] uses METR's time horizons as his main
+measure. He says the horizon "doubled about every 3 to 5 months since 2024" and "may be doubling every
+1.5 to 3 months" among Anthropic's internal models in the second half of 2026, and that METR found AI
+worse at messier tasks but "improving just as fast". On TH2, a harder benchmark METR released on
+20 November, more-verifiable tasks doubled "every 1.6 months, compared to 2.8 months" for an extended
+version of the original benchmark (TH1.1). He contrasts METR tasks of "3h tasks in April, and probably
+30h tasks today" with OpenAI and Google DeepMind data showing only "15-minute tasks with 80%
+reliability", and reads both as consistent with a 2-5 month doubling. He also cites METR finding
+slower horizon growth on a Tesla self-driving benchmark. These are Todd's secondhand readings; the
+METR posts he links are not captured.
 
 ## Notes
 
@@ -108,3 +120,5 @@ all-developer figure, and staff estimates into one number.
 - [[James Tillman - Two Kinds of Test-Time Scaling]]
 - [[OpenAI - The Hugging Face Incident and the Road Ahead]]
 - [[Apollo Research - Principles for Embedded Evaluations]]
+- [[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]]
+- [[AI for Mathematical Discovery]]

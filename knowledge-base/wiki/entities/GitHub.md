@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-09-04
-updated: 2026-11-13
+updated: 2026-12-11
 entity_kind: organization
 tags:
   - entity
@@ -12,6 +12,7 @@ tags:
 source_ids:
   - src-2026-09-03-github-ai-coding-cost-efficient
   - src-2026-11-11-bytebytego-github-copilot-rust-port
+  - src-2026-12-09-rene-corail-gh-secure
 status: active
 ---
 
@@ -67,6 +68,19 @@ coordinator that split one **30K**-line file across **15** child sessions before
 ([[Agent Delegation]]). The capture's size figures conflict ("Almost 800K lines of code" in the introduction),
 and the "single developer" framing is qualified by other developers' uncosted work.
 
+## A CLI extension that enables five repository security settings
+
+GitHub Security Lab's `gh secure` is "a free GitHub CLI extension" that "checks what’s enabled and
+helps you configure what’s missing". It covers branch protection, private vulnerability reporting,
+secret scanning with push protection, Dependabot, and code scanning with CodeQL. It "does not change
+your source code, only the repository settings". `--dry-run` previews changes, and it "warns you before
+enabling legacy branch protection" when rulesets exist.
+
+The post calls it "a starting point, not a full security program". Unlike GitHub's earlier six-setting
+list, it does not add a `SECURITY.md`. This is a vendor announcement with no adoption or effectiveness
+data. See [[Xavier René-Corail - Secure Your Repository with gh secure]]; the vault reads its settings as
+repository-side bounds on coding agents in [[Agent Security and Governance]].
+
 ## Notes
 
 - The closing framing is the honest boundary of the whole exercise: *"None of these changes made the model
@@ -94,3 +108,5 @@ and the "single developer" framing is qualified by other developers' uncosted wo
 - [[Legacy Code Modernization with AI Agents]]
 - [[AI Code Review]]
 - [[ByteByteGo]]
+- [[Xavier René-Corail - Secure Your Repository with gh secure]]
+- [[Agent Security and Governance]]

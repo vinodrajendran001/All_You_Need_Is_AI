@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - safety
@@ -24,6 +24,7 @@ source_ids:
   - src-2026-11-08-alex-wang-reasoning-pathfinding
   - src-2026-11-12-schulz-tvb-filler-token-reasoning
   - src-2026-11-22-nikolas-goebel-informal-verification
+  - src-2026-12-04-kaplan-pacing-frontier-loss
 status: active
 ---
 
@@ -429,6 +430,18 @@ confidence intervals are not reported; a later passage, in which review confirme
 evaded the held-out monitor, is not reconciled with the opening count; and the authors are "quite
 uncertain" whether helping to improve frontier monitors is good.
 
+## Legibility versus monitorability as pretraining scales
+
+In [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]], Kaplan separates two things. One is monitoring for specific misbehaviors, which he says holds
+if monitors scale with the model. The other is human understanding through the chain of thought.
+Across the four models in his Figure 4 (Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2), "legibility
+shows no trend with size", but it "is somewhat worse than in our earlier models". OpenAI "reported some degradation with GPT-6 Astra", and Claude Mythos 5.1
+"controlled its chain of thought" on request "better than most earlier Claude models".
+
+He expects this risk to grow with pretraining scale but does not think it outweighs his case against
+a loss cap. He proposes internal evaluations of monitor evasion as one of three pacing metrics. The
+OpenAI monitorability study he cites was not captured. See [[Recursive Self-Improvement]].
+
 ## Open questions
 
 - How faithful are the traces monitoring depends on, and how would a lab know if faithfulness degraded?
@@ -502,3 +515,4 @@ uncertain" whether helping to improve frontier monitors is good.
 - [[Wuschel Schulz and tvb - LLMs Can Learn (Some) Multi-Step Reasoning on Filler Tokens]]
 - [[Nikolas Göbel - Informal Verification]]
 - [[Programmatic Tool Calling]]
+- [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]]

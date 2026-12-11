@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-23
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - reinforcement-learning
@@ -24,6 +24,7 @@ source_ids:
   - src-2026-11-20-huggingface-harness-adapters
   - src-2026-11-24-zanichelli-swarms-raise-the-roof
   - src-2026-12-01-shashank-shekhar-post-training-systems
+  - src-2026-12-07-zhixin-huo-vllm-sleep-whole-gpu
 status: active
 ---
 
@@ -63,6 +64,20 @@ Common infrastructure patterns:
 - unified environment APIs so new tasks can plug into the same trainer.
 
 This makes agentic RL closer to production systems engineering than ordinary completion-level RL.
+
+The alternative to separate resource pools is colocation, where the rollout engine sleeps while the
+trainer runs on the same GPUs. [[Zhixin Huo et al - vLLM Sleep Now Gives the Trainer the Whole GPU]]
+reports vLLM's sleep mode leaving 3 MiB per GPU, down from 16,730 MiB on the busiest GPU of a DP4EP4
+GB300 run. The useful result is a threshold, not the headline. Training a 46B dense model with FSDP2
+at sequence length 8,192, "Micro-batch 2 fits once vLLM keeps 12.6 GiB or less, which is worth 6–7%.
+Freeing more adds under 1%." Waking also beats restarting. A restart reloads weights (135–175 s) and
+recaptures 118 CUDA graphs, while a wake takes 2–7 s after the first cycle in the body's tables (the
+post's headline says 4–7 s; "the first wake with checkpoint took up to 17.1 s"). These are
+first-party results from vLLM contributors on GB300/Grace hardware. Under heavy host memory
+pressure, 3 MiB on every GPU also needs a driver module setting that requires a module reload, "so
+vLLM can't do it for you"; on low-pressure nodes a NUMA memory policy was enough. The 200-question
+gsm8k checks vary by about ±0.04,
+so the stronger accuracy evidence is the 1,319-question runs and the log-probability matches.
 
 ### Trajectory representation matters
 
@@ -404,3 +419,4 @@ reported, though Zanichelli ran it post-hoc and on one task only. See [[Multi-Ag
 - [[Shashank Shekhar - The State of Post-Training Systems]]
 - [[Thinking Machines]]
 - [[Multi-Teacher On-Policy Distillation]]
+- [[Zhixin Huo et al - vLLM Sleep Now Gives the Trainer the Whole GPU]]

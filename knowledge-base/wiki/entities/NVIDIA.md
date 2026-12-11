@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-06-03
-updated: 2026-11-27
+updated: 2026-12-11
 entity_kind: organization
 tags:
   - entity
@@ -38,6 +38,7 @@ source_ids:
   - src-2026-11-18-pueyo-hardware-is-software
   - src-2026-11-12-will-depue-checkpoint-forensics
   - src-2026-11-15-lewis-won-triton-to-cute-flashattention
+  - src-2026-12-07-zhixin-huo-vllm-sleep-whole-gpu
 status: active
 ---
 
@@ -359,6 +360,20 @@ V4-Flash on a physical B300 and Kimi K3 on a rented GB200. It states that this s
 hardware and does "not establish where the chips were located, how access was obtained, or whether
 export controls were violated". It is a single independent analysis, and no response from the labs
 is reported. See [[Checkpoint Forensics]].
+
+## NVIDIA's driver and NCCL decide how far vLLM can sleep
+
+[[Zhixin Huo et al - vLLM Sleep Now Gives the Trainer the Whole GPU]] is a first-party vLLM blog post
+whose byline includes an "NVIDIA Team". Several of its steps run through NVIDIA's software rather than
+vLLM's. On a GB300 node, a checkpointed vLLM still left about **128 MiB** on many GPUs (24 of 28 in
+the first runs); the post traces this to NVIDIA's UVM driver on Grace. A NUMA memory policy removed
+it on nodes with little host memory pressure; under heavy pressure the post also loads `nvidia_uvm`
+with `uvm_disable_sam_migration=1`, which needs a module reload on each host, "so vLLM can't do it for
+you". An IMEX bug after Restore is fixed in driver r620; on driver 610 the post uses an
+unofficial `LD_PRELOAD` shim. NCCL's dev branch adds `ncclCommSuspend(comm, NCCL_SUSPEND_GPU)` to
+release and rebuild peer mappings around a checkpoint. The results come from one hardware family
+(GB300/Grace) and two driver branches. See [[Inference Serving Engines]] and
+[[Agentic Reinforcement Learning]].
 
 ## Related pages
 

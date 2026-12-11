@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-03
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - coding-agents
@@ -48,6 +48,9 @@ source_ids:
   - src-2026-11-20-huggingface-harness-adapters
   - src-2026-11-24-uber-agent-skill-evals
   - src-2026-12-03-yc-software-qm-readme
+  - src-2026-12-08-zeng-freehand-bitter-lesson
+  - src-2026-12-08-lance-martin-unhobbling-agent-harnesses
+  - src-2026-12-07-mikael-klabbet-local-llm-development
 status: active
 ---
 
@@ -76,6 +79,16 @@ The harness/engine split reframes several practical questions. A capable model i
 - **Capability with personal task packs:** small task sets that reflect your real work beat leaderboard numbers, whose weightings drift over time.
 - **Model↔harness pairing matters less than assumed.** Models are nominally optimised for a sibling harness (Qwen ↔ Qwen-Code), but a model can perform *better* in another harness (Qwen3.6 under Codex), so muscle memory is a legitimate deciding factor.
 - **Expert offload changes the memory split, not the total.** [[Ali Zahid Raja - Your Model Doesn't Have to Fit in Your GPU Anymore]] reports a 35B-A3B mixture-of-experts model at 20 to 30 tokens a second on a 12GB gaming GPU by keeping attention, shared layers, and the KV cache in VRAM and the experts in system RAM, which brings the speed band above within reach of smaller cards; the full weights and long-context cache still have to fit somewhere. The guide also warns that quants below Q4 are "Risky for tool calling" (one project saw a 2-bit model write `\name\` instead of `"name"` in JSON), recommends blind side-by-side comparison on your own prompts, a personal task pack in practice, and relays a review warning that the Odysseus workspace it recommends serves plain HTTP with shell access and an unsandboxed bash tool.
+
+[[Mikael - Local LLM Development Is Here]] compares a local and a hosted model inside the same
+harness (VS Code with GitHub Copilot) on one real task. Qwen4-35B-A3B on his laptop planned in
+**4 min 30 s** against GPT Terra 6.1's **5 min 0 s**, but implementation took **89** minutes with
+**10** corrections against **58** minutes with **4**. Qwen4 "was **not** slower in generating the
+responses"; it was "worse in guessing what I really wanted", and its plan missed security parts, so
+Copilot Review found **2** security issues in its code and **0** in GPT's (he notes the reviewer
+"is using GPT under the hood"). The local run was "free" as in "please ignore my $6000 laptop"; GPT
+cost **202** credits, "about $2". One task and one run, with no hardware, quantization or runtime
+details, so it is an anecdote about specification quality rather than a measurement.
 
 ### Token economics is a harness property
 
@@ -220,6 +233,25 @@ needed them survive into a model that does not, consuming context and constraini
 anyone re-testing them. The operational consequence for harness design is that instruction files need
 the same regression discipline as harness code — justify against an eval, and delete what cannot be
 justified.
+
+[[Lance Martin - Unhobbling Agent Harnesses]] gives Anthropic's own account of the same half-life,
+with the 80% removal restated ("no measurable loss on coding evaluations"). It adds per-pattern costs
+on a toy support-desk benchmark, where each pattern raised cost (the post reports no accuracy gain
+for the ritual and the reviewer, and gives cost only for the other two):
+
+- a "double-check" verification ritual: ~23%;
+- a reviewer on every tool call: ~89%;
+- mandatory delegation: ~55%;
+- "be extra careful": about 11%.
+
+It names three anti-pattern families: patching gaps the model no longer has, prescribing how to
+solve, and hiding or distorting time and token signals. It ships audits (`/doctor prompt-audit`,
+`/claude-api prompt-audit`, `/claude-api harness-audit`). On eight planted patterns these cut cost per
+ticket from 2.23¢ to 1.72¢, which the authors call "illustrative" because they planted the patterns.
+Unlike [[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]], the post keeps
+"narrow tools that enforce a boundary", required approvals and hard limits. Its target is
+model-facing structure that is out of date, not structure in general. Cost deltas are on cheap
+tickets with accuracy near ceiling.
 
 ## The harness as a game engine, and what that exposes
 
@@ -482,6 +514,23 @@ by contrast, says the hooks he wrote two months earlier now "feel like they bare
 is behavioural, an agent told not to merge that waits until asked. A test gate is a verifier rather than
 a behavioural guard, and neither source measures how often either kind fires.
 
+## A harness that decides almost nothing, measured against the vendors' own
+
+[[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]] runs the minimal-agent
+idea above as a benchmark. Freehand keeps a ~200-word prompt with "No workflows, behavioral rules, or
+runtime reminders", one bash tool whose timeouts the model sets, a history file the model prunes, and
+a meter. The authors report that it beats Codex, Claude Code and Gemini CLI "in all 11 settings, by
+5.1 points on average at 49% lower cost". For example, on Terminal-Bench 4 with Opus 5.5 it scores
+**61.9** to Claude Code's **54.9**. The result is conditional. On lower-tier models "the first-party
+harness still helps, leading Freehand by 5.1 to 6.7 points", while on frontier models Freehand leads
+by 2.5 to 7.6. The authors call presets "a crutch" for weaker models and "a cage" for stronger ones.
+
+This is stronger than Nijholt's token comparison because it reports scores, but it is the authors'
+own benchmark. Its speed claim rests on a separate rerun ("17–62% longer"), while its own table has
+Freehand at **58.9** minutes against Codex's **35.3** on Terminal-Bench Science. It also leaves open
+the question this page asks about permissions: one unrestricted bash tool puts every control outside
+the model's interface.
+
 ## Subscription limits and repository-shipped commands shape the harness too
 
 [[Frank Rousseau - Agentic Coding on an Open-Source Project]] treats cost as a harness constraint. He
@@ -609,3 +658,6 @@ agent's result belongs to the harness rather than the model. See [[Harness Optim
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
 - [[Y Combinator Software - QM Multiplayer Agent Harness for Teams]]
 - [[AI Builder Club - YC QM Agent Harness - A Source-Code Read]]
+- [[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]]
+- [[Lance Martin - Unhobbling Agent Harnesses]]
+- [[Mikael - Local LLM Development Is Here]]

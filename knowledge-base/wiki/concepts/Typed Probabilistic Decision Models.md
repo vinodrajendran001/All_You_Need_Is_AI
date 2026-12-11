@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-18
-updated: 2026-11-27
+updated: 2026-12-11
 tags: [concept, decision-models, structured-output, inference]
 source_ids:
   - src-2026-09-17-almeida-system-one-jev
@@ -21,6 +21,7 @@ source_ids:
   - src-2026-10-27-morgan-train-decision-model
   - src-2026-11-02-alphasignal-timestral
   - src-2026-11-27-modaic-jev-latency-fingerprint
+  - src-2026-11-30-commbank-sharp-decisions
 status: active
 ---
 
@@ -375,6 +376,25 @@ Decision Index on which six configurations score **60** to **76** and Jev 1.14 s
 without naming the other five in its text. The author builds competing models, and its claim that
 rivals "quickly surpassed" Jev on accuracy and calibration comes with no evidence.
 
+## A bank builds its own fixed-label scorers, and size is not the lever
+
+[[CommBank - Teaching Small Models to Make Sharp Decisions]] is an in-house case rather than a vendor
+release or an evaluation of vendor models. CommBank fine-tuned small open-weight models with LoRA to
+output a fixed label or score for a downstream system. On a financial-advice policy boundary (about
+**4,650** LLM-reviewed examples; **866** held out), detection rose from roughly **8–58%** out of the
+box to **87–93%** "at their selected operating points", with thresholds fitted on separate
+calibration data because raw confidence "did not give us a reliable decision rule". A fine-tuned
+**32B** model did not beat fine-tuned **8B/9B**-class models, and reward-based training "did not
+improve the model".
+
+The lessons match this page: cutoff, calibration and score are separate, and "the technically
+optimal threshold is not necessarily the operationally useful one", so the threshold is chosen with
+the control owner. A privacy rule removed explanation text, leaving a label-only output. Caveats are
+the authors' own: labels were "AI-reviewed rather than adjudicated by human policy experts", some
+comparisons "changed more than one variable", and false-alarm rates appear only in a figure. The
+same post's small groundedness judge is on [[LLM-as-a-Judge]], and its synthetic-data result on
+[[Synthetic Data Flywheel]].
+
 ## Open questions
 
 - Does the cached-action formulation generalize to candidate sets that change per state, or does it
@@ -440,3 +460,5 @@ rivals "quickly surpassed" Jev on accuracy and calibration comes with no evidenc
 - [[Agent Security and Governance]]
 - [[NVIDIA]]
 - [[Modaic - Latency Doesn't Lie - Jev Is (Probably) Qwen3.5-35B-A3B]]
+- [[CommBank - Teaching Small Models to Make Sharp Decisions]]
+- [[Synthetic Data Flywheel]]

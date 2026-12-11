@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-04
-updated: 2026-10-23
+updated: 2026-12-11
 tags:
   - concept
   - ai-agents
@@ -12,6 +12,7 @@ source_ids:
   - src-2026-09-02-meta-organizational-second-brain
   - src-2026-09-29-yoon-multiplayer-ai
   - src-2026-10-19-bytebytego-uber-genie
+  - src-2026-12-04-domanic-messy-data-agents
 status: active
 ---
 
@@ -186,6 +187,23 @@ Set against Meta's qualitative "useful almost all the time" and PostHog's absenc
 closest thing the page holds to a measured outcome — and it still does not establish that any of the three
 designs beats the status quo.
 
+## A fourth route: interview people for their trust rules and write them into the agent
+
+[[Michael Domanic - Your Data Is a Mess, Build Agents Anyway]] neither curates a store nor relies on
+existing documentation alone. It gives the agent broad access to messy systems and encodes how people
+judge them: ask the people who use each system how they decide what to trust, then write "which source
+wins when two disagree, how to treat old documents, and when to flag a conflict instead of picking a
+side" into the agent's instructions, which he says teams "should be able to document those judgement
+calls within a week". Clean data is redefined as "current, attributable, relevant, and explicit about
+what is fact, what is tentative, and what wins when sources conflict".
+
+Like Uber's Genie above, the assistant becomes a data-quality instrument: first agents flag duplicates
+and disagreements between systems, with a person approving each fix, and logged data-caused errors
+yield within "a couple of months" a list of which problems "actually cost you money". The baseline is
+"today's process, not perfection", which is the comparison the 48.9% figure lacks. It is vendor
+opinion with no measurements. The organisational side of the same argument (funding, ownership, the
+six-month window he asserts) is on [[Enterprise AI Adoption]].
+
 ## Open questions
 
 - **The results have no denominators.** "Useful almost all the time," "days to minutes," and "zero regressions"
@@ -248,3 +266,5 @@ designs beats the status quo.
 - [[Agent Workflow Maturity]]
 - [[Multi-Tenant Agent Architecture]]
 - [[AI Agents in Production]]
+- [[Michael Domanic - Your Data Is a Mess, Build Agents Anyway]]
+- [[Enterprise AI Adoption]]

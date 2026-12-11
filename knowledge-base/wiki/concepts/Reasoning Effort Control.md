@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-10-27
+updated: 2026-12-11
 tags:
   - concept
   - reasoning
@@ -14,6 +14,10 @@ source_ids:
   - src-2026-09-27-willison-llms-2026-so-far
   - src-2026-10-13-zancato-model-priming
   - src-2026-10-20-cloudflare-inference-bill
+  - src-2026-12-07-huggingface-harness-adapters-for-all
+  - src-2026-12-08-lance-martin-unhobbling-agent-harnesses
+  - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
+  - src-2026-12-04-huggingface-welcome-qwen4
 status: active
 ---
 
@@ -116,6 +120,21 @@ and KV-cache reuse. Effort control and thinking retention are separate knobs tha
 setting with retention on compounds context growth turn over turn. No ablation separating the three
 motivations is offered.
 
+The next generation changes the vocabulary: [[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]] lists Qwen4's
+`reasoning_effort` as `xhigh`, `high`, `low` or `off`, defaulting to high, so effort settings do not
+carry across Qwen generations.
+
+A behavioural test suggests retained thinking can outweigh the effort setting. Running Qwen4-35B-A3B
+behind Claude Code on five agent-trace bugs, [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]]
+found it recovered **23%** of hidden fix tests at xhigh, **18%** with thinking off, **11%** at low and
+**9%** at high: "The intervals all overlap, so effort bought nothing clear." In the median xhigh run
+**37%** of requests had no thinking, against **10%** at low; with earlier thinking stripped from
+replayed sessions, only **5 in 108** replies thought at any effort. His reading: "Qwen4 copies whether
+to think from its own history"; "The effort dial barely gets a vote." Thinking off was fastest
+(**9** minutes median against **21 to 26**). A harness detail matters too: Claude Code sends
+`effort: high` on every request and vLLM obeys it over the server setting. Three seeds per bug, and
+the bugs are public, so contamination is possible.
+
 ## Effort can be a policy inside the turn
 
 [[Replit - Free the Models - Harness Design at the Frontier]] adds a serving-time controller above
@@ -181,6 +200,37 @@ effort split had run one day. "An author changing the flagged lines shows they d
 the finding was right", and "The judges are models too", with 35 to 66 findings per group. Performance
 and security are still at medium effort; testing them at high is next.
 
+## A token-saving adapter can be matched by lowering effort
+
+[[Hugging Face - Harness Adapters for All]] supplies the baseline that adapter-efficiency claims
+need. Qwen4-35B-A3B adapters trained at `xhigh` cut median output tokens by 35–59% in four
+harnesses, and under a 32k budget the Oh My Pi adapter beat base `xhigh` (59% vs 41% on
+Terminal-Bench 2.1, 48% vs 5% on SWE-bench Pro; base `low` and `high` were not evaluated there). In
+Pi, the `xhigh` adapter "still beats base `xhigh` at 32k tokens", but "an unmodified base model set
+to `high` or `low` matches it on Terminal-Bench 2.1 and beats it on SWE-bench Pro." Run at lower
+effort, an `xhigh` adapter dropped "−10.6 points on Terminal-Bench 2.1 at `high`, −17.6 points on
+SWE-bench Pro at `low`" below the base at the same setting. The authors downgraded these runs to
+"experimental previews" and are training adapters directly at `low` and `high`.
+
+The lesson for this page is that a trained reduction in trace length has to be compared with the
+effort dial, not only with the same effort setting. Otherwise training can look like it saves tokens
+when a configuration change would do the same.
+
+## Effort before instructions, and budgets the model can see
+
+[[Lance Martin - Unhobbling Agent Harnesses]] makes effort the recommended dial for depth: "If work
+looks shallow, try higher effort before adding instructions", and avoid boosters ("IMPORTANT, MUST,
+CRITICAL") and scripted reasoning. With Opus 5.5, asking Claude to write out its reasoning "may even
+cause a request to be declined". On Anthropic's toy support-desk benchmark, "be extra careful" raised
+cost about 11% through an extra lookup.
+
+The post also measures a visible budget. With a 6,000-token countdown for 12 tickets, "Nothing
+enforced the limit", yet Claude wrapped up and wrote hand-off notes nobody used. It resolved 37 of 90
+late-shift tickets (41%), against 90 of 90 with a 40,000-token countdown. A displayed budget therefore
+acts as an effort signal even when it is not enforced. The advice is to show real limits sized to the
+work and keep hard limits as backstops. Thinking is always on with Opus 5.5, so budgets sized for
+earlier models may be too small.
+
 ## Open questions
 
 - How does token-efficient training redistribute computation, and which trace interventions
@@ -223,3 +273,7 @@ and security are still at medium effort; testing them at high is next.
 - [[Z.ai]]
 - [[Inference Efficiency Frontier]]
 - [[adlrocha - Base Models Stopped Being the Bottleneck]]
+- [[Hugging Face - Harness Adapters for All]]
+- [[Lance Martin - Unhobbling Agent Harnesses]]
+- [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]]
+- [[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]]

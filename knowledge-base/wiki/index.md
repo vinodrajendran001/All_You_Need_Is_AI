@@ -1,7 +1,7 @@
 ---
 type: index
 created: 2026-05-08
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - index
 source_ids:
@@ -487,6 +487,52 @@ source_ids:
   - src-2026-12-02-rnikhil-inkling-2-mini
   - src-2026-12-02-the-beach-agent-team-not-org-chart
   - src-2026-12-03-yc-software-qm-readme
+  - src-2026-01-18-avi-chawla-llmops-decoding
+  - src-2026-10-14-jeremy-daly-context-assembly
+  - src-2026-10-18-birep-llm-ui-smells
+  - src-2026-11-30-commbank-sharp-decisions
+  - src-2026-12-01-ash-vardanian-usearch-v3
+  - src-2026-12-02-shipps-workspace-models-robot-memory
+  - src-2026-12-03-anthropic-honeytokens
+  - src-2026-12-03-greg-isenberg-dangerously-good-agents
+  - src-2026-12-03-joshcons0-internal-ai-team
+  - src-2026-12-04-domanic-messy-data-agents
+  - src-2026-12-04-huggingface-welcome-qwen4
+  - src-2026-12-04-kaplan-pacing-frontier-loss
+  - src-2026-12-04-lin-ie-commitment-tuning
+  - src-2026-12-04-paul-kinlan-in-browser-ai-router
+  - src-2026-12-05-alook-agents-need-a-discord
+  - src-2026-12-05-zvi-mowshowitz-ai-cryptography
+  - src-2026-12-06-eric-hartford-local-ai-daily-driver
+  - src-2026-12-06-eric-zhang-inference-routing
+  - src-2026-12-06-fidian-benchmarking-the-benchmarks
+  - src-2026-12-06-michal-przadka-factory-worker
+  - src-2026-12-07-alphasignal-local-llm-efficiency-playbooks
+  - src-2026-12-07-avi-chawla-ai-software-factory
+  - src-2026-12-07-huggingface-harness-adapters-for-all
+  - src-2026-12-07-mikael-klabbet-local-llm-development
+  - src-2026-12-07-oguz-yarimtepe-llm-inference-stack-laptop
+  - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
+  - src-2026-12-07-swyx-ai-systems-engineering
+  - src-2026-12-07-vitalik-buterin-sub-n-log-n-multiplication
+  - src-2026-12-07-zhixin-huo-vllm-sleep-whole-gpu
+  - src-2026-12-08-apple-simplefold2
+  - src-2026-12-08-benjamin-todd-verifiable-tasks
+  - src-2026-12-08-daniel-kang-formally-verified-zdr
+  - src-2026-12-08-gergely-orosz-software-factory
+  - src-2026-12-08-lance-martin-unhobbling-agent-harnesses
+  - src-2026-12-08-langchain-building-persistent-agents
+  - src-2026-12-08-ryan-mccue-tokens-verification
+  - src-2026-12-08-weightspacelabs-theta
+  - src-2026-12-08-zeng-freehand-bitter-lesson
+  - src-2026-12-09-alexander-osmonov-harness-plugins
+  - src-2026-12-09-charlie-wood-ai-yang-mills
+  - src-2026-12-09-european-commission-ai-manipulation-report
+  - src-2026-12-09-kieran-gill-state-of-agentic-engineering
+  - src-2026-12-09-muppidi-live-imitation
+  - src-2026-12-09-rene-corail-gh-secure
+  - src-2026-12-09-will-vincent-1m-token-ceiling
+  - src-2026-12-10-cloudflare-security-audit-skill
 status: active
 ---
 
@@ -494,8 +540,8 @@ status: active
 
 Start here. This file is the content-oriented routing layer for the wiki.
 
-As of December 4, 2026: **791 typed wiki pages**, including **456 source summaries**
-representing **482 source IDs**, **149 concepts**, **111 entities**, and **50 lint reports**.
+As of December 11, 2026: **842 typed wiki pages**, including **502 source summaries**
+representing **528 source IDs**, **151 concepts**, **113 entities**, and **51 lint reports**.
 Duplicate captures
 do not create additional evidence sources. Page totals are counted from the working tree and
 exclude git-ignored local query files.
@@ -657,6 +703,8 @@ exclude git-ignored local query files.
 - [[Legacy Code Modernization with AI Agents]] - Parity-first migration through characterization, decomposition, bounded agents, and human review.
 - [[Sycophancy]] - Unsupported agreement, preference-learning amplification, and tests that distinguish pressure from valid correction.
 - [[Emergent Misalignment]] - Behavioral spillover from narrow fine-tuning, bounded self-modeling interventions, and limits of causal interpretation.
+- [[AI-Discovered Cryptographic Attacks]] - Cryptanalysis found with substantial AI help: what was disclosed or withheld, defender reactions, and whether asymptotic results are practical.
+- [[Enterprise AI Adoption]] - The organisational layer around agents: ownership, funding, data readiness, and measuring verified return instead of usage.
 
 ## Entities
 
@@ -775,6 +823,8 @@ exclude git-ignored local query files.
 - [[Salesforce]] - Enterprise software company whose Agentforce stack, as described to ByteByteGo, replaces one large prompt with dedicated systems.
 - [[Redwood Research]] - AI-safety research organization behind Screwtape, a transcript-editing pipeline for red-teaming action-only monitors.
 - [[Cloudflare]] - Company whose internal AI code reviewer supplies a self-reported case study in cutting per-review inference cost.
+- [[Lauren Tan]] - Engineer cited secondhand across December 2026 software-factory sources for very high agent throughput and verification-heavy practice; affiliation and PR counts conflict across sources.
+- [[OpenRouter]] - Hosted inference aggregator routing across providers and models; appears as a provider router, a zero-data-retention case, and a context-cost vendor.
 
 ## Sources
 
@@ -1322,6 +1372,55 @@ its unchanged article body adds no source ID or independent estimate.
 - [[David R. MacIver - Some Thoughts on AI and Mathematics]] - Personal essay arguing AI made answering mathematical questions far easier but not asking them, with formalization and exhaustive-search uses; relays an unverified Riemann Hypothesis claim.
 - [[The Beach - Your Agent Team Is Not an Org Chart]] - Unsigned essay against SDLC agent pipelines that mirror team handoffs; recommends one generalist agent on a vertical slice with a shared record and clear human accountability.
 
+### December 11, 2026 batch
+
+- [[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]] - Project page for a minimal harness (one shell, an editable history file, and a meter) that claims to beat each frontier lab's own harness; first-party, with a timing table that shows it slower in some settings.
+- [[Lance Martin - Unhobbling Agent Harnesses]] - Anthropic post on harness structure that turns into an anti-pattern as models improve: patched gaps, solution recipes, and hidden resource signals; measured on a first-party toy benchmark.
+- [[Hugging Face - Harness Adapters for All]] - Second harness-adapter post: LoRAs trained with async GRPO through six real harnesses, an operator checklist of failures, and `xhigh` runs the authors treat as previews after a lower-effort base model matched or beat the Pi adapter.
+- [[Alexander Osmonov - What Every Agent Harness Is Missing]] - Ramp's Laminar lead argues that everything in a harness should be a plugin, illustrated with a Python port of a DeepSeek paper's library; opinion with no measurements.
+- [[LangChain - Building Persistent Agents]] - Vendor white paper defining always-on, multiplayer "persistent agents" through designed, observed, and governed lenses mapped onto LangSmith products.
+- [[Alook - Your Agents Need a Discord Not a Terminal]] - Newsletter clipping, publisher unidentified, promoting a shared workspace where people and agents work in channels; one demo run and a secondhand security-policy anecdote.
+- [[Avi Chawla - Anatomy of an AI Software Factory]] - Defines an AI software factory as a repeatable process with stations, independent verification, and a record, built as a Claude Code plugin; one walkthrough ticket on a demo app.
+- [[Michal Przadka - I Am a Factory Worker Now]] - Six months of running a personal software factory for paying clients (about 250 merged PRs a week for one client); self-reported operating lessons with no baseline.
+- [[Gergely Orosz - What's a Software Factory Anyway]] - Traces "software factory" from 1968 through Hitachi and SDC to 2026 company factories, judged as improved developer tooling; the capture is truncated after section 3.
+- [[Kieran Gill - The State of Agentic Engineering]] - Healthcare engineering lead's anecdotal observations of agent-heavy teams and his proposed 2027 roadmap, constrained by security and patient outcomes.
+- [[Ryan McCue - Most of My Tokens Go to Verification Now]] - Single-developer audit finding about three quarters of agent tokens already go to verification, plus a rule that kept proof replaces diff reading for autonomous shipping.
+- [[birep - LLM UI Smells]] - Gist cataloguing eight visual and copywriting habits of model-generated interfaces with fixes and an audit table; opinionated style guide.
+- [[Eric Hartford - Local AI Is Going to Be the Daily Driver]] - Argues local models trail the frontier by about a year and should be compared with last year's frontier; "Local First. Frontier When Needed." built on cited figures, no new measurements.
+- [[Mikael - Local LLM Development Is Here]] - One work task run through Copilot with GPT Terra 6.1 and a local Qwen4-35B-A3B; Qwen4 needed more corrections and introduced two security issues.
+- [[Oğuz Yarımtepe - Running an LLM Inference Stack on My Laptop]] - Learning lab that runs Envoy AI Gateway, the llm-d endpoint picker, vLLM, and KServe in one kind cluster without a GPU, with configuration traps listed.
+- [[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]] - Frontmatter-less newsletter relaying vendor claims for three compressed Qwen-based agent models (NariQ, Ternary Bonsai 2.5, Edge0-145B).
+- [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]] - $22 of experiments on one GPU: identical temperature-0 long-context requests gave five different answers, traced to the sparse-attention indexer; public code.
+- [[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]] - Launch post for Qwen4-35B-A3B (about 3.8B active, 1M-token context, Apache-2.0) with day-0 runtime recipes and an RL example.
+- [[Eric Zhang - Inference Routing]] - Survey of serving from the router's side: load balancing, cache-aware routing and KV tiering, PD disaggregation, global and model routing; mostly relayed figures.
+- [[Paul Kinlan - In-Browser LLM Router Without Exposing API Keys]] - Personal open-source router that lets a site call an LLM with the visitor's own key through a separate origin, with per-site limits.
+- [[Zhixin Huo et al - vLLM Sleep Now Gives the Trainer the Whole GPU]] - First-party vLLM post cutting sleeping-engine GPU residue from 16,730 MiB to 3 MiB for colocated RL; wake time is given as both 4-7 s and 2-7 s.
+- [[Ash Vardanian - USearch v3 - First Search Engine for CPUs, GPUs, and SSDs]] - Launch post for a vector-search engine that builds on GPUs, updates in RAM, and serves from SSDs; first-party numbers, release candidates only.
+- [[Daniel Kang - Formally Verified ZDR AI Inference]] - Research prototypes attaching machine-checked proofs to attested enclave software so zero data retention becomes evidence rather than policy; small models only.
+- [[Will Vincent - Why Is 1M Tokens the New Ceiling]] - Explains the 1M-token context plateau through memory, compute, quality, and price, and concludes context engineering beats context size.
+- [[Charlie Wood - AI Comes for Quantum Field Theory]] - Quanta feature on partial AI-assisted Yang-Mills constructions from OpenAI and Anthropic models and the human collaborations formed to decode them.
+- [[Zvi Mowshowitz - AI Makes Breakthroughs in Cryptography]] - Roundup separating Anthropic's published lattice papers from undisclosed findings that reportedly pushed agencies toward faster post-quantum migration; nearly all secondhand.
+- [[Vitalik Buterin - What AI Math Is Like]] - Explains an AI-found sub-n-log-n multiplication algorithm as a "galactic" recombination of old parts and predicts diminishing returns for cryptographic attacks.
+- [[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]] - Argues AI improves on hard-to-verify tasks too, only a couple of years behind; relayed benchmark readings.
+- [[Apple - SimpleFold2 - Efficient Biomolecular Co-folding with Transformers]] - README for Apple's flow-matching co-folding model built from standard transformer blocks, runnable on Apple silicon; no accuracy benchmarks reported.
+- [[Anthropic - Containing AI Agents with Honeytokens]] - Pairs honeytokens with serving-side refusal strings so a bait string aborts the response once it enters context; evaluated on replayed sandbox-escape sessions.
+- [[European Commission - Evaluating AI Models for Harmful Manipulation]] - Announcement of a commissioned report with ten manipulation risk scenarios; the PDF was not captured, so no results are recorded.
+- [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]] - Anthropic's reply on loss-based pacing limits: publishes its loss curve, argues loss misses RL gains and is gameable, and proposes capability, monitor-evasion, and R&D speed-up measures.
+- [[Cloudflare - Open-Sourcing the New Security-Audit Skill]] - Version 2 of Cloudflare's audit skill as "a harness pretending to be a skill"; first-party blind test found 7 of 10 fixed bugs.
+- [[Xavier René-Corail - Secure Your Repository with gh secure]] - GitHub Security Lab CLI extension that enables five repository security settings in one pass; product announcement that does not mention AI.
+- [[Fidian - Benchmarking the Benchmarks]] - Vendor audit of 20 agent-benchmark graders against its own oracle: about 70% recall and 80% precision on average; competing-product source with internal inconsistencies.
+- [[Chu-Cheng Lin and Eugene Ie - Commitment Tuning]] - Google Research loss family with one commitment parameter sliding from RLVR to latent-rationale likelihood, plus one-stage GARL training from question-answer pairs.
+- [[CommBank - Teaching Small Models to Make Sharp Decisions]] - Bank experiments fine-tuning small models into label and score classifiers for advice boundaries and groundedness; first-party, explicitly experimental.
+- [[Weight Space Labs - Introducing Theta]] - Transformer autoencoder over 50,000 open-weight networks whose latents can embed, reconstruct, and optimize models; first-party with inconsistent figures.
+- [[Alex Shipps - A New Form of Memory Helps Robots Learn Complex Skills]] - MIT News summary of Workspace Models, which distill large-VLM salience judgments into a small robot memory module offline; one headline number.
+- [[Aneesh Muppidi et al - Live Imitation - Robot Learning in Minutes]] - Stanford project page training robot policies from random weights with an operator in the loop, reporting 88-100% success on seven tasks in 17-40 minutes from power-on.
+- [[Avi Chawla - Building Blocks of LLMs - Decoding Strategies]] - Explainer on greedy, beam, top-K, top-P, and min-p decoding; the capture stops at a paywall partway through min-p.
+- [[@joshcons0 - How to Build an Internal AI Team From Scratch]] - Prescriptive guide to running an internal AI team as an accountable business unit; all dollar figures are constructed examples.
+- [[Greg Isenberg - How to Get Dangerously Good with AI Agents]] - Practitioner guide to briefs, memory, skills, evals, and parallel agents around a model; experience-based with no measurements.
+- [[Michael Domanic - Your Data Is a Mess, Build Agents Anyway]] - Argues waiting for clean data means never building agents, redefines AI-ready data, and gives five design tactics; opinion.
+- [[swyx - The Case for AI Systems Engineering]] - Keynote essay asking why AI productivity has not shown up as ROI and proposing constraint-based AI Systems Engineering; byline recovered, capture partly truncated.
+- [[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]] - Final Oracle series article on assembling context under versioned rules with a budget, provenance, recorded exclusions, and replay; first-party design with a synthetic example.
+
 ## Syntheses
 
 - [[AI Builder Club - Build AI Agents]] - Cross-source synthesis of the 63-lesson curriculum: prompt, context, harness, loop, graph, evaluation, security, and governance.
@@ -1388,6 +1487,7 @@ its unchanged article body adds no source ID or independent estimate.
 - [[2026-11-20 Lint Pass]] - Forty-eighth pass: fixed 46 claims across the 30 November 20 chains, including forensic readings given wider reach than the report claims, an integer-inference cushion presented as typical, compaction and tool-deferral results stretched beyond their test conditions, and a TorchTPU byline credited to the publishing account instead of the team. All 743 pages reachable at 443-ID parity.
 - [[2026-11-27 Lint Pass]] - Forty-ninth pass: fixed 66 claims across the 26 November 27 chains, including a prompting technique and a GPU stall order read backwards, harness-adapter and inference-chip comparisons stated beyond their tables, dropped "can't prove" and "may" hedges, a competitor described as selling models it builds, and a self-editing capture description that missed a footnote and a caption-only figure. All 774 pages reachable at 469-ID parity.
 - [[2026-12-04 Lint Pass]] - Fiftieth pass: fixed 41 claims across the 13 December 4 chains, including seven non-verbatim quotations, Olmicro benchmarks wrongly placed on Ai2's own suite, a Curse of Depth link stated as a cause, a Shekhar "inconsistency" that was not one, and a "body-identical" recapture whose formatting differs; also corrects the previous pass's publisher recount.
+- [[2026-12-11 Lint Pass]] - Fifty-first pass: fixed 65 of 66 confirmed claims across the 46 December 11 chains and four new pages, including non-verbatim DeepInfer and Zhang quotations, Kaplan's metrics read as replacing loss, the lattice papers credited with changing deployed systems, an Oh My Pi result that belonged to the Pi adapter, and Theta-3B's pretraining cost charged to Theta-200M; adds the missing NVIDIA backlink and records one log correction.
 
 ## Control files
 

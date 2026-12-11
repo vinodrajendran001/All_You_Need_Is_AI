@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-05
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - context-engineering
@@ -51,6 +51,11 @@ source_ids:
   - src-2026-10-31-l1vsun-five-levels-ai-engineering
   - src-2026-11-24-zanichelli-swarms-raise-the-roof
   - src-2026-11-23-tomassetti-legacy-modernization-measured
+  - src-2026-12-08-zeng-freehand-bitter-lesson
+  - src-2026-12-07-huggingface-harness-adapters-for-all
+  - src-2026-12-03-greg-isenberg-dangerously-good-agents
+  - src-2026-10-14-jeremy-daly-context-assembly
+  - src-2026-12-09-will-vincent-1m-token-ceiling
 status: active
 ---
 
@@ -276,6 +281,19 @@ cannot be model-agnostic. Across API measurements up to roughly 900K tokens, GPT
 show strong upward TTFT curvature while Claude Sonnet 5 is near-linear and Opus is noisy but
 consistent with little curvature. The result is behavioral evidence, not proof of the underlying
 attention architecture, because TTFT also includes network, routing, queueing, and cache effects.
+
+[[Will Vincent - Why Is 1M Tokens the New Ceiling]] explains why flagship windows "leveled off
+around 1M tokens" after growing "roughly 2,000x" between 2018 and 2024. He names four constraints. The
+first is memory: "a 16-bit KV cache at 1M tokens would take about 328 GB" for a Llama 3 70B-shaped model.
+The second is compute: 128K→1M means "about 8x as much text and roughly 64x the attention work for that
+pass". The third is quality, from Chroma's Context Rot study of 18 models, and the fourth is price: "An agent that resends a
+500K-token history 20 times sends 10M input tokens." He argues that frontier labs "are bounded by the promise to serve a
+given window to anyone who pays", so the limit is "a fleet-wide tradeoff, not just a model spec".
+Open-weight hosts decide for themselves. Meta lists 10M for Llama 4 Scout, trained at 256K, while
+Vercel's AI Gateway serves it at 131,072. His conclusion, "context engineering beats context size",
+is an argued essay, not a measurement. Its cost figures assume full attention, and provider motives
+are inferred. It partly answers this page's open question on how 1M+ windows change priorities.
+Truncation, compaction, and retrieval stay necessary because the window is unlikely to grow much.
 
 ## Hand-maintained context files lose to context extracted from work that shipped
 
@@ -647,6 +665,31 @@ compaction happened at about 230k to 350k tokens instead of 450k. Rerunning the 
 a patched build did not raise their scores. See [[Multi-Agent Coordination]] and
 [[Test-Time Scaling]].
 
+Practitioner advice points the same way.
+[[Greg Isenberg - How to Get Dangerously Good with AI Agents]] names "context rot" in long sessions and
+recommends starting fresh sessions "far more often than feels natural", carrying state forward in a
+`handoff.md` kept under one page (what was decided and why, what is finished and left, the files that
+matter, what failed), and sending research to a subagent so only a summary returns. His memory folder
+also keeps each file to "about a page" on the grounds that a longer file is more likely to have
+something missed, with a weekly pass that lists stale, conflicting and duplicated entries before
+changing anything. This is experience, not a measurement, but it is the user-side form of the
+controlled restart result above: keep state on disk, and let the context window reset.
+
+## Letting the model edit its own history instead of compacting at a threshold
+
+[[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]] removes fixed-threshold
+compaction: "The conversation history is a file the model can edit, so it prunes stale output when it
+chooses." Its clearest case is reading documents. OpenCode's read tool added a 78-page PDF (138K
+tokens) to context at call 3 and reached 260K by call 44, at $13.09. Freehand converted the PDFs to
+text on disk, grepped for matching lines, and kept context "under 73K tokens over 27 calls" at $2.66,
+for the same score (0.914 vs 0.915). It is a single run, and the authors' own work.
+
+This is a third answer beside scheduled compaction and restarts: the model decides what to drop. It
+depends on model strength. The same page reports that first-party harnesses, with their compaction,
+win on lower-tier models. [[Hugging Face - Harness Adapters for All]] shows how threshold compaction
+fails mechanically. In DeepSeek Harness a mis-sized headroom made agents compact 452 times across 19
+trials, spending 72% of attempt time compacting.
+
 ## Front-loaded reading is paid for at every later step
 
 [[Federico Tomassetti - Legacy Modernization with LLMs, Measured]] adds a cost observation from three
@@ -663,6 +706,19 @@ This is the replay tax recorded above, seen in a real migration rather than a be
 There were three runs, with one model and one harness. The dollar figures are API list-price equivalents
 reported by Claude Code, not money paid. Some cheap phases, the author notes, included work already
 translated as a dependency.
+
+## The window as a versioned policy: layout, stored budget, and fail-closed fixed slices
+
+[[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]] treats assembly as policy. Nine slices
+run "from most stable to most volatile" (guidelines, persona, tool surface, durable facts, evidence,
+recalled history, volatile tail, current question, tool results), with the cache boundary after the
+tool surface. The budget is a stored row: `usable_context` 5000 minus 400 output, 1000 tool and 500
+framing reserves "leaves 3,100 tokens before charging the fixed slices", and slice shares change by
+intent (evidence 0.60 for comparison, durable facts 0.40 for fact-checking). If fixed slices do not fit,
+assembly fails: "Silently truncating a policy is a compliance bug." Memories fit greedily as full,
+summary or pointer, but required canonical facts enter at full size or assembly fails. "A larger
+context window still needs a budget." The example is synthetic, and the source notes that a correct
+answer (0.78) can still ignore the citation instruction.
 
 ## Open questions
 
@@ -771,3 +827,8 @@ translated as a dependency.
 - [[Niccolò Zanichelli - Swarms Do Not Yet Raise the Roof]]
 - [[Multi-Agent Coordination]]
 - [[Federico Tomassetti - Legacy Modernization with LLMs, Measured]]
+- [[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]]
+- [[Hugging Face - Harness Adapters for All]]
+- [[Greg Isenberg - How to Get Dangerously Good with AI Agents]]
+- [[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]]
+- [[Will Vincent - Why Is 1M Tokens the New Ceiling]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-22
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - ai-agents
@@ -39,6 +39,8 @@ source_ids:
   - src-2026-11-23-bas-nijholt-orchestrating-orchestrators
   - src-2026-11-25-goofyfish-make-your-own-game
   - src-2026-11-26-philipp-schmid-mcp-2027
+  - src-2026-12-03-greg-isenberg-dangerously-good-agents
+  - src-2026-12-10-cloudflare-security-audit-skill
 status: active
 ---
 
@@ -221,6 +223,17 @@ them. Its Airtree customer story says that when one person builds a skill-based 
 claim. Faik's account suggests a different reading: a skill makes a procedure reusable, but
 repeatability still has to be enforced or measured.
 
+[[Cloudflare - Open-Sourcing the New Security-Audit Skill]] is a concrete case of this limit, from a
+skill with "over 80,000 stars". The first version left coverage, self-checking and bookkeeping to the
+model. "Prompts ask, but they can’t enforce." The second version moves planning, splitting, merging and
+reporting into scripts, and models "only review and check". The author calls the result "kind of a
+harness pretending to be a skill".
+
+Its shipped benchmark, "451 cases from 90 public security advisories", also removed content from the
+skill. A "lenses" list "made no measurable difference, so it’s gone". The post reports consistent
+results across OpenCode, Claude Code, Codex and oh-my-pi at "around medium reasoning effort". All
+figures are first-party.
+
 ## A skill's evidence store is a different artifact from the skill
 
 [[Ben Dickson - How AI Agents Are Learning to Optimize Their Own Stack]] adds WikiSkill
@@ -383,6 +396,21 @@ command in a public repository so that any visitor's Claude Code builds and test
 site's style; the command's contents are not shown. All three are single-author or single-site
 reports.
 
+## Write the skill from a corrected run, and test it in a fresh session
+
+[[Greg Isenberg - How to Get Dangerously Good with AI Agents]] gives a practitioner recipe for
+authoring. Do the job once with the agent, correct it, then have it write `SKILL.md` with when to use
+it, the steps, the checks, and "every mistake I corrected you on today". The description line
+"deserves the most care" because the agent decides whether to use the skill "from that line alone".
+Each later correction becomes a new line, and "After five or six runs it does the job the way you
+would." Rules carry their reason ("Never estimate a number, because people forward this email") so
+the agent can generalise. The completion test is a fresh session with no prior conversation: "If you
+find yourself adding context in the chat, that context belongs in the file."
+
+He pairs this with an eval and a locked-grader loop in which the agent may edit only the skill file
+(see [[Harness Optimization]]). All thresholds are the author's experience, not measurements; the
+fresh-session test is a cheap check of the portability this page attributes to skills.
+
 ## Open questions
 
 - Should "skill" mean the text procedure, the executable workflow, or the bundle of both?
@@ -455,3 +483,7 @@ reports.
 - [[Goofy Fish - Make Your Own Game]]
 - [[Philipp Schmid - Why I'm Bullish on MCP for 2027]]
 - [[Model Context Protocol]]
+- [[Greg Isenberg - How to Get Dangerously Good with AI Agents]]
+- [[Cloudflare - Open-Sourcing the New Security-Audit Skill]]
+- [[Cloudflare]]
+- [[AI Code Review]]

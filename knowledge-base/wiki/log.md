@@ -1,7 +1,7 @@
 ---
 type: log
 created: 2026-05-08
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - log
 source_ids:
@@ -487,6 +487,52 @@ source_ids:
   - src-2026-12-02-rnikhil-inkling-2-mini
   - src-2026-12-02-the-beach-agent-team-not-org-chart
   - src-2026-12-03-yc-software-qm-readme
+  - src-2026-01-18-avi-chawla-llmops-decoding
+  - src-2026-10-14-jeremy-daly-context-assembly
+  - src-2026-10-18-birep-llm-ui-smells
+  - src-2026-11-30-commbank-sharp-decisions
+  - src-2026-12-01-ash-vardanian-usearch-v3
+  - src-2026-12-02-shipps-workspace-models-robot-memory
+  - src-2026-12-03-anthropic-honeytokens
+  - src-2026-12-03-greg-isenberg-dangerously-good-agents
+  - src-2026-12-03-joshcons0-internal-ai-team
+  - src-2026-12-04-domanic-messy-data-agents
+  - src-2026-12-04-huggingface-welcome-qwen4
+  - src-2026-12-04-kaplan-pacing-frontier-loss
+  - src-2026-12-04-lin-ie-commitment-tuning
+  - src-2026-12-04-paul-kinlan-in-browser-ai-router
+  - src-2026-12-05-alook-agents-need-a-discord
+  - src-2026-12-05-zvi-mowshowitz-ai-cryptography
+  - src-2026-12-06-eric-hartford-local-ai-daily-driver
+  - src-2026-12-06-eric-zhang-inference-routing
+  - src-2026-12-06-fidian-benchmarking-the-benchmarks
+  - src-2026-12-06-michal-przadka-factory-worker
+  - src-2026-12-07-alphasignal-local-llm-efficiency-playbooks
+  - src-2026-12-07-avi-chawla-ai-software-factory
+  - src-2026-12-07-huggingface-harness-adapters-for-all
+  - src-2026-12-07-mikael-klabbet-local-llm-development
+  - src-2026-12-07-oguz-yarimtepe-llm-inference-stack-laptop
+  - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
+  - src-2026-12-07-swyx-ai-systems-engineering
+  - src-2026-12-07-vitalik-buterin-sub-n-log-n-multiplication
+  - src-2026-12-07-zhixin-huo-vllm-sleep-whole-gpu
+  - src-2026-12-08-apple-simplefold2
+  - src-2026-12-08-benjamin-todd-verifiable-tasks
+  - src-2026-12-08-daniel-kang-formally-verified-zdr
+  - src-2026-12-08-gergely-orosz-software-factory
+  - src-2026-12-08-lance-martin-unhobbling-agent-harnesses
+  - src-2026-12-08-langchain-building-persistent-agents
+  - src-2026-12-08-ryan-mccue-tokens-verification
+  - src-2026-12-08-weightspacelabs-theta
+  - src-2026-12-08-zeng-freehand-bitter-lesson
+  - src-2026-12-09-alexander-osmonov-harness-plugins
+  - src-2026-12-09-charlie-wood-ai-yang-mills
+  - src-2026-12-09-european-commission-ai-manipulation-report
+  - src-2026-12-09-kieran-gill-state-of-agentic-engineering
+  - src-2026-12-09-muppidi-live-imitation
+  - src-2026-12-09-rene-corail-gh-secure
+  - src-2026-12-09-will-vincent-1m-token-ceiling
+  - src-2026-12-10-cloudflare-security-audit-skill
 status: active
 ---
 
@@ -3583,3 +3629,91 @@ Index and overview totals advance to **791 typed wiki pages**; **456 source summ
 **482 source IDs**, **149 concepts**, **111 entities**, and **50 lint reports** are unchanged.
 The new post declares no source IDs. Raw captures, evidence pages, templates, and earlier posts
 were not changed.
+
+## [2026-12-11] ingest | Thinner Harnesses, Software Factories, Qwen4 on One GPU, and AI-Found Cryptanalysis
+
+Ingested 46 new captures under `raw/sources/` as 46 source summaries. Created two concepts,
+[[AI-Discovered Cryptographic Attacks]] and [[Enterprise AI Adoption]], and two entities,
+[[Lauren Tan]] and [[OpenRouter]]. Integrated the evidence into 80 existing concept and entity pages
+(66 concepts, 14 entities). Eight earlier summaries gained Affected pages entries for pages that now
+cite them: [[Zach Wills - The Levels of Agentic Engineering]], [[The Beach - Your Agent Team Is Not an Org Chart]],
+[[ByteByteGo - How Uber Built a Genie to Answer Questions Correctly]], [[Mehul Gupta - What is DeepSeek DeepInfer]],
+[[Vivien Cheng et al - Plato's Key]], [[Y Combinator Software - QM Multiplayer Agent Harness for Teams]],
+[[Grok Bot Systems Engineering Working Note]], and
+[[OpenRouter - MCP vs CLI vs Skills - What Each Costs in Context]].
+
+Attribution and capture caveats:
+
+- Two captures had no frontmatter. [[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]]
+  is attributed from the newsletter's own text, and [[Alook - Your Agents Need a Discord Not a Terminal]]
+  is filed under the product name because the publisher could not be identified. Both have an empty
+  `source_url`, and their IDs use the date each raw file first appeared in git.
+- Bylines missing from the capture were recovered from canonical pages for
+  [[swyx - The Case for AI Systems Engineering]], [[Ash Vardanian - USearch v3 - First Search Engine for CPUs, GPUs, and SSDs]],
+  and [[Aneesh Muppidi et al - Live Imitation - Robot Learning in Minutes]]. No figures were taken from the web.
+  [[Vitalik Buterin - What AI Math Is Like]] is attributed from its domain. [[birep - LLM UI Smells]] uses the
+  gist owner's handle, and [[Mikael - Local LLM Development Is Here]] has no surname.
+  [[Cloudflare - Open-Sourcing the New Security-Audit Skill]] does not name its author.
+- Truncated or partial captures: [[Gergely Orosz - What's a Software Factory Anyway]] stops after section 3,
+  [[Avi Chawla - Building Blocks of LLMs - Decoding Strategies]] stops at a paywall partway through min-p,
+  [[European Commission - Evaluating AI Models for Harmful Manipulation]] is the announcement page without the
+  report, and parts of the swyx and [[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]] captures are
+  cut or misaligned.
+- Internal inconsistencies recorded rather than resolved: wake time of 4-7 s versus 2-7 s in
+  [[Zhixin Huo et al - vLLM Sleep Now Gives the Trainer the Whole GPU]]; Theta's 31.8% versus 29.1% agent accuracy
+  and mismatched FLOP figures in [[Weight Space Labs - Introducing Theta]]; two sets of Kendall tau values and other
+  number clashes in [[Fidian - Benchmarking the Benchmarks]]; and a "nearly half" figure in
+  [[Ryan McCue - Most of My Tokens Go to Verification Now]] that his own counts do not support.
+- Cross-source conflicts kept with attribution: Qwen4's release date (December 3 or 4) and active parameters (about
+  3.8B or "3B") on [[Qwen]]; DeepSeek's production KV-cache design in [[Eric Zhang - Inference Routing]] versus the
+  released code in [[Mehul Gupta - What is DeepSeek DeepInfer]] on [[KV Cache]]; Lauren Tan's affiliation and
+  pull-request counts on [[Lauren Tan]]; and differing Navier-Stokes descriptions on
+  [[AI for Mathematical Discovery]]. The Riemann Hypothesis claim, now mentioned by three sources, remains reported
+  only.
+- Vendor, first-party, and secondhand labels were kept throughout, including Fidian's competing verifier, the
+  LangChain and Ramp pieces, Anthropic's and Cloudflare's self-evaluations, and Zvi Mowshowitz's relayed reporting.
+  [[Xavier René-Corail - Secure Your Repository with gh secure]] never mentions AI; its link to
+  [[Agent Security and Governance]] is the vault's own reading.
+
+The inventory is **841 typed pages**, including **502 source summaries**, **151 concepts**, **113
+entities**, and **50 lint reports**, with **528 source IDs**. The raw collection has **535 top-level
+captures / 605 files**, excluding four Obsidian settings files. The off-domain capture deferred earlier
+remains deferred. No post, local query, synthesis, or lint report was created.
+
+All raw files are byte-identical to this ingest's baseline. The historical log body, templates,
+posts, queries, syntheses, and lint reports are unchanged. This ingest did not stage, commit, or push.
+
+## [2026-12-11] lint | Borrowed Quotes, Wrong Adapters, and Secondhand Cryptography After the December 11 Ingest
+
+The fifty-first pass checked the whole wiki's structure, then had six read-only reviewers, split
+along the ingest's page-ownership groups, compare the 46 December 11 summaries, the four new pages,
+every consumer passage the ingest added, and the December 11 control-page lines with the raw
+captures. The graph was clean: all 842 pages are reachable, parity holds at 528 IDs, and
+body-citation reciprocity is C 0. Only the two valid same-page heading links and the deferred
+Tristan0x capture remain flagged. The report is [[2026-12-11 Lint Pass]].
+
+- Review confirmed 66 findings: 22 errors, 19 missing qualifiers, 14 overclaims, 10
+  misattributions, and 1 structural. None was rejected on recheck; 65 were fixed in place.
+- Quotations that were not raw text: the vault's own DeepInfer bullet on [[KV Cache]] and the Zhang
+  summary, and an inserted "the" in Zhang's "two main inference engines".
+- Counts and models: Khare's "four further oddities" listed five; Lance Martin's skill has two
+  audit commands, not three; Theta's 1,819 GPU-hours belong to Theta-3B, not the Theta-200M used.
+- Overreach: the lattice papers were credited with changing deployed systems, the mass gap was
+  extended to both Yang-Mills constructions, Kaplan's metrics were read as replacing pretraining
+  loss, and a 95%-to-90% hit-rate drop became any five-point drop.
+- Wrong credit: the "matches it" baseline result belongs to the Pi adapter, not Oh My Pi (also
+  fixed on [[Reasoning Effort Control]], the overview, and the index); Zvi links both the FT and The
+  Information for the NSA trigger; the "latent harness" framing is MIT News's.
+- The publisher check found [[NVIDIA]] missing the vLLM Sleep post its team co-wrote. The entity
+  gained a cited section and the summary lists it under Affected pages.
+- The December 11 ingest entry above says the Alpha Signal capture is attributed "from the
+  newsletter's own text". Its text never names the newsletter; attribution rests on alphasignal.ai
+  tracking redirects and image hosts. That entry stays as written.
+
+Fixes touched 54 content pages (26 summaries, 21 concepts, and 7 entities), the index, and the
+overview. The inventory is now **842 typed pages**, including **502 source summaries**, **151
+concepts**, **113 entities**, and **51 lint reports**, with **528 source IDs**. Standing buckets are
+unchanged apart from growth with the new captures, and raw metadata was not normalized.
+
+All raw files are byte-identical to the lint baseline, and the historical log is an exact prefix
+of this log. This pass did not stage, commit, or push.

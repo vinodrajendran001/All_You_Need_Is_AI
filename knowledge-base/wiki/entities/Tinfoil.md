@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-11
 entity_kind: organization
 tags:
   - entity
@@ -9,6 +9,7 @@ tags:
   - privacy
 source_ids:
   - src-2026-10-25-tinfoil-minimal-firmware
+  - src-2026-12-08-daniel-kang-formally-verified-zdr
 status: active
 ---
 
@@ -37,6 +38,17 @@ The **eight-to-two** reduction in host-input parsing sites is vendor-reported. N
 count nor the firmware line count establishes a vulnerability rate; formal verification is
 future work. The narrow boot design does not itself enforce agent tool permissions or guarantee
 correct model output.
+
+[[Daniel Kang - Formally Verified ZDR AI Inference]] names Tinfoil, with Apple's Private Cloud
+Compute, among TEE services and argues that attestation of this kind proves "the identity of an
+application without establishing that it respects ZDR". This is a general critique of the approach,
+not a reported Tinfoil incident. The authors' audit of "six TEE-based systems" found "nine recurring
+failure classes", but the capture does not say which systems had which failures. Their Confine
+prototypes show what the formal-verification step looks like: machine-checked confinement of an
+exact executable. They also show its current scale, a 0.6B model or an 8-bit Llama-2-7B in AWS Nitro
+Enclaves, with no GPU path. The [[Confidential Computing]] reading that a line-count reduction is
+"not formal verification" still holds. Formal verification of inference now exists for comparison,
+but at far smaller scale than Tinfoil's GPU service.
 
 ## Related pages
 

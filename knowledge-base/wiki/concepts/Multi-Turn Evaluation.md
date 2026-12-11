@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-02
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - llm-evaluation
@@ -31,6 +31,7 @@ source_ids:
   - src-2026-10-06-iusztin-rag-evals
   - src-2026-11-12-nathan-barry-detllm-integer-inference
   - src-2026-11-24-uber-agent-skill-evals
+  - src-2026-12-09-european-commission-ai-manipulation-report
 status: active
 ---
 
@@ -306,6 +307,20 @@ to judge". The post reports no pass rates, run counts per prompt or pass^k figur
 grader faces the same question as West's golden sets: how a different but valid trajectory gets
 credit.
 
+## A manipulation report names longer conversations as its own gap
+
+The commissioned report described in [[European Commission - Evaluating AI Models for Harmful Manipulation]] maps existing benchmarks to 10 manipulation scenarios and adds
+evaluations where coverage was missing. According to the announcement, the report "points towards the
+need for considering longer conversations, having broader language coverage, testing under the
+settings and tools used in consumer applications and validating automated scoring against user
+studies".
+
+Its traces are published on Hugging Face (`apart/harmful-manipulation-report`), "allowing researchers
+to examine individual model responses", and its results were submitted to Evaluation Cards. The page
+already argues that position and pressure need multi-turn controls. A regulator-procured study now
+records the short-conversation limit as a gap in its own method. The vault has no results, because
+only the announcement page was captured.
+
 ## Open questions
 
 - Which conversation-level outcomes can be safely reduced to binary or rubric-based checks?
@@ -385,3 +400,4 @@ credit.
 - [[Thinking Machines]]
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
 - [[Uber]]
+- [[European Commission - Evaluating AI Models for Harmful Manipulation]]

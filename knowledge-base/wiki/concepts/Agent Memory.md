@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-05
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - ai-agents
@@ -37,6 +37,9 @@ source_ids:
   - src-2026-11-13-william-hu-always-on-agents
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
   - src-2026-12-02-arjun-kumar-bitter-lesson-agent-memory
+  - src-2026-12-08-langchain-building-persistent-agents
+  - src-2026-10-14-jeremy-daly-context-assembly
+  - src-2026-12-02-shipps-workspace-models-robot-memory
 status: active
 ---
 
@@ -202,6 +205,19 @@ makes scope part of correctness. A memory key that omits tenant identity can tur
 into a cross-account data leak; tenant, user, session, provenance, and deletion policy must travel
 together.
 
+## A robot's memory, with the selection learned offline
+
+[[Alex Shipps - A New Form of Memory Helps Robots Learn Complex Skills]] (MIT News) carries the
+"selected state" point into robot control. Agentic approaches have a VLM decide at run time which
+past camera frames to look up, which the article says brings errors, compute cost and poor
+reactivity. **Workspace Models** (MIT CSAIL and CMU) move that choice into training: two VLMs pick
+out salient video and spatial details, a small model learns to compress the observation history into
+latent vectors carrying them, and a small policy acts from the latents in milliseconds. Pulkit
+Agrawal's reason for not keeping everything: "robotics is data-constrained", so a robot that cannot
+tell which memories matter "can overfit". Reported: about **92%** success picking up and putting
+away cubes, roughly **25** points above an agent that looks up keyframes. This is a press summary
+with no trial counts; the memory is a learned latent inside the policy, not a store an agent writes.
+
 ## The weak point is the writer: 64 users started a context file and 14 edited it
 
 Every curated-memory design on this page - explicit `save_to_memory` returns, typed knowledge files,
@@ -253,6 +269,19 @@ inspect the answer rather than treating retrieval or citation as completion. Com
 the original reference and material exceptions so relevance optimization does not become fact
 rewriting. This strengthens the writer-maintenance argument above while rejecting an unlimited
 context window as a substitute for maintenance.
+
+## Conflicts resolved at assembly time, with history kept and labelled
+
+[[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]] gives a mechanism for the open
+question on conflicting facts. Both versions persist; selection decides what the model sees. Deleted,
+superseded and expired rows are excluded by lifecycle, "Current canonical facts take precedence over
+derived claims, and narrower scope wins within a claim", and relevant history stays in the window
+labelled `historical` next to its correction. In the example, version 1 of a benchmark fact (0.92) is
+excluded under rule `lifecycle`, while a July summary repeating it enters as history beside the
+corrected 0.78. Required corrections enter at full size or assembly fails. Labels "don't prove a claim
+is correct or prevent prompt injection", and "the model can return 0.78 while ignoring the citation
+instruction", which matches this section's point that presence is not use. The design is evaluated
+only on a synthetic example.
 
 ## The first ablation this page has for *which kind* of persistence pays
 
@@ -588,6 +617,18 @@ a skill on each machine that syncs with it. Memory then stays consistent across 
 Claude.md file", so precision builds up across many short prompts. Both accounts are single-author
 reports with no measured effect.
 
+[[LangChain - Building Persistent Agents]] classifies memory by where the learning comes from rather
+than by what is stored. It names four signals: a **seed** ("onboarding docs"), **feedback**,
+**outcomes** that "often come back later", and **discovery** along the way. GTM Agent, LangChain's
+sales agent, compares a rep's edit with its own draft and records what the edit says about the rep's
+style. "Storing memory is the easy part"; the hard part is "deciding what's worth keeping and
+cleaning up entries that go stale or contradict each other". Its dreaming is "a scheduled background
+run that reads the agent's recent traces and updates its memory before the next run". For GTM Agent
+that is a weekly job. Like Hu's optional step, it works from traces and runs offline; LangChain
+offers it as "One way to manage this". Scopes are shared agent memory and private per-user memory.
+This is a vendor white paper; the claim that better memory means faster goal progress is not
+measured.
+
 ## Searching an immutable log, with no memory writer at all
 
 [[Arjun Kumar - The Bitter Lesson for Agent Memory]] removes the writer this page keeps finding to
@@ -711,3 +752,6 @@ measured effect, a gain for weaker models and none for the strongest, is recorde
 - [[William Hu - Building Always-On Agents]]
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
 - [[Arjun Kumar - The Bitter Lesson for Agent Memory]]
+- [[LangChain - Building Persistent Agents]]
+- [[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]]
+- [[Alex Shipps - A New Form of Memory Helps Robots Learn Complex Skills]]

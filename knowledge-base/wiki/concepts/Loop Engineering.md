@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-05
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - ai-agents
@@ -29,6 +29,8 @@ source_ids:
   - src-2026-11-13-william-hu-always-on-agents
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
   - src-2026-11-20-ankit-gupta-vibecoding-inference-chip
+  - src-2026-12-06-michal-przadka-factory-worker
+  - src-2026-12-08-gergely-orosz-software-factory
 status: active
 ---
 
@@ -75,6 +77,19 @@ Open loops permit exploration under budgets and quality floors. Closed loops con
 ## Terminology and prior art
 
 "Loop engineering" is useful vocabulary, but much of the machinery predates the label: control loops, CI, workflow engines, retry policies, state machines, and optimization systems already encode objectives, feedback, state, and stop conditions. The durable contribution is the emphasis on verification as the autonomy bottleneck, not a claim that repeated workflows were invented in 2026.
+
+[[Gergely Orosz - What's a Software Factory Anyway]] goes further than calling the term useful
+vocabulary: "Loop engineering" was "a buzzword for a few months earlier this year", possibly started by
+a Peter Steinberger tweet, and "as quickly as loop engineering emerged, it was gone." His reason is that
+Codex, Claude Code, and other harnesses built looping in "behind a simple command", so most developers
+"no longer need to know much about looping or playing with context windows, unless building a harness".
+He traces the idea to Geoffrey Huntley's Ralph loop (mid-2025), which "blew up at the start of this
+year" with Opus 4.5 and GPT-5.2. This is a claim about the *term* and about simple loops, and it fits
+the section `## Harness primitives now package the verifier and the stop rule` below. It does not cover
+long-running multi-agent loops, where operators such as
+[[Michal Przadka - I Am a Factory Worker Now]] still design shifts, wake-ups, and stop rules by hand
+(see the section on shifts and heartbeats below). Orosz's article is a journalist's synthesis, not a
+measurement of usage.
 
 ## Convergence and stopping economics
 
@@ -242,6 +257,21 @@ Late in the run, a soak test found random faults at 231.25 MHz, and the final im
 clock step lower. *Reviewer inference:* a faster inner loop still needs a slower check somewhere
 before hardware.
 
+## Shifts, heartbeats, and a hook against offering instead of doing
+
+[[Michal Przadka - I Am a Factory Worker Now]] reports a loop failure this page has not covered: agents
+"finish one thing and wait for your input, even when the next step is obvious." A `/goal` helps, but "a
+goal can be stale or impossible, and an agent that should redefine its goal keeps serving it." His
+operating answer bounds the loop in time rather than by a pass condition. Agents work ten-hour shifts
+with a two-hour break; each shift starts with a fresh written goal, and at the end "every session is
+replaced, finished or not, so nothing stale lives long." During a shift, heartbeats and monitors wake
+idle agents, the standing instruction is "default to deciding", and a hook uses a small model to send
+back any reply that "ends by offering a step instead of taking the step". Changes to the factory itself
+are made in the break, so an agent "finishes its work under the same rules it started with." He also
+reports loops that did not stop: one pull request took 35 review rounds, and an agent wrote a 700-line
+guard it then measured would help "Less than once a week." This is one operator's practice, without
+measurements.
+
 ## Open questions
 
 - How should loops verify strategic or long-horizon work when feedback arrives late?
@@ -282,3 +312,6 @@ before hardware.
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
 - [[Antithesis]]
 - [[Ankit Gupta - Vibecoding an Inference Chip]]
+- [[Gergely Orosz - What's a Software Factory Anyway]]
+- [[Michal Przadka - I Am a Factory Worker Now]]
+- [[AI-Native Software Development Lifecycle]]

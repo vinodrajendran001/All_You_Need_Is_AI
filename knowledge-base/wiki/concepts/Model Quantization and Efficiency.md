@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-18
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - llm
@@ -55,6 +55,8 @@ source_ids:
   - src-2026-11-05-intelligentlearn-inference-trade-offs-part-1
   - src-2026-11-24-intelligentlearn-inference-systems-part-4
   - src-2026-11-26-shiwei-liu-compression-to-looped-transformers
+  - src-2026-12-07-alphasignal-local-llm-efficiency-playbooks
+  - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
 status: active
 ---
 
@@ -355,6 +357,19 @@ fail on output structure before a reasoning benchmark moves. The evidence is one
 experience relayed by the author, not a controlled sweep, and the author's own rule that a bigger
 model at a lower quant beats a smaller one at a higher quant comes with "Often, not always".
 
+For agents, [[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]] argues the
+test must be long-horizon work. "At around 4 bits, coding agents hold up": NVFP4 Qwen3.8-27B "stays
+within 1.6 points" of BF16 on Terminal-Bench and matches it on DeepSWE. A 3-bit version stays close
+on AIME (**96.9%** against **97.7%**) but "drops significantly" on DeepSWE (no figure given),
+because a task "averages 150 tool calls over 50 minutes with a median context of 92,000 tokens" and
+errors compound. That is a second report, after flash-moe's JSON failure, of agent work failing
+before a short benchmark moves. Two remedies are relayed. Nari Labs' NariQ calibrates post-training
+quantization on BF16 coding-agent traces, with the error objective kept to model-written tokens, and
+"matches BF16 within noise" at **3.0** bits (**10.1 GB**) and **2.5** bits (**8.4 GB**). PrismML's
+Ternary Bonsai 2.5 27B reaches **1.76** bits (**5.93 GB**) with DeepSWE **27.0%** against FP16's
+**30.1%**. All figures are vendor-reported, and the article itself says to "Evaluate inside your own
+agent harness".
+
 ## Block scales and a fixed teacher
 
 [[ByteByteGo - How Nvidia's New Nemotron Model Works]] gives the block structure behind NVFP4, a
@@ -479,6 +494,17 @@ ceilings (for example about **14** long documents per TP=4 replica) therefore as
 BF16 KV throughout. The author states that any of the excluded families could change the body's
 conclusions.
 
+## Perplexity hides top-token changes, and the server's own noise can be as large
+
+In [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]], Qwen4-35B-A3B with an NVFP4
+KV cache, FP8 weights or both landed within **1.3%** of BF16 perplexity, yet the top token changed
+at **5.0%**, **5.8%** and **6.0%** of positions. The damage was uneven: **11% to 13%** in Chinese,
+**5.5% to 7.5%** in English, about **2%** in maths and Python. At 32K tokens, the same recipe run
+twice "moves three quarters as far as the recipe moves from BF16", because of a nondeterministic
+top-k kernel; with a stable top-k that self-distance fell to zero. His advice: "before you blame
+quantisation for a score change on a long prompt, check whether the server agrees with itself." One
+window per text, and the BF16 runs needed a shorter context. See [[Inference Determinism]].
+
 ## Open questions
 
 - Which efficiency methods remain stable as context windows and model sizes continue to grow?
@@ -560,3 +586,6 @@ conclusions.
 - [[intelligentLearn]]
 - [[Shiwei Liu - From Model Compression to Looped Transformers]]
 - [[Recursive Architectures]]
+- [[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]]
+- [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]]
+- [[Qwen]]

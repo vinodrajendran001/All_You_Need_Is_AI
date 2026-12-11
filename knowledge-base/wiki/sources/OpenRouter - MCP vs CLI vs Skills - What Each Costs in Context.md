@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-11
 source_id: src-2026-11-11-openrouter-mcp-cli-skills
 source_title: "MCP vs CLI vs Skills: What Each Costs in Context"
 source_author: "OpenRouter"
@@ -133,6 +133,7 @@ rather than a replacement for [[Model Context Protocol]].
 - [[Tool Roster Economics]]
 - [[Model Context Protocol]]
 - [[Agent Skill]]
+- [[OpenRouter]]
 
 ## Raw capture
 

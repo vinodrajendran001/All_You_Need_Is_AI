@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-10-23
-updated: 2026-10-27
+updated: 2026-12-11
 source_id: src-2026-10-19-bytebytego-uber-genie
 source_title: How Uber Built a Genie to Answer Questions Correctly
 source_author: ByteByteGo
@@ -107,6 +107,7 @@ implementation of grounding that the vault has mostly described abstractly.
 - [[ByteByteGo]]
 - [[Uber]]
 - [[Text-to-SQL Agents]]
+- [[Enterprise AI Adoption]]
 
 ## Raw capture
 

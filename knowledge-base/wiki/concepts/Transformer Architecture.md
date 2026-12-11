@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-18
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - llm
@@ -30,6 +30,7 @@ source_ids:
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
   - src-2026-11-15-lewis-won-triton-to-cute-flashattention
   - src-2026-11-26-shiwei-liu-compression-to-looped-transformers
+  - src-2026-12-08-apple-simplefold2
 status: active
 ---
 
@@ -74,6 +75,8 @@ This is the core blueprint behind most of the vault's LLM-related material. If t
 - [[Anastasiia Alekseeva - The Simple Maths Behind Parallel Training]] maps *where the compute lives*: almost all of a layer's weight sits in its linear projections — the Q/K/V and output projections in attention and the two MLP GEMMs — while layer norm, softmax, and residuals are element-wise "rounding error." That distribution is exactly why splitting a model across devices means splitting those matrix multiplies, and why attention's head-independence and the MLP's column/row structure are the seams [[Distributed Training Parallelism|tensor parallelism]] cuts along.
 - [[Alyona Vert - AI Concepts and Techniques in 2026]] flags two 2026 directions that treat the *stack of blocks* as more than a fixed pipe: **depth as an addressable dimension** (Kimi's Attention Residuals let the residual stream choose which earlier layers matter; ByteDance Seed's Mixture-of-Depths Attention lets heads retrieve K/V from previous layers), and **DeepSeek's mHC (Manifold-Constrained Hyper-Connections)**, which adds geometric constraints (doubly stochastic matrices, Sinkhorn-Knopp) so inter-layer routing can be more flexible than residual connections without vanishing or exploding. These are frontier signals to track rather than settled replacements for the converged skeleton above.
 - [[Changyi Yang - Why MLA and MTP Fight Each Other]] gives the attention-variant lineage a unifying explanation the "KV-cache savings" framing misses. Counting FLOPs and bytes for single-token decode collapses MHA, GQA, MQA, and MLA into one formula with a sliding KV-head count — `1 → H_q/H_kv → H_q → ~2H_q` — in which context length and head dimension cancel entirely. Read this way, **the lineage is a ladder of data reuse**: GQA and MQA reuse one KV across more query heads, and MLA goes further by having a single latent serve as both K and V. Two corrections to common intuitions follow: removing KV heads does not reduce FLOPs (only HBM traffic), and the whole line is a **decode** story — in prefill each K/V is already reused by every later query token, so the reuse is free and even plain MHA is compute-bound. RoPE complicates the picture, since position-dependent rotation breaks the associativity that MLA's absorption relies on; DeepSeek's answer is a RoPE-free absorbed latent plus a small shared RoPE-carrying key segment used for scoring only. See [[Arithmetic Intensity and the Roofline Model]].
+
+- [[Apple - SimpleFold2 - Efficient Biomolecular Co-folding with Transformers]] is a first-party case of plain transformers replacing domain-specific machinery outside language. SimpleFold2 generates biomolecular structures "with standard transformer blocks, without the pair representations, triangle updates, deep MSA encodings, or equivariant modules of AlphaFold-style models", and claims that "Because every layer is ordinary attention or an MLP, SimpleFold2 inherits the efficiency and scaling behavior of modern transformers". Two limits apply. The README reports no accuracy comparison, so whether the simpler stack matches specialized models is not shown here. And its separate confidence head does have "a pair representation with triangle multiplicative updates", so the specialized machinery is removed from generation but not from scoring. See [[Flow Matching]] and [[Apple]].
 
 ## The attention-kernel lineage
 
@@ -336,3 +339,6 @@ from what the model can compute. The wider argument is on [[AI Consciousness and
 - [[Sebastian Raschka]]
 - [[Lewis Won - Rewriting My Triton FlashAttention Kernel in CuTe DSL, One Optimisation at a Time]]
 - [[Shiwei Liu - From Model Compression to Looped Transformers]]
+- [[Apple - SimpleFold2 - Efficient Biomolecular Co-folding with Transformers]]
+- [[Flow Matching]]
+- [[Apple]]

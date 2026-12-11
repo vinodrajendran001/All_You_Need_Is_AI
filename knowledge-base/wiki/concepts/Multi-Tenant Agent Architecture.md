@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-18
-updated: 2026-12-04
+updated: 2026-12-11
 tags: [concept, ai-agents, multi-tenancy, security, cost]
 source_ids:
   - src-2026-09-12-cheruku-patel-multitenant-agentic-ai
@@ -16,6 +16,7 @@ source_ids:
   - src-2026-11-08-rastogi-agentcore-enterprise-part-2
   - src-2026-12-03-yc-software-qm-readme
   - src-2026-08-05-aibuilderclub-yc-qm-agent-harness-source-read
+  - src-2026-10-14-jeremy-daly-context-assembly
 status: active
 ---
 
@@ -239,6 +240,21 @@ tests. The earlier
 it is not a hardened public multi-tenant boundary, so these are scopes inside one trusted
 organization, not between customers.
 
+## The tenant comes from authentication, and the prompt is assembled under tenant policy
+
+[[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]] specifies the step between retrieval
+and the model call for a multi-tenant agent on Oracle AI Database. "Verified authentication claims
+determine the tenant", the server sets that context per connection checkout, VPD enforces it, and
+"Tool arguments cannot select a tenant." MCP tools are built from scoped `toolbox_memory` rows and each
+call rechecks the active row and access policy before going through the Memory Manager. The context
+budget is itself a tenant-scoped, versioned row in `guideline_memory`, and every window writes a
+manifest of included and excluded memories, which falls under the same retention and deletion rules
+as the source data.
+
+This partly answers the first and third open questions below for one stack: the tenant is re-derived
+from verified claims at the database boundary, and fixed slices fail closed. It is first-party vendor
+material on a synthetic example; VPD and Flashback replay are Oracle-specific.
+
 ## Open questions
 
 - Which tenant claims can be verified independently at every agent and tool boundary?
@@ -283,3 +299,4 @@ organization, not between customers.
 - [[Institutional Knowledge Agents]]
 - [[Y Combinator Software - QM Multiplayer Agent Harness for Teams]]
 - [[AI Builder Club - YC QM Agent Harness - A Source-Code Read]]
+- [[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]]

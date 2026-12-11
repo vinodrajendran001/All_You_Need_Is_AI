@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-06
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - inference
@@ -24,6 +24,8 @@ source_ids:
   - src-2026-11-05-huggingface-moe-training-handbook
   - src-2026-11-15-anshuman-mishra-baseten-2000tps
   - src-2026-11-20-ankit-gupta-vibecoding-inference-chip
+  - src-2026-12-04-huggingface-welcome-qwen4
+  - src-2026-12-07-alphasignal-local-llm-efficiency-playbooks
 status: active
 ---
 
@@ -394,6 +396,27 @@ which is the competition that [[#Cheap hardware changes the break-even point]] w
 reports no acceptance rates, and the re-speculation step is not separated from the changes it was
 bundled with.
 
+## Built-in MTP drafting in local runtimes
+
+[[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]] reports that multi-token
+prediction speculative decoding is supported "out of the box" for Qwen4-35B-A3B in llama.cpp,
+enabled with `--spec-type` and `--spec-draft-n-max`: with **3** draft tokens, "generation speed
+increased 22% on an Apple Silicon M5 with the Q4 quant". The vLLM recipe uses MTP with **2** draft
+tokens on one H200, alongside an nvfp4 KV cache and an fp8 indexer cache, and reports "~330 tokens
+per second (~90 ms to first token)" for one request and "~2,660 output tokens per second across 64
+concurrent requests"; SGLang reports "~260" and "~2,180" on the same hardware. All figures are
+first-party, and no workload, prompt length, output length or acceptance rate is given, so the
+drafting gain cannot be separated from the other settings in the recipe.
+
+Compressed local models ship draft heads too.
+[[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]] relays that PrismML's
+Ternary Bonsai 2.5 27B adds a built-in MTP draft head "lifting decode speed from 111 to 204 tokens
+per second on RTX 4090 GPUs", and that Edge0-145B carries a **1.26B** MTP draft head. Both are
+vendor-reported, with no acceptance rate or workload stated, the same evidence gap as the Nemotron
+drafters in "One release can ship built-in and separate drafters" above. The article expects base
+architectures, quantization formats, "speculative draft heads, and inference kernels" to converge
+"into vertically co-designed stacks".
+
 ## Open questions
 
 - How well do acceptance predictors such as DSpark's calibrate under traffic or target-model
@@ -444,3 +467,6 @@ bundled with.
 - [[Baseten]]
 - [[Inference Determinism]]
 - [[Ankit Gupta - Vibecoding an Inference Chip]]
+- [[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]]
+- [[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]]
+- [[Qwen]]

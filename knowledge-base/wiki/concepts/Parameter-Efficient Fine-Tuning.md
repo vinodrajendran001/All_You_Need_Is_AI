@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-25
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - fine-tuning
@@ -18,6 +18,7 @@ source_ids:
   - src-2026-11-22-zhang-li-recursive-self-editing
   - src-2026-12-02-rnikhil-inkling-2-mini
   - src-2026-12-01-shashank-shekhar-post-training-systems
+  - src-2026-12-07-huggingface-harness-adapters-for-all
 status: active
 ---
 
@@ -157,6 +158,22 @@ This complements the separate-versus-merged choice above: Apple and Instacart we
 adapter apart from the base against merging it in, while here three adapters are merged with one
 another into a single adapter.
 
+## Averaging one run's checkpoints, and adapters that do not carry across effort levels
+
+[[Hugging Face - Harness Adapters for All]] adds two adapter results. First, a merge within one run.
+In a 300-step cyber-repair run, "Different checkpoints peaked on different benchmarks", so the authors
+averaged the LoRA weights from steps 100, 200 and 300 (0.50·S300 + 0.35·S200 + 0.15·S100). The blend
+lifted Patch-Eval "from 41.1% to 48.0%" and cwe-bench from 7.6% to 10.3%. The pooled lift is +4.8
+points (`p < 0.0001`), but cwe-bench alone "remains within noise (`p = 0.12`)". The checkpoints were
+chosen after seeing held-out peaks, and the post does not say the blend weights were fixed on
+separate data, so the blend was evaluated on the benchmarks whose peaks motivated it.
+
+Second, an adapter is specific to the effort level it was trained at. A Qwen4-35B-A3B adapter trained
+at `xhigh` scored below the base model at the same lower effort: "−10.6 points on Terminal-Bench 2.1
+at `high`, −17.6 points on SWE-bench Pro at `low`". The authors explain that it "learned to compress long `xhigh`
+reasoning traces". Effort therefore joins harness as a dimension an adapter is fitted to (see
+[[Reasoning Effort Control]]). The results are first-party.
+
 ## A hosted LoRA, distilled through sampling and exported to a laptop
 
 [[Nikhil - Playing with Inkling-2-Mini]] shows the full life of a small LoRA outside a lab.
@@ -221,3 +238,5 @@ rate matches full fine-tuning, which it says Hugging Face replicated.
 - [[Shashank Shekhar - The State of Post-Training Systems]]
 - [[Thinking Machines]]
 - [[Open Model Ecosystems]]
+- [[Hugging Face - Harness Adapters for All]]
+- [[Reasoning Effort Control]]

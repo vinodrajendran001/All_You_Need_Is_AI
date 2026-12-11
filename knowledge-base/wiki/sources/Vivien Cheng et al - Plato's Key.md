@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-11
 source_id: src-2026-11-25-cheng-platos-key
 source_title: "Plato’s Key"
 source_author: "Vivien Cheng, Jerry Liu, Morris Yau, Chris Ré (Hazy Research, Stanford; recovered from the canonical page, see Citations)"
@@ -185,6 +185,7 @@ that can lose. The swap itself is an intervention-based test of the kind
 - [[Latent-Space Reasoning]]
 - [[Mechanistic Interpretability]]
 - [[Interpretability Evaluation]]
+- [[Model Routing]]
 
 ## Raw capture
 

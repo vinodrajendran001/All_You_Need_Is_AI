@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-25
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - sdlc
@@ -29,6 +29,10 @@ source_ids:
   - src-2026-11-23-bas-nijholt-orchestrating-orchestrators
   - src-2026-11-25-goofyfish-make-your-own-game
   - src-2026-12-02-the-beach-agent-team-not-org-chart
+  - src-2026-12-07-avi-chawla-ai-software-factory
+  - src-2026-12-06-michal-przadka-factory-worker
+  - src-2026-12-08-gergely-orosz-software-factory
+  - src-2026-12-09-kieran-gill-state-of-agentic-engineering
 status: active
 ---
 
@@ -385,6 +389,17 @@ Claude Code through a repository-supplied `/game` command, plays the result, and
 pull request; the maintainers "play it" before publishing. The specification is a visitor's
 description, and the acceptance test is the maintainers playing the game. The page gives no numbers.
 
+[[Kieran Gill - The State of Agentic Engineering]] reports, without naming the teams, that some leading
+groups go further than Nijholt: they commit straight to main with "no PRs or PR reviews", and most of
+their engineers "aren't reading the code (or are claiming to not read the code)." He argues the
+environment is what makes this possible: "one-shotting is much more effective when you've spent time and
+care making your codebase well-factored". His 2027 roadmap for a healthcare engineering team therefore
+treats technical and data debt as agent preconditions: delete unused code, enforce module boundaries
+through linting, split god-models (Profile into Doctor and Parent), and avoid "trying to land a -21,000
+line change in one go". It also makes cloud agents first-class, with background agents that monitor
+releases and go on call "As soon as a Sev-1 fires". These are proposals and anecdotes, not results.
+His agent-triaged review tiers and proposed "Merge Risk" goal are on [[AI Code Review]].
+
 ## The stages are responsibilities, not a staffing plan
 
 [[The Beach - Your Agent Team Is Not an Org Chart]] separates this page's stage model from the
@@ -401,6 +416,52 @@ handoff creates another opportunity for that to happen". The essay concedes that
 and that generated tests "can repeat the same misunderstanding as the code", so independent
 verification may still need a separate participant. It is argument with cited research, not a measured
 comparison. See [[Multi-Agent Coordination]] for the evidence it relays.
+
+## Software factories: stations, an independent inspector, and a record
+
+[[Avi Chawla - Anatomy of an AI Software Factory]] gives the most concrete published anatomy of a
+"software factory" in the vault: "a defined, repeatable process that takes a request, runs it through
+stations staffed by coding agents in isolated workspaces, verifies the result independently of the
+agent that built it, merges it safely, and records what happened so the process itself can be
+improved." Each of its eight parts is a file in a Claude Code plugin: ticket intake, a status ledger, a
+spec with "three to six acceptance criteria", one git worktree per builder, an evaluator with no edit
+tools that "never saw the build", hooks that stop a builder finishing while checks fail, an approver
+agent, a one-at-a-time merge queue run by a deterministic script, and per-ticket run records plus a
+`kaizen.md`. In the single walkthrough, the evaluator closed a gap the builder admitted was "only partly
+checked", and "From spec to merge took nine minutes." This is one demo ticket on a deliberately simple
+app, with no escalation or miss rates. It also departs from the tiering above: changes that trip none of
+the hard rules (schema, factory config, dependencies) merge on an agent's decision, whereas Osmani's
+rule is that "An agent's approval never counts as a person's". With four agent roles per ticket it is
+also the per-stage staffing that the previous section warns against. The evaluator is covered on
+[[Agentic Testing]].
+
+[[Michal Przadka - I Am a Factory Worker Now]] is an operator's view of the same idea, run for paying
+clients for six months, "with me mostly out of the loop". He prefers calling them "companies" because a
+factory is "too strict and too linear" for uncertain work. He removed himself from pull-request approval
+entirely ("Every change is reviewed by several agents that didn't write it"), going further than any
+risk tier above, but risky production work is the boundary (routine work, such as the daily release,
+ships without him): a database upgrade needs him to unlock his password manager, and production needs
+"a separate yes". The human work that remains is the spec queue
+("work that is ready to build and agreed with a human"), a list of assumptions agents logged when they
+had to guess, reviewed every two days, and the factory itself: "But most of my attention goes to the
+factory itself." His cost dial is the number of project managers per shift. All figures (around 250
+merged pull requests a week for one client, under 1% reverted) are self-reported. His shift and
+wake-up mechanics are on [[Loop Engineering]].
+
+[[Gergely Orosz - What's a Software Factory Anyway]] is the skeptical counterweight. The term dates to
+Bob Bemer in 1968, and the first factories show practice beating automation: at Hitachi, standard
+design and training cut late projects from 74% in 1970 to "only seven percent" by 1974, but after
+tooling investment "between 1976 and 1985, the rate of late projects consistently hovered at around
+13-19%". SDC's Software Factory (1976–1978) finished nine of 10 projects on time, then broke on an LAPD
+project whose "requirements analysis alone" took two years, and SDC "reverted to its former job-shop
+structure". In July 2026, Dex Horthy said his dark factory from the previous year "had worked for a
+few months until the codebase got so
+complex that it could no longer be understood", and he threw it away; he recommends "dark" loops inside
+a human-run process. Looking at OpenAI, Ramp, Stripe, Uber and Monzo, Orosz concludes: "What I saw was
+improved developer tooling." The capture is truncated after section 3, so [[Lauren Tan]]'s argument
+that the phrase "should be retired" is known only from the outline. Sources disagree on early dates:
+Chawla puts Hitachi's Software Works the year after 1968, while Orosz's outline says the first factory
+was "built and abandoned in 1976".
 
 ## Open questions
 
@@ -456,3 +517,8 @@ comparison. See [[Multi-Agent Coordination]] for the evidence it relays.
 - [[Goofy Fish - Make Your Own Game]]
 - [[The Beach - Your Agent Team Is Not an Org Chart]]
 - [[Multi-Agent Coordination]]
+- [[Avi Chawla - Anatomy of an AI Software Factory]]
+- [[Michal Przadka - I Am a Factory Worker Now]]
+- [[Gergely Orosz - What's a Software Factory Anyway]]
+- [[Kieran Gill - The State of Agentic Engineering]]
+- [[Lauren Tan]]

@@ -2,7 +2,7 @@
 type: entity
 entity_kind: model-family
 created: 2026-09-03
-updated: 2026-12-04
+updated: 2026-12-11
 tags: [entity, open-models, china, reasoning, architecture]
 source_ids:
   - src-2026-08-30-adlrocha-base-models-bottleneck
@@ -28,14 +28,20 @@ source_ids:
   - src-2026-11-24-uncensored-ai-free-model-catalog
   - src-2026-11-20-huggingface-harness-adapters
   - src-2026-12-01-epochal-time-portal-forecasting
+  - src-2026-12-04-huggingface-welcome-qwen4
+  - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
+  - src-2026-12-06-eric-hartford-local-ai-daily-driver
+  - src-2026-12-07-mikael-klabbet-local-llm-development
+  - src-2026-12-07-alphasignal-local-llm-efficiency-playbooks
 status: active
 ---
 
 # Qwen
 
 Alibaba's open-weight model family, and one of the most widely derived-from lineages in the open ecosystem.
-The vault covers **Qwen3.8-27B** as well as third-party conversions and scoring models derived
-from other Qwen checkpoints. Their results are not interchangeable measurements of the family.
+The vault covers **Qwen3.8-27B** and **Qwen4-35B-A3B** as well as third-party conversions and
+scoring models derived from other Qwen checkpoints. Their results are not interchangeable
+measurements of the family.
 
 ## Why it matters to this vault
 
@@ -311,6 +317,77 @@ page, the result describes one derived checkpoint and its training environment, 
 It adds forecasting RL to the uses of Qwen3.5-9B recorded above, alongside Microsoft-Decision-1's
 and Base Labs' decision-model backbones.
 
+## Qwen4-35B-A3B: a sparse-attention hybrid with a giant n-gram table
+
+[[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]] is the partner launch post
+for **Qwen4-35B-A3B** (Apache-2.0), written by ten Hugging Face authors who "collaborated with the
+Qwen Team to ship day-0 support". It is a natively multimodal mixture of experts with **~35B main
+parameters**, **~3.8B active per token** (eight of **256** routed experts plus a shared expert) and
+a **~20.5B**-parameter Per-Layer N-gram Embedding (PLE) table, **~56B** in total, with a
+**1M-token** native context. It follows "the architectural preview in Qwen3.8-Flash-Next". The text
+decoder keeps Qwen3.8's 3:1 ratio, three Gated DeltaNet layers per attention layer, in a four-layer
+pattern repeated ten times. The attention layer is now **Qwen Sparse Attention**: an indexer groups
+tokens in fours and picks up to **512** groups per query, "up to 2,048 selected tokens and at most
+three more at the end" (see [[Sparse Attention]] and [[Linear Attention and Recurrent Memory]]).
+Each token reads only **16** rows of the n-gram table, and oMLX supports "PLE offloading to SSD".
+
+The effort vocabulary changed. Qwen4's `reasoning_effort` takes `xhigh`, `high`, `low` or `off` and
+defaults to high, against the `xhigh`, `medium` and `low` (default `xhigh`) recorded above for
+Qwen3.8-27B, so settings do not carry over between generations (see [[Reasoning Effort Control]]).
+Every performance figure in the post is first-party, and the benchmark comparison with
+Qwen3.8-Flash-Next appears only as an image.
+
+The sources below disagree on two small facts, and both versions stay on record. The Hugging Face
+post is dated December 4, 2026, and Hartford and Mikael both give December 4 as the release date,
+while Khare writes that Qwen released the model "on 3 December", possibly a time-zone difference.
+The post gives **~3.8B** active parameters per token; Khare writes "only 3 billion per token", and
+Mikael that "3 billion parameters are activated for every prompt". "A3B" is a name, not the measured
+active count, and activation is per token rather than per prompt.
+
+The first independent behavioural study,
+[[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]] (one rented RTX PRO 6000, vLLM,
+**$22**), reports that on his vLLM build and card temperature-0 output stopped repeating past about
+2K tokens, which he traces mainly to the sparse indexer's top-k kernel, though a cold-versus-cached
+split remained unexplained (see [[Inference Determinism]]). It also reports that the model found
+**97% to 100%** of **1,024** hidden facts but counted them as **799**, **401** and **518**; that it
+copied an earlier turn's "check the progress once" reasoning in **281** replies and then checked
+again **98%** of the time, until one user line ("the render will notify you; do not poll") moved
+waiting from **46 of 240** replies to **238 of 240**; and that effort settings barely changed its
+behaviour because it "copies whether to think from its own history". That last finding fits the
+`preserve_thinking` design described above for Qwen3.8, though the capture does not say whether
+Qwen4 ships the same default. Its routing captures and quantization tests are recorded on
+[[Mixture of Experts]] and [[Model Quantization and Efficiency]]. The evidence is one card, one vLLM
+build and a few runs per setting, by the author's account.
+
+[[Eric Hartford - Local AI Is Going to Be the Daily Driver]] uses Qwen4-35B-A3B as the case for
+local AI. It arrived **375** days after Claude Opus 4.5 and reports **86.9%** on GPQA Diamond
+against Opus 4.5's **87.0%** (Qwen3.5-35B-A3B: **84.2%**), as a **36 GB** Q4_K_M GGUF that a **64
+GB** unified-memory laptop "can plausibly run". The Qwen4 score comes from a benchmark graphic
+transcribed by a third-party site, and he cautions that these are "developer-reported numbers from
+different harnesses"; quantized accuracy is not reported. See [[On-Device Reasoning]].
+
+A same-task comparison inside GitHub Copilot, [[Mikael - Local LLM Development Is Here]], found
+Qwen4-35B-A3B as fast at generating as the hosted GPT Terra 6.1 but needing more corrections (**10**
+against **4**; **89** against **58** minutes of implementation), because it filled in unstated
+requirements less well, including security steps: Copilot Review found **2** security issues in its
+code and **0** in GPT's, with the caveat that the reviewer itself runs on GPT. The author's
+conclusion is "yes, but!": it could replace the frontier model if he wrote fuller requirements. One
+task, one run, and no hardware, quantization or runtime details.
+
+## Qwen3.8 bases for agent-grade compression
+
+[[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]] relays three
+Qwen-based efficiency releases aimed at local coding agents. Nari Labs' NariQ quantizes Qwen3.8-27B
+to **3.0** and **2.5** bits per weight; PrismML's Ternary Bonsai 2.5 27B compresses the same base to
+**1.76** bits (**53.8 GB** to **5.93 GB**); and Edge0-145B rebuilds Qwen3.8-Flash-Next with **512**
+smaller experts per layer and a **51.2 GB** n-gram table on NVMe. NariQ reports DeepSWE and
+Terminal-Bench 2.1 results level with BF16 ("within noise"). Bonsai 2.5 reaches **27.0%** on DeepSWE
+against FP16's **30.1%** but trails on Terminal-Bench 2.1 by **10.7** points. Edge0 reports beating
+Qwen3.8-Flash-Next on both agent benchmarks while trailing slightly on GPQA-Diamond. All figures are
+vendor-run evaluations relayed by a newsletter. Like the other derivatives on this page, their
+results are not measurements of Qwen itself; the techniques are on
+[[Model Quantization and Efficiency]] and [[Mixture of Experts]].
+
 ## Related pages
 
 - [[Divyansh Agrawal - Qwenputer - A Deterministic RISC-V CPU Inside Qwen3.5]]
@@ -359,3 +436,14 @@ and Base Labs' decision-model backbones.
 - [[Hugging Face - Introducing Harness Adapters]]
 - [[Epochal - Training Agents to Predict the Future with Time Portal]]
 - [[Ai2]]
+- [[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]]
+- [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]]
+- [[Eric Hartford - Local AI Is Going to Be the Daily Driver]]
+- [[Mikael - Local LLM Development Is Here]]
+- [[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]]
+- [[Hugging Face]]
+- [[Inference Determinism]]
+- [[Mixture of Experts]]
+- [[Model Quantization and Efficiency]]
+- [[On-Device Reasoning]]
+- [[Alpha Signal]]

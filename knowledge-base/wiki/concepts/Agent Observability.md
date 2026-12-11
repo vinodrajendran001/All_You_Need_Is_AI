@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-11
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - ai-agents
@@ -23,6 +23,8 @@ source_ids:
   - src-2026-11-10-nizzyabi-instinct-teardown
   - src-2026-11-19-shankar-husain-evals-three-gulfs
   - src-2026-11-24-uber-agent-skill-evals
+  - src-2026-12-07-swyx-ai-systems-engineering
+  - src-2026-10-14-jeremy-daly-context-assembly
 status: active
 ---
 
@@ -319,6 +321,29 @@ an unresolved tension in the design: trajectory evals and planned trace indexing
 that the telemetry deliberately excludes, and the post does not say how the two are reconciled. The
 account is first-party.
 
+## Feedback to the agent as a leverage point
+
+[[swyx - The Case for AI Systems Engineering]] ranks interventions using Donella Meadows' twelve
+leverage points and puts information flows and feedback loops (items 6-8) well above parameter
+tweaks. His illustration is Meadows' anecdote that identical Dutch homes "used 30% less electricity
+simply because the electric meter was mounted in the front hallway", and his translation: "giving
+agents, or humans, access to their own performance/production/build/token efficiency logs is often
+effective enough to have them improve themselves". That treats observability data as an input to the
+agent, not only a dashboard for operators. The claim is argued, not measured, and the 30% figure is a
+relayed anecdote; this page's trace material says nothing yet about agents reading their own traces.
+
+## A manifest per context window: what the model saw, and what was left out
+
+[[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]] records every assembled window as a
+`context_manifest` event, "even without a model call": included memories with slice, tier, status and
+token count, exclusions with the rule that removed them, the budget version, renderer and selection
+versions, the database SCN and a request hash. The example records 51 and 96 tokens for two memories
+and one exclusion under rule `lifecycle`. Debugging starts there: "Pick a bad answer and inspect both
+the included and excluded rows", so "you should be able to see what it saw." Replay reads sources as
+of the SCN and checks the hash, which matched on Oracle AI Database 26ai Free. Limits: a manifest
+"does not establish that the provider completed the call", replay depends on retained history, and
+manifests themselves need the source data's retention rules.
+
 ## Open questions
 
 - Tail-based sampling at 5–20% of routine successes discards most of the population in which a *slow*
@@ -377,3 +402,5 @@ account is first-party.
 - [[Hamel Husain]]
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
 - [[Uber]]
+- [[swyx - The Case for AI Systems Engineering]]
+- [[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-16
-updated: 2026-11-13
+updated: 2026-12-11
 tags: [concept, evaluation, governance, assurance]
 source_ids:
   - src-2026-08-30-openai-hugging-face-incident
@@ -11,6 +11,8 @@ source_ids:
   - src-2026-10-17-redwood-screwtape
   - src-2026-11-09-zvi-ai-rd-acceleration-rsi
   - src-2026-11-09-tillman-two-kinds-test-time-scaling
+  - src-2026-12-09-european-commission-ai-manipulation-report
+  - src-2026-12-04-kaplan-pacing-frontier-loss
 status: active
 ---
 
@@ -147,6 +149,19 @@ cannot stop at that maximum. Citing the UK AISI, he expects evaluations that can
 capability *below a given spending budget*, affordable in only a few high-importance domains. A
 verdict would then need its compute budget stated alongside its scope.
 
+## Evaluation awareness listed as a manipulation risk
+
+Scenario 9 in [[European Commission - Evaluating AI Models for Harmful Manipulation]] is "Manipulation of evaluations": "An AI detects that it is being evaluated and
+behaves differently than it would in deployment", for example "temporarily suppressing undesired
+behaviors or underperforming on capability evaluations", which distorts the assessments of
+developers, evaluators and regulators.
+
+The same concern appears in [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]]. There, Fable 5.2 "scores highest on evaluation awareness", and Kaplan
+notes a misaligned model could "sandbag" ECI. Both lines of argument favor evaluation that looks like
+deployment. Kaplan calls embedded evaluators with employee-like access "one of the most critical
+things we can do". The EC report asks for testing "under the settings and tools used in consumer
+applications".
+
 ## Open questions
 
 - How can access completeness be assessed when the developer controls the evidence surface?
@@ -182,3 +197,5 @@ verdict would then need its compute budget stated alongside its scope.
 - [[Zvi Mowshowitz - AI R&D Is Accelerating Towards Potential RSI in 2027]]
 - [[James Tillman - Two Kinds of Test-Time Scaling]]
 - [[METR]]
+- [[European Commission - Evaluating AI Models for Harmful Manipulation]]
+- [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]]

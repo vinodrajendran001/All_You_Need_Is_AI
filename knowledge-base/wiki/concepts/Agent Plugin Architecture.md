@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-24
-updated: 2026-11-27
+updated: 2026-12-11
 tags: [concept, ai-agents, plugins, interoperability]
 source_ids:
   - src-2026-08-17-google-cloud-agent-plugins
@@ -12,6 +12,7 @@ source_ids:
   - src-2026-11-23-bas-nijholt-orchestrating-orchestrators
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
   - src-2026-11-24-uber-agent-skill-evals
+  - src-2026-12-09-alexander-osmonov-harness-plugins
 status: active
 ---
 
@@ -62,6 +63,17 @@ The cost is symmetric with the benefit. An agent that can author its own extensi
 capabilities its developers did not predict — and can break compatibility or weaken a permission
 boundary, with effects that persist past the session that introduced them. This is the same tension
 [[Harness Optimization]] records between search-space size and safety.
+
+[[Alexander Osmonov - What Every Agent Harness Is Missing]] is a production advocate for the
+plugin-kernel end of that spectrum. Osmonov leads Laminar, Ramp's harness platform, which he says runs
+"millions of sessions a day across 100+ agents" (self-reported). He ported Cordis to Python as Pydis
+and argues, from DeepSeek's spatiotemporal-composability paper, that "everything in the harness is a
+plugin": sessions, projection, tools, the LLM runtime, loops and swarms. Here "plugin" means a
+runtime service, not the skill-plus-MCP bundle in this page's definition. His worked example swaps
+the `persistence` service slot for a KMS-encrypted, team-owned S3 store in "a one-line change",
+something "A plain tool can't do". The post does not address the risk this page records. A plugin
+that replaces persistence is privileged code, and the post's vision of Glass writing plugins "on your
+company's behalf" would make that code agent-authored. No reliability or isolation evidence is given.
 
 ## The state contract is where extension APIs fail
 
@@ -159,3 +171,4 @@ and plugins. See [[Agent Skill]] and [[Agent Security and Governance]].
 - [[Bas Nijholt - I Used to Orchestrate Agents, Now I Orchestrate Orchestrators]]
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
+- [[Alexander Osmonov - What Every Agent Harness Is Missing]]

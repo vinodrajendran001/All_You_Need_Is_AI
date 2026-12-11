@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-11
 source_id: src-2026-12-02-the-beach-agent-team-not-org-chart
 source_title: "Your agent team is not an org chart"
 source_author: "The Beach"
@@ -140,6 +140,7 @@ agent count as a maturity signal, and its Spec Kit argument separates the stage 
 - [[Graph Engineering]]
 - [[Agent Workflow Maturity]]
 - [[AI-Native Software Development Lifecycle]]
+- [[Enterprise AI Adoption]]
 
 ## Raw capture
 

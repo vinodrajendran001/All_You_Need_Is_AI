@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-03
-updated: 2026-10-19
+updated: 2026-12-11
 tags:
   - concept
   - hardware
@@ -9,6 +9,7 @@ tags:
 source_ids:
   - src-2026-07-22-mitchell-hashimoto-simd
   - src-2026-08-07-dean-ghemawat-performance-hints
+  - src-2026-12-01-ash-vardanian-usearch-v3
 status: active
 ---
 
@@ -52,6 +53,16 @@ realize, and the gap between the two is the whole discipline.
   the execution units buys nothing, which is why SIMD sits **near the end** of that ordering rather than at the
   start.
 
+[[Ash Vardanian - USearch v3 - First Search Engine for CPUs, GPUs, and SSDs]] shows dispatch
+granularity mattering as much as instruction width. USearch v2 called kernels "through a function
+pointer per distance". v3 compiles NumKong kernels header-only so "each one inlines into the walk",
+and a runtime check picks the newest instruction class available. The kernel scores four candidate
+rows per query load: "Scoring M neighbors costs M + M/4 loads instead of 2M". Stored norms make
+angular and Euclidean distances cost "2·D operations instead of 6·D". The same per-generation choice
+applies to atomics. "On an Apple M5 Pro, LSE's single instructions run 5× faster than the Armv8.0
+loops uncontended, and 3-4× faster with 18 threads". These are vendor microbenchmarks with no
+separate ablation of the inlining change.
+
 ## Open questions
 
 - **When is explicit SIMD worth its readability cost?** Hashimoto avoids CPU-specific intrinsics in favor of
@@ -73,3 +84,4 @@ realize, and the gap between the two is the whole discipline.
 - [[AI Accelerator Architecture]]
 - [[GPU Kernel Optimization]]
 - [[LLM Inference]]
+- [[Approximate Nearest-Neighbor Search]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-04
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - ai-agents
@@ -21,6 +21,8 @@ source_ids:
   - src-2026-11-08-rastogi-agentcore-enterprise-part-2
   - src-2026-11-11-openrouter-mcp-cli-skills
   - src-2026-11-24-uber-agent-skill-evals
+  - src-2026-12-08-zeng-freehand-bitter-lesson
+  - src-2026-12-08-lance-martin-unhobbling-agent-harnesses
 status: active
 ---
 
@@ -342,6 +344,42 @@ notification turns were about a third of spend, so pull-request polling moved to
 on a cheaper model. These are before-and-after comparisons on single skills, without quality
 measures for the two cost cuts; the routing side is in [[Model Routing]].
 
+## One bash tool or general tools, and where a narrow tool still earns its place
+
+Two sources from this ingest argue against preset narrow tools from different directions, and
+disagree about whether any narrow tool should remain.
+
+### One bash tool against a preset roster, in two single-run cases
+
+[[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]] tests the smallest
+possible roster: one bash tool, with the model writing "the scripts and tools each task needs". Two of
+its single-run case studies isolate what a preset roster costs.
+
+- **GUI booking.** Codex with 20+ GUI tools spends calls on acting, capturing and viewing separately.
+  That came to 430 calls, 76 minutes, 50.7M tokens and $57.45, and the booking failed. Freehand
+  scripted clicks and screenshots in one bash call each: 316 GUI actions in 139 calls, $9.95, and the
+  tickets were booked.
+- **Timeouts.** mini-swe-agent's fixed 30-second timeout forced 334 polling steps ($70.77). Freehand
+  set its own timeout and waited 24 minutes in one call ($2.28).
+
+The cost here is not schema tokens but the call pattern a fixed tool imposes. Both cases are chosen
+illustrations from the authors' own project page, not samples, and lower-tier models did better with
+the presets.
+
+### General tools over narrow ones, except where the tool is the boundary
+
+[[Lance Martin - Unhobbling Agent Harnesses]] gives Anthropic's current tool-design rule. Narrow
+tools help weaker models find an action, but "a narrow tool can become a ceiling because its author
+decides in advance what it can do". The guidance is to "Give Claude general tools with simple
+interfaces (e.g., shell or SQL)", "Avoid overlapping, single-purpose tools", and "Keep narrow tools
+that enforce a boundary or that testing shows are useful". The example is Fermat's Last Theorem. A
+shared SQL database replaced a messaging tool and the Prove2Me coordination platform, and the lead
+agent designed its own tables. A 1,000-agent team reached 36,612 writes and 311,734 reads by hour
+30. The authors report the later run used "one-third of the output tokens", but the comparison also
+changed the model (an early Fable 5.2 against a model "roughly comparable to Claude Fable 5.1") and
+started from "parts of the earlier proof", so the tool change is not isolated. The boundary
+exception is the point of disagreement with Freehand's single-bash roster.
+
 ## Open questions
 
 - **How much of the 36.6s vs 42.2s gap is roster size versus other harness differences?** The comparison is
@@ -409,3 +447,6 @@ measures for the two cost cuts; the routing side is in [[Model Routing]].
 - [[Agent Skill]]
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
 - [[Model Routing]]
+- [[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]]
+- [[Lance Martin - Unhobbling Agent Harnesses]]
+- [[OpenRouter]]

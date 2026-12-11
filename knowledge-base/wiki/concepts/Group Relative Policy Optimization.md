@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-13
-updated: 2026-12-04
+updated: 2026-12-11
 tags: [concept, reinforcement-learning, optimization, grpo, llm, training]
 source_ids:
   - src-2026-04-22-perplexity-search-augmented-lm
@@ -18,6 +18,8 @@ source_ids:
   - src-2026-11-11-nvidia-gr00t-2
   - src-2026-11-20-huggingface-harness-adapters
   - src-2026-12-01-shashank-shekhar-post-training-systems
+  - src-2026-12-04-lin-ie-commitment-tuning
+  - src-2026-12-07-huggingface-harness-adapters-for-all
 status: active
 ---
 
@@ -121,6 +123,22 @@ while the 4K policy is forced to optimise partial progress. A longer training bu
 waste it.
 
 See [[Long-Horizon Credit Assignment]].
+
+## A cold-start failure with no prompts, and an amplified alternative
+
+[[Chu-Cheng Lin and Eugene Ie - Commitment Tuning]] reports the same "does not start" regime at
+the level of whole benchmarks. Trained cold on question-answer pairs only (no prompts, no
+rationales), plain RLVR with GRPO "never gets off the ground on any of our three models", recording
+zero accuracy on FinQA, HotPotQA and MuSiQue. Unprompted Qwen 3 0.6B starts with success probability
+**≤ 10⁻⁸** per question, so a group almost never contains a success. The authors' GARL multiplies
+each example's gradient by success probability^−q and escapes above a model-specific q threshold.
+With q chosen on validation data, GARL beat GRPO that **did** use task prompts and a reshaped reward
+on majority vote @16 (**+1.5 to +29.7** points across models) and pass@16 (**+3.6 to +43.6**) "for
+every model and benchmark we tried", "although GRPO trains directly on the reward we evaluate with".
+This differs from Progressive Point Matching above: PPM densifies the reward, GARL reweights examples
+under the same sparse reward. First-party; outside Qwen 3 0.6B the results are single runs, and GARL
+also differs from GRPO in more than the amplifier. The commitment axis itself is on
+[[Reinforcement Learning]].
 
 ## The group mean is the cheapest legal baseline, and "legal" has a precise condition
 
@@ -242,6 +260,23 @@ These figures come from Bay Labs' review and the roundtable, without run-level c
 with Hugging Face's pre-training filter above, which treats the same problem as a data-quality issue
 rather than a throughput one.
 
+## A watch-list for GRPO inside real harnesses
+
+[[Hugging Face - Harness Adapters for All]] turns the silent-group rule into monitoring thresholds
+from its own runs (first-party). Filtering tasks the model always or never solved cut zero-advantage
+groups from 53.4% (unfiltered coding) and 45.5% (unfiltered hard) to 23.2%, and the run started from
+a higher reward (0.60 vs 0.34–0.40). When zero-advantage groups pass "40 to 50%", check whether they
+are mostly all-pass or all-fail, "because the two need opposite fixes". In one audit, OpenFGA had 80%
+all-correct groups and unfiltered coding 49% all-zero groups, "driven largely by context-cap cutoffs
+and broken test environments".
+
+Groups per step are the second signal. At gradient accumulation 8, Hermes and OpenCode averaged 3.2
+and 3.1 groups per step, and doubling to 16 lifted the average "2.5 to 3.5x". Length bonuses interact
+with all-pass groups: the authors gave 8/8 all-pass groups a flat 1.0 reward "rather than letting easy
+tasks drive premature stopping". Several all-zero groups came from harness or environment bugs, not
+task difficulty, so a silent group is not always a difficulty signal; the bugs are listed on
+[[RL Environment Design]].
+
 ## Related pages
 
 - [[Yingru Li - The Gradient Is a Covariance]]
@@ -274,3 +309,5 @@ rather than a throughput one.
 - [[Hugging Face]]
 - [[RL Environment Design]]
 - [[Shashank Shekhar - The State of Post-Training Systems]]
+- [[Chu-Cheng Lin and Eugene Ie - Commitment Tuning]]
+- [[Hugging Face - Harness Adapters for All]]

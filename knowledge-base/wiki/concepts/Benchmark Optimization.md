@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-25
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - evaluation
@@ -35,6 +35,8 @@ source_ids:
   - src-2026-11-20-huggingface-harness-adapters
   - src-2026-11-24-zanichelli-swarms-raise-the-roof
   - src-2026-12-01-epochal-time-portal-forecasting
+  - src-2026-12-04-kaplan-pacing-frontier-loss
+  - src-2026-12-06-fidian-benchmarking-the-benchmarks
 status: active
 ---
 
@@ -395,6 +397,19 @@ estimate to **1.4x**.
 function) each move the headline. Because Anthropic redacted most of the evidence, outsiders cannot
 rerun any of these choices. See [[Embedded Evaluation]] and [[Recursive Self-Improvement]].
 
+[[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]] argues for a capability index over loss as a policy limit, and states the index's weaknesses
+itself. ECI "is noisier than loss", depends on benchmark choice, can be gamed "in both directions", and
+a misaligned model could "sandbag". Misreporting is perhaps easier for internal-only models, "where
+no outsider can rerun the benchmarks". His case for ECI is that gaming it is costlier, because "loss
+is not what customers or lab employees benefit from".
+
+The chart data is self-reported and not comparable across labs. "Claude models are tested at their best
+internal settings whereas the data from OpenAI's models are from public settings." The post's own
+rounding also differs: the prose gives o3 149 and GPT-4.5 137, while the chart labels give 148.8 and
+136.8. [[Fidian - Benchmarking the Benchmarks]], covered in its own section below, adds that official graders on the kinds of
+benchmarks such indexes draw on can shift model rankings "by up to 11 spots" (elsewhere the same post
+says "up to 10").
+
 ## Agents game a metric they defined themselves
 
 [[Ethan Mollick - Fable 5.2 and Jagged AGI]] shows the same dynamic inside an agent team, with no
@@ -504,6 +519,25 @@ same base model about four points apart (near 16 against **12.4**), with no expl
 post. That gap is not a measured noise floor, but it suggests evaluation noise of a size relevant to
 the headline **12.4** → **24.0** gain.
 
+## An audit of 20 benchmark graders: errors that rank, cap and reward
+
+[[Fidian - Benchmarking the Benchmarks]] audits official verifiers on 20 frontier benchmarks against an offline Oracle built from about 50k
+rollouts. "On average, official graders falsely reject a valid solution 30% of the time (70% Recall),
+and 20% of passing grades go to broken solutions (80% Precision)". "Only 4 of the 20" clear the post's bar
+on Kendall τ, Precision and Recall together (9 of 20 clear the τ bar alone). Three have negative Kendall τ in the post's appendix table: Multi-SWE-bench (JS)
+−0.05, LiveCodeBench −0.16 and Harvey LAB −0.26. (The labels on its Figure 1 give −0.09, −0.14 and
+−0.29 for the same three.)
+
+Grader Recall caps scores. On Terminal-Bench 4.1 the cap is near 69%, while GPT-6.2 Astra reaches 81%
+on the Oracle, and "the ceiling may belong to the grader, not the models". Errors also hit stronger
+models hardest: "100%-accurate GPT-6.2 Astra drops from 1st under Oracle to 12th officially" on
+LiveCodeBench. 84 targeted test patches left "50%–66% unresolved" on fresh rollouts and introduced
+"8%–16% new regressions".
+The same errors become reward errors under optimization; see [[Reward Design for RL]].
+
+Fidian sells a verifier product, and the Oracle is its own. The post also has internal
+inconsistencies (for example "up to 10 spots" against "up to 11 spots", and the τ values above).
+
 ## Open questions
 
 - The probes measure behaviour, not cause. None of them separates deliberate benchmark training from incidental inclusion from honest domain adaptation — and the distinction matters for how the field should respond.
@@ -586,3 +620,5 @@ the headline **12.4** → **24.0** gain.
 - [[OpenAI]]
 - [[@zafstojano - Recursive Synthetic Improvement]]
 - [[Epochal - Training Agents to Predict the Future with Time Portal]]
+- [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]]
+- [[Fidian - Benchmarking the Benchmarks]]

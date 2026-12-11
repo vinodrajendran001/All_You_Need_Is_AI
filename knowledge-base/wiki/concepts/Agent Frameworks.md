@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-12
-updated: 2026-11-13
+updated: 2026-12-11
 tags:
   - concept
   - ai-agents
@@ -18,6 +18,8 @@ source_ids:
   - src-2026-10-19-rath-thin-orchestrator
   - src-2026-11-04-axjns-synthetic-membrane-paper
   - src-2026-11-08-rastogi-agentcore-enterprise-part-2
+  - src-2026-12-09-alexander-osmonov-harness-plugins
+  - src-2026-12-08-langchain-building-persistent-agents
 status: active
 ---
 
@@ -178,6 +180,31 @@ in-process as tools by default, with a separate runtime over A2A when a sub-agen
 owner, or IAM boundary. The account is one practitioner's repository and compares no frameworks on a
 task.
 
+[[LangChain - Building Persistent Agents]] gives the vendor's own layering of the same boundary with
+a hospital analogy. The doctor is the harness (Deep Agents: summarization, offloading, progressive
+disclosure, middleware, async subagents). Hospital operations are the runtime (Agent Server: APIs,
+schedules, run priorities, double texting, durable execution "the same pattern workflow engines like
+Temporal brought to long-running backend jobs", and streaming). The equipment is the environment, and
+LangSmith Managed Agents is the hospital, adding channels, connections, managed memory and sandboxes.
+The paper attributes the split between the agent loop and the sandbox to Anthropic (splitting the
+"brain" from the "hands") and names Ramp's Laminar and OpenAI as following it. Where Rastogi's
+account keeps only the loop from the framework, LangChain sells all three layers. Ramp's
+[[Alexander Osmonov - What Every Agent Harness Is Missing]] argues for owning them in-house. The paper
+is promotional and reports no comparison.
+
+## Product is not harness, and many teams can share one harness
+
+[[Alexander Osmonov - What Every Agent Harness Is Missing]] separates the two layers: "A harness is
+the headless for-loop that owns the runtime underneath", while products such as Codex or Claude Code
+are built on it ("You wouldn't call Salesforce a database"). His build-versus-adopt answer for an
+enterprise is a shared in-house harness. Every team benefits from platform improvements, and each team
+writes "the last 20%" as plugins that stay "proprietary instead of becoming another feature on a
+vendor's roadmap". The bet is that "Half of what we build in harnesses today will either be obsolete
+with better models or replaced by better patterns". His examples are compaction, Code Mode and swarm
+topologies, so components must be swappable. These are forecasts from Ramp's Laminar lead and are
+promotional for Ramp's Glass. Compare the managed-platform view above, where the framework shrinks to
+the loop. Here the company owns the loop and everything around it.
+
 ## Open questions
 
 - Which framework behaviors can be compared under equivalent end-to-end tasks?
@@ -216,3 +243,6 @@ task.
 - [[Alex Nevsky - Building a Multi-Agent AI System with Gemini 3 and Google Cloud]]
 - [[Roushanak Rahmat - From ADK to Gemini Enterprise]]
 - [[Google Cloud]]
+- [[Alexander Osmonov - What Every Agent Harness Is Missing]]
+- [[LangChain - Building Persistent Agents]]
+- [[Enterprise AI Adoption]]

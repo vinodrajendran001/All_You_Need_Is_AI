@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-20
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - weight-editing
@@ -13,6 +13,7 @@ source_ids:
   - src-2026-11-17-strauss-weight-space-experiments
   - src-2026-11-18-toumbourou-wsp-1990s-researcher
   - src-2026-11-22-zhang-li-recursive-self-editing
+  - src-2026-12-08-weightspacelabs-theta
 status: active
 ---
 
@@ -122,6 +123,24 @@ prompt suggests, projecting out a layer's wrong-minus-right activation direction
 technique, and the paper does not report which constructions the accepted edits used. It is one run
 of one model in one domain.
 
+## A learned weight-space model as the alternative to reading weights as text
+
+[[Weight Space Labs - Introducing Theta]] argues WSP's cost does not scale: an LLM agent reads
+weights "at about two tokens per weight", and Astra's car-policy repair took **355,201** input
+tokens. Its answer is Theta, a transformer autoencoder (up to **3B** parameters) trained on
+**50,000** Hugging Face models that compresses weights into a latent space. On a **14,666**-weight
+CIFAR-10 CNN with a 66% target, the post compares Claude Opus 5.5 in Claude Code writing every
+weight (**23** calls, about **38,500** generated tokens, "plateaued at **31.8%**") with Adam on
+Theta's latents (**2,822** steps to 66%), at an estimated **10¹⁷–10¹⁸** against under **10¹⁵**
+FLOPs.
+
+*Vault reading:* this fits "What the evidence supports" above, since a CIFAR-10 CNN is a data-heavy
+task where gradient methods win. But the comparison is first-party and inconsistent: the figure's
+final frame reads **29.1%** ("version 5 of 5") while the setup says "six recorded versions"; a
+footnote gives a wider FLOP range than the body; the FLOP figures assume a ~1T-active-parameter
+model; and the **248** GPU-hours of pretraining the Theta-200M it used (**1,819** for Theta-3B) are
+not counted. The latent-optimization method is described on [[Neural Network Fundamentals]].
+
 ## Open questions
 
 - Does writing from scratch scale past small networks? The largest written-from-zero network recorded
@@ -153,3 +172,4 @@ of one model in one domain.
 - [[Benchmark Optimization]]
 - [[Qwen]]
 - [[Linghua Zhang and Yunhe Li - Recursive Self-Editing - LLMs Program Their Own Weight Edits]]
+- [[Weight Space Labs - Introducing Theta]]

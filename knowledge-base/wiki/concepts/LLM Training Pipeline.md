@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-18
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - llm
@@ -48,6 +48,7 @@ source_ids:
   - src-2026-11-06-doubleai-llms-redesign-themselves
   - src-2026-11-13-thinking-machines-end-to-end-4-bit-training
   - src-2026-11-23-alphasignal-e-means-rag
+  - src-2026-12-04-lin-ie-commitment-tuning
 status: active
 ---
 
@@ -387,6 +388,23 @@ showed "no discernible difference", in contrast to the Qwen NVFP4-rollout collap
 paragraph on RL above. These are first-party claims with no model size or ablations. See
 [[Low-Precision Training]].
 
+## Why SFT comes before RL, stated as one trade-off
+
+[[Chu-Cheng Lin and Eugene Ie - Commitment Tuning]] explains the SFT-then-RLVR order with one
+"commitment" parameter q running from RLVR (q = 0) to the likelihood SFT lower-bounds (q = 1).
+High commitment escapes cold start in time that "grows only logarithmically" as initial success
+probability falls, but fits noise; low commitment is noise-robust but its escape time "grows at
+least as the inverse of the initial success probability". SFT therefore lifts the model, and RLVR
+then filters noise; in reverse, the model "barely escapes cold start at q = 0, and then becomes
+exposed to noise memorization at q = 1". The bounds are asserted in the post and derived in the
+paper (arXiv 2604.25907), not shown.
+
+The authors' one-stage alternative, GARL, needs no annotated rationales. With 20% of FinQA answers
+swapped, q = 1 lost **29%** relative pass@1 (**21.9 → 15.6**) while q = 0.75 lost "at most 3%" on any
+metric (Qwen 3 0.6B). The target is domains without writable traces (robot waypoints, app clicks,
+reaction mechanisms), but all experiments are text QA, and the results are first-party. The
+objective itself is on [[Reinforcement Learning]].
+
 ## Open questions
 
 - When is PPO-style RLHF still worth the extra complexity versus simpler direct preference objectives such as DPO?
@@ -464,3 +482,4 @@ paragraph on RL above. These are first-party claims with no model size or ablati
 - [[Thinking Machines - End-to-End 4-Bit Training]]
 - [[Model Quantization and Efficiency]]
 - [[Alpha Signal - RAG Gets a 70-Year Upgrade with Meta's e-means Algorithm]]
+- [[Chu-Cheng Lin and Eugene Ie - Commitment Tuning]]

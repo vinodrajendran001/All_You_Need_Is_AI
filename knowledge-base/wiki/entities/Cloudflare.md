@@ -2,7 +2,7 @@
 type: entity
 entity_kind: organization
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-11
 tags: [entity, organization, inference, prompt-caching, model-routing, code-review]
 source_ids:
   - src-2026-10-20-cloudflare-inference-bill
@@ -11,6 +11,7 @@ source_ids:
   - src-2026-08-20-jeremy-morrell-extensible-software
   - src-2026-10-08-talekar-decision-model-gold-rush
   - src-2026-09-28-bytebytego-agents-can-pay
+  - src-2026-12-10-cloudflare-security-audit-skill
 status: active
 ---
 
@@ -18,7 +19,7 @@ status: active
 
 ## What it is
 
-Cloudflare is the company whose engineering blog published the vault's captured source, a post on
+Cloudflare is the company whose engineering blog published the vault's first captured source, a post on
 cutting the cost of its internal AI code reviewer. There it appears as an operator of production agents:
 a coordinator hands each merge request to specialist reviewer agents, and risk tiers decide how
 intensive the review is. The reviewer runs on OpenCode v2, and the team reports experimenting with
@@ -50,9 +51,20 @@ around 57.5% of HTTP requests to web content in [[ByteByteGo - AI Agents Can Thi
 and a system-design case listed as 55 million requests per second on 15 Postgres clusters in
 [[ML Systems at Scale]].
 
+## An open-source security-audit skill and agentic bug hunting
+
+Cloudflare's Red Team released a second version of `security-audit-skill`, which "has since become the
+most-starred security skill on GitHub, with over 80,000 stars". Internally it runs "on every merge
+request across our internal repositories". Each audit runs in its own container "with the code
+read-only and the network locked down", and patch pipelines hand fixes "to a human to review". The post
+argues that agent-written code breaks the assumptions behind accepted-risk bugs, and reports
+"AI-driven exploitation in our own bug bounty reports". Results are first-party, and the author is
+unnamed. The post's closing promotion of a paid service is excluded. See
+[[Cloudflare - Open-Sourcing the New Security-Audit Skill]], [[AI Code Review]] and [[Agent Skill]].
+
 ## Boundaries
 
-The headline 68% is the average cost of one review against the two most expensive weeks, not the
+For the inference-bill post, the headline 68% is the average cost of one review against the two most expensive weeks, not the
 company's whole inference bill, and the post uses several slightly different baselines. Cost attribution
 compares hours before and after each change and is not a controlled experiment; only the model and
 effort comparisons were randomized. The quality checks are imperfect proxies on small samples, the
@@ -70,3 +82,6 @@ evidence is self-reported telemetry from one workload, and the author is not nam
 - [[Coding Agent Harness]]
 - [[Anthropic]]
 - [[Inference Efficiency Frontier]]
+- [[Cloudflare - Open-Sourcing the New Security-Audit Skill]]
+- [[AI Code Review]]
+- [[Agent Skill]]

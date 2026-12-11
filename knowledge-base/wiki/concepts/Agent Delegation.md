@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - ai-agents
@@ -34,6 +34,7 @@ source_ids:
   - src-2026-11-17-paul-kinlan-voice-harness
   - src-2026-11-23-bas-nijholt-orchestrating-orchestrators
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
+  - src-2026-12-08-lance-martin-unhobbling-agent-harnesses
 status: active
 ---
 
@@ -543,6 +544,21 @@ nice-to-have", and it "quickly consumed my weekly allocation". Long unattended r
 how he works: "letting agents run for an extended period without providing feedback doesn't feel
 natural". On a subscription, the cost of delegation shows up as quota rather than as a bill.
 
+## Mandatory delegation, measured as a cost
+
+[[Lance Martin - Unhobbling Agent Harnesses]] reports one controlled number for a delegation rule. On
+Anthropic's toy support-desk benchmark, "requiring Claude to send fact-finding to a specialist,
+rather than just making one available, raised cost per ticket by ~55%" (1.63¢ to 2.52¢). The reason
+given is duplication: "The specialist ran its own lookups, and Claude often looked up the same order
+anyway." The guidance that follows is to tell Claude "when sub-agent delegation is worthwhile", avoid
+mandatory delegation, divide work "by the context each part needs", and avoid "fixed sub-agent roles
+(e.g., roles that mirror your org chart)".
+
+The comparison is offered-versus-required on the same harness, so it isolates the mandate rather than
+delegation itself. It is first-party, on cheap tickets, with no variance reported. It supports this
+page's view that delegation pays only on the task's bottleneck. It does not test whether a
+model-chosen split is better than no split.
+
 ## Open questions
 
 - One key per deployment makes revocation granular, but a chain of subagents needs each cap to divide
@@ -633,3 +649,4 @@ natural". On a subscription, the cost of delegation shows up as quota rather tha
 - [[Paul Kinlan]]
 - [[Bas Nijholt - I Used to Orchestrate Agents, Now I Orchestrate Orchestrators]]
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
+- [[Lance Martin - Unhobbling Agent Harnesses]]

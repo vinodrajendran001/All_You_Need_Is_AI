@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-04
-updated: 2026-11-13
+updated: 2026-12-11
 tags:
   - concept
   - llm
@@ -25,6 +25,7 @@ source_ids:
   - src-2026-08-30-halo-research-sopro-v2
   - src-2026-10-27-bytebytego-apple-on-device
   - src-2026-11-11-pytorch-executorch-webgpu
+  - src-2026-12-06-eric-hartford-local-ai-daily-driver
 status: active
 ---
 
@@ -127,6 +128,26 @@ quantized, alongside vision, speech-to-text and text-to-speech models, and the b
 LoRA and DiReFT fine-tuning on the device for three of them. The post calls the backend "still in
 early development".
 
+## The year-lag argument for local by default
+
+[[Eric Hartford - Local AI Is Going to Be the Daily Driver]] argues the right comparison is the
+local model today against "the frontier model you were paying for a year ago". Citing [[Epoch AI]]
+secondhand, frontier performance reached one consumer GPU (modelled as an RTX 5090) after **6.3** to
+**12.4** months depending on benchmark. His current example: **375** days separate Claude Opus 4.5
+and Qwen4-35B-A3B, with reported GPQA Diamond **87.0%** and **86.9%**, and a **36 GB** Q4_K_M GGUF
+that a **64 GB** unified-memory laptop "can plausibly run" (see [[Qwen]]). He hedges that these are
+"developer-reported numbers from different harnesses, not a controlled head-to-head of a quantized
+GGUF on a laptop", that an RTX 5090 "is a high-end desktop card", and that local is not
+automatically safe: "You still need scoped permissions, sandboxing, audit logs, and human approval
+for destructive actions." The essay states that "No new model evaluations or hardware measurements
+were performed."
+
+His answer to which work stays local is a routing policy, "Local First. Frontier When Needed.":
+personal memory, summarization, routine coding, tool calls and private data stay on the device,
+while hard reasoning, repo-wide debugging, high concurrency and second opinions escalate (see
+[[Model Routing]]). It speaks to the open question below on local versus cloud reasoning, but it is
+argued from cost and privacy, not measured.
+
 ## Open questions
 
 - When will latent/internal reasoning become more edge-friendly than explicit chain-of-thought?
@@ -163,3 +184,8 @@ early development".
 - [[Halo Research - Sopro V2 On-Device Text-to-Speech]]
 - [[PyTorch - ExecuTorch WebGPU - PyTorch Models on the GPU, in the Browser]]
 - [[PyTorch]]
+- [[Eric Hartford - Local AI Is Going to Be the Daily Driver]]
+- [[Epoch AI]]
+- [[Qwen]]
+- [[Model Routing]]
+- [[Open Model Ecosystems]]

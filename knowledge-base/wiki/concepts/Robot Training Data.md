@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-19
-updated: 2026-11-13
+updated: 2026-12-11
 tags: [concept, robotics, training-data, simulation, scaling]
 source_ids:
   - src-2026-10-15-potter-how-to-train-your-robot
@@ -12,6 +12,7 @@ source_ids:
   - src-2026-08-18-bytebytego-waymo-vs-tesla
   - src-2026-11-03-nvidia-cosmos-interactive-world-models
   - src-2026-11-11-nvidia-gr00t-2
+  - src-2026-12-09-muppidi-live-imitation
 status: active
 ---
 
@@ -193,6 +194,23 @@ task-agnostic data from the target body rather than task demonstrations. The pag
 with and without cross-embodiment pretraining only in a chart, which is not used here, so the
 pooling question below stays open.
 
+### Minutes from power-on: when data timing beats data volume
+
+[[Aneesh Muppidi et al - Live Imitation - Robot Learning in Minutes]] (Stanford IRIS Lab) measures
+data in operator minutes from robot power-on, not samples or hours. A diffusion policy starts from
+random weights and trains concurrently while an operator demonstrates and intervenes (HG-DAgger);
+every query uses weights "a median of 115 ms old". Seven of nine bimanual tasks reach **88–100%** in
+**17–40** minutes; needle threading reaches **63%** in 60 minutes with residual RL.
+
+Two data claims bear on this page. At matched samples, fully online learning reached **100%** on
+cutting paper and pouring wine against **69%** and **75%** for retraining rounds, because each
+intervention corrects a policy that already learned from earlier ones. And **30** offline
+demonstrations plus training took an hour, yet a from-scratch policy overtook it "within 10
+minutes": "offline demonstrations dilute the later interventions in each training batch", a benefit
+the authors call "short-lived on cutting paper". Unlike "Hours are not a common currency" above, this
+is single-task learning with a skilled operator; it is a first-party project page, trial counts are
+not given, and the headline uses the best variant per task.
+
 ## Open questions
 
 - Which route's hours transfer best to which task families? The vault now has two controlled
@@ -232,3 +250,4 @@ pooling question below stays open.
 - [[Google DeepMind]]
 - [[NVIDIA]]
 - [[Neuralink]]
+- [[Aneesh Muppidi et al - Live Imitation - Robot Learning in Minutes]]

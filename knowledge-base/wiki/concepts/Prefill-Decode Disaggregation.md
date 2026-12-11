@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-26
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - inference
@@ -23,6 +23,7 @@ source_ids:
   - src-2026-11-14-intelligentlearn-inference-systems-part-2
   - src-2026-11-19-intelligentlearn-inference-systems-part-3
   - src-2026-11-24-intelligentlearn-inference-systems-part-4
+  - src-2026-12-06-eric-zhang-inference-routing
 status: active
 ---
 
@@ -297,6 +298,20 @@ Architecture limits the KV argument too. In the DUET hybrid Mamba-Transformer th
 which is itself a disaggregated design, the SSM layers' state is fixed-size and attention KV is the
 capacity bottleneck. A diffusion-LLM server (BlockServe) still has to batch requests that converge in
 different numbers of steps.
+
+[[Eric Zhang - Inference Routing]] gives a simpler, practitioner argument for splitting. It is an
+argument, not a measurement. If colocated engines spend fractions *p* and *d* of their time on
+prefill and decode, an ideal disaggregated deployment finishes each request "1/*d* times faster"
+while, by Little's law, handling "the *same request rate* and thus *throughput*". With *p = d = 0.5*
+"your interactivity doubles"; with *p = 0.75*, *d = 0.25* it rises "by 4x". He flags the assumption
+that decode dominates a request's time himself ("this isn't always the case, but usually…"). The
+model leaves out the KV transfer and P:D ratio costs listed above. He names the operational price as
+two load-balancing policies (decode least-load, prefill cache-aware), a cross-node KV cache
+aggregate such as Mooncake to keep total cache capacity, and two replica counts that interact like
+"a phase diagram". This does not directly contradict the primary-paper reading above that
+colocation is "actually competitive" on decode-heavy traffic with loose targets. Zhang's claim is
+about mean interactivity under ideal assumptions, and that reading is about simulated SLO
+attainment.
 
 ## Open questions
 

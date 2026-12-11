@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-29
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - llm
@@ -44,6 +44,7 @@ source_ids:
   - src-2026-11-14-intelligentlearn-inference-systems-part-2
   - src-2026-11-19-intelligentlearn-inference-systems-part-3
   - src-2026-11-24-intelligentlearn-inference-systems-part-4
+  - src-2026-01-18-avi-chawla-llmops-decoding
 status: active
 ---
 
@@ -362,6 +363,21 @@ the acceptance test: a faster kernel, a higher cache hit rate, or higher mean th
 metric. A change counts only if P95 TTFT, the P95 token gap, SLO attainment, and goodput improve at
 the request boundary.
 
+## The decoding rule is separate from the decode phase
+
+This page treats *decode* as a workload. [[Avi Chawla - Building Blocks of LLMs - Decoding Strategies]]
+covers the other sense: the rule that turns each step's logits, via softmax, into one chosen token,
+repeated until an end-of-sequence token or maximum length. Greedy outputs "often suffer from
+repetition or blandness". Beam search keeps the top **B** of **B²** extensions and is favoured for
+summarization, translation and code, but it is length-biased without a length penalty. Top-K samples
+from a fixed number of top tokens, which "might be too high in some contexts and too low in others".
+Top-P keeps the smallest set reaching cumulative probability P (P = 0.99 "brings back long-tail
+weirdness"; 0.7 "might cut off some normal continuations"). Min-p keeps tokens at least a fraction of
+the top token's probability: with a **60%** top token and min-p **0.1**, the cut-off is **6%**; at
+**20%**, it is **2%**. The choice of rule affects [[Inference Determinism]] (greedy is temperature 0)
+and the truncation caveats in [[Reinforcement Learning]]. It is a tutorial with no measurements,
+truncated by a paywall.
+
 ## Open questions
 
 - Where exactly is the prefill↔decode crossover for a given model/hardware? [[Prefill-Decode Disaggregation]] now covers the architectural answer, but the *scheduling* answer — when chunked prefill inside one pool beats splitting across two — still depends on interconnect bandwidth and traffic mix.
@@ -432,3 +448,4 @@ the request boundary.
 - [[intelligentLearn - Designing LLM Inference Systems, Part 3 - How to Evaluate a Change]]
 - [[intelligentLearn - Designing LLM Inference Systems, Part 4 - Putting It to Work]]
 - [[intelligentLearn]]
+- [[Avi Chawla - Building Blocks of LLMs - Decoding Strategies]]

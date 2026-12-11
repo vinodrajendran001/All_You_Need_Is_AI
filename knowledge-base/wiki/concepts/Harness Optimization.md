@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - ai-agents
@@ -23,6 +23,9 @@ source_ids:
   - src-2026-11-20-huggingface-harness-adapters
   - src-2026-11-24-uber-agent-skill-evals
   - src-2026-10-31-l1vsun-five-levels-ai-engineering
+  - src-2026-12-08-zeng-freehand-bitter-lesson
+  - src-2026-12-03-greg-isenberg-dangerously-good-agents
+  - src-2026-12-07-swyx-ai-systems-engineering
 status: active
 ---
 
@@ -143,6 +146,16 @@ and rung 2 artifacts assumes those artifacts matter; a study of 288 runs across 
 the presence of `AGENTS.md` / `CLAUDE.md` made **no clear difference to correctness**, and Anthropic
 removed more than 80% of Claude Code's system prompt with no measurable eval loss. Before searching a
 space, confirm the space has gradient in it.
+
+[[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]] adds counter-evidence
+from the opposite direction: for frontier models, the winning edit was deleting structure. A harness
+with a ~200-word prompt, one bash tool, a model-edited history file and a meter outscored each
+model's first-party harness on 11 of 11 settings, at 49% lower average cost (first-party; means of 2 to 5
+rounds per setting, 5 on Terminal-Bench 4). The sign of the edit depends on the model. On three
+lower-tier models the first-party harnesses led by 5.1 to 6.7 points, and on three frontier models
+Freehand led by 2.5 to 7.6. An optimization loop that only adds rules, tools or reminders cannot find
+this optimum. A loop that is allowed to remove them should re-test every removal on each model tier,
+since the same deletion helped one tier and hurt another.
 
 ## Post-training inside the harness you will deploy into
 
@@ -293,6 +306,21 @@ where a single patch is hard to isolate. AHE's frozen harness transferring to SW
 the page's evidence that rung-4 search can encode practice; this is a first-hand report that it can also
 encode the benchmark, from a practitioner who was looking for it.
 
+## A consumer version of the loop, with a weaker keep rule
+
+[[Greg Isenberg - How to Get Dangerously Good with AI Agents]] hands the improvement loop to the agent
+once the eval is trusted: edit only `SKILL.md`, "Never touch the cases or the grader", make one small
+change per round for up to **20** rounds, commit a change only "If the pass rate went up", stop early
+at **95 percent**, then run the **five** held-back cases once. The locked grader is this page's
+"Make the scoreboard unwritable" rule, stated as "it may make the test easier when it should be
+making the skill better". He credits the pattern's popularity to [[Andrej Karpathy]] using it on
+training code, a secondhand attribution.
+
+The keep rule is weaker than Lance Martin's above. Martin keeps a patch only when train and test both
+improve each round; Isenberg checks held-out cases only at the end, so a run can climb on the tuning
+cases and overfit before the held-out check is seen. It is a single practitioner's prescription with
+no reported results.
+
 ## Optimize the available primitives, not necessarily a fixed topology
 
 [[Replit - Free the Models - Harness Design at the Frontier]] changes the object being optimized:
@@ -428,6 +456,14 @@ is captured. If they hold, they fit this page's one-patch-per-round and editable
 - When one change helps one model family and hurts another, is shipping it as a model-requested option
   a durable answer, or does the option set grow until the harness is a separate harness per model?
 
+- **Is harness tuning low leverage?** [[swyx - The Case for AI Systems Engineering]] ranks
+  interventions by Meadows' leverage points and says time spent "tweaking reasoning efforts, or skills,
+  or harnesses" can be "far lower ROI" than adding feedback loops or self-organisation, while also
+  arguing that harnesses "that can write their own code and call themselves" beat static workflows.
+  The first half challenges the cost-effectiveness of this page's measured harness gains; the second
+  half supports its self-rewriting end. The essay gives no measurement to settle which matters more for
+  a given team.
+
 ## Related pages
 
 - [[Factory Research - Droid 1.0 - Building a Frontier Harness]]
@@ -475,3 +511,6 @@ is captured. If they hold, they fit this page's one-patch-per-round and editable
 - [[Parameter-Efficient Fine-Tuning]]
 - [[Agentic Reinforcement Learning]]
 - [[@L1vsun - Prompt, Context, Harness, Loop, Graph - The 5 Levels of AI Engineering]]
+- [[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]]
+- [[Greg Isenberg - How to Get Dangerously Good with AI Agents]]
+- [[swyx - The Case for AI Systems Engineering]]

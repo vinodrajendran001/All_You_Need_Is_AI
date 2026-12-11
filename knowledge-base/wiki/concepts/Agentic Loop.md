@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-13
-updated: 2026-11-27
+updated: 2026-12-11
 tags: [concept, ai-agents, llm, tool-use, loop]
 source_ids:
   - src-2026-05-04-bytebytego-llm-tool-use-mcp
@@ -24,6 +24,7 @@ source_ids:
   - src-2026-10-29-factory-droid-frontier-harness
   - src-2026-11-10-nizzyabi-instinct-teardown
   - src-2026-11-13-william-hu-always-on-agents
+  - src-2026-12-08-langchain-building-persistent-agents
 status: active
 ---
 
@@ -254,6 +255,18 @@ transcript. Keeping the run alive avoids the reload but holds the session open. 
 the trade, and where the authoritative state lives is the question in [[Harness State Authority]]. The
 guide is first-party design advice with no measured results for the architecture.
 
+[[LangChain - Building Persistent Agents]] gives a framework vendor's version of the same
+architecture and draws a sharper line. Triggers come from real-world events, developer schedules, or
+agent schedules "configured by the agent". What makes an agent *persistent* rather than *ambient* is
+that "it can orchestrate itself, deciding which events to respond to and what to work on next". In
+practice this is a heartbeat or a self-scheduling tool. OpenClaw "wakes on a heartbeat every 30
+minutes by default" and "can also rewrite that checklist". For messages that arrive mid-run, LangChain
+names five "double texting" strategies: reject, enqueue (the default), interrupt, rollback and steer.
+That extends Hu's three options. A paused approval "holds no active compute, only persisted state",
+which matches Hu's deferred tool call. Hu treats proactivity as one more timer event, so whether
+self-scheduling is a difference in kind or only in who writes the timer is open. The account is a
+vendor white paper mapping each mechanism to LangSmith, with no measurements.
+
 ## Related pages
 
 - [[@nizzyabi - I Reverse-Engineered Instinct - Here's the Whole Machine]]
@@ -301,3 +314,4 @@ guide is first-party design advice with no measured results for the architecture
 - [[Factory AI]]
 - [[William Hu - Building Always-On Agents]]
 - [[Anthropic]]
+- [[LangChain - Building Persistent Agents]]

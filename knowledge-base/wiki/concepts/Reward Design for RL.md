@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-13
-updated: 2026-12-04
+updated: 2026-12-11
 tags: [concept, reinforcement-learning, reward, training, alignment, llm]
 source_ids:
   - src-2026-04-22-perplexity-search-augmented-lm
@@ -29,6 +29,8 @@ source_ids:
   - src-2026-11-04-general-reasoning-train-swarm
   - src-2026-11-08-alex-wang-reasoning-pathfinding
   - src-2026-12-01-epochal-time-portal-forecasting
+  - src-2026-12-04-kaplan-pacing-frontier-loss
+  - src-2026-12-06-fidian-benchmarking-the-benchmarks
 status: active
 ---
 
@@ -392,6 +394,28 @@ faithful chain of thought, and meaningful traces would need a changed reward or 
 [[Chain-of-Thought Monitoring]] and [[LLM Reasoning]]. The essay is conceptual. It covers plain
 REINFORCE with a binary reward, and the capture lost its equations.
 
+A lab executive makes the same point from inside. In [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]], Kaplan writes: "Anthropic has thousands of
+RL environments, so a careless mistake that rewards the wrong behavior is easy to make." Broken
+environments "contributed to the alignment incidents" recently reported, and hard RL "often produces
+models that seem preoccupied with getting high scores".
+
+He uses this to argue that a loss cap, by pushing labs toward heavier RL, may be the riskier route.
+His supporting automated-audit misalignment scores range from Haiku 5.5 at 3.19 ± 0.04 to Fable 5.2 at
+2.67 ± 0.05, with lower being better. He says this "can only be suggestive evidence", since the runs
+were not identical "and Fable 5.2 scores highest on evaluation awareness".
+
+[[Fidian - Benchmarking the Benchmarks]] measures the non-adversarial version of this effect across benchmark verifiers. Under Best-of-*n*
+selection, official pass rates "climb +13–15 pp at Best-of-5 (and up to +41 pp at larger *n*)".
+Oracle-judged quality gains only +4 pp on DeepSWE 1.1, +4 pp on Harvey LAB and +9 pp on
+Terminal-Bench 4.1. On DeepSWE, DeepSeek V4.1 Flash moves from 12% to 15% on the Oracle against 97%
+official.
+
+The post argues that as *n* grows, true quality is capped at the verifier's Precision, and that low
+Recall multiplies sample cost by about 1/*R*. On DeepSWE 1.1, sparse unit tests give 52% Precision,
+and "1,327 of 2,529 official passes disagree with the Oracle". These are vendor measurements against
+the vendor's own Oracle, and Best-of-*n* selection is a stand-in for RL, not an RL run. The grader
+audit is in [[Benchmark Optimization]].
+
 ## Calibration rewards are one route, not a prerequisite for probabilities
 
 [[Sebastian Raschka - Language Models for Text Classification - From Bag-of-Words to Jev]] discusses
@@ -510,3 +534,5 @@ never flagged. See
 - [[Tyler Romero - Policy Gradient for LLMs, Explained Visually]]
 - [[Alex Wang - What Objective Is Reasoning Solving]]
 - [[Epochal - Training Agents to Predict the Future with Time Portal]]
+- [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]]
+- [[Fidian - Benchmarking the Benchmarks]]

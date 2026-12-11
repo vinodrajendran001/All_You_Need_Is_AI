@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-17
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - kv-cache
@@ -45,6 +45,8 @@ source_ids:
   - src-2026-11-05-intelligentlearn-inference-trade-offs-part-1
   - src-2026-11-14-intelligentlearn-inference-systems-part-2
   - src-2026-11-30-ai2-olmicro
+  - src-2026-12-06-eric-zhang-inference-routing
+  - src-2026-10-20-gupta-deepseek-deepinfer
 status: active
 ---
 
@@ -565,6 +567,28 @@ Pinging costs tokens, so it needs a cap. The author's break-even is **3 pings** 
 **7 pings** at 150k. The **"~8.9x ROI"** and the **88%** upper saving come from a modeled 150,000-token
 session, not a measurement; the measured window saved **29-36%**. Each figure is a single small run
 by one author, and Google says nothing about its TTL, which "can shift under load".
+
+## A drop from 95% to 90% hit rate doubles uncached prefill, and an L3-only cache removes the routing constraint
+
+[[Eric Zhang - Inference Routing]] puts a number on cache location as routing state. In agentic
+serving, "the vast majority (95%-99%) of tokens in requests on average are *cached input*", so "If
+your token-level cache hit rate drops from 95% to 90% at the same input-token rate, you've just
+*doubled the number of uncached input tokens*." He also describes the opposite design. DeepSeek's
+production engine, DeepInfer, "is known to solely keep KV cache in 3FS", DeepSeek's in-house
+distributed file system. That makes DeepSeek "L3-only" and lets it "skip cache-aware routing,
+improving load balancing and queue times on prefill". A vLLM blog he relays also skips host DRAM and
+reports "cache hit rates from 93% to 96%, roughly halving the amount of FLOPs required for prefill
+compute". On isolation, LMCache encrypts L3 KV with a key derived from the cache salt but
+acknowledges "this does not provide cross-tenant isolation". A `cache_salt` mixed into the first
+block's hash scopes prefix reuse to a tenant or trust group: "Where the state lives, how long it
+lasts, and who can reuse it are separate properties." These are the author's essay claims and
+relayed figures, not his own measurements.
+
+The DeepInfer claim sits uneasily with an earlier source. Zhang's description concerns DeepSeek's
+production engine ("is known to"), while [[Mehul Gupta - What is DeepSeek DeepInfer]] reports that
+the README lists a KV cache system among the pieces missing from the released DeepInfer repository.
+The two fit if the 3FS cache layer is unreleased, but neither source confirms that, so the vault
+keeps both readings.
 
 ## Open questions
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-02
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - ai-agents
@@ -32,6 +32,7 @@ source_ids:
   - src-2026-11-22-zhang-li-recursive-self-editing
   - src-2026-11-20-ankit-gupta-vibecoding-inference-chip
   - src-2026-12-01-david-maciver-ai-and-mathematics
+  - src-2026-12-08-benjamin-todd-verifiable-tasks
 status: active
 ---
 
@@ -379,6 +380,17 @@ point the page lacked: when execution gets cheap, the first thing to break may b
 assigned, not research capability. See [[AI for Mathematical Discovery]] for his formalization
 project.
 
+[[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]] contests research taste as a durable bottleneck. He reports that a research-taste benchmark
+(pzeroresearch's TastEval, per his link) "accelerated around the start of 2026" and has "about a
+3-month doubling time since Oct 2025". He also relays Anthropic's statement that Claude went "from
+solving 40% to 90%" of internal open-ended, judgement-heavy engineering tasks over the last nine
+months. He concedes two exceptions: Anthropic's harder TASTE benchmark, and a social-science
+benchmark where AI is already better than experts at experimental design but "isn't obviously
+improving its ability to pick which questions to work on". He calls picking research questions "the
+best candidate I've seen" for a skill where AI is still not improving, which matches this page's
+execution-versus-taste split. His explanation for the exceptions, that the tasks may still be too hard
+to show a trend (a floor effect), is untested. The figures are secondhand readings of linked sources.
+
 ## Open questions
 
 - What evaluation signal best measures progress for research agents: paper quality, benchmark gains, reproducibility, or something else?
@@ -462,3 +474,4 @@ project.
 - [[Linghua Zhang and Yunhe Li - Recursive Self-Editing - LLMs Program Their Own Weight Edits]]
 - [[Ankit Gupta - Vibecoding an Inference Chip]]
 - [[David R. MacIver - Some Thoughts on AI and Mathematics]]
+- [[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]]

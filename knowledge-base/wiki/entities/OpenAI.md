@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-07-03
-updated: 2026-11-27
+updated: 2026-12-11
 entity_kind: organization
 tags:
   - entity
@@ -20,6 +20,8 @@ source_ids:
   - src-2026-10-19-cammarata-networks-already-clean
   - src-2026-10-20-guan-beyond-gmean-squared
   - src-2026-11-24-zanichelli-swarms-raise-the-roof
+  - src-2026-12-09-charlie-wood-ai-yang-mills
+  - src-2026-12-05-zvi-mowshowitz-ai-cryptography
 status: active
 ---
 
@@ -196,6 +198,42 @@ OpenAI. GPT-6.2 Sol's teams of 8 on that board scored **24%** below one long ses
 training OpenAI does "does not yet seem enough for its teams to match a single agent at an equal
 budget". See [[Multi-Agent Coordination]] and [[Benchmark Optimization]].
 
+## Mathematics results and how it released them
+
+[[Charlie Wood - AI Comes for Quantum Field Theory]] (Quanta) reports a run of OpenAI mathematics announcements in autumn 2026:
+
+- **September 8.** OpenAI announced that "one of its AI models" had solved the Navier-Stokes
+  Millennium problem, which "involved showing that the equations capturing flowing fluids could fail
+  in certain highly contrived circumstances". It "narrowly beat" Tristan Buckmaster and Levent Alpöge,
+  who were using Claude. Other vault sources describe the same run by agent count and hours instead;
+  the descriptions are compared on [[AI for Mathematical Discovery]].
+- **October 6.** It released "more than 350 major mathematical results", including a sigma-model
+  proof with a mass gap whose "slop proof" runs to 250 pages.
+- **October 26.** A blog post announced that a model had constructed Yang-Mills theory. Per Quanta,
+  the company "had tried all of the Millennium Problems", and this construction "came out as a partial
+  result". Experts called the short-distance step "quite substantial" (Dybalski) but the long-distance
+  step "a bit of a cop-out" (Imbrie), and "The proof made no progress on the mass gap."
+
+The release route was contested. OpenAI handed the Yang-Mills work to an independent committee of
+senior physicists to "shepherd" it, "a move that angered many mathematicians". The shepherds posted
+over 1 million lines of Lean on November 10 and the English proof on November 25, and did not respond
+to Quanta's requests for comment. A spokesperson said the company is "experimenting with different
+strategies for releasing results". This is magazine reporting of researchers' assessments; no proof
+was checked for the article, and who checked that the Lean statements match the claimed theorems is
+not reported.
+
+## Restricting cryptography research
+
+Per The Information, quoted in [[Zvi Mowshowitz - AI Makes Breakthroughs in Cryptography]], Chief Research Officer Mark Chen told researchers to stop using
+OpenAI's AI on mathematical or algorithmic problems "that might break cryptography". He told employees
+on Nov. 12 that a breakthrough involving encryption could "melt the internet", and such research was
+put on a "need-to-know" basis so that breakthroughs reach defenders before attackers. Zvi, linking FT and
+The Information reporting, writes that the NSA's December advisory was triggered by "non-public advancements found by
+both OpenAI and Anthropic", distinct from the lattice papers [[Anthropic]] released. Per the NYT, the
+NSA asked the labs to pause cryptography research. On December 4 Chen publicly denied a claimed P=BQP
+proof. All of this is secondhand through Zvi, and the undisclosed findings are not described anywhere
+in the vault. See [[AI-Discovered Cryptographic Attacks]].
+
 ## Open questions
 
 - The monitorability re-analysis covers o1 through GPT-5.6 Sol under a single monitor and excludes GPT-6
@@ -244,3 +282,8 @@ budget". See [[Multi-Agent Coordination]] and [[Benchmark Optimization]].
 - [[Latent-Space Reasoning]]
 - [[Redwood Research]]
 - [[Niccolò Zanichelli - Swarms Do Not Yet Raise the Roof]]
+- [[Charlie Wood - AI Comes for Quantum Field Theory]]
+- [[Zvi Mowshowitz - AI Makes Breakthroughs in Cryptography]]
+- [[AI for Mathematical Discovery]]
+- [[AI-Discovered Cryptographic Attacks]]
+- [[Anthropic]]

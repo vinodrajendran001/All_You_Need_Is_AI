@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-22
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - recursive-self-improvement
@@ -32,6 +32,8 @@ source_ids:
   - src-2026-11-09-tillman-two-kinds-test-time-scaling
   - src-2026-11-06-doubleai-llms-redesign-themselves
   - src-2026-11-22-zhang-li-recursive-self-editing
+  - src-2026-12-08-benjamin-todd-verifiable-tasks
+  - src-2026-12-04-kaplan-pacing-frontier-loss
 status: active
 ---
 
@@ -560,6 +562,23 @@ of the cost, because being first matters. Races in compute spending would move f
 inference. This is Tillman's argument, not an observation. See [[Automated AI Research]] and
 [[Test-Time Scaling]].
 
+## Two labs argue over what number to pace with
+
+[[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]] answers a proposal from OpenAI's Jakub Pachocki for "common limits" based on loss and other
+measurements. Kaplan, Anthropic's Chief Science Officer, agrees with the aim, "we must avoid
+recursive self-improvement without human oversight", but argues against loss as the limit. Loss
+misses RL gains: GPT-4o and o1 share a loss of "about 0.904", yet AECI rose from 127 to 142.5. It is
+easy to game, and a cap would push labs toward "swarms of small, cheap models that have been optimized
+very hard with RL".
+
+He proposes tracking three things in addition to pretraining loss: overall capability, internal
+evaluations of monitor evasion, and "How much AI is speeding up AI research, and to what extent humans are still in the
+loop". The last "might be the most important thing to limit", though he concedes it is "harder to
+track with an evaluation or metric" and gives no method. This links the policy debate to the
+lab-internal speed-up measurement above, which is itself reported on AECI. It is a lab executive's
+position, built on Anthropic's own index and self-reported chart data; Pachocki's post is not in the
+vault.
+
 ## Open questions
 
 - What evaluation signal is strong enough for automated research loops without causing reward hacking or benchmark overfitting?
@@ -603,6 +622,15 @@ inference. This is Tillman's argument, not an observation. See [[Automated AI Re
   plateaus, is the public test.
 - **What would falsify either objection?** G, λ, and N measured on real AI research would resolve Naam's; a
   fitted complexity-growth rate on production codebases would resolve the other. Neither exists.
+
+- If hard-to-verify skills such as continual learning are the bottleneck, can self-improvement remove
+  them? [[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]] argues that many tasks involved in discovering better learning algorithms, "like reducing
+  pretraining loss", are "themselves verifiable", so AI R&D can speed up even if AI improves only at
+  verifiable tasks. He relays an estimate that recursive self-improvement "could compress 5 years of
+  algorithmic progress into under 6 months", and notes labs spend "<5% of their budgets gathering
+  data", so data is unlikely to bind. These are an essayist's extrapolations from linked sources, not
+  measurements. Kaplan's point above that loss is easy to game sits awkwardly with loss as the
+  verifiable target.
 
 ## Related pages
 
@@ -659,3 +687,5 @@ inference. This is Tillman's argument, not an observation. See [[Automated AI Re
 - [[Nathan Lambert]]
 - [[DoubleAI - Can LLMs Redesign Themselves as They Train]]
 - [[Linghua Zhang and Yunhe Li - Recursive Self-Editing - LLMs Program Their Own Weight Edits]]
+- [[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]]
+- [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]]

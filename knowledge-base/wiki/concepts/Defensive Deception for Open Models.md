@@ -1,12 +1,13 @@
 ---
 type: concept
 created: 2026-08-24
-updated: 2026-11-27
+updated: 2026-12-11
 tags: [concept, model-safety, adversarial-robustness, open-models]
 source_ids:
   - src-2026-08-20-mark-russinovich-fools-gold
   - src-2026-10-06-arush-self-modeling-emergent-misalignment
   - src-2026-11-24-uncensored-ai-free-model-catalog
+  - src-2026-12-03-anthropic-honeytokens
 status: active
 ---
 
@@ -113,6 +114,22 @@ those copies lack (vault inference). The catalog is not a measurement. Its compl
 nothing about how accurate or dangerous unlocked answers are, and the vault records it at catalog
 level only.
 
+## Deception aimed at the model's own context, not at its weights
+
+The page already notes the analogy to honeypots and honeyfiles.
+[[Anthropic - Containing AI Agents with Honeytokens]] applies that idea at runtime and points it the
+other way. Bait strings are planted in places an agent should not reach, such as [[Kubernetes]] secrets
+stored as empty keys, unshared directories or forbidden hostnames. The serving layer refuses any request
+whose context contains one. Tokens should be random, "at least eight characters", and use "different
+datestamps and starting characters" so that truncated listings still show one.
+
+On Anthropic's replayed Siren escapes, the tokens "would have stopped about 93% of all escapes", with no
+false positives, because they were only visible beyond the task's scope. This is first-party and
+replayed offline, not a live deployment. The contrast with this page's open-weight defenses is the
+threat model. Honeytokens assume a deployer who controls inference, which an open-weight release cannot
+guarantee. Their deception targets the agent's actions, not misuse of fine-tuning. The containment
+side is covered on [[Agent Security and Governance]].
+
 ## Open questions
 
 - Does the behavior survive adaptive attacks designed specifically to avoid the simulated ablation state?
@@ -136,3 +153,5 @@ level only.
 - [[Reward Design for RL]]
 - [[Mark Russinovich - Fool's Gold]]
 - [[Uncensored AI Free - Every Free Uncensored AI Model on the Internet]]
+- [[Anthropic - Containing AI Agents with Honeytokens]]
+- [[Kubernetes]]

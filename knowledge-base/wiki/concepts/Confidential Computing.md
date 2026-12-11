@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-11
 tags:
   - concept
   - security
@@ -10,6 +10,7 @@ tags:
 source_ids:
   - src-2026-10-27-bytebytego-apple-on-device
   - src-2026-10-25-tinfoil-minimal-firmware
+  - src-2026-12-08-daniel-kang-formally-verified-zdr
 status: active
 ---
 
@@ -65,6 +66,24 @@ changes can require a new image; unsupported inputs fail boot. A line-count redu
 therefore a scoped reduction in runtime exposure and audit surface, not formal verification
 or a measured probability of compromise.
 
+## Attestation proves identity, not zero data retention
+
+[[Daniel Kang - Formally Verified ZDR AI Inference]] argues that TEE hardware "could faithfully
+attest to the identity of an application without establishing that it respects ZDR". It cites
+November 2026 incidents, including [[OpenRouter]] removing "125 inference endpoints from ZDR
+eligibility", and a Phala case where "an attacker could read inference requests despite the TEE
+hardware functioning as designed". Its proposal, Confine, proves behavior rather than identity.
+Verity verifies a small inference core (Qwen3-0.6B, prompts "of at most 64 UTF-8 bytes") for
+correctness and non-contamination. Bastion confines an unmodified llama2.c engine, with a Lean
+theorem over "the exact executable" restricting it to "fifteen permitted kinds of system calls". The
+limits are large. Neither design describes a GPU path, and each enclave serves one request or
+session, which rules out cross-request prefix caching. In two selected ARM64 Verity service
+binaries, "8,168 bytes of decoder stack memory" remain uncleared, though the authors note this "does
+not establish that an outside attacker can read those bytes". The timing theorem is "conditional",
+and "Whole-service side-channel protection remains outside these guarantees." Trust moves to proof
+checkers, CPU/OS models, and Nitro. It does not disappear. This is a first-party account of the
+authors' own research prototypes.
+
 ## Open questions
 
 - Which hardware, firmware, kernel, build, and attestation-verification components remain
@@ -73,6 +92,8 @@ or a measured probability of compromise.
   less host-controlled parsing?
 - What independent evidence tests the confidentiality guarantee beyond matching a measurement?
   Neither captured source supplies a full independent security evaluation.
+- Can behavior proofs of the Confine kind reach batched, cache-sharing GPU serving, or does provable
+  ZDR require one-request enclaves that give up prefix caching?
 
 ## Related pages
 
@@ -82,3 +103,5 @@ or a measured probability of compromise.
 - [[Agent Security and Governance]]
 - [[ByteByteGo - How Apple Fits an LLM on Your iPhone]]
 - [[Joe Lothan et al - Less Is More - From 1M Lines of Firmware to 300 of Assembly]]
+- [[OpenRouter]]
+- [[Daniel Kang - Formally Verified ZDR AI Inference]]

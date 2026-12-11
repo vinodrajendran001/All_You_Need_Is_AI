@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-08-25
-updated: 2026-11-27
+updated: 2026-12-11
 entity_kind: organization
 tags:
   - entity
@@ -17,6 +17,9 @@ source_ids:
   - src-2026-11-05-huggingface-moe-training-handbook
   - src-2026-11-11-pytorch-executorch-webgpu
   - src-2026-11-20-huggingface-harness-adapters
+  - src-2026-12-04-huggingface-welcome-qwen4
+  - src-2026-12-07-huggingface-harness-adapters-for-all
+  - src-2026-12-08-weightspacelabs-theta
 status: active
 ---
 
@@ -99,6 +102,43 @@ the ASR work above. The headline result, Qwen3.8-27B under the pi harness rising
 post do not reconcile. See [[Harness Optimization]], [[Parameter-Efficient Fine-Tuning]] and
 [[RL Environment Design]].
 
+A follow-up, [[Hugging Face - Harness Adapters for All]] (December 7, 2026), widens the recipe from
+three harnesses on Qwen3.8-27B to six on Inkling 2 Mini: Pi, Hermes Agent, Codex CLI, Oh My Pi,
+OpenCode and DeepSeek Harness. Adapters are published under the `harness-hub` organization, and
+about 200 community runs are browsable under a `harness-adapter` Hub tag. The post adds the
+UltraTerminal task inventory ("~5k tasks in Harbor format"), a GRPO troubleshooting list built from
+harness bugs Hugging Face fixed in OpenEnv, and a tutorial for training an LFM3-1.7B adapter for Pi
+"at around $10" on Hugging Face Jobs. Headline: the Pi adapter "solved 70.8% of the 89 tasks in at
+least one of three attempts" on Terminal-Bench 2.1, against 56.2% for the base. The same post also
+retracts part of its own efficiency story: at a 32k-token budget its `xhigh` Pi adapter for Qwen4
+was matched (Terminal-Bench 2.1) or beaten (SWE-bench Pro) by simply lowering the base model's
+effort, and the `xhigh` runs are now called "experimental previews". All figures are first-party.
+
+## A day-0 model launch with an RL recipe attached
+
+[[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]] is a partner launch post in
+which ten Hugging Face authors "collaborated with the Qwen Team to ship day-0 support" for
+Qwen4-35B-A3B across transformers, llama.cpp, Llama App, vLLM, SGLang, MLX, Inference Providers and
+Inference Endpoints, with a TRL fine-tuning recipe alongside (see [[Qwen]]). That TRL section trains
+a LoRA adapter with `AsyncGRPOTrainer` to triage security alerts. On **12** held-out CyberDefense
+Bench tasks the base model passed **4/12**, the update-50 adapter **6/12** and the update-100
+adapter **3/12**: "The earlier checkpoint performed best on this sample, even as the overall
+training reward trended upward." Twelve tasks cannot rank checkpoints, and the post describes its
+reward two inconsistent ways (binary, then with a bonus for fewer tool calls). The useful lesson is
+the authors' own: training reward did not track held-out success. As in the harness-adapter posts,
+every number is first-party.
+
+## The Hub as training data for a model of models
+
+[[Weight Space Labs - Introducing Theta]] uses the Hub itself as a pretraining corpus. From **934k**
+models storing safetensors weights with a parameter count, the authors kept **50,000**, scored on
+popularity, originality, influence and documentation and balanced across text, vision,
+vision-language and other domains: about **170B** weight tokens, roughly **90 TB** in float16. The
+resulting Theta-200M, 1B and 3B are released on Hugging Face under `weightspacelabs`, and the
+acknowledgements thank Hugging Face "for hosting the models this work learns from". The post's Hub
+statistics (lineage shares, weight growth) are recorded on [[Open Model Ecosystems]]; the method is
+on [[Weight-Space Programming]].
+
 ## Related pages
 
 - [[IBM Granite Team - Granite 4.2 LLMs How They're Built]]
@@ -121,3 +161,9 @@ post do not reconcile. See [[Harness Optimization]], [[Parameter-Efficient Fine-
 - [[RL Environment Design]]
 - [[Agentic Reinforcement Learning]]
 - [[Qwen]]
+- [[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]]
+- [[Hugging Face - Harness Adapters for All]]
+- [[Weight Space Labs - Introducing Theta]]
+- [[Group Relative Policy Optimization]]
+- [[Reasoning Effort Control]]
+- [[Weight-Space Programming]]

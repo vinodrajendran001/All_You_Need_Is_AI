@@ -1,11 +1,12 @@
 ---
 type: concept
 created: 2026-09-18
-updated: 2026-11-27
+updated: 2026-12-11
 tags: [concept, retrieval, vector-search, ann]
 source_ids:
   - src-2026-09-16-bytebytego-needle-haystack-retrieval
   - src-2026-11-23-alphasignal-e-means-rag
+  - src-2026-12-01-ash-vardanian-usearch-v3
 status: active
 ---
 
@@ -70,6 +71,22 @@ centroids, so in the vault's reading the HNSW controls above are unaffected. Fin
 static snapshots rather than handling streaming updates, and teams on managed vector databases,
 which hide clustering inside the storage engine, cannot plug it in themselves today.
 
+## Cheap insertion plus whole-graph refinement, measured at matched recall
+
+[[Ash Vardanian - USearch v3 - First Search Engine for CPUs, GPUs, and SSDs]] answers rebuild cost
+differently. HNSW-style insertion is "eagerly and greedily" local and never revisits early choices,
+so USearch v3 adds `refine`. It re-selects neighbors against the finished graph and re-links
+unreachable "islands". On a 1.007B-entry molecular-fingerprint shard, one refine cut unreached
+islands from 21.5K to 150, and PubChem misses fell from 1.79% to 1.51%. The claim that this reaches
+a better graph "in less total time" has no timing row in the capture. The benchmark method is the
+useful part: every row reaches "99% 1-recall@10 against exact ground truth". On Yandex Deep (100M
+BF16 vectors), construction and search rates were 169K and 223K on one RTX PRO 6000, 88.0K and 119K
+on 84 Graviton4 cores, and 48.5K and 56.9K for Faiss HNSW 1.15.1 on the same host. That is about
+1.8× and 2.1× on CPU, well below the earlier "10-100×" claim made for v2. The results are vendor-run
+on the vendor's own harness, v3 is pre-release, and indexes can live in RAM, VRAM, or NVMe through
+one checkpoint format. The post's claims that it beats FAISS "on every workload" and that FAISS
+never reaches 99% recall on the fingerprints rest on benchmark rows captured only as images.
+
 ## Open questions
 
 - How should ANN recall targets change for high-risk or versioned corpora?
@@ -80,6 +97,8 @@ which hide clustering inside the storage engine, cannot plug it in themselves to
 - How fast do IVF centroids drift on a changing corpus, and at what point does drift justify a
   rebuild?
 - Which abstention test distinguishes "nearest available" from "evidence sufficient to answer"? [[Retrieval-Augmented Generation]] records one proposal: a composite of score shape and metadata checked against a stakes-keyed threshold, with illustrative rather than measured outcomes.
+- Does whole-graph refinement's "less total time" claim hold without matrix-unit hardware, and on a
+  benchmark the vendor did not run? USearch v3 reports quality gains from `refine` but no timing.
 
 ## Related pages
 
@@ -91,3 +110,4 @@ which hide clustering inside the storage engine, cannot plug it in themselves to
 - [[Alpha Signal - RAG Gets a 70-Year Upgrade with Meta's e-means Algorithm]]
 - [[Meta]]
 - [[Sparse Attention]]
+- [[SIMD]]

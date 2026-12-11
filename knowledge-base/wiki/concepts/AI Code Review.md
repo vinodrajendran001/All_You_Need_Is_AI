@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-13
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - code-review
@@ -20,6 +20,11 @@ source_ids:
   - src-2026-11-23-bas-nijholt-orchestrating-orchestrators
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
   - src-2026-11-03-addy-osmani-critical-thinking-agents
+  - src-2026-12-09-kieran-gill-state-of-agentic-engineering
+  - src-2026-12-08-ryan-mccue-tokens-verification
+  - src-2026-10-18-birep-llm-ui-smells
+  - src-2026-12-07-swyx-ai-systems-engineering
+  - src-2026-12-10-cloudflare-security-audit-skill
 status: active
 ---
 
@@ -145,6 +150,22 @@ None of the reviewer designs above reports recall on that class. The samples are
 use 15 tasks), and what counts as a rewrite or a workaround is judged by subagents, with no human
 agreement rate reported.
 
+### Interface and copy slop has its own checklist
+
+[[birep - LLM UI Smells]] extends Orlanski's point that slop has moved up the stack from code design to
+what users see. The gist's test for every flourish is: "Does this flourish communicate a state change
+or guide attention to a high-priority action?" It catalogues eight smells with fixes: monospace
+"eyebrows" over every header; context leakage, where prompt details become user copy ("100%
+Client-Side WebAssembly Processing"); pulsing badges on states that never change; the "unprovoked
+`#6366f1` / `#8b5cf6`" purple monoculture; cards nested in cards; emoji headings; performative copy
+(*Elevate, Supercharge, Unleash*); and a second-order "tasteful AI" style of cream paper and editorial
+serifs, because "The counter-trend to slop has itself become a statistical average." Its seven-row
+audit table (Motivation, Eyebrows, Telemetry, Leakage, Copy Voice, Containers, Iconography) is
+directly encodable as a review skill or lint. The gist offers no measurements; its causes
+(convergence on 2019–2024 template pages, an RLHF "flamboyance" trap, prompt leakage) are the
+author's hypotheses. Its closing rule: "If a design choice only exists to announce that the creator
+knew how to make it, delete it."
+
 ### Deterministic back pressure as the first reviewer
 
 [[Geoffrey Huntley - The Answer to AI Is Engineering]] argues that much of what reviewers catch should
@@ -206,6 +227,22 @@ figures and reports no rate of accepted false arguments, which is the measuremen
 every reviewer design above. The proof is also the agent's own argument, so it shows what the agent
 chose to claim, not what it left out; see [[Human Deferral to AI]].
 
+### Review the proof, not the diff
+
+[[Ryan McCue - Most of My Tokens Go to Verification Now]] puts Göbel's idea into a shipping rule:
+"nobody is going to read the diff, so kept proof has to stand in for it." Every behaviour change needs
+before-and-after evidence (failing on the base commit, passing on head) and an evidence block at the top
+of the pull request: each claim, who checked it, what is "Not proven", which tests were removed or
+loosened, which stand-ins were on the proven path, and how to undo. An independent checker from a
+different provider then re-runs core claims. The human reads that block and the checker's verdict
+"instead of auditing every line of generated code." He matches checks to the diff (benchmarks and
+`EXPLAIN ANALYZE` for queries, property-based tests and fuzzing for parsers, Playwright sweeps for UI)
+and raised his review council bar to 8/10 per seat. His caveat: "This only works once you've got the
+codebase dialed in", otherwise verification "just burns compute and gives you false confidence."
+Unlike Göbel's proof, the evidence block lists what was not proven, which partly answers the
+omission problem noted above. Results are self-reported by one developer. His 70% reference line
+and verification skills borrow from [[Lauren Tan]].
+
 ### Comparison finds disagreements, not shared errors
 
 [[Federico Tomassetti - Legacy Modernization with LLMs, Measured]] states why comparison has a
@@ -226,6 +263,16 @@ review to [[Agentic Testing]] and to the release and monitoring stages of the
 [[AI-Native Software Development Lifecycle]]: review alone cannot carry quality once code arrives
 faster than people can read it.
 
+[[swyx - The Case for AI Systems Engineering]] gives the bottleneck a queueing explanation. By
+Little's Law, "If throughput is capped at the bottleneck and AI floods WIP (PRs, prototypes, branches),
+cycle time doesn't shrink — it explodes"; by Kingman's Formula, cycle time grows "non-linearly as
+utilization approaches 100%, *multiplied by variance*", which he says LLMs add "particularly on longer
+and longer horizon tasks". He links this to Uber's merge-queue problem and to Latent Space's earlier
+"How to Kill the Code Review" piece, and adds Goldratt's point that most such constraints are policy
+(how many humans must review a change), which can be changed rather than worked harder. It is a
+conceptual argument with no measured review queue. The organisational side is on
+[[Enterprise AI Adoption]].
+
 ### Practitioners: model-only review before a human, and risk tiers set by hand
 
 [[Bas Nijholt - I Used to Orchestrate Agents, Now I Orchestrate Orchestrators]] has three other
@@ -238,6 +285,21 @@ merges very light pull requests that pass CI, skips review of cleanup passes, ru
 the rest, reviews critical code himself, and posts only a trimmed, validated model review on
 external contributions. Neither reports review accuracy or a defect rate, and Rousseau notes that
 outside researchers sent three reports of security holes his audits missed.
+
+### Merge risk calibrated on your own bugs, or no pull requests at all
+
+[[Kieran Gill - The State of Agentic Engineering]] reports two patterns among teams he respects, both as
+unmeasured observation. Some have dropped review: "Engineering teams are committing directly to main.
+There are no PRs or PR reviews", relying on trunk-based development, much smaller commits, and feature
+flags. Others triage with agents: teams write their risk tolerance into a document, and agents judge
+whether a change "needs zero, one, or two humans to review", with access to usage instrumentation (for
+example, whether a route is still hit). His own 2027 goals turn that into a "Merge Risk" standard "built
+after reviewing past PRs and bugs that made it to production", and automated review for 80% of PRs with
+standards "backtested them on previous PRs". Backtesting is the step this page's risk-tier sources have
+not reported; done, it would give the review standards an error rate on known history. He also names a
+loop failure:
+"Poorly steered agents have a tendency to continuously inflate the LOC on a PR on each review cycle."
+In a healthcare setting he hedges: "we may not automate code review in 2027".
 
 ### The reviewer's own failure mode: reviewing only for what you expected
 
@@ -258,6 +320,23 @@ miss, ask for a real review rather than a quick approval."
 This is first-person advice without measurement. It contrasts with Nijholt, above, who no longer reads
 code line by line, and his suggestion to have more than one model argue the opposite side has the
 limit recorded under comparison above: models that share a blind spot will not argue against it.
+
+### A security audit rebuilt as a harness because prompts could not enforce coverage
+
+[[Cloudflare - Open-Sourcing the New Security-Audit Skill]] describes why the first version of its
+open-source audit skill was replaced. "Some runs did all of that and some didn’t, and from the outside
+you couldn’t really tell which kind you’d got." One model claimed it "successfully executed" an exploit
+when nothing had run, "and a second model read that and agreed".
+
+The new version is "kind of a harness pretending to be a skill". Scripts split the code into units for
+read-only reviewers. A cross-unit pass follows leads between files, and a separate checker re-verifies
+each finding. "It isn’t a vote." Where it cannot settle a finding, it answers "unclear".
+
+The results are first-party. In a blind test on 10 previously fixed internal bugs, it found 7, found the
+critical part of an 8th and missed 2, at "about $19 a repo". Runs agreed on "nearly 90% of the known
+bugs they found". The only comparison is an unnamed open-source tool at "roughly 50%", with no
+per-tool data. See [[Agent Skill]] for the skill-versus-harness reading and [[Cloudflare]] for the
+deployment.
 
 ## Open questions
 
@@ -303,3 +382,12 @@ limit recorded under comparison above: models that share a blind spot will not a
 - [[Bas Nijholt - I Used to Orchestrate Agents, Now I Orchestrate Orchestrators]]
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
 - [[Addy Osmani - Critical Thinking When Agents Do the Work]]
+- [[Kieran Gill - The State of Agentic Engineering]]
+- [[Ryan McCue - Most of My Tokens Go to Verification Now]]
+- [[birep - LLM UI Smells]]
+- [[swyx - The Case for AI Systems Engineering]]
+- [[Cloudflare - Open-Sourcing the New Security-Audit Skill]]
+- [[Cloudflare]]
+- [[Agent Skill]]
+- [[Lauren Tan]]
+- [[Enterprise AI Adoption]]

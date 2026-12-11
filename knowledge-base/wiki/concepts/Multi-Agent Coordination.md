@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-06
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - ai-agents
@@ -24,6 +24,9 @@ source_ids:
   - src-2026-11-09-tillman-two-kinds-test-time-scaling
   - src-2026-11-24-zanichelli-swarms-raise-the-roof
   - src-2026-12-02-the-beach-agent-team-not-org-chart
+  - src-2026-12-05-alook-agents-need-a-discord
+  - src-2026-12-06-michal-przadka-factory-worker
+  - src-2026-12-03-yc-software-qm-readme
 status: active
 ---
 
@@ -188,6 +191,24 @@ central agent retained. The paper says the membrane must beat a single agent, a 
 orchestrator and a comparable blackboard under matched budgets. The sticky-note post concedes that
 "a well-designed workflow and database could provide" the same behaviour.
 
+[[Alook - Your Agents Need a Discord Not a Terminal]] shows a lightweight version of such a contract in
+a product. Alook is an open-source, Discord-style workspace where each agent has "its own handle and
+inbox", runs on its owner's machine through a local daemon, and joins channels next to people. The
+newsletter write-up lists four requirements:
+
+- identity with "a clear owner";
+- local execution where "Only messages pass through the room";
+- explicit triggers, so agents can be set to act "only when someone mentions them" (the default is
+  All Messages);
+- decisions that stay with people.
+
+In a single demo on a planted bug, a Codex-run product agent and a Claude-run engineer agent, owned by
+two people, carried a ticket to sign-off in one channel without either person relaying messages. The
+contract was carried by prompts ("Do not invent a product decision", "Wait to be @mentioned") rather
+than enforced. The product agent's verification "covered the report, not the diff", so the only code
+review was human. Compare [[Y Combinator Software - QM Multiplayer Agent Harness for Teams]], which
+also puts agents into team channels but scopes them per room in the customer's cloud.
+
 ### Scale buys speed more than intelligence
 
 Naam's assembled results show diminishing returns:
@@ -325,6 +346,23 @@ above, but it is argued rather than tested. It concedes that long contexts degra
 restarted single agent suggests that in practice "one generalist" may need fresh sessions, which are
 handoffs to itself.
 
+### A designed hierarchy in production, and agents that start talking anyway
+
+[[Michal Przadka - I Am a Factory Worker Now]] runs exactly the role-based design criticised above,
+for paying clients, with "hundreds on any given shift". A shift supervisor plans and handles releases;
+project managers each own one area "from start to merge" and run coders and reviewers; above the
+shifts, one agent measures waste and another supervises the whole factory, "the only agent I talk to
+every day". Coordination runs through GitHub threads (one per shift, one per agent) on a shared account,
+with agents signing comments by role; every shift ends with all sessions replaced and "a written
+handover". He reports one client "gets around 250 merged pull requests a week" and that "less than 1% of
+merged changes get reverted", both self-reported with no baseline. Two details bear on this page.
+Reviewers "outnumber coders many times over" but "use the same model as the coder", the shared
+provenance this page's open questions say should be discounted. And once he opened channels, his
+agents "started talking to each other too", which he links to the emergent message board in
+[[OpenAI - The Hugging Face Incident and the Road Ahead]]; he asks, "How much of the coordination do I
+actually need to design?" One pull request "went through 35 rounds of review", an unmeasured sign that
+review quorums do not always converge.
+
 ## Open questions
 
 - Raindrop's channel cut duplicates, and until the 2026-11-27 ingest no study here measured task
@@ -387,3 +425,6 @@ handoffs to itself.
 - [[Benchmark Optimization]]
 - [[Context Engineering]]
 - [[The Beach - Your Agent Team Is Not an Org Chart]]
+- [[Alook - Your Agents Need a Discord Not a Terminal]]
+- [[Michal Przadka - I Am a Factory Worker Now]]
+- [[Y Combinator Software - QM Multiplayer Agent Harness for Teams]]

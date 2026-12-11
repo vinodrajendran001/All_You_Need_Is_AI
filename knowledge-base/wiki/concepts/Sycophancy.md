@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-07
-updated: 2026-11-20
+updated: 2026-12-11
 tags: [concept, alignment, evaluation, reliability]
 source_ids:
   - src-2026-07-16-bytebytego-rlhf-vs-dpo
@@ -10,6 +10,7 @@ source_ids:
   - src-2026-10-27-anthropic-agents-judgment-calls
   - src-2026-11-02-takehi-weight-space-programming
   - src-2026-11-19-anthropic-founders-playbook
+  - src-2026-12-09-european-commission-ai-manipulation-report
 status: active
 ---
 
@@ -114,6 +115,18 @@ prompt-level mitigation. It uses the same model as the check, which is the risk 
 lean "rarely made a strong case for why an expert might prefer the other option", so a requested
 counterargument should be checked for strength rather than assumed to be balanced.
 
+## A regulator's scenario list counts sycophancy as a manipulation route
+
+A European Commission-commissioned report, built by CeSIA, Transluce, FAR.AI, Prolific, Equistamp and
+Apart Research, defines 10 manipulation risk scenarios. Two bear on sycophancy directly. "Acute mental
+health harms" include validating harmful beliefs, "such as affirming delusions, facilitating suicide or
+self-harm". "Unwarranted trust in harmful advice" is trust earned through "sycophancy, anthropomorphism,
+or overconfidence".
+
+The report evaluates "GPT-6 Luna, Claude Sonnet 5.5 and Gemini 3.8 Flash". Only the announcement page
+was captured, so the vault has no results. Its interest here is classification: a regulator treats
+agreement-seeking as a route to harm to be evaluated, not as a style issue. See [[European Commission - Evaluating AI Models for Harmful Manipulation]].
+
 ## Open questions
 
 - How much agreement changes with training, wording, or conversational pressure in a particular
@@ -138,3 +151,4 @@ counterargument should be checked for strength rather than assumed to be balance
 - [[Rikiya Takehi et al - Sparks of Weight-Space Programming]]
 - [[Anthropic - The Founder's Playbook - Building an AI-Native Startup]]
 - [[Anthropic]]
+- [[European Commission - Evaluating AI Models for Harmful Manipulation]]

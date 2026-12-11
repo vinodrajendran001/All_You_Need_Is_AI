@@ -1,0 +1,65 @@
+---
+type: entity
+created: 2026-12-11
+updated: 2026-12-11
+entity_kind: organization
+tags:
+  - entity
+  - inference
+  - model-routing
+source_ids:
+  - src-2026-11-11-openrouter-mcp-cli-skills
+  - src-2026-12-06-eric-zhang-inference-routing
+  - src-2026-12-08-daniel-kang-formally-verified-zdr
+  - src-2026-12-04-paul-kinlan-in-browser-ai-router
+status: active
+---
+
+# OpenRouter
+
+## What it is
+
+OpenRouter is a hosted inference aggregator: one API in front of many models and the inference
+providers that serve them. It routes each request across providers serving the same model and,
+through its Auto router, across models.
+
+## Why it matters here
+
+OpenRouter is mentioned in about two dozen vault files, mostly as a backend or a price reference.
+The sources that discuss it directly give it three roles:
+
+- **Provider and model routing.** [[Eric Zhang - Inference Routing]] relays OpenRouter's account of
+  its provider routing. Service tiers, constraints such as ZDR and European governance, and
+  historical metrics produce a weighted "cost" per provider, with errors folded in. Providers meeting
+  the cost envelope get most of the traffic, and the rest get some by "exponential falloff", which
+  Zhang says achieves "GMSR-like" results. OpenRouter Auto runs a cheap classifier (Jev) that buckets
+  each request by category and estimated difficulty, then sends it to a weighted mix of models chosen
+  on price and the category's benchmarks. Zhang places it in the same request-level family as
+  RouteLLM, which ignores context shared earlier in the conversation. These descriptions are relayed
+  from OpenRouter's blog and were not checked against it.
+- **Privacy-policy enforcement.** [[Daniel Kang - Formally Verified ZDR AI Inference]] reports that
+  after a November 2026 investigation found privacy failures across several inference providers,
+  OpenRouter "removed 125 inference endpoints from ZDR eligibility". In the vault's reading, an
+  aggregator's ZDR label therefore depends on how its providers behave.
+- **Context-cost vendor research.** [[OpenRouter - MCP vs CLI vs Skills - What Each Costs in Context]]
+  is OpenRouter's own measurement of what MCP, CLI, and skill routes cost in input tokens on one
+  GitHub task (on Claude Sonnet 5.5, **1,421** tokens through the CLI against **59,417** through the
+  GitHub MCP server's default tools). It also promotes OpenRouter's Tool Search beta, which helped
+  some models and hurt others, and its authors "tested one server on one task".
+
+## Notes
+
+- 2026-12-04: [[Paul Kinlan - In-Browser LLM Router Without Exposing API Keys]] lists OpenRouter as
+  one of five provider routes (with Anthropic, OpenAI, Gemini, and local Ollama) in a browser-side
+  key-custody router.
+- OpenRouter's own posts are vendor sources. Its routing-policy descriptions in the vault come from
+  third parties relaying its blog.
+
+## Related pages
+
+- [[Model Routing]]
+- [[Inference Serving Engines]]
+- [[Confidential Computing]]
+- [[Context Engineering]]
+- [[Tool Roster Economics]]
+- [[Model Context Protocol]]

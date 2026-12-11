@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-05-18
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - entity
   - newsletter
@@ -23,6 +23,7 @@ source_ids:
   - src-2026-11-10-alphasignal-latent-sparse-attention
   - src-2026-11-16-alphasignal-short-contexts
   - src-2026-11-23-alphasignal-e-means-rag
+  - src-2026-12-07-alphasignal-local-llm-efficiency-playbooks
 status: active
 ---
 
@@ -179,6 +180,18 @@ HNSW do not use it. In the vault's reading, it is also the second recent relay b
 centroids before items: the Latent Sparse Attention explainer above clusters cached keys inside
 attention, and this one clusters stored embeddings inside the index.
 
+## A local-quantization roundup, again without metadata
+
+[[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]] is another clipping
+without frontmatter, byline or date. It is attributed by its `app.alphasignal.ai` tracking redirects
+and two `alpha_signal_image` files hosted on alphasignal.ai, and the source ID uses the date Git
+first tracked the file (2026-12-07). It relays three Qwen-based releases for local coding agents
+(NariQ, Ternary Bonsai 2.5 27B and Edge0-145B) with vendor-reported numbers; the technical content
+is on [[Model Quantization and Efficiency]], [[Mixture of Experts]] and [[Speculative Decoding]].
+Unusually for the newsletter, it flags that "launch figures remain vendor-reported" and advises
+evaluating "inside your own agent harness". An editing slip ("Three decisions stand out" followed by
+two) fits the relay format. As with the earlier relays, no primary paper or model card was followed.
+
 ## Related pages
 
 - [[Alpha Signal - RAG Gets a 70-Year Upgrade with Meta's e-means Algorithm]]
@@ -224,3 +237,7 @@ attention, and this one clusters stored embeddings inside the index.
 - [[Linear Attention and Recurrent Memory]]
 - [[Alpha Signal - Why AI Agents Don't Always Need Long Contexts]]
 - [[Context Engineering]]
+- [[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]]
+- [[Model Quantization and Efficiency]]
+- [[Speculative Decoding]]
+- [[Qwen]]

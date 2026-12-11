@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-11
 source_id: src-2026-11-11-wills-levels-agentic-engineering
 source_title: "The levels of agentic engineering (from someone who's led the climb twice)"
 source_author: "Zach Wills"
@@ -117,6 +117,7 @@ recorded proof, and a production release watcher that defines done as business v
 - [[Agent Workflow Maturity]]
 - [[Context Engineering]]
 - [[Loop Engineering]]
+- [[Enterprise AI Adoption]]
 
 ## Raw capture
 

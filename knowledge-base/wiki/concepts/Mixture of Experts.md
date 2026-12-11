@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-03
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - concept
   - llm
@@ -28,6 +28,8 @@ source_ids:
   - src-2026-11-10-goodfire-neurons-interpretable-basis
   - src-2026-11-27-modaic-jev-latency-fingerprint
   - src-2026-11-25-nebius-layerstream
+  - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
+  - src-2026-12-07-alphasignal-local-llm-efficiency-playbooks
 status: active
 ---
 
@@ -147,6 +149,18 @@ every experiment. Routing also bounds what descriptions can do: text-only classi
 from **0.856** at router rank 1 to **0.652** outside the recorded top ranks. First-party, mostly one
 model.
 
+[[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]] reports routing captures from
+Qwen4-35B-A3B (8 of 256 experts per token), an independent practitioner reading rather than a lab
+audit. Two experts (layer 20 expert 253, layer 24 expert 45) fire on **76% to 88%** of five maths
+identities whether written in LaTeX, Unicode, plain English or Python; a third reads LaTeX only.
+Swapping four words of an English paragraph into German switched a German expert on at "Satellit"
+for **81%** of the following tokens, English included. Language-specialist expert counts were
+Japanese **24**, German **22**, Hindi **16**, Chinese **1** and English **2**; his reading is that
+"Qwen's two home languages run on the shared path". The same post shows the routing cost of
+specialization: a last-bit change in attention output can flip one expert choice and the path after
+it, which is how a reduction-order difference became a different answer (see
+[[Inference Determinism]]).
+
 ## Total parameters set the memory, active parameters set the speed
 
 [[Ali Zahid Raja - Your Model Doesn't Have to Fit in Your GPU Anymore]] turns this page's
@@ -169,6 +183,18 @@ contradicting it. Total storage still has to be paid, but it can be paid in a ch
 because per-token traffic follows the active set. On one machine, routing skew then shows up as a
 cache-hit rate rather than as idle devices. The figures are relayed from project READMEs, a pull
 request, and reviews, not measured under one protocol.
+
+Edge0-145B, relayed in
+[[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]], is a rebuilt, 4-bit
+post-trained Qwen3.8-Flash-Next designed around this rule. It uses **512** smaller experts per layer
+with **10** active ("around 10.12 billion active parameters"), reads a **51.2 GB** n-gram table from
+NVMe, and splits hot and warm experts between VRAM and system RAM. At Q3_K or NVFP4 it streams
+"roughly 4 to 5 GB per token, on par with Bonsai 2.5's ~5.9 GB dense inference while holding five
+times the total parameter capacity", and decodes at **91.7** tokens per second (agent decode) on one
+RTX 4090. Offloading still costs speed: streaming experts over host RAM and PCIe "explains why its
+4090 speed lands at half of Bonsai 2.5's VRAM-resident pace". It needs **106.3 GB** of NVMe, **23.1
+GiB** of VRAM and **31.3 GiB** of RAM, and its benchmark wins over Flash-Next are "On Edge0's
+evaluations", relayed by a newsletter.
 
 ## A prefill curve as an architecture fingerprint
 
@@ -349,3 +375,7 @@ on [[Distributed Training Parallelism]].
 - [[Curt Tigges et al - Neurons as an Interpretable Basis]]
 - [[Modaic - Latency Doesn't Lie - Jev Is (Probably) Qwen3.5-35B-A3B]]
 - [[Di Jin and Dylan Bristot - LayerStream MoE Fine-Tuning]]
+- [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]]
+- [[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]]
+- [[Qwen]]
+- [[Inference Determinism]]

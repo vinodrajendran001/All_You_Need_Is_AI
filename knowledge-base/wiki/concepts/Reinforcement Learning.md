@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-08
-updated: 2026-11-13
+updated: 2026-12-11
 tags:
   - concept
   - reinforcement-learning
@@ -19,6 +19,7 @@ source_ids:
   - src-2026-10-15-li-gradient-is-covariance
   - src-2026-11-04-general-reasoning-train-swarm
   - src-2026-11-08-alex-wang-reasoning-pathfinding
+  - src-2026-12-04-lin-ie-commitment-tuning
 status: active
 ---
 
@@ -173,6 +174,25 @@ Two limits keep this narrow:
   does not treat baselines, group normalization, KL terms, or PPO-style clipping, and the capture lost
   his equations. See [[Reward Design for RL]] and [[LLM Reasoning]].
 
+## One dial between RLVR and likelihood: commitment tuning
+
+[[Chu-Cheng Lin and Eugene Ie - Commitment Tuning]] (Google Research blog) puts RLVR and supervised
+likelihood on one axis. Its *J*<sub>Q</sub> losses use the Tsallis q-logarithm: **q = 0** is RLVR,
+**q = 1** is the log-likelihood of the correct answer with the reasoning trace as a hidden variable
+(the objective SFT lower-bounds). Every q "shares the same gradient direction"; q only scales each
+example by its success probability to the power **−q**, which a global learning rate cannot imitate.
+At a success probability of **10⁻⁹**, q = 0.75 amplifies the gradient "~5.6 million-fold" and q = 1
+"one billion-fold".
+
+*Vault reading:* Wang's identity above says a REINFORCE step is fine-tuning on successful samples
+scaled by the success rate. Multiplying by success probability^−1 cancels that scale, consistent with
+the post's statement that q = 1 "amounts to SFT on the model's own sampled traces". The post's
+single-stage GARL picks an intermediate q. Cold GRPO scored **zero** on FinQA, HotPotQA and MuSiQue;
+GARL escaped at **q = 0.75** (Qwen 3 0.6B), **0.85** (Qwen 3 8B) and **0.5–0.75** (Gemma 4 E4B).
+Results are first-party, text QA only, mostly single runs. The cold-start comparison with GRPO is on
+[[Group Relative Policy Optimization]], and the SFT-then-RL ordering argument on
+[[LLM Training Pipeline]].
+
 ## Open questions
 
 - Which RL branches deserve their own pages first as more sources are ingested?
@@ -220,3 +240,4 @@ Two limits keep this narrow:
 - [[Preston Fu]]
 - [[Tyler Romero - Policy Gradient for LLMs, Explained Visually]]
 - [[Inference Serving Engines]]
+- [[Chu-Cheng Lin and Eugene Ie - Commitment Tuning]]

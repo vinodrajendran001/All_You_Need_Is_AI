@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-11
 source_id: src-2026-12-03-yc-software-qm-readme
 source_title: "yc-software/qm: Multiplayer agent harness for teams"
 source_author: "Y Combinator Software (yc-software GitHub organization)"
@@ -139,6 +139,7 @@ AI Builder Club source read.
 - [[Agent Security and Governance]]
 - [[Coding Agent Harness]]
 - [[Y Combinator]]
+- [[Multi-Agent Coordination]]
 
 ## Raw capture
 

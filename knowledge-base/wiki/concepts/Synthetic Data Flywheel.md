@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-11
-updated: 2026-11-06
+updated: 2026-12-11
 tags:
   - concept
   - training
@@ -14,6 +14,7 @@ source_ids:
   - src-2026-10-27-behrouz-mirrokni-sleep-framework
   - src-2026-11-03-astwei-teaching-qwen-why
   - src-2026-10-30-figma-fluent-editing-model
+  - src-2026-11-30-commbank-sharp-decisions
 status: active
 ---
 
@@ -188,6 +189,20 @@ self-reported. Repeatedly selecting data based on benchmark weaknesses can overf
 families even after exact overlap is removed. The vault therefore gains a concrete
 artifact-improvement loop, not proof that its own judges and evaluators improve indefinitely.
 
+## Targeted rare-class synthesis beat more synthesis
+
+[[CommBank - Teaching Small Models to Make Sharp Decisions]] gives a measured case where synthetic
+data helped because it was aimed at one gap. Production-mirrored labels left *unsupported* claims
+"the rarest" class. The team took real retrieved evidence, wrote new answers designed to be
+unsupported, had "an independent model" confirm the label, kept the test set entirely real, and
+repeated "until improvements stopped". On Gemma 4 E2B, synthetic data "added about 0.24" macro F1
+over real-data training, "more than twice the 0.09" real data added over the base. More did not
+help: a corpus of **4,767** synthetic examples scored **0.54** at its best epoch against **0.58** for
+**1,960**. The authors' lesson is "boosting the class that was underrepresented, not generating more
+data overall". Limits: one small, imbalanced test set (**307** examples), model-checked synthetic
+labels, and the two corpora may differ in more than size. The post also calls the targeted class
+both "partially unsupported" and "unsupported". The judge this trained is on [[LLM-as-a-Judge]].
+
 ## Student-conditioned curricula improve without making consistency into truth
 
 [[Leon Sick et al - On-Policy Self-Training]] couples the Teacher and Curriculum stages.
@@ -285,3 +300,4 @@ with no eval sizes or judge-agreement figures.
 - [[astwei et al - Teaching Qwen Why]]
 - [[Josh Clemm - How We're Training a Figma-Fluent Editing Model]]
 - [[Figma]]
+- [[CommBank - Teaching Small Models to Make Sharp Decisions]]

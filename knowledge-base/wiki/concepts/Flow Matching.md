@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-04
-updated: 2026-10-07
+updated: 2026-12-11
 tags:
   - concept
   - generative-models
@@ -10,6 +10,7 @@ tags:
 source_ids:
   - src-2026-08-31-docmilanfar-lagrangian-flow-matching
   - src-2026-08-30-halo-research-sopro-v2
+  - src-2026-12-08-apple-simplefold2
 status: active
 ---
 
@@ -62,6 +63,17 @@ from a 0.5B base to 120M Turbo, so those tables are not a matched reflow-only ab
 synthesis is to evaluate path/training changes on a specified subsystem and quality target,
 not to infer a universal mechanism from a successful application.
 
+### Applied to biomolecular structure
+
+[[Apple - SimpleFold2 - Efficient Biomolecular Co-folding with Transformers]] describes SimpleFold2 as "a flow-matching model for biomolecular co-folding built exclusively from
+general-purpose transformers". It generates all-atom structures of proteins, DNA, RNA and ligands.
+Every structure takes "200 steps of SimpleFold2's sampler, which follows AlphaFold3's diffusion
+sampler (noise schedule with rho 7, step scale 1.5)". The model is described as flow matching, but
+inference borrows a diffusion schedule, a practical overlap with [[Diffusion Models]]. The README
+gives no accuracy numbers and no step-count ablation, so the capture does not show whether flow
+matching helps here or how far the 200 steps could be cut. The evidence is architectural and
+operational, from a first-party README; see [[Apple]].
+
 ## Open questions
 
 - Which probability paths, training objectives, and solvers give the best quality at a fixed
@@ -85,3 +97,6 @@ not to infer a universal mechanism from a successful application.
 - [[Test-Time Scaling]]
 - [[Speculative Decoding]]
 - [[@docmilanfar]]
+- [[Apple - SimpleFold2 - Efficient Biomolecular Co-folding with Transformers]]
+- [[Apple]]
+- [[Transformer Architecture]]

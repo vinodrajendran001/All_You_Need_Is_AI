@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-29
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - llm-evaluation
@@ -36,6 +36,9 @@ source_ids:
   - src-2026-11-06-koller-data-grow-in-dish
   - src-2026-11-19-shankar-husain-evals-three-gulfs
   - src-2026-11-24-uber-agent-skill-evals
+  - src-2026-11-30-commbank-sharp-decisions
+  - src-2026-12-06-fidian-benchmarking-the-benchmarks
+  - src-2026-12-03-greg-isenberg-dangerously-good-agents
 status: active
 ---
 
@@ -374,6 +377,21 @@ readers to measure on their own data. He also notes the deliberately broad "any 
 **exaggerate** the gaps and recommends separate judges per failure mode — this page's
 facet-decomposition principle arriving as a caveat on his own comparison.
 
+## A small groundedness judge: label ambiguity, prefill length, shadow evaluation
+
+[[CommBank - Teaching Small Models to Make Sharp Decisions]] trains a three-class groundedness
+judge (Fully, Partially, Unsupported) from Gemma 4 E2B and E4B with LoRA. Two constraints come
+first. Labels: a borderline paraphrase may pass a lenient reviewer and fail a strict one, and "the
+student model inherits the ambiguity". Length: one judging input "can run to tens of thousands of
+tokens" and changes every time, so prompt caching does not help and the judge must be small.
+
+On **307** hand-labelled production examples, E2B's macro F1 went **0.24** (base) → **0.34** (about
+6,000 real rows) → **0.58** (plus 1,960 targeted synthetic examples). E4B scored **0.53**; with
+intervals of about **±0.06** the gap "was not significant". Before any replacement the merged model
+goes to a **shadow evaluation** on production traffic, comparing latency, output-parsing
+reliability and disagreement with the current judge; no shadow results are reported. The authors
+call the benchmark "small and imbalanced". The synthetic-data side is on [[Synthetic Data Flywheel]].
+
 ## A judge that reads the closing message grades the report, not the work
 
 [[Casey West - Four Evaluation Engineering Lessons from Building Agent Plugins]] adds a failure that sits
@@ -448,6 +466,19 @@ rules, which grew into a 204-section rule book and a three-judge approval that t
 critics and judges Fable put on nearly every project found errors, but "none of them asked whether
 the work was too long, too repetitive, or no fun". This is one user's early-access account with no
 measured rates.
+
+[[Fidian - Benchmarking the Benchmarks]] measures the same pressure on official benchmark graders.
+Under Best-of-*n* selection, official pass rates gain up to +41 pp while Fidian's Oracle gains only
++4 to +9 pp. It also reports a rubric-judged benchmark where most errors trace to the rubric, not the
+judge. Harvey LAB's All-Pass rubric grader has 38% Precision and 29% Recall (in Fidian's re-runs,
+every official LLM-as-judge call used Claude Sonnet 5.5). By the post's count, "upstream rubric or
+corpus defects drive 86% of false positives and 76% of false negatives". Only 3–5% of disagreements
+were harness or LLM-judge artifacts.
+
+Fidian argues against one-shot judges. Without expert-written rubrics, workspace context and tools,
+they "are just guessing from a text summary". Its own Oracle uses in-sandbox verifier agents plus
+"multiple independent judge models" blinded to which grader gave which verdict. Fidian sells a
+verifier, and the Oracle is its own, so this argument also points toward its product.
 
 ## A comparison judge gates releases; a golden dataset decides who was right
 
@@ -540,6 +571,22 @@ resolve. Uber states both as experience, not as measured rules. The judge is bli
 had the skill; the post does not say whether the replayed agent knows it is being tested, the other
 half of Meta's protocol above. Trajectory grading, which carries **80%** of Uber's suggested suite,
 is recorded in [[Multi-Turn Evaluation]].
+
+## A practitioner recipe: read sessions, binary checks, a different-model judge
+
+[[Greg Isenberg - How to Get Dangerously Good with AI Agents]] condenses much of this page into a
+recipe for individual users. First read "the last thirty times it ran that job" and mark pass or fail,
+which surfaces "the same four or five failures". Then build about **twenty** real cases, at least **a
+third** of them hard; grade with **three to six** yes-or-no questions drawn from those failures rather
+than a 1 to 5 scale; use a judge from "a different model" because "models tend to go easy on their own
+output"; grade **ten** results by hand and rewrite the rubric until the judge mostly agrees; run each
+case **three** times; and keep **five** cases held back.
+
+Two tensions. His improvement loop stops at **95 percent**, where Uber, above, says evals passing
+"70%-90%" can be more useful and Martin warns a baseline near 95% leaves the judge nothing to resolve.
+And a different-model judge is not shown to be independent: see the section above on a second opinion
+sharing the first model's agreement bias. The recipe is experience-based with no measurements; the
+skill-editing loop it feeds is on [[Harness Optimization]].
 
 ## Open questions
 
@@ -637,3 +684,7 @@ is recorded in [[Multi-Turn Evaluation]].
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
 - [[Uber]]
 - [[Agent Skill]]
+- [[CommBank - Teaching Small Models to Make Sharp Decisions]]
+- [[Fidian - Benchmarking the Benchmarks]]
+- [[Greg Isenberg - How to Get Dangerously Good with AI Agents]]
+- [[Harness Optimization]]

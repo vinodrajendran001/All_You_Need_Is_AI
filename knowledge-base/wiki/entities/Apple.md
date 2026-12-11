@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-11
 entity_kind: organization
 tags:
   - entity
@@ -9,6 +9,7 @@ tags:
   - privacy
 source_ids:
   - src-2026-10-27-bytebytego-apple-on-device
+  - src-2026-12-08-apple-simplefold2
 status: active
 ---
 
@@ -17,7 +18,8 @@ status: active
 ## What it is
 
 Apple is represented here through a secondary account of its on-device foundation-model stack
-and Private Cloud Compute (PCC), [[ByteByteGo - How Apple Fits an LLM on Your iPhone]].
+and Private Cloud Compute (PCC), [[ByteByteGo - How Apple Fits an LLM on Your iPhone]], and through a
+first-party research release, SimpleFold2.
 
 ## Why it matters here
 
@@ -29,6 +31,19 @@ The memory numbers refer to different objects. The earlier approximately 3B mode
 average** gives about **1.39 GB of weights**, not a whole-application footprint. A later recipe
 uses **2-bit decoder weights / 4-bit embeddings**; the reported **37.5% saving** instead
 concerns KV-cache memory. Adapter storage and operating-system requirements remain separate.
+
+## Open research models with MLX support
+
+[[Apple - SimpleFold2 - Efficient Biomolecular Co-folding with Transformers]] is a first-party GitHub README from Apple's `apple-aiml-research` organization. It releases
+SimpleFold2, a [[Flow Matching]] model that predicts all-atom structures of protein, DNA, RNA and
+ligand complexes using "standard transformer blocks". It ships five structure models in four sizes,
+from 155M to 3.3B parameters (two 3.3B variants differ in training data), plus a 3.5B confidence
+model. It runs with PyTorch on GPUs and natively with MLX on Apple silicon. On an M2 Max MacBook Pro
+with 64 GB, the 3B model predicted a 330-token kinase example in "about 85 s once the weights are
+downloaded" (the first run took 110 s). The README says "the MLX backend gives the same structures as
+PyTorch on the CPU" for a given seed. This is Apple releasing research models that run locally on its
+hardware, separate from the on-device product stack above. The README reports no accuracy
+benchmarks, and the timing is a single example without MSAs. See [[Transformer Architecture]].
 
 ## Evidence boundary
 
@@ -48,3 +63,6 @@ authorized software and encrypted delivery.
 - [[KV Cache]]
 - [[Parameter-Efficient Fine-Tuning]]
 - [[Confidential Computing]]
+- [[Apple - SimpleFold2 - Efficient Biomolecular Co-folding with Transformers]]
+- [[Flow Matching]]
+- [[Transformer Architecture]]

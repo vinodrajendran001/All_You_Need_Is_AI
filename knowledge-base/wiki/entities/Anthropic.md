@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-08-25
-updated: 2026-11-27
+updated: 2026-12-11
 entity_kind: organization
 tags:
   - entity
@@ -25,6 +25,10 @@ source_ids:
   - src-2026-11-19-anthropic-founders-playbook
   - src-2026-11-13-william-hu-always-on-agents
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
+  - src-2026-12-09-charlie-wood-ai-yang-mills
+  - src-2026-12-05-zvi-mowshowitz-ai-cryptography
+  - src-2026-12-03-anthropic-honeytokens
+  - src-2026-12-04-kaplan-pacing-frontier-loss
 status: active
 ---
 
@@ -211,6 +215,28 @@ Two points belong on this page because they concern how Anthropic discloses.
   "non-public Anthropic model" ran in the research system that found a Lean-checked proof of a
   quantum-computing conjecture. The post does not name the model. See [[AI for Mathematical Discovery]].
 
+- [[Charlie Wood - AI Comes for Quantum Field Theory]] (Quanta) reports that Levent Alpöge, of Anthropic, posted on August 23 "a nearly 100-page
+  mathematical proof, largely composed by Claude". With Ethan Sussman he then had Claude produce "a
+  1,000-page outline" extending Tadeusz Balaban's 1980s Yang-Mills program and fill in the gaps. The
+  result was a 1,400-page proof of the short-distance step (posted November 9), with a Lean version
+  added November 20. It does not settle long distances. Quanta also reports Alpöge
+  "posting a solution" to the Riemann hypothesis, with no account of how it was checked. Sussman
+  credits Balaban with "a giant chunk of the ideas, maybe all the key ones". See
+  [[AI for Mathematical Discovery]].
+
+## Disclosing AI-found cryptanalysis
+
+[[Zvi Mowshowitz - AI Makes Breakthroughs in Cryptography]] reports that on November 30 Anthropic released four lattice-cryptography papers "found using
+unreleased Claude models", after sharing drafts with outside cryptographers and the US government. Its
+main result is a quantum algorithm that helps against the problems behind ML-KEM and ML-DSA only "for
+very large key sizes"; "For real-world key sizes, the method is still dramatically slower than the
+methods that already exist". Anthropic says the results "lower our long-term confidence in structured
+lattices", while "the other three papers" raise confidence in unstructured lattices. Per FT and The
+Information reporting Zvi links, the NSA's alert was triggered by separate, non-public findings from both Anthropic and
+[[OpenAI]]. Zvi notes the disclosure "did not go great" and followed "a prior months-old incident" in
+which Anthropic's disclosure methods "were seen as reckless". All claims are secondhand through Zvi.
+See [[AI-Discovered Cryptographic Attacks]].
+
 ## A startup guide that is marketing, with stated limits on its own tools
 
 [[Anthropic - The Founder's Playbook - Building an AI-Native Startup]] is an undated, unbylined
@@ -251,6 +277,33 @@ redesigned to fail a theory of consciousness's conditions, and warns that transf
 "self-repair" after ablations. The vault has not read the Anthropic study, so both the result and
 its framing are Hoel's secondhand reading. See [[AI Consciousness and Moral Patienthood]] and
 [[Mechanistic Interpretability]].
+
+## Honeytokens and inference hooks for containing agents
+
+[[Anthropic - Containing AI Agents with Honeytokens]] publishes a containment method for agents: honeytokens, bait strings planted where an agent should
+not look, that trigger refusal strings at inference time, so the response stops as soon as a token
+enters the model's context. It ships as an open-source Rust server and works with Claude Enterprise
+inference hooks, "a publicly available mechanism, built on an open specification, that intercepts
+every prompt before inference". The evaluation reuses Siren, Anthropic's sandbox-escape propensity
+suite, which has "over 1,700 unique scenarios" across 26 sandbox environments. Replaying 1,753
+recorded sessions, 1,294 of which escaped, the post reports that honeytokens "would have stopped about
+93% of all escapes", with no false positives in non-escape sessions.
+
+The method, product, evaluation and numbers are all first-party, and the detection was replayed
+offline, not run live. See [[Agent Security and Governance]] and
+[[Defensive Deception for Open Models]].
+
+## Its chief scientist argues against a loss-based pacing limit
+
+In [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]], co-founder and Chief Science Officer Jared Kaplan publishes Anthropic's pretraining loss
+curve, from Claude 1 at 0.313 to Fable 5.2 at 0.237, with an internal November 2026 model at 0.225. He
+does so in reply to OpenAI's Jakub Pachocki, who proposed "common limits" based on loss and other measurements. He backs the
+goal, "we must avoid recursive self-improvement without human oversight", but proposes tracking
+overall capability (Anthropic's AECI), monitor evasion and AI R&D speed-up in addition to
+pretraining loss. He notes that "Most of the Claude models Anthropic released this year … were trained with less compute than 1e26
+FLOPs", and says Anthropic and OpenAI have committed to embedded evaluators. This is a position piece
+by a lab executive, built on the lab's own index and self-reported chart data. See
+[[Recursive Self-Improvement]] and [[Benchmark Optimization]].
 
 ## Related pages
 
@@ -299,3 +352,11 @@ its framing are Hoel's secondhand reading. See [[AI Consciousness and Moral Pati
 - [[AI Agents in Production]]
 - [[Erik Hoel - Qualiaphobic Artificial Neural Networks]]
 - [[AI Consciousness and Moral Patienthood]]
+- [[Charlie Wood - AI Comes for Quantum Field Theory]]
+- [[Zvi Mowshowitz - AI Makes Breakthroughs in Cryptography]]
+- [[AI-Discovered Cryptographic Attacks]]
+- [[OpenAI]]
+- [[Anthropic - Containing AI Agents with Honeytokens]]
+- [[Defensive Deception for Open Models]]
+- [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]]
+- [[Chain-of-Thought Monitoring]]

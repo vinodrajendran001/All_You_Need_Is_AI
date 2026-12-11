@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-20
-updated: 2026-11-27
+updated: 2026-12-11
 tags:
   - concept
   - inference
@@ -14,6 +14,7 @@ source_ids:
   - src-2026-08-31-bytebytego-chatbot-request-lifecycle
   - src-2026-11-11-cam-pedersen-derive-kernels
   - src-2026-11-20-ankit-gupta-vibecoding-inference-chip
+  - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
 status: active
 ---
 
@@ -87,6 +88,24 @@ shifted logits by at most **0.094** against a gap of **2.66**, a cushion Barry c
 generous": **45** of 512 steps had a gap under **0.5**, and one run forked at step **457** on an exact
 tie. Longer generations give more chances to fork.
 
+**A sparse selector can break greedy decoding at a fixed context length.** In
+[[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]], five temperature-0 runs of
+Qwen4-35B-A3B on vLLM, sent one at a time, matched at **1K** tokens but split after **11** tokens at
+4K and after two at 32K and 128K. Prompt logprobs were bit-identical through position **2,051** and
+drifted from **2,052**, "the first token that sees 513 blocks". Past its 512-block budget, the
+`persistent_topk` kernel returned the right blocks in a different order on every run (**0 of 19**
+order matches), and ties at the cutoff (indexer scores clipped to exactly 0.0) changed the set
+itself. SGLang reported the same boundary on an H200 and traced it to its own top-k kernel. Order
+changes the last bit, which can flip one of the **8 of 256** experts a token is routed to
+([[Mixture of Experts]]). A **14-line** sort patch moved the first difference to **10,603**
+(English) and **15,145** (Python); a stable PyTorch top-k matched at all **32,768** positions but is
+"a test, not a fix to ship". A split between the cold run and the prefix-cached runs remained
+unexplained, and `VLLM_BATCH_INVARIANT=1` refused to start ("not supported for GDN_ATTN"). Unlike
+the latent nondeterminism above, this one is structural: it appears at a predictable length set by
+the selector's budget (see [[Sparse Attention]]). Evidence is one card, one build, one prompt and
+five runs per length, by the author's account, and the patches were checked on prompt logprobs, not
+long generations.
+
 ## Open questions
 
 - What does batch invariance cost end to end, rather than per matmul, and on which workloads is it worth
@@ -98,6 +117,9 @@ tie. Longer generations give more chances to fork.
   DeepInfer's configuration?
 - DetLLM's float-to-int conversion is not itself reproducible, so its guarantee is tied to one
   prepared artifact. Who owns the canonical artifact?
+
+- Why do cold and prefix-cached prefills of the same long prompt still differ after a stable top-k
+  is applied to Qwen4's sparse indexer? The one test that found the split did not locate it.
 
 ## Related pages
 
@@ -114,3 +136,7 @@ tie. Longer generations give more chances to fork.
 - [[ByteByteGo - What Happens Inside an AI Chatbot Between Enter and the First Word]]
 - [[Reinforcement Learning]]
 - [[Ankit Gupta - Vibecoding an Inference Chip]]
+- [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]]
+- [[Sparse Attention]]
+- [[Mixture of Experts]]
+- [[Qwen]]

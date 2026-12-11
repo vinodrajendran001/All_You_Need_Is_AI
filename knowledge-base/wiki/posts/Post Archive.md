@@ -1,7 +1,7 @@
 ---
 type: post-archive
 created: 2026-08-29
-updated: 2026-12-04
+updated: 2026-12-11
 tags:
   - post
 status: active
@@ -63,6 +63,7 @@ materially different angle, and that post must say what is new.
 | 2026-11-20 | [[2026-11-20 The Answer Depended on the Traffic]] | 2026-11-13 → 2026-11-20 | [[Inference Determinism]] | LinkedIn, X | ready |
 | 2026-11-27 | [[2026-11-27 Compiling Was the Easy Part]] | 2026-11-20 → 2026-11-27 | [[Legacy Code Modernization with AI Agents]] | LinkedIn, X | ready |
 | 2026-12-04 | [[2026-12-04 To Predict the Future, Lock the AI in the Past]] | 2026-11-27 → 2026-12-04 | [[RL Environment Design]] | LinkedIn, X | ready |
+| 2026-12-11 | [[2026-12-11 Reading the Bait Was Enough]] | 2026-12-04 → 2026-12-11 | [[Agent Security and Governance]] | LinkedIn, X | ready |
 
 ## Superseded drafts
 
@@ -77,6 +78,7 @@ materially different angle, and that post must say what is new.
 
 <!-- Running list, newest first. Checked during candidate selection to avoid repeating an angle. -->
 
+- 2026-12-11 - honeytokens, agent containment, sandbox escapes, detection versus interruption
 - 2026-12-04 - forecasting agents, time-gated environments, reward leakage, shortcut learning
 - 2026-11-27 - legacy code translation, behavioural equivalence, run-to-run variance, verification cost
 - 2026-11-20 - inference determinism, floating-point reproducibility, batch-dependent outputs, single-run evaluation
@@ -96,6 +98,10 @@ materially different angle, and that post must say what is new.
 ## Unposted candidates worth revisiting
 
 <!-- Strong angles that lost a scoring round. Not a commitment; just don't rediscover them from scratch. -->
+
+- Most coding-agent tokens go to checking, not writing: one developer's two-week audit of about 24.3 billion tokens found about three quarters on verification and rework and under 10% on first-pass code. Scored 27/30 on December 11; a single self-audit under his own classification rules, its "nearly half" proof-check figure does not follow from his counts, and the November 27 post covered verification cost - [[Ryan McCue - Most of My Tokens Go to Verification Now]], [[Lauren Tan]]
+- Benchmark graders are wrong often enough to scramble leaderboards: official graders of 20 agent benchmarks reportedly reject a valid solution 30% of the time and give 20% of passes to broken solutions. Scored 25/30 on December 11 and failed the completeness gate; the ground truth is the vendor's own Oracle and the post sells its verifier - [[Fidian - Benchmarking the Benchmarks]]
+- The harness that decides least wins, but only for strong models: a one-shell harness beat every first-party frontier harness in 11 of 11 settings by 5.1 points at 49% lower cost and lost with lower-tier models. Scored 24/30 on December 11; first-party, unreplicated, with an undescribed meter and a "fastest" claim its own timing table contradicts - [[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]]
 
 - Keep the raw log and search it instead of writing memories: on five memory benchmarks, raw-log search scored at or near the top for roughly a tenth of the cost of in-context baselines, trailing one rival on LongMemEval V2 (79.8% against 81.2%). Scored 23/30 on December 4; agent memory carried the September 18 post, results are the authors' own runs, and the cost ratio is stated two ways - [[Agent Memory]], [[Arjun Kumar - The Bitter Lesson for Agent Memory]]
 - One model's hidden state can be carried into another's by a rotation plus one global scale, reaching a median 41% transfer accuracy on held-out facts against 55% for a self-swap. Scored 23/30 on December 4; a cold reader needs hidden states and rotations explained first - [[Vivien Cheng et al - Plato's Key]]
@@ -143,12 +149,12 @@ materially different angle, and that post must say what is new.
 
 <!-- Page - post date - cooldown ends. Prune entries once expired. -->
 
-- [[Semantic Caching]] - drafted 2026-10-30 - cooldown ends 2026-12-11
 - [[Human Deferral to AI]] - drafted 2026-11-06 - cooldown ends 2026-12-18
 - [[Multi-Agent Coordination]] - drafted 2026-11-13 - cooldown ends 2026-12-25
 - [[Inference Determinism]] - drafted 2026-11-20 - cooldown ends 2027-01-01
 - [[Legacy Code Modernization with AI Agents]] - drafted 2026-11-27 - cooldown ends 2027-01-08
 - [[RL Environment Design]] - drafted 2026-12-04 - cooldown ends 2027-01-15
+- [[Agent Security and Governance]] - drafted 2026-12-11 - cooldown ends 2027-01-22
 
 ## Related pages
 

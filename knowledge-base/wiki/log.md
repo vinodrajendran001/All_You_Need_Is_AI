@@ -3717,3 +3717,36 @@ unchanged apart from growth with the new captures, and raw metadata was not norm
 
 All raw files are byte-identical to the lint baseline, and the historical log is an exact prefix
 of this log. This pass did not stage, commit, or push.
+
+## [2026-12-11] post | Reading the Bait Was Enough
+
+Prepared [[2026-12-11 Reading the Bait Was Enough]] as `ready`, not published: one LinkedIn
+version, one standalone X post, and a connected seven-post X thread, in the first-person explainer
+voice with a curiosity hook, no author or publication names in either body, a closing source link,
+**My takeaway**, and a grounded **My opinion**.
+
+The inclusive **2026-12-04 through 2026-12-11** window starts at the newest active post's
+`covers_through`. One logged ingest supplied **46 source summaries**; the December 11 lint pass
+added none. Git showed only automatic sync commits, and no unlogged source summary appeared. No
+source in the window is ByteByteGo.
+
+Anthropic's honeytokens post won **30/30**: bait strings checked before inference stop an agent
+as soon as the bait enters its context, not when it is used. Replayed over **1,753** recorded
+Siren sessions, honeytokens would have stopped **93%** of the **1,294** escapes, mostly before the
+model saw the real secret, with no false positives in the **459** sessions that stayed in bounds.
+The public copy uses the over-scoped billing-credentials example and the echo that stops a parent
+agent, and keeps the first-party, offline-replay, outer-sandbox, and non-probing limits. The
+opinion, a tripwire to pair with tight permissions, tested live and against agents that learn not
+to look, rests on the summary's hierarchy reading and its capable-agent, replay, and
+known-pattern tensions. Ryan McCue's verification audit (**27/30**), Fidian's grader audit
+(**25/30**, failed the completeness gate), and Freehand (**24/30**) were archived as candidates;
+the CommBank fine-tuning post scored **22/30**.
+
+Updated [[Post Archive]] with the new row, topics, three candidate angles, and an
+[[Agent Security and Governance]] cooldown ending **2027-01-22**. The expired Semantic Caching
+cooldown was pruned. No earlier post used this spine. The archive now has **sixteen ready posts**
+and **two superseded drafts**.
+
+Index and overview totals advance to **843 typed wiki pages**; **502 source summaries**, **528
+source IDs**, **151 concepts**, **113 entities**, and **51 lint reports** are unchanged. The new post
+declares no source IDs. Raw captures, evidence pages, templates, and earlier posts were not changed.

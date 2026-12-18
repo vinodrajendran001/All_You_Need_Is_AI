@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-02
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - ai-agents
@@ -33,6 +33,7 @@ source_ids:
   - src-2026-11-20-ankit-gupta-vibecoding-inference-chip
   - src-2026-12-01-david-maciver-ai-and-mathematics
   - src-2026-12-08-benjamin-todd-verifiable-tasks
+  - src-2026-12-11-romeo-dean-deployment-lag
 status: active
 ---
 
@@ -391,6 +392,21 @@ best candidate I've seen" for a skill where AI is still not improving, which mat
 execution-versus-taste split. His explanation for the exceptions, that the tasks may still be too hard
 to show a trend (a floor effect), is untested. The figures are secondhand readings of linked sources.
 
+## Ways a research lag can be laundered
+
+[[Romeo Dean - On Dwarkesh's Deployment Lag Proposal]] lists routes by which automated AI research
+could escape a rule that bars the newest models from R&D. The first is through third parties ("attack
+5"): outside users run experiments or generate training data with the public model and pass results
+back. "At least the data generation version of this is already a normal activity." The second is
+inside training runs ("attack 8"): hard internal ML problems are fed in as training tasks and the
+solutions reused. The third is by gaming the "public deployment" metric that starts the clock. Tokens
+are "somewhat more gameable" because of low-cost output modes. The proposed controls are robust AI
+R&D refusals, audits of the largest external users (especially zero-data-retention users), data and
+algorithm provenance auditing, caps or bans on open-ended AI research tasks in training, a lagged and
+logged training recipe, and auditor interviews with employees. Dean marks several of these as
+uncertain best guesses awaiting "a subsequent post". It is a policy analysis, not an observed case of
+laundering. See [[Recursive Self-Improvement]] for the lag proposal itself.
+
 ## Open questions
 
 - What evaluation signal best measures progress for research agents: paper quality, benchmark gains, reproducibility, or something else?
@@ -475,3 +491,4 @@ to show a trend (a floor effect), is untested. The figures are secondhand readin
 - [[Ankit Gupta - Vibecoding an Inference Chip]]
 - [[David R. MacIver - Some Thoughts on AI and Mathematics]]
 - [[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]]
+- [[Romeo Dean - On Dwarkesh's Deployment Lag Proposal]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-07
-updated: 2026-12-04
+updated: 2026-12-18
 tags:
   - concept
   - ai-agents
@@ -18,6 +18,7 @@ source_ids:
   - src-2026-11-13-william-hu-always-on-agents
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
   - src-2026-12-02-arjun-kumar-bitter-lesson-agent-memory
+  - src-2026-12-11-romeo-dean-deployment-lag
 status: active
 ---
 
@@ -209,6 +210,17 @@ lose its value at the next model upgrade, which is one concrete form of the open
 about whether a store learned under one model stays useful under another. The run is first-party, on
 one suite, and the post says it compared against Anthropic's results without giving them.
 
+## A policy reason to care where the update lives
+
+[[Romeo Dean - On Dwarkesh's Deployment Lag Proposal]] proposes that under an AI R&D deployment lag,
+"each updated set of weights should count as a new version that needs its own N days of public
+deployment". LoRAs, optimized prompts and steering vectors would also count as new models. "Learning
+that doesn't change the weights (e.g., notes or a memory store the model reads back) is not covered,
+which is a gap if continual learning ends up working well that way." For this page, that means the
+choice between weight updates and memory files could carry regulatory as well as technical
+consequences. It is a policy proposal, not an enacted rule, and Dean marks the "what counts as a new
+model" line as a low-confidence best guess.
+
 ## Open questions
 
 - How should rewards be normalized across tasks with different difficulty and value?
@@ -253,3 +265,4 @@ one suite, and the post says it compared against Anthropic's results without giv
 - [[William Hu - Building Always-On Agents]]
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
 - [[Arjun Kumar - The Bitter Lesson for Agent Memory]]
+- [[Romeo Dean - On Dwarkesh's Deployment Lag Proposal]]

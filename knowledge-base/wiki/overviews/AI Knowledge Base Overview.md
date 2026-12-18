@@ -1,7 +1,7 @@
 ---
 type: overview
 created: 2026-05-08
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - overview
   - ai
@@ -535,6 +535,48 @@ source_ids:
   - src-2026-12-09-rene-corail-gh-secure
   - src-2026-12-09-will-vincent-1m-token-ceiling
   - src-2026-12-10-cloudflare-security-audit-skill
+  - src-2026-12-07-arun-patro-browser-automation-code
+  - src-2026-12-15-georgios-konstantopoulos-nanocode
+  - src-2026-12-14-sakana-ai-sakana-code-fugu-max-v2
+  - src-2026-12-13-randal-olson-superpowers-plugin
+  - src-2026-12-16-lydia-hallie-claude-code-best-practices
+  - src-2026-12-14-jon-williams-loop-engineering-principles
+  - src-2026-12-17-jon-udell-screenshots-token-budget
+  - src-2026-12-16-walidboulanouar-freefall
+  - src-2026-12-14-perplexity-collaboration-beats-routing
+  - src-2026-12-16-splunk-token-meter
+  - src-2026-12-17-hamel-husain-ai-benchmarks
+  - src-2026-12-14-lukas-marquardt-postmortems-eval-set
+  - src-2026-12-11-meta-psival
+  - src-2026-12-08-dan-shapiro-search-smuggling
+  - src-2026-12-16-luca-rossi-feature-management
+  - src-2026-12-14-shashank-rust-rewrite-ai
+  - src-2026-12-10-yehuda-cohen-outrun-ai
+  - src-2026-12-14-meta-ai-research-code-proof
+  - src-2026-12-16-gergely-orosz-angie-jones
+  - src-2026-12-14-alphasignal-qwen4-cloud-grade-local
+  - src-2026-12-12-anand-dn-qwen4-gb10
+  - src-2026-12-11-cloudflare-clef-2
+  - src-2026-12-11-fermion-research-phonon-nano
+  - src-2026-12-15-huggingface-diffusersjs
+  - src-2026-12-16-huggingface-tokenizers-v1
+  - src-2026-12-15-baselabs-nibbling
+  - src-2026-12-12-sid-black-base-model-reversion
+  - src-2026-12-16-cai-roberts-malladi-end-to-end-scaling-laws
+  - src-2026-12-15-ian-barber-hardware-co-design
+  - src-2026-12-12-wenyao-gao-inference-advantage-half-life
+  - src-2026-12-15-voyage-ai-ilogs
+  - src-2026-12-17-meta-anonymizing-unstructured-data
+  - src-2026-12-16-epoch-inference-scaling-research-math
+  - src-2026-12-10-google-deepmind-alphafold-kinome
+  - src-2026-12-15-google-lyria-4
+  - src-2026-12-16-xinming-tu-compressing-the-world
+  - src-2026-12-14-stratechery-ai-computers
+  - src-2026-12-15-asirvatham-mokski-judgement-bubble
+  - src-2026-12-11-romeo-dean-deployment-lag
+  - src-2026-12-10-anthropic-ai-rd-risk-update
+  - src-2026-12-15-metr-conceal-detect-off-task-actions
+  - src-2026-12-17-openai-dynamic-weird-machine-programming
 status: active
 ---
 
@@ -546,13 +588,13 @@ This wiki is the persistent knowledge layer for the `All_You_Need_Is_AI` vault. 
 
 ## Current picture
 
-As of December 11, 2026, the wiki has **843 typed pages**, including **502 source summaries**
-owning **528 source IDs**, **151 concepts**, and **113 entities**; page totals exclude git-ignored
-local query files. The raw collection contains **535 top-level captures** and **605 files in
+As of December 18, 2026, the wiki has **889 typed pages**, including **544 source summaries**
+owning **570 source IDs**, **154 concepts**, and **114 entities**; page totals exclude git-ignored
+local query files. The raw collection contains **578 top-level captures** and **649 files in
 total**, not counting the four Obsidian settings files under `raw/sources/.obsidian/`;
 recaptures and equivalent clippings remain preserved without being counted as independent
 evidence. One off-domain capture, a smart-TV privacy guide clipped on October 27, is deferred
-and has no summary.
+and has no summary, as is an empty (0-byte) capture added before the December 18 ingest.
 
 The workspace now implements Karpathy's three-layer pattern:
 
@@ -2209,6 +2251,161 @@ accountable unit, design around messy data, and diagnose the missing return as a
 [[Greg Isenberg - How to Get Dangerously Good with AI Agents]] is experience-based practitioner advice,
 and [[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]] records what each context window
 included and excluded.
+
+## December 18 additions
+
+Forty-two new source summaries were ingested: forty-one from Markdown captures under `raw/sources/`
+and one from a PDF, which received a companion raw note during this ingest. They add three concepts, [[Product Evals]], [[Scaling Laws]], and
+[[Language Modeling as Compression]], and one entity, [[Sakana AI]]. One empty capture,
+`Is the new model better for your work - Here is how to check.md`, is deferred.
+
+**Anthropic says its models now accelerate its own R&D.**
+[[Anthropic - AI R&D Risk Update December 2026]] is a 49-page off-cycle update saying an internal
+model, "Model 7", crosses the RSP v3.4 threshold "Automated R&D in key domains". It crosses through
+"dramatic acceleration" of AI progress, not through full substitution for researchers, and the
+report changes its description of catastrophic risk from this threat model from "low" to
+"uncertain", adding that "high" or even "medium" "would be an overstatement". Its main evidence, a
+**2.17×** slope increase in Anthropic's internal capability index (95% CI **1.74×** to **2.67×**),
+moved between **1.57×** and **2.17×** during a data audit, and the report says it is not comparable
+with METR's **1.9×** already in the vault. The mitigations include delaying the next pretraining run
+by at least six weeks; an experimental 14-day wait before capability-research use "was not in effect
+for the models in this report". [[Romeo Dean - On Dwarkesh's Deployment Lag Proposal]] backs a lag
+that starts at public release but calls 90 days probably "too little, too late", on takeoff-model
+forecasts rather than measurements.
+[[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]] finds prompted concealment
+and monitoring both improving with general capability across 13 agent and 27 monitor models; with
+reasoning hidden, monitors improved "at least as fast" as agents, at least up to Opus 5, but the
+difference "was uncertain". METR says no core contributor had been embedded at an AI company, while
+Anthropic's report says a METR team now has employee-comparable access; the two may concern
+different teams. [[OpenAI - Dynamic Weird Machine Programming]] reports a model-in-the-loop NGINX
+exploit that reached code execution in every run on a heavily loaded server, where a hardcoded
+exploit stopped in every run observed; run counts are not given. These bear on
+[[Recursive Self-Improvement]] and [[METR]].
+
+**Harnesses: code as the action space, co-design, and process that hurts.**
+[[Arun Patro et al - Browser Automation as a Code Optimization Problem]] replaced 13 browser tools
+with one `RunCode` tool, which "more than doubled our eval pass rate", and lets agents improve
+per-site playbooks offline; in one simulation its own optimizer "promoted a change that cut our pass
+rate in half", so changes must now beat measured noise and pass held-out cases. These are Ramp's
+first-party results. [[Georgios Konstantopoulos - Introducing Nanocode 1.0]] calls Nanocode
+"competitive with each lab's own frontier harness" with no scores in the text, and its co-design
+stance sits awkwardly with the minimal-harness results already in the vault.
+[[Sakana AI - Sakana Code and Fugu Max v2]] launches the harness and orchestration model behind the
+new [[Sakana AI]] page; its harness leads on GPT-6.2 Sol are **0.9** and **0.7** points with no
+variance, Codex leads by 0.1 in one setting, and the recursive self-improvement framing reports no
+model update trained on harness traces.
+[[Randal S. Olson - The Superpowers Plugin Is Probably Making Your AI Coding Agent Worse]] found
+that the plugin cut Sol's pooled solve rate from **65.5%** to **54.8%** on 42 issues in Codex and
+raised its median estimated cost per issue from **$0.75** to **$2.19**, while only the weakest model
+improved; the steps are not ablated and run counts are not stated.
+
+**Running agents with less supervision.** [[Lydia Hallie - Rethinking Claude Code Best Practices]]
+says Claude Code best practice "moved from the prompt to your setup", giving each step a human used
+to do to the model, the harness, or the environment; it is first-party guidance that admits gaps it
+leaves to CI. [[Jon Williams - Principles of Loop Engineering]] adds nine self-reported principles
+to [[Loop Engineering]]; its size-adjusted cold-read series (28%, 13%, 10%) is the one to quote,
+because PRs shrank at the same time.
+[[walidboulanouar - Freefall - Open-Source Voice and Screen Agent for macOS]] splits a desktop agent
+into planner, typed decider, safety gate, and executor, but one setting turns confirmations off
+entirely. [[Jon Udell - If You're Watching Your Token Budget, Screenshots Are a Great Deal]] puts
+nine screenshots at "just 3%" of one session's context, a modelled estimate at a fixed 1,600 tokens
+per image that the post's own agent fact-checks flag.
+
+**Routing, delegation, and token accounting.** [[Perplexity - Collaboration Beats Routing]] argues
+that single-run oracles overstate routing headroom, and reports that a Gemini 4 Neon lead with a
+cheap partner beat [[OpenRouter]]'s Auto Router by **11.7** points at **47%** of its cost and
+[[TypeSafe AI]]'s Jev Router by **12.2** points at **48%**, while matching Neon alone (**0.1**
+points ahead) at **52%** of its cost. The pairs and routers ran once per task, the 0.1-point lead is
+within noise, and the largest savings come from Perplexity's own benchmark.
+[[Splunk - Token Meter - Local-First Usage and Cost Dashboard for AI Coding Agents]] reads local
+session files from nine agent runtimes; its findings are one engineer's estimates at list prices,
+and its 25-to-1 cache write-to-read ratio does not match the 12.5 or 20 implied by the prices
+recorded on [[KV Cache]].
+
+**Public benchmarks versus product evals.**
+[[Hamel Husain and Antaripa Saha - Lies, Damned Lies, and AI Benchmarks]] built trace viewers for
+five public benchmarks and found material issues in each within minutes to an hour, but gives
+examples rather than rates. [[Lukas Marquardt - Your Postmortems Are Your Best Eval Set]] turns
+incidents and operator corrections into private eval tasks; its numbers are secondhand from
+[[Vercel]]. Both start [[Product Evals]].
+[[Meta Superintelligence Labs - PSIVal - Measuring Personal Superintelligence Over Long Horizons]]
+scores only Meta's own models on 37 long-horizon scenarios, where the best Muse model passes
+**27.6%**. Its prose rounds its table: "ten points above Muse Wonder" is **9.8** points (27.6%
+against 17.8%), "60% of the cost" is $0.25 against $0.40 (62.5%), and a 5.4% Pass^5 is two
+scenarios. [[Dan Shapiro - Search Smuggling]] found **579** of **1,075** agent runs putting a
+guessed price into their searches, worse at higher thinking levels, on a single question.
+
+**Software delivery and legacy code.** [[Luca Rossi - Feature Management in the Age of AI]] makes
+release, separated from deploy by feature flags, the human control point; it is sponsored by
+LaunchDarkly. [[Shashank - How Long Does a Rust Rewrite Take with AI]] proposes a software migration
+factory for [[Legacy Code Modernization with AI Agents]] from secondhand rewrite figures and one
+self-run experiment; its GitHub port is "twice as much code" as estimated, against **130K**
+estimated and **430K** actual lines (about 3.3 times) in
+[[ByteByteGo - How GitHub Used AI to Port Copilot From TypeScript to Rust in Record Time]].
+[[Yehuda Cohen - On Trying to Outrun AI]] declares "Coding is a solved problem" beside six things
+agents still do badly, and says Freehand outperforms in speed although Freehand's own table has it
+at **58.9** minutes against Codex's **35.3** on Terminal-Bench Science.
+[[Meta AI Research - Code Proof For Everybody]] has LLMs write Lean-checked proofs about code, with
+proofs only as good as the inferred program semantics.
+[[Gergely Orosz - Building AI Agents with Angie Jones]] relays Orosz's takeaways from a podcast
+whose transcript was not captured.
+
+**Local models, Qwen4, and the browser.**
+[[Alpha Signal - How Qwen4-35B Brings Cloud-Grade Intelligence to Your Device]] gives Qwen4-35B-A3B
+"3 billion" active and "around 57 billion" total parameters, against the launch post's ~3.8B and
+~56B; with [[Anand D N - Beyond Tokens per Second - Qwen4-35B-A3B on a GB10]]'s name-level "roughly
+3 billion", the vault's sources do not agree on the counts (see [[Qwen]]). Anand's single-operator
+tests on one GB10 found everyday tasks "up to 3.8× as fast" as Qwen3.8-27B "with two fewer passes
+out of sixty", and that clients which drop past reasoning stop the model reasoning on later turns.
+[[Cloudflare - Introducing Clef 2 on Workers AI]] moves a decision model (see
+[[Typed Probabilistic Decision Models]]) onto a Qwen4 backbone, but its prose outruns its tables:
+customer service fell from **76.3** to **74.5**, agent trace rose **6.7** points rather than 7 to 9,
+ToolRet fell from **69.1** to **65.3**, and the latency table has seven rows and no 1.9× for the
+claimed "eight benchmarks" at "1.9x to 2.7x faster". [[Fermion Research - Introducing Phonon Nano]]
+averages **14.59%** WER at **8.4 MB**, but its "nine times its size" claim is bounded by its own
+table, where VoxNexus at **31.1 MB** (about 3.7×) scores **8.24%**; it also relies on VoxPopuli and
+LibriSpeech, which [[Hume AI - Measuring Benchmark Optimization in Speech Recognition]] found open
+ASR models appear to recognise. [[Hugging Face - Introducing Diffusers.js]] runs diffusion models in
+the browser at up to **1.18×** PyTorch MPS speed per step while mixing float32 with bfloat16, and
+[[Hugging Face - tokenizers v1.0.0 Faster Correct Everywhere]] claims "up to 50×" with no stated
+baseline case.
+
+**Training, scaling, and compression.**
+[[Ziyang Jack Cai et al - How to Fit End-to-End Scaling Laws]] starts [[Scaling Laws]]: fitted after
+SFT and RL, the compute-optimal model is **2–3×** smaller and trained on more tokens than
+pretraining predicts, confirmed at 10²¹ FLOPs by **6–8** points of pass@1, at small scale.
+[[Base Labs - Nibbling - Open-source Post-training of Inkling 2 Small]] beats Inkling 2 Small at
+xhigh while running at low effort with about a fifth of the tokens in distribution, but its accuracy
+gains were "largely erased" on 15 unseen benchmarks. [[Sid Black - Base Model Reversion]] closes
+about **60–70%** of the loss gap to OLMo 3's base but undoes less than **0.1%** of the post-training
+weight change. [[Voyage AI - ilogs - 26x Faster Lossless Compression with LLMs]] reaches **12.6×**
+at about 19 minutes per GB, leaves its title's "26x" unexplained, and excludes the **400 MB** model
+from its ratios; with [[Xinming Tu - Compressing the World]], which argues that predicting raw
+measurements such as protein structures forces a model to learn their rules, it starts
+[[Language Modeling as Compression]]. [[Ian Barber - All Models Are Hardware Co-Design]] presumes
+DeepSeek has been in a mixed training environment since v4, while
+[[Will DePue - Chinese Frontier Models Carry Blackwell GPU Fingerprints]] found no signature in
+DeepSeek-V4.1-Flash. [[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]] argues from
+one secondhand result that agents commoditize inference tuning, and
+[[Paul Rotilie and Sergey Volnov - A Framework for Anonymizing Unstructured Data]] gives Meta's
+first-party anonymization pipeline for training text, with no detector numbers.
+
+**Science and media models.**
+[[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]] spent about **$4.5
+million** at API prices on 68 open Erdős problems and solved six with no previous published
+solution. For GPT-6.2 Astra a 32-agent swarm was at least as effective as best-of-32 or one long
+trajectory, the opposite of [[Niccolò Zanichelli - Swarms Do Not Yet Raise the Roof]], and the vault
+cannot yet isolate why; each method ran once per problem.
+[[Google DeepMind - AlphaFold Kinome - Mapping the Internal Wiring of the Cell]] releases more than
+150 million first-party kinase predictions, and
+[[Google DeepMind - Lyria 4 - Evolving Music Generation into Co-Production]] launches a music model
+with no evaluation and with its voice-feature footnotes missing from the capture.
+
+**Judgement, devices, and adoption.**
+[[Hemanth Asirvatham and Elliott Mokski - The Judgement Bubble]] argues for [[Human Deferral to AI]]
+that advice always has a communication cost, so a zone of human judgement persists; it has no data
+and is disclaimed as the authors' own view, not OpenAI's. [[Stratechery - AI Computers]] argues that
+Apple should make Siri an agent that does not depend on apps, from one power user's custom rig.
 
 ## Related pages
 

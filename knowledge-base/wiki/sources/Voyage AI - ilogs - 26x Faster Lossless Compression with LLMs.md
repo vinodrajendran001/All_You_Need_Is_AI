@@ -56,7 +56,7 @@ ilogs is a working instance of the old equivalence between prediction and compre
 - **The "26x" in the title is not explained in the prose.** The description says "26x faster compression". The only matching figure is Table A1's unzip slowdown of the unpruned base model (26.65×), which suggests the headline compares ilogs's unzip to plain Qwen3-0.6B-Base, not to other compressors. That is an inference; the post does not say so.
 - All results are first-party, on the authors' own small eval set, extrapolated to 1 GB.
 - Ratios exclude the **400 MB** model (integer weights plus the token-pair table), a fixed cost that matters for small archives.
-- The Loghub tooltips show high ilogs ratios (roughly 27.6–43.4× across views), yet the prose says bespoke log tools beat it there; four of the 14 Loghub systems partly appear in training data.
+- On Loghub the chart tooltips do not obviously support the prose. ilogs scores 27.6–31.1× (main model) and 35.5–43.4× (long-window), while the four bespoke log compressors with tooltips score 17.4–27.1×, though in seconds rather than minutes per GB. paq8px (46.1–47.2×) and llama-zip (50.1×) do beat ilogs on ratio there. The prose's "outperformed by bespoke solutions" may refer to speed or to a view not captured; the post does not say. Four of the 14 Loghub systems partly appear in training data.
 - The capture's author field is empty; the citation block names the "Voyage AI team".
 
 ## Affected pages

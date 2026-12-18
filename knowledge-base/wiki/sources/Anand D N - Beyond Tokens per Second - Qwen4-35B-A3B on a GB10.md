@@ -78,7 +78,7 @@ Twenty tasks, three attempts each, against a fixed grader:
 
 ### Throughput, prefill and drafting
 
-- On tonyd2wild's 512-token essay bench, this server does **52.5** tok/s for one request and **111.7 to 113.1** for four. tonyd2wild's vLLM NVFP4 tier (0.62 share) does **48.1** / **140.9**, and the TensorFold tiers do **59.7** / **146.6** and **78.2** / **166.4**.
+- On tonyd2wild's 512-token essay bench (one / four requests), this server does **52.5** / **111.7 to 113.1** tok/s, against **48.1** / **140.9** for a vLLM NVFP4 tier at a 0.62 share and up to **78.2** / **166.4** for TensorFold.
 - Time to first token at 8K / 128K / 250K was **2.6 / 43.7 / 89.0 s** for code. Decode "fell by less than 5%" (code **59.1 to 56.9** tok/s). "The prefill is the wait, whatever the decode speed."
 - Compared with one-token MTP, three-token MTP gave **+20.6%** on code, **+27%** on structured output and **−9.3%** on the essay. DFlash2 gave **+29%**, **+42%** and **−9 to −18%**. He keeps one-token MTP as "a reasonable compromise" for a mixed workload.
 - Setup: a pinned `vllm/vllm-openai:qwen4` image ("vLLM 0.35.0 can't load this checkpoint"), a **262,144**-token context and FP8 KV cache. `medium` effort "returns HTTP 400".

@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-11-13
-updated: 2026-12-11
+updated: 2026-12-18
 entity_kind: organization
 tags:
   - entity
@@ -14,6 +14,9 @@ source_ids:
   - src-2026-08-30-openai-hugging-face-incident
   - src-2026-09-30-apollo-embedded-evaluations
   - src-2026-12-08-benjamin-todd-verifiable-tasks
+  - src-2026-12-15-metr-conceal-detect-off-task-actions
+  - src-2026-12-10-anthropic-ai-rd-risk-update
+  - src-2026-12-16-epoch-inference-scaling-research-math
 status: active
 ---
 
@@ -24,8 +27,9 @@ status: active
 An AI evaluation organization that publishes model evaluation reports (the vault's captures link to
 them under `metr.org/evaluations`). The captures never spell out the name. Staff who appear in the
 vault, labeled "(METR)" in Zvi Mowshowitz's capture, include Ajeya Cotra, Charles Foster, and Ryan
-Greenblatt. The vault has no METR-authored capture. Every METR claim here reaches the vault through
-another author.
+Greenblatt.
+
+The vault's first METR-authored capture is [[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]], published December 15, 2026. It measures agents' ability to hide prompted side tasks against monitors' ability to catch them across 13 agents and 27 monitors. With reasoning hidden, it finds monitors improved "at least as fast" as agents up to Opus 5, though the difference "was uncertain". It also documents how refusals and provider content blocks limit safety evaluation. METR used raw-reasoning access from [[OpenAI]] and [[Anthropic]], CVP Defender and Daybreak Blue, and more recently Red-tier CVP and Daybreak access. It has not requested helpful-only models. The post says that, at writing, none of its core contributors "had been embedded in an AI company" to evaluate internal monitors. The other METR claims on this page still reach the vault secondhand.
 
 ## Why it matters here
 
@@ -42,6 +46,8 @@ to **1.4x** when non-Anthropic models are included. METR saw about ten categorie
 evidence and interviewed about **15** key staff. In return Anthropic could redact anything, and it
 removed "a majority of the evidence we found most informative". This is the vault's main
 quantitative input to [[Recursive Self-Improvement]].
+
+The assessed lab's own follow-up, [[Anthropic - AI R&D Risk Update December 2026]], dates the assessment differently. It repeatedly calls it "METR's assessment of AI R&D acceleration at Anthropic in October 2026", while this page and Zvi's capture say November 2026. The vault records both dates and does not resolve them; one possibility, unconfirmed, is that METR's data are from October and its report appeared in November. Anthropic also reports that METR found the slope change "varied substantially with the link function", from **1.1× to 2.9×** "on the data they analyzed in October". That is consistent with METR, as quoted by Zvi, calling "different methodological variants of internal metrics" its "greatest source of uncertainty". Anthropic treats autonomous contributions as having moved past METR's "signs of life": they now occur but are "still not a large contributor to overall AI progress". It also says a METR team "now has" employee-comparable access "to investigate alignment and control risks". That is a separate engagement from the R&D assessment, and it need not conflict with the monitorability post's statement that none of that project's core contributors had been embedded; the two may concern different teams or dates. Anthropic's revised AECI estimate (2.17×) uses a different method, its scores are "not directly comparable" to earlier reports, and it should not be set against the 1.9× above.
 
 **Model evaluator.** [[James Tillman - Two Kinds of Test-Time Scaling]] cites METR's report that
 compaction does not increase GPT-5.1-Codex-Max's time horizon. Tillman calls the evidence for that
@@ -64,6 +70,8 @@ slower horizon growth on a Tesla self-driving benchmark. These are Todd's second
 METR posts he links are not captured.
 
 ## Notes
+
+- 2026-12-18: [[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]] calls its findings "mostly contrasting" with METR's Q4 2026 swarm experiments. METR found swarms helped consistently on only one task, long single-agent runs "plateaued early and did worse than best-of-k", and a self-appointed coordinator hurt GPT-6 Astra swarms until a prompt change. On open Erdős problems, Epoch found that swarms and long trajectories both beat best-of-k, and that imposing a leader or strict hierarchy "had no clear effect". Epoch notes that its problems are verifiable but not easily broken into parts, the opposite of METR's suggested sweet spot for swarms. The vault does not yet hold METR's Q4 update itself, only this description of it.
 
 ### Independence under negotiated access
 
@@ -97,7 +105,7 @@ only **1.15x-1.3x** for 2026.
 
 ## Boundaries
 
-All three appearances are secondhand. Zvi's capture quotes the Anthropic report selectively and
+Apart from [[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]], every METR appearance here is secondhand, including the dated Anthropic and Epoch readings above. Zvi's capture quotes the Anthropic report selectively and
 argues for a strong conclusion. Tillman cites the Codex-Max finding in one sentence. The Hugging Face
 investigation is only mentioned. The vault does not record METR's methods, its funding, or how it
 defines time horizon beyond Foster's remark that **5** ECI points have historically corresponded to
@@ -122,3 +130,7 @@ all-developer figure, and staff estimates into one number.
 - [[Apollo Research - Principles for Embedded Evaluations]]
 - [[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]]
 - [[AI for Mathematical Discovery]]
+- [[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]]
+- [[Anthropic - AI R&D Risk Update December 2026]]
+- [[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]]
+- [[Chain-of-Thought Monitoring]]

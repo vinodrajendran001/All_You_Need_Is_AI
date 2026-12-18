@@ -582,8 +582,8 @@ status: active
 
 Start here. This file is the content-oriented routing layer for the wiki.
 
-As of December 18, 2026: **889 typed wiki pages**, including **544 source summaries**
-representing **570 source IDs**, **154 concepts**, **114 entities**, and **51 lint reports**.
+As of December 18, 2026: **890 typed wiki pages**, including **544 source summaries**
+representing **570 source IDs**, **154 concepts**, **114 entities**, and **52 lint reports**.
 Duplicate captures
 do not create additional evidence sources. Page totals are counted from the working tree and
 exclude git-ignored local query files.
@@ -1579,6 +1579,7 @@ its unchanged article body adds no source ID or independent estimate.
 - [[2026-11-27 Lint Pass]] - Forty-ninth pass: fixed 66 claims across the 26 November 27 chains, including a prompting technique and a GPU stall order read backwards, harness-adapter and inference-chip comparisons stated beyond their tables, dropped "can't prove" and "may" hedges, a competitor described as selling models it builds, and a self-editing capture description that missed a footnote and a caption-only figure. All 774 pages reachable at 469-ID parity.
 - [[2026-12-04 Lint Pass]] - Fiftieth pass: fixed 41 claims across the 13 December 4 chains, including seven non-verbatim quotations, Olmicro benchmarks wrongly placed on Ai2's own suite, a Curse of Depth link stated as a cause, a Shekhar "inconsistency" that was not one, and a "body-identical" recapture whose formatting differs; also corrects the previous pass's publisher recount.
 - [[2026-12-11 Lint Pass]] - Fifty-first pass: fixed 65 of 66 confirmed claims across the 46 December 11 chains and four new pages, including non-verbatim DeepInfer and Zhang quotations, Kaplan's metrics read as replacing loss, the lattice papers credited with changing deployed systems, an Oh My Pi result that belonged to the Pi adapter, and Theta-3B's pretraining cost charged to Theta-200M; adds the missing NVIDIA backlink and records one log correction.
+- [[2026-12-18 Lint Pass]] - Fifty-second pass: fixed all 44 confirmed claims across the 42 December 18 chains and four new pages, including non-verbatim Hallie, Lyria, and Husain-Saha quotations, METR's dropped hedges, Product Evals' missing confidence intervals, ilogs' one-way llama-zip and LLMZip times, a misread Clef 2 workflow claim, and Epoch's plateau stripped of its independent-attempts qualifier; graph, parity, and publisher checks unchanged.
 
 ## Control files
 

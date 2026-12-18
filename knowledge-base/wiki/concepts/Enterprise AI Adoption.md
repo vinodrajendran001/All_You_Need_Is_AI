@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - enterprise-ai
@@ -13,6 +13,8 @@ source_ids:
   - src-2026-11-11-wills-levels-agentic-engineering
   - src-2026-12-02-the-beach-agent-team-not-org-chart
   - src-2026-10-19-bytebytego-uber-genie
+  - src-2026-12-10-yehuda-cohen-outrun-ai
+  - src-2026-12-16-gergely-orosz-angie-jones
 status: active
 ---
 
@@ -63,6 +65,16 @@ of AI as "an amplifier" (the vault has not read DORA).
 rate with no baseline, which shows the measurement gap the sources above describe: without the prior
 process's numbers, a rate cannot be turned into value.
 
+[[Gergely Orosz - Building AI Agents with Angie Jones]] gives an adoption rate that explicitly produced
+no return. "At Block, 95% of ~3,500 engineers used AI, but developer velocity stayed flat." Angie
+Jones, who led AI education there, found that "at the end of 2025 engineers used AI mostly for
+autocomplete". Her team set the goal of agents that "pick up tickets from the board", and "When they
+started to make progress on AI agents being more autonomous, engineering productivity rose." The
+figures come from podcast show notes that paraphrase the conversation. No velocity metric, period or
+productivity number is given, and the transcript was not captured. Block then "laid off 40% of its
+staff" in February, which Orosz calls "the biggest AI-related layoff in tech". Jones wondered whether
+higher adoption made the cuts larger; the notes leave that open ("We'll never know").
+
 ### Data readiness as a design constraint, not a precondition
 
 [[Michael Domanic - Your Data Is a Mess, Build Agents Anyway]] argues that a company waiting for clean
@@ -89,6 +101,19 @@ AI floods work in progress past a capped bottleneck, "cycle time doesn't shrink 
 [[AI Code Review]] for the review-queue version). He pitches "AI Systems Engineering" as the
 discipline for this. The essay offers frameworks, not measurements, and its macro figures are relayed.
 
+### Demand for the work agents were expected to replace rose
+
+[[Yehuda Cohen - On Trying to Outrun AI]] is a services-firm account in which demand grew rather than
+shrank. After "an initial short lull ... the market quickly rebounded": GPU clusters, cloud
+migrations, and AI observability and governance. "As the cost of engineering falls, more projects
+become economically worthwhile." Moving from Datadog to open-source observability "often renders a
+$1,000,000 observability bill unnecessary", and internal service replacements save "on the order of
+hundreds of thousands of dollars". Customers are moving from "an expensive SaaS or PaaS offering" to
+self-run open source. Evaluation was rewritten around satisfaction of three customer classes, after
+which "team morale has surprisingly risen". All figures are unquantified anecdotes from the author's
+employer, so this adds a reported direction to the open question on realised returns, not a measured
+return.
+
 ## Open questions
 
 - **Attribution has no method.** Every source asks for value measured against a baseline; none says
@@ -114,3 +139,5 @@ discipline for this. The essay offers frameworks, not measurements, and its macr
 - [[Zach Wills - The Levels of Agentic Engineering]]
 - [[The Beach - Your Agent Team Is Not an Org Chart]]
 - [[ByteByteGo - How Uber Built a Genie to Answer Questions Correctly]]
+- [[Yehuda Cohen - On Trying to Outrun AI]]
+- [[Gergely Orosz - Building AI Agents with Angie Jones]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-25
-updated: 2026-11-27
+updated: 2026-12-18
 tags:
   - concept
   - coding-agents
@@ -16,6 +16,7 @@ source_ids:
   - src-2026-10-10-0xcodila-rea-reverse-engineering
   - src-2026-11-19-tselovalnikov-10x-engineer
   - src-2026-11-23-tomassetti-legacy-modernization-measured
+  - src-2026-12-14-shashank-rust-rewrite-ai
 status: active
 ---
 
@@ -248,6 +249,23 @@ former." Tomassetti founded Strumenta, which sells migration services, and says 
 judgments come from reading code and model-assisted checks, so the error list is a set of examples,
 not an error rate.
 
+## A cross-project tally and a migration factory
+
+[[Shashank - How Long Does a Rust Rewrite Take with AI]] relays one-line results from several Rust
+ports, which the vault has not checked against their originals. Anthropic's Messages API (Python):
+"~70% less CPU per request in one region". Meta's Flow (OCaml): "2x parsing speed", "1 engineer 4
+weeks". Bun (Zig), which the post attributes to "Anthropic's Bun lead": **535,000 lines** "in about
+11 days", then "a ~3 months gap between releases". Ladybird's compiler front end (C++): "2 weeks", with
+"Identical output across 65,000+ tests". For GitHub's Copilot runtime, the post gives **101 days** and
+"twice as much code to be migrated compared to initial estimates". That **conflicts** with the 130K
+estimate vs 430K actual (about 3.3x) relayed above by ByteByteGo. The post also calls GitHub's approach
+a strangler fig with adapters, where ByteByteGo describes one pull request per component with the old
+code deleted in the same change; both are recorded here, not resolved. It proposes a factory with
+adversarial review by "a separate high-end model", citing "more than 100 weakened assertions"
+Anthropic found in migrated tests. The author's own MarkText port: **5,595** lines, "77% less RAM", six
+parallel agents merging six PRs in **39 minutes** after a hand-done pilot pane. That is a single run.
+The factory design is described under [[AI-Native Software Development Lifecycle]].
+
 ## Open questions
 
 - How should parity tolerances account for floating-point and algorithmic differences?
@@ -295,3 +313,4 @@ not an error rate.
 - [[Agent Security and Governance]]
 - [[Sergey Tselovalnikov - How to Be a 10x Engineer in 2027 and Beyond]]
 - [[Federico Tomassetti - Legacy Modernization with LLMs, Measured]]
+- [[Shashank - How Long Does a Rust Rewrite Take with AI]]

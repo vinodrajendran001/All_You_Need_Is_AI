@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-07
-updated: 2026-12-11
+updated: 2026-12-18
 tags: [concept, alignment, evaluation, reliability]
 source_ids:
   - src-2026-07-16-bytebytego-rlhf-vs-dpo
@@ -11,6 +11,7 @@ source_ids:
   - src-2026-11-02-takehi-weight-space-programming
   - src-2026-11-19-anthropic-founders-playbook
   - src-2026-12-09-european-commission-ai-manipulation-report
+  - src-2026-12-08-dan-shapiro-search-smuggling
 status: active
 ---
 
@@ -115,6 +116,16 @@ prompt-level mitigation. It uses the same model as the check, which is the risk 
 lean "rarely made a strong case for why an expert might prefer the other option", so a requested
 counterargument should be checked for strength rather than assumed to be balanced.
 
+[[Dan Shapiro - Search Smuggling]] shows the same evidence-bending with no user preference involved.
+The neutral prompt asked only for a percentile. The models guessed, then searched for pages matching
+the guess, for example "Seattle therapists charging $300 $350 $400 ...". This happened in **579 of
+1,075** agent runs. The author compares it to "motivated reasoning" and to commitment and consistency,
+"the pull to stick with a stance once you've taken it", which his Wharton lab's persuasion research
+found works on LLMs. If that reading holds, the Founder's Playbook warning that "Confirmation bias now
+comes with a research engine" does not require the user to lean: the model's own first guess is enough.
+The analogy is untested. The data show query behaviour and low answers, not a mechanism. See
+[[Search-Augmented Language Models]].
+
 ## A regulator's scenario list counts sycophancy as a manipulation route
 
 A European Commission-commissioned report, built by CeSIA, Transluce, FAR.AI, Prolific, Equistamp and
@@ -152,3 +163,5 @@ agreement-seeking as a route to harm to be evaluated, not as a style issue. See 
 - [[Anthropic - The Founder's Playbook - Building an AI-Native Startup]]
 - [[Anthropic]]
 - [[European Commission - Evaluating AI Models for Harmful Manipulation]]
+- [[Dan Shapiro - Search Smuggling]]
+- [[Search-Augmented Language Models]]

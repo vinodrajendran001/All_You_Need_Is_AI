@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-25
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - ai-agents
@@ -26,6 +26,7 @@ source_ids:
   - src-2026-12-03-joshcons0-internal-ai-team
   - src-2026-12-04-domanic-messy-data-agents
   - src-2026-12-03-greg-isenberg-dangerously-good-agents
+  - src-2026-12-16-gergely-orosz-angie-jones
 status: active
 ---
 
@@ -229,6 +230,17 @@ from people to agents, not demonstrated assurance. [[AI-Native Software Developm
 adoption "is a dependency graph, not a ladder"; Wills's own framing, which rejects lists that "read
 like a ladder of tools", is closer to that view than his numbered levels suggest.
 
+## A delegation ladder from an enterprise educator
+
+[[Gergely Orosz - Building AI Agents with Angie Jones]] relays Angie Jones's six-level model from her
+AI-education work at Block: Level 0 not using it; 1 autocomplete; 2 conversational usage; 3
+"delegating a piece of a bigger task"; 4 "delegating entire pieces of work"; 5 "the agent picks its
+own work and ships it". Orosz suggests comparing it with Steve Yegge's eight levels. Like Wills's and
+Netflix's ladders, it measures how much work is delegated, not what the system can demonstrate.
+Level 5 has no exit test. It does match one observation: Block's engineers, using AI "mostly for
+autocomplete" (level 1), showed flat velocity despite 95% usage. The ladder comes from show notes, not
+a validated model. See [[Enterprise AI Adoption]].
+
 ## A ladder ordered by what the model is given, and practitioners who skip rungs
 
 [[@L1vsun - Prompt, Context, Harness, Loop, Graph - The 5 Levels of AI Engineering]] adds a fourth
@@ -342,3 +354,4 @@ constructed figures, and it gives no method for attributing improvement to a dep
 - [[Michael Domanic - Your Data Is a Mess, Build Agents Anyway]]
 - [[Greg Isenberg - How to Get Dangerously Good with AI Agents]]
 - [[Enterprise AI Adoption]]
+- [[Gergely Orosz - Building AI Agents with Angie Jones]]

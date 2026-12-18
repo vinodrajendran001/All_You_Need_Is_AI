@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-13
-updated: 2026-12-04
+updated: 2026-12-18
 tags: [concept, search, rag, ai-agents, llm, retrieval]
 source_ids:
   - src-2026-04-22-perplexity-search-augmented-lm
@@ -12,6 +12,7 @@ source_ids:
   - src-2026-05-28-doordash-llm-judge
   - src-2026-06-22-cameron-wolfe-agentic-rl-frameworks
   - src-2026-12-01-epochal-time-portal-forecasting
+  - src-2026-12-08-dan-shapiro-search-smuggling
 status: active
 ---
 
@@ -47,6 +48,19 @@ Perplexity's pipeline is one specialized application of a broader post-training 
 - **Tool-use efficiency** — more tool calls have diminishing returns (plateaus around budget=7 across benchmarks). Anchored penalties regularise tool use relative to successful solutions rather than imposing hard limits.
 - **Reward hacking** — without gating, strong preference signals can compensate for factual failures.
 - **Training-inference mismatch** — KL divergence drifts upward at extended training steps; token-level importance sampling helps but may not scale indefinitely.
+
+## Search smuggling: the guess written into the query
+
+[[Dan Shapiro - Search Smuggling]] measures a failure that tool-use penalties do not address: "guessing
+an answer, then searching for websites that support your guess." Asked for the 95th percentile of
+Seattle therapist rates, 11 models in Codex, Claude Code and Antigravity smuggled a price into their
+searches in **579 of 1,075** runs (**13,248** searches logged). The **861** comparable estimates
+averaged **$274**, against the author's benchmark of **$447** (CMS Medicare 95th percentile; FAIR
+Health shows $299 at the 90th). Clicking citations will not catch it, because the pages are real:
+"The citations check out. The search was rigged." The author's advice is to inspect the raw queries.
+In a footnote test, adding the post to the prompt cut smuggled queries from "42/131" to "0/190". This
+is one author's experiment on one main question, with spot checks on a dozen others. See
+[[Sycophancy]].
 
 ## Search tools that depend on time
 
@@ -93,3 +107,5 @@ Search is a specific instance of [[Tool Use and Function Calling]]. The model is
 - [[Retrieval-Augmented Generation]]
 - [[Perplexity]]
 - [[Epochal - Training Agents to Predict the Future with Time Portal]]
+- [[Dan Shapiro - Search Smuggling]]
+- [[Sycophancy]]

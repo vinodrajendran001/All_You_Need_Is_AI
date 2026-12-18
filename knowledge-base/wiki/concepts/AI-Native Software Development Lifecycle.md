@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-25
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - sdlc
@@ -33,6 +33,9 @@ source_ids:
   - src-2026-12-06-michal-przadka-factory-worker
   - src-2026-12-08-gergely-orosz-software-factory
   - src-2026-12-09-kieran-gill-state-of-agentic-engineering
+  - src-2026-12-10-yehuda-cohen-outrun-ai
+  - src-2026-12-16-luca-rossi-feature-management
+  - src-2026-12-14-shashank-rust-rewrite-ai
 status: active
 ---
 
@@ -170,6 +173,17 @@ is also, by the authors' own admission, **unenforced**: there are no circuit bre
 approval automatically when those guardrail metrics worsen. The June-to-September comparison does not
 isolate the effect of agentic review from simultaneous changes in staffing, workload, and release
 controls.
+
+[[Luca Rossi - Feature Management in the Age of AI]] moves the same tiering from merge to release.
+Changes sit on a traffic light "based on how much damage they can do": 🟢 agents ship and roll out on
+their own; 🟡 agents ship "behind a flag, with automatic rollback and a person watching"; 🔴 "A human
+approves the rollout" for payments, auth and data migrations. The middle tier differs from Osmani's
+**0, 1, or 2** approvals: it relies on a flag, rollback and observation rather than an approval. Rossi
+suggests automating the classification but starting with recommendations a person approves. He adds
+a release-side test for each change: can you **control** who sees it, **measure** it alone, and
+**switch it off**? And a cleanup rule: when a flag is created, open the PR that removes it. The piece
+is **sponsored** (a LaunchDarkly partnership, per the author's disclaimer) and offers no
+measurements.
 
 ## Throughput is the stage this loop measures; coherence is not
 
@@ -463,6 +477,30 @@ that the phrase "should be retired" is known only from the outline. Sources disa
 Chawla puts Hitachi's Software Works the year after 1968, while Orosz's outline says the first factory
 was "built and abandoned in 1976".
 
+[[Shashank - How Long Does a Rust Rewrite Take with AI]] describes migration as "a more constrained
+subset of a **software factory** with high verifiability and a shorter lifespan". The old system is the
+oracle, and the factory shuts down when the legacy path is deleted. Its stations match the anatomy
+above. The human-heavy part is planning ("I recommend using high-end models"). Then come a dependency
+task queue with one supervised pilot; cheaper models on scoped tasks; "a separate high-end model" for
+adversarial review; and a merge agent where "A decision model" escalates sensitive, large or complex
+changes to a human. An hourly QA agent runs "at most a single run at any given point", a triage agent
+groups bugs, and a shared `MEMORY.md` carries lessons. A retrospective decides when to "shut down the
+factory". This is a design proposal tested on one small desktop-app port by the author. See
+[[Legacy Code Modernization with AI Agents]].
+
+## A services firm drops story-level process
+
+[[Yehuda Cohen - On Trying to Outrun AI]] reports how a manager over four Sela US engineering teams
+changed process. "Scrum, Kanban, and Agile are dead, at least as we've traditionally practiced them."
+Work goes in workstreams assigned to engineers, with integration points and code boundaries defined
+early, because breaking work into stories "feels slow and waterfall-ish" when agents are "capable of
+building an app in a week". Staffing moves to "one engineer for a project along with their coding
+agent", and pair programming continues "so that they can learn about their agents' code together."
+Human code review is "still" required, though "I'm not sure how much longer that will be necessary".
+He adds that these rules "might age like milk". This is one firm's anecdotal account, with no measured
+outcomes. Cohen also lists six things agents still do badly, from "Distributed systems understanding"
+to "Drifting from specifications".
+
 ## Open questions
 
 - Which parts survive translation off Claude Code? The artifact loop and act-time enforcement look portable; the specific `CLAUDE.md`/hooks/subagent surface does not.
@@ -522,3 +560,6 @@ was "built and abandoned in 1976".
 - [[Gergely Orosz - What's a Software Factory Anyway]]
 - [[Kieran Gill - The State of Agentic Engineering]]
 - [[Lauren Tan]]
+- [[Yehuda Cohen - On Trying to Outrun AI]]
+- [[Luca Rossi - Feature Management in the Age of AI]]
+- [[Shashank - How Long Does a Rust Rewrite Take with AI]]

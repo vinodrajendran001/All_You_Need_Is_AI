@@ -102,7 +102,7 @@ evidence, raw captures, and historical posts.
 `## Author lens` in `knowledge-base/wiki/posts/Post Archive.md`: production LLM inference, AI
 workload orchestration (request routing, GPU co-scheduling, Kubernetes model serving), compute
 efficiency, and on-device or automotive systems with tight latency and hardware limits.
-- **Reading through the lens:** each post includes a "from where I sit" passage that interprets
+- **Reading through the lens:** each post includes an unlabelled passage that interprets
   the combined articles for someone who has to run models within a latency budget, a GPU budget,
   or a fixed device. Say what changes in practice for serving, routing, scheduling, evaluation,
   or deployment.
@@ -139,13 +139,31 @@ they read, not a report of who said what.
 - **No author names:** do not name the author, byline, or publication in the post bodies. The
   source links carry attribution, and every post body ends with them. Name a product, model, or
   method only when the reader needs it to follow the idea.
-- **Ending:** end with **My takeaway** for the reader and, when the vault supports one,
-  **My opinion**: what could be done further, better, or improved.
+- **Ending:** end with the owner's takeaway for the reader and, when the vault supports one,
+  the owner's opinion on what could be done further, better, or improved, written as natural
+  prose (see the reach and format preference below).
 - **Honest first person:** use it for reading, understanding, takeaway, opinion, and the
   owner's recorded experience in the Author lens. Never invent experiences, experiments, or
   results. Ground the opinion in the vault's tensions, open
   questions, limitations, or cross-source observations, and record that basis in the draft. If
   nothing supports an opinion, omit it rather than invent one.
+
+**Reach and format preference (user, 2026-12-18):** Earlier posts averaged about 100 LinkedIn
+impressions; every post is now written to earn far more reach without giving up honesty.
+- **No section labels in public copy:** the bodies read as one continuous post from the owner.
+  Never print "My takeaway:", "My opinion:", "From where I sit:", "Article 1:", or similar
+  headings. The takeaway, opinion, and lens passage are woven into first-person prose ("Before
+  swapping models, I'd check..."). The closing "Sources:" line and links stay.
+- **The first two lines decide reach:** LinkedIn shows only about two lines before "see more".
+  The hook must fit there (about 200 characters), stand alone, and create curiosity in plain
+  words a non-specialist understands.
+- **Skimmable layout:** one idea per paragraph, one to three short lines each, blank lines
+  between, no walls of text. Plain words; specific numbers with their conditions.
+- **Hard length limit:** the whole LinkedIn post, including links and hashtags, must be at most
+  **3,000 characters** (LinkedIn's limit); aim for 2,000-2,900. Count it, do not estimate.
+- **Invite comments honestly:** end the prose with one specific, easy-to-answer question that
+  draws on readers' own experience. No engagement bait ("comment YES", "agree?"), no tagging
+  strangers, 3 hashtags at most.
 
 Earlier posts keep their original style.
 
@@ -171,9 +189,10 @@ Earlier posts keep their original style.
    the anatomy and voice rules in that template, the author lens, the multi-article rules, and the voice preference
    above. Optimize for a cold reader, not for density: open with an honest curiosity hook, establish the real-world
    situation, walk through each article's contribution in turn, then connect them into the thesis, explain why it
-   holds, state the limitations, read it through the author lens, then close with **My takeaway** and, where
-   grounded, **My opinion** on what could be improved, followed by the source links. LinkedIn normally runs
-   400-600 words; never remove context merely to meet a target. The X variant contains a complete standalone post
+   holds, state the limitations, read it through the author lens, then close with the takeaway and, where
+   grounded, the opinion on what could be improved, as unlabelled prose, followed by the source links. The
+   LinkedIn post must stay within 3,000 characters including links and hashtags; cut weaker detail rather than
+   context, mechanism, or caveats. The X variant contains a complete standalone post
    (linking the primary article) and a connected 6-8 post thread whose closing posts carry every source link. Plain-language
    meaning comes before technical names, every acronym is expanded or removed, and every specialist metric is
    translated. Record the shortlist and scores under `## Why this topic` and the vault evidence behind the

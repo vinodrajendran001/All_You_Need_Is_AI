@@ -32,11 +32,18 @@ from ingestion, wiki evidence, or historical posts.
   must be true and answered by the post.
 - Write the body in the first person, as the owner's own understanding explained to readers.
 - Leave author and publication names out of the post bodies; end each body with the source links.
-- Close with **My takeaway** and, when the vault supports it, **My opinion** on what could be done
-  further or better.
+- Close with a takeaway and, when the vault supports it, an opinion on what could be done
+  further or better. From 2026-12-18 these are unlabelled prose, not headed sections.
 - First person covers understanding and opinion only, never invented experience.
 
 Posts drafted before this date keep their original style.
+
+**Reach and format (2026-12-18 onward).** Earlier posts averaged about 100 LinkedIn impressions,
+so posts are now written for reach: no section labels in the public copy ("My takeaway:",
+"My opinion:", "From where I sit:", "Article 1:"), a hook that fits the two lines shown before
+"see more", one short idea per paragraph, a closing question drawn from readers' experience, and
+a hard 3,000-character limit for the whole LinkedIn post (LinkedIn's own limit), links and
+hashtags included. Honesty rules are unchanged.
 
 **Multi-article synthesis (2026-12-18 onward).** Each post combines two to four articles, at
 least two from the window, into one interpreted thesis. Each article has a stated role

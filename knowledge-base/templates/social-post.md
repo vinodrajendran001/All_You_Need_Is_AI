@@ -61,7 +61,7 @@ status: draft
      Author lens (user preference, 2026-12-18): read the articles as the owner, whose experience is
      recorded under `## Author lens` in [[Post Archive]]: production LLM inference, request routing,
      GPU co-scheduling, Kubernetes model serving, compute efficiency, and on-device or automotive
-     systems under tight latency and hardware limits. Include a "from where I sit" passage on what
+     systems under tight latency and hardware limits. Include an unlabelled lens passage on what
      the combined articles change for someone running models under those constraints. The owner's
      results may appear only as recorded there (same numbers, conditions, scope), at most once,
      and only when they illuminate the articles. Never invent new experience or employer detail.
@@ -85,13 +85,13 @@ status: draft
      5. Mechanism     - why the pattern holds, or why the results differ. Use "because", not just a
                         sequence of facts.
      6. Limitations   - where each piece of evidence stops and what the combination does not prove.
-     7. From where I sit - the author lens: what this changes for someone serving, routing,
+     7. Lens passage  - the author lens: what this changes for someone serving, routing,
                         scheduling, evaluating, or deploying models under latency, GPU, or device
                         limits. At most one recorded result from the Author lens, when relevant.
-     8. My takeaway   - a labelled line or short paragraph ("My takeaway: ...") telling the reader
-                        what to do, measure, or reconsider.
-     9. My opinion    - when the vault supports it ("What I'd like to see next: ..." or "Where I
-                        think this could be better: ..."): one or two concrete suggestions for what
+     8. Takeaway      - a short unlabelled paragraph ("Before swapping models, I'd check...")
+                        telling the reader what to do, measure, or reconsider.
+     9. Opinion       - when the vault supports it, unlabelled ("And I'd like to see..."): one or
+                        two concrete suggestions for what
                         could be done further, better, or improved, such as a missing test, an
                         independent replication, a gap between claim and evidence, or a combination
                         of the articles' approaches. Ground it in `## Takeaway and opinion basis`;
@@ -112,7 +112,16 @@ status: draft
        100 ms"), rather than dropping labels such as ITL or SLO into the prose.
      - Every number travels with what was measured, under which condition, and why it matters.
      - Use explicit transitions: hook -> problem -> each article -> connection -> reason ->
-       limitations -> from where I sit -> takeaway -> opinion.
+       limitations -> lens passage -> takeaway -> opinion.
+
+     Reach and format (user preference, 2026-12-18; earlier posts averaged ~100 impressions):
+     - NO section labels anywhere in the public copy: never "My takeaway:", "My opinion:",
+       "From where I sit:", "Article 1:". The post reads as one continuous voice. The anatomy
+       above is an order of ideas, not printed headings. "Sources:" and the links stay at the end.
+     - The hook fits in the first two lines (about 200 characters) shown before "see more".
+     - One idea per paragraph, one to three short lines each, blank lines between.
+     - End the prose with one specific, easy-to-answer question drawn from readers' experience.
+       No engagement bait, no tagging strangers.
      - Every article gets enough setup to stand on its own; four articles is the ceiling, and
        two fully explained articles beat four skimmed ones.
      - The hook, title, and first paragraph must be understandable without domain vocabulary.
@@ -122,8 +131,9 @@ status: draft
      from the hook, a precise analogy, or a sharp observation, never from cleverness that replaces
      explanation.
 
-     Length: normally 400-600 words. Shorter is allowed only if the `## Reader check` is fully
-     satisfied. Never cut context, mechanism, takeaway, or opinion merely to hit a word target.
+     Length: HARD LIMIT 3,000 characters for the whole LinkedIn post, including links and
+     hashtags (LinkedIn's limit); aim for 2,000-2,900. Count it, do not estimate. Cut weaker
+     detail before cutting context, mechanism, caveats, takeaway, or opinion.
 
      Banned: author or publication names in the body; "According to <name>" and "<name> argues"
      framing; emoji spam; "game changer", "mind-blowing", "the future is here", "let that sink
@@ -145,17 +155,17 @@ status: draft
         Print the character count next to it. Count it, do not estimate.
 
         Write it in the same first-person explainer voice: my one-line reading of what the
-        articles show together plus my takeaway, then the primary article's link. No author or
+        articles show together plus what to do about it, then the primary article's link. No author or
         publication names.
 
      B) Thread - 6 to 8 posts, each <= 280 characters, numbered, each with its own count.
         Post 1 is the hook and must stand alone, because most readers see only that one. It
         follows the same honest-curiosity rule as the LinkedIn hook.
         Post 2 supplies the missing context. Middle posts take one article each, then one post
-        connects them into the thesis and one carries the "from where I sit" reading. Posts must
+        connects them into the thesis and one carries the author-lens reading. Posts must
         connect logically rather than read as independent fact cards. A post near the end carries
-        the caveats, which never get cut for length. The closing post gives "My takeaway" and, if
-        grounded, "My opinion" on what could be improved. Put the source links in the closing
+        the caveats, which never get cut for length. The closing post gives the takeaway and, if
+        grounded, the opinion on what could be improved, without labels. Put the source links in the closing
         post(s), splitting across posts if needed to stay within 280 characters.
 
      Voice differences from LinkedIn: shorter sentences and no windup, but not less explanation.
@@ -223,7 +233,9 @@ status: draft
      - The post reads as the writer's own explanation, not a list of who said what.
      - No author, byline, or publication is named in either body; each body ends with the links.
      - No article is a passenger: removing any one of them would weaken the thesis.
-     - The "from where I sit" passage interprets the articles; it does not change their findings.
+     - The lens passage interprets the articles; it does not change their findings.
+     - No section labels ("My takeaway:", "My opinion:", "From where I sit:", "Article 1:") appear;
+       the hook fits in the first two lines; the LinkedIn post is at most 3,000 characters.
      - No unexplained acronym, product name, benchmark name, or specialist metric remains.
      - Every paragraph connects to the one before it; no fact appears merely because it is striking.
      - The final paragraph completes the argument before the engagement question.
@@ -257,8 +269,8 @@ status: draft
 
 ## Takeaway and opinion basis
 
-<!-- For the record, not for publishing. For "My takeaway", the "from where I sit" passage, the
-     cross-article thesis, and each "My opinion" suggestion, name the vault evidence it rests on: a Tensions bullet, open question, limitation, missing
+<!-- For the record, not for publishing. For the takeaway, the lens passage, the
+     cross-article thesis, and each opinion suggestion, name the vault evidence it rests on: a Tensions bullet, open question, limitation, missing
      ablation or replication, or cross-source observation, with its [[page]]. If an opinion has no
      basis here, delete it from the post. -->
 

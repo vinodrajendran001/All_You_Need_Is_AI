@@ -153,4 +153,4 @@ also brings voice cloning into music, which is the misuse concern [[Real-Time Vo
 - [[Google DeepMind]]
 - [[Neural Text-to-Speech]]
 - [[Real-Time Voice AI]]
-- [[Gemini]]
+- [[Neural Audio Codec]]

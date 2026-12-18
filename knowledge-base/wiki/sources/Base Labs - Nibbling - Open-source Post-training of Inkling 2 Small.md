@@ -22,7 +22,7 @@ status: active
 
 ## Summary
 
-Base Labs, the research arm of [[Baseten]], post-trained [[Thinking Machines]]' open Inkling 2 Small using only audited public tasks plus six synthetic environments of its own, and published the recipe, ablations and environments. The result, **Nibbling**, comes from three RL-trained domain teachers (software engineering, knowledge work, STEM) merged by [[Multi-Teacher On-Policy Distillation]] (MOPD), with per-environment length penalties at each reasoning effort.
+Base Labs, publishing on [[Baseten]]'s labs site, post-trained [[Thinking Machines]]' open Inkling 2 Small using only audited public tasks plus six synthetic environments of its own, and published the recipe, ablations and environments. The result, **Nibbling**, comes from three RL-trained domain teachers (software engineering, knowledge work, STEM) merged by [[Multi-Teacher On-Policy Distillation]] (MOPD), with per-environment length penalties at each reasoning effort.
 
 On held-out tasks from the training distribution, Nibbling at low effort beats Inkling 2 Small at xhigh with about a fifth of the tokens. On 15 unseen benchmarks, the authors report that "efficiency generalized quite well" but "the accuracy gains were largely erased". Weights are released to researchers under a non-commercial research license, "not a commercial product".
 

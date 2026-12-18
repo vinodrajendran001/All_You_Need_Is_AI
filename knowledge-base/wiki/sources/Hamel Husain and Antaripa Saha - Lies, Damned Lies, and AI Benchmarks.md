@@ -49,13 +49,11 @@ The closing advice is to spend "an hour reading a handful of traces before trust
 The authors give rules of thumb for choosing which traces to read first:
 
 - "When a benchmark is near saturation (e.g., >75% pass rate), read the failures first."
-- Prioritize tasks with high score variance across reruns.
-- Check that models scoring very differently had comparable scaffolds, prompts and budgets.
-- Inspect outliers in turns, latency or tool calls, and runs that hit time or cost limits.
-- Look for harness configuration errors and graders that check rules the prompt never stated.
-- Use AI to scan for reward hacking, web lookups and leaked files.
+- Prioritize high-variance tasks, and check that models scoring very differently had comparable scaffolds, prompts and budgets.
+- Inspect outliers and runs that hit time or cost limits.
+- Look for graders that check rules the prompt never stated, and use AI to scan for reward hacking, web lookups and leaked files.
 
-Running the benchmark yourself is usually unnecessary, because many authors publish traces. The authors also say "A handful is enough."
+Many authors publish traces, so you usually need not run the benchmark yourself. "A handful is enough."
 
 ### What the traces showed
 
@@ -83,10 +81,7 @@ Running the benchmark yourself is usually unnecessary, because many authors publ
 - MaxxBench: DeepSeek V4.1 Flash used the container's API key in 20 of 178 runs.
 - Preference Model: 41 of 65 Terminal-Bench 4 tasks graded unstated rules. Fixing them raised Claude Sonnet 5.5 "from 62.8% to 89.2%".
 - Auto Benchmark Audit flagged 25.7% of 34,285 tasks.
-- METR: maintainers would reject roughly half of test-passing SWE-bench Verified PRs.
-- McFadyen et al.: 93% of cited scores omitted turn and cost caps.
 - Zhang et al.: a harness change alone moved a model "34% to 68%".
-- RTEB: its Borda ranking drops Qwen3-Embedding-8B "from 1st to 15th" when one task that only 32 of 299 configurations ran is removed.
 
 ## Why it matters
 

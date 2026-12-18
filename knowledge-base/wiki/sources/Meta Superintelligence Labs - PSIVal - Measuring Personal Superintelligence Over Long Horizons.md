@@ -45,7 +45,6 @@ The suite is "strictly held out, even inside Meta". Meta adds that PSIVal "is a 
   - *Youth Soccer Manager*: 3 months, 14 households, 11 Saturdays plus a tournament. A muted parent, a Spanish-speaking parent and an allergy mentioned only in older emails complicate the job.
   - *Caring for an Aging Parent*: 13 weeks of split authority over Frank, 78. A son holds power of attorney "under a $2,000 monthly cap". A sister pushes "a $9,800 live-in agency". There is also "a 90-day insurance wait".
   - *Winter Home Management*: one London month, simulated hour by hour. The user never states a target temperature, and a Lisbon return "shifts 12 hours earlier without a message".
-- **Sources of scenarios.** Scenarios come from annotators' own goals and experiences and from U.S. Census and American Time Use Survey data.
 
 ### Grading
 

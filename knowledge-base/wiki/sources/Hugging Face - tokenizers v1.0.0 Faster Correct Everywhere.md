@@ -67,15 +67,15 @@ The text credits the speedup to ideas borrowed from other projects: Parabix and 
 
 ## Why it matters
 
-Tokenisation runs on the CPU around every inference call. [[SIMD]] lists the tokenizer among the CPU-side work that "is usually the code least likely to have been vectorized" and asks how much of it is vectorizable. This release is a detailed answer for one widely used library. The gains came from data layout, caching and avoiding work first: fold tables send 97% of English pre-tokens around the merge loop entirely. That matches the ordering in [[Software Performance Engineering]], with SIMD applied where the data is regular.
+Tokenisation runs on the CPU around every inference call. [[SIMD]] lists the tokenizer among the CPU-side work that "is usually the code least likely to have been vectorized" and asks how much of it is vectorizable. This release is a detailed answer for one widely used library. The gains came from data layout, caching and avoiding work first: fold tables and the word cache keep 97% of English pre-tokens out of the merge loop. That matches the ordering in [[Software Performance Engineering]], with SIMD applied where the data is regular.
 
-The parity survey is the other contribution. A tokenizer change silently changes model inputs, so measuring 99.99% ID agreement across 588 million encodes before release treats correctness as a measured property, not an assumption. That bears on [[Inference Determinism]]. The sub-2 MB WebAssembly build also removes one obstacle to the browser deployments recorded on [[On-Device Reasoning]].
+The parity survey is the other contribution. A tokenizer change silently changes model inputs, so measuring 99.99% ID agreement across about 588 million encodes before release treats correctness as a measured property, not an assumption. That bears on [[Inference Determinism]]. The sub-2 MB WebAssembly build also removes one obstacle to the browser deployments recorded on [[On-Device Reasoning]].
 
 ## Tensions / open questions
 
 - **"Up to 50×" has no stated baseline case.** The headline speedup is not tied to a tokenizer, language or input size in the text. Per-library numbers are in Figures 1 and 3 only. Figure 3 measured **1.0.0-rc.6**, not the final release.
 - **Parity was checked on a release candidate.** The survey compared 0.23.3 with 1.0.0-rc.6.dev.0, and the post does not say whether anything changed between that build and 1.0.0.
-- **Rare-script regressions remain.** The 99.99% figure is aggregate. The listed differences fall on rare scripts in BERT-style tokenizers, where an encode-level average hides per-language impact. Three issues are open.
+- **Rare-script regressions remain.** The 99.99% figure is aggregate. The listed differences fall on rare scripts in BERT-style tokenizers, where an encode-level average hides per-language impact. They are tracked in three issues.
 - **Not yet the default.** Until transformers moves off 0.23, most Python users keep the old path. The release also ships without training, windowing or offsets.
 - **Competitors are faster on some benchmarks**, by the authors' own account, and the microbenchmarks for merges and threading are explicitly "not tokbench".
 

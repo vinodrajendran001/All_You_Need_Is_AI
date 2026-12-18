@@ -40,7 +40,7 @@ Posts drafted before this date keep their original style.
 
 **Reach and format (2026-12-18 onward).** Earlier posts averaged about 100 LinkedIn impressions,
 so posts are now written for reach: no section labels in the public copy ("My takeaway:",
-"My opinion:", "From where I sit:", "Article 1:"), a hook that fits the two lines shown before
+"My opinion:", "From where I sit:", "Article 1:"), no "I read this week" framing, a hook that fits the two lines shown before
 "see more", one short idea per paragraph, a closing question drawn from readers' experience, and
 a hard 3,000-character limit for the whole LinkedIn post (LinkedIn's own limit), links and
 hashtags included. Honesty rules are unchanged.

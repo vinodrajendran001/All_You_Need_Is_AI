@@ -44,7 +44,7 @@ An AI model stopped thinking on most of its later turns.
 
 It wasn't broken. The app talking to it was quietly deleting its notes.
 
-That was one of three things I read this week. Together they changed where I'd look first when an AI agent gets slow, worse or expensive: the hand-offs, before the model.
+Put three recent findings side by side and they point to the same place to look first when an AI agent gets slow, worse or expensive: the hand-offs, before the model.
 
 An agent works in a loop. It calls a model, uses a tool, sends the conversation back, and repeats. What survives each round trip matters more than I expected.
 
@@ -86,10 +86,10 @@ Two hosted AI routers, limited to the same two models, scored about 41% at ~$7/t
 
 **B) Thread:**
 
-1. (241 chars)
+1. (233 chars)
 
 ```text
-An AI model stopped thinking on most of its later turns. It wasn't broken. The app talking to it was quietly deleting its notes. Three things I read this week point the same way: what happens between model calls matters as much as the model.
+An AI model stopped thinking on most of its later turns. It wasn't broken. The app talking to it was quietly deleting its notes. Three recent findings point the same way: what happens between model calls matters as much as the model.
 ```
 
 2. (213 chars)
@@ -143,7 +143,7 @@ the fallback when a single post is wanted, and leads with the router numbers ins
    wasn't broken. The app talking to it was quietly deleting its notes.
 2. **Number-led contrast:** Two AI "routers" lost to a simple written hand-off, using the exact
    same two models, at under half the cost.
-3. **Myth correction:** We keep asking which AI model is best. Three things I read this week say
+3. **Myth correction:** We keep asking which AI model is best. Three recent findings say
    much of the bill is decided somewhere else: in what gets passed along, or dropped, between calls.
 
 **Recommended:** variant 1 for LinkedIn and X post 1. It fits in the two lines LinkedIn shows
@@ -205,7 +205,7 @@ with delegation or covered reasoning-history dropout.
 | What does the writer think could be better? | Judge routers over repeated runs with cache misses and waiting time counted; providers should keep context alive by default. |
 
 **Also verified:** no section labels appear in either body; the hook fits the first two lines;
-the LinkedIn post is 2,967 characters (485 words) including links and hashtags, under the
+the LinkedIn post is 2,963 characters (485 words) including links and hashtags, under the
 3,000-character limit; no author or publication is named (Perplexity, the routers' vendors,
 Qwen4, Gemini, DeepSeek, GB10, and Hermes Agent are all left out); no article is a passenger,
 since removing any one loses the mechanism, the measured contrast, or the arithmetic; "router",

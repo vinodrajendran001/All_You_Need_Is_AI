@@ -118,6 +118,8 @@ status: draft
      - NO section labels anywhere in the public copy: never "My takeaway:", "My opinion:",
        "From where I sit:", "Article 1:". The post reads as one continuous voice. The anatomy
        above is an order of ideas, not printed headings. "Sources:" and the links stay at the end.
+     - No reading-log framing: never "I read this week", "three things I read"; present the
+       ideas directly.
      - The hook fits in the first two lines (about 200 characters) shown before "see more".
      - One idea per paragraph, one to three short lines each, blank lines between.
      - End the prose with one specific, easy-to-answer question drawn from readers' experience.
@@ -235,7 +237,8 @@ status: draft
      - No article is a passenger: removing any one of them would weaken the thesis.
      - The lens passage interprets the articles; it does not change their findings.
      - No section labels ("My takeaway:", "My opinion:", "From where I sit:", "Article 1:") appear;
-       the hook fits in the first two lines; the LinkedIn post is at most 3,000 characters.
+       no "I read this week" framing; the hook fits in the first two lines; the LinkedIn post is
+       at most 3,000 characters.
      - No unexplained acronym, product name, benchmark name, or specialist metric remains.
      - Every paragraph connects to the one before it; no fact appears merely because it is striking.
      - The final paragraph completes the argument before the engagement question.

@@ -3955,7 +3955,9 @@ decides much of an agent's cost and behaviour. It combines three articles:
 The lens passage quotes the owner's recorded KV-cache-aware routing result verbatim and says it is
 a different kind of routing that proves nothing about the articles. The caveats (one operator;
 vendor research with single runs on its own benchmark; a provider-specific cache trick; an essay
-without measurements) stay in both bodies. The LinkedIn post is **2,967 characters**.
+without measurements) stay in both bodies. The LinkedIn post is **2,963 characters** after a follow-up owner request removed the
+"three things I read this week" framing; posts now present the ideas directly, and that rule was
+added to `CLAUDE.md`, the template, and [[Post Archive]].
 
 Three angles were archived as candidates:
 - benchmarks from your own traffic (**29/35**);

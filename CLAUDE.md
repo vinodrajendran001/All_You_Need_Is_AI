@@ -154,6 +154,8 @@ impressions; every post is now written to earn far more reach without giving up 
   Never print "My takeaway:", "My opinion:", "From where I sit:", "Article 1:", or similar
   headings. The takeaway, opinion, and lens passage are woven into first-person prose ("Before
   swapping models, I'd check..."). The closing "Sources:" line and links stay.
+- **No reading-log framing:** never say "I read this week", "three things I read", or similar;
+  present the ideas directly ("Put three recent findings side by side...").
 - **The first two lines decide reach:** LinkedIn shows only about two lines before "see more".
   The hook must fit there (about 200 characters), stand alone, and create curiosity in plain
   words a non-specialist understands.

@@ -582,7 +582,7 @@ status: active
 
 Start here. This file is the content-oriented routing layer for the wiki.
 
-As of December 18, 2026: **890 typed wiki pages**, including **544 source summaries**
+As of December 18, 2026: **891 typed wiki pages**, including **544 source summaries**
 representing **570 source IDs**, **154 concepts**, **114 entities**, and **52 lint reports**.
 Duplicate captures
 do not create additional evidence sources. Page totals are counted from the working tree and
@@ -1518,7 +1518,7 @@ its unchanged article body adds no source ID or independent estimate.
 
 ## Posts
 
-- [[Post Archive]] - LinkedIn and X drafts, covered windows, source exclusions, and spine cooldowns; latest active draft: [[2026-12-11 Reading the Bait Was Enough]].
+- [[Post Archive]] - LinkedIn and X drafts, covered windows, source exclusions, and spine cooldowns; latest active draft: [[2026-12-18 The Hand-Off Is Part of the Product]].
 
 ## Queries
 

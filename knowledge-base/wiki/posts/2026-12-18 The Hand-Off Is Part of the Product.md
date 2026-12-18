@@ -264,7 +264,7 @@ and every number sits next to what it measures.
   bill":** Perplexity tension "Uneven run counts" (pairs and routers ran once, while its own
   oracle analysis shows single runs reward luck); [[Model Routing]] open question on cross-fit
   evaluation; Gao's objective-function warning on [[Serving Benchmarks and Goodput]] (a faster
-  per-user decode can make "everyone else wait longer in the queue").
+  per-user decode can make "everyone else waits longer in the queue").
 - **Opinion, "providers treating keep my context alive as a default, not a hack":** Perplexity's
   conclusion calls for "provider-supported KV-cache persistence across delegation waits"; tension
   "Cache portability" (one provider of three); Anand: Hermes Agent needs `reasoning_echo: true`,

@@ -3925,3 +3925,47 @@ changed in the root `CLAUDE.md` Post workflow, `templates/social-post.md`, and [
 
 The voice rules, ByteByteGo exclusion, window rules, and cooldown are unchanged. Earlier posts
 keep their single-article form. No post, source, or page total changed.
+
+## [2026-12-18] post | The Hand-Off Is Part of the Product
+
+Prepared [[2026-12-18 The Hand-Off Is Part of the Product]] as `ready`, not published: one LinkedIn
+version, one standalone X post, and a connected eight-post X thread. It is the first post under the
+multi-article and author-lens rules, and under a further owner request made during the run: no
+section labels in the public copy ("My takeaway", "My opinion", "From where I sit"), with the
+takeaway, opinion, and lens passage woven into first-person prose, and the copy written for reach
+because earlier posts averaged about 100 LinkedIn impressions. That request also set a hard
+**3,000-character** LinkedIn limit (LinkedIn's own), a hook that fits the two lines shown before
+"see more", short paragraphs, and a closing question drawn from readers' experience. These rules
+were added to the root `CLAUDE.md` Post workflow, `templates/social-post.md`, and [[Post Archive]].
+
+The inclusive **2026-12-11 through 2026-12-18** window covers one logged ingest of **42 source
+summaries**. Git showed only automatic sync commits, and no unlogged source summary appeared. No
+window source is ByteByteGo.
+
+The selected thesis scored **32/35**: what is carried, dropped, or cached between model calls
+decides much of an agent's cost and behaviour. It combines three articles:
+- [[Anand D N - Beyond Tokens per Second - Qwen4-35B-A3B on a GB10]]: a client that strips past
+  reasoning left **62 to 84%** of later turns without reasoning;
+- [[Perplexity - Collaboration Beats Routing]]: hosted routers at **41.4%** and **40.9%** against a
+  briefed lead-and-partner pair at **53.1%** for **$3.32**, and a kept-alive cache cutting
+  cache-miss cost from **$1.61** to **$0.18**;
+- [[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]]: a **95%** to **96%** hit rate
+  removing **20%** of the remaining prefill.
+
+The lens passage quotes the owner's recorded KV-cache-aware routing result verbatim and says it is
+a different kind of routing that proves nothing about the articles. The caveats (one operator;
+vendor research with single runs on its own benchmark; a provider-specific cache trick; an essay
+without measurements) stay in both bodies. The LinkedIn post is **2,967 characters**.
+
+Three angles were archived as candidates:
+- benchmarks from your own traffic (**29/35**);
+- cheap optimizers versus hardware-fitted specifics (**27/35**, failed completeness);
+- on-device small models (**27/35**, failed completeness).
+
+Updated [[Post Archive]] with the new row and topics, and added a [[Model Routing]] cooldown ending
+**2027-01-29**. The expired [[Human Deferral to AI]] cooldown was pruned. The archive now has
+**seventeen ready posts** and **two superseded drafts**.
+
+Index and overview totals advance to **891 typed wiki pages**. The **544 source summaries**,
+**570 source IDs**, **154 concepts**, **114 entities**, and **52 lint reports** are unchanged. The
+post declares no source IDs. Raw captures, evidence pages, and earlier posts were not changed.

@@ -119,6 +119,7 @@ materially different angle, and that post must say what is new.
 | 2026-11-27 | [[2026-11-27 Compiling Was the Easy Part]] | 2026-11-20 → 2026-11-27 | [[Legacy Code Modernization with AI Agents]] | LinkedIn, X | ready |
 | 2026-12-04 | [[2026-12-04 To Predict the Future, Lock the AI in the Past]] | 2026-11-27 → 2026-12-04 | [[RL Environment Design]] | LinkedIn, X | ready |
 | 2026-12-11 | [[2026-12-11 Reading the Bait Was Enough]] | 2026-12-04 → 2026-12-11 | [[Agent Security and Governance]] | LinkedIn, X | ready |
+| 2026-12-18 | [[2026-12-18 The Hand-Off Is Part of the Product]] | 2026-12-11 → 2026-12-18 | [[Model Routing]] | LinkedIn, X | ready |
 
 ## Superseded drafts
 
@@ -133,6 +134,7 @@ materially different angle, and that post must say what is new.
 
 <!-- Running list, newest first. Checked during candidate selection to avoid repeating an angle. -->
 
+- 2026-12-18 - context hand-offs between model calls, model routing versus delegation, reasoning history retention, cache hit economics
 - 2026-12-11 - honeytokens, agent containment, sandbox escapes, detection versus interruption
 - 2026-12-04 - forecasting agents, time-gated environments, reward leakage, shortcut learning
 - 2026-11-27 - legacy code translation, behavioural equivalence, run-to-run variance, verification cost
@@ -154,6 +156,9 @@ materially different angle, and that post must say what is new.
 
 <!-- Strong angles that lost a scoring round. Not a commitment; just don't rediscover them from scratch. -->
 
+- Your own traffic is the only benchmark that counts: public benchmark traces hide broken graders and leaked answers within minutes to an hour of reading, while incidents and postmortems make private evals. Scored 29/35 on December 18; Marquardt's evidence is largely secondhand, and benchmark normalization was the September 11 ground - [[Hamel Husain and Antaripa Saha - Lies, Damned Lies, and AI Benchmarks]], [[Lukas Marquardt - Your Postmortems Are Your Best Eval Set]], [[Product Evals]]
+- Cheap optimizers, expensive specifics: agents commoditize general inference speedups while hardware-fitted and traffic-fitted choices keep their value. Scored 27/35 on December 18 and failed the completeness gate: two opinion essays, a secondhand anchor result, and a contested DeepSeek reading - [[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]], [[Ian Barber - All Models Are Hardware Co-Design]]
+- Small enough to live on the device: an 8.4 MB speech model and in-browser diffusion. Scored 27/35 on December 18 and failed the completeness gate on first-party launch claims - [[Fermion Research - Introducing Phonon Nano]], [[Hugging Face - Introducing Diffusers.js]]
 - Most coding-agent tokens go to checking, not writing: one developer's two-week audit of about 24.3 billion tokens found about three quarters on verification and rework and under 10% on first-pass code. Scored 27/30 on December 11; a single self-audit under his own classification rules, its "nearly half" proof-check figure does not follow from his counts, and the November 27 post covered verification cost - [[Ryan McCue - Most of My Tokens Go to Verification Now]], [[Lauren Tan]]
 - Benchmark graders are wrong often enough to scramble leaderboards: official graders of 20 agent benchmarks reportedly reject a valid solution 30% of the time and give 20% of passes to broken solutions. Scored 25/30 on December 11 and failed the completeness gate; the ground truth is the vendor's own Oracle and the post sells its verifier - [[Fidian - Benchmarking the Benchmarks]]
 - The harness that decides least wins, but only for strong models: a one-shell harness beat every first-party frontier harness in 11 of 11 settings by 5.1 points at 49% lower cost and lost with lower-tier models. Scored 24/30 on December 11; first-party, unreplicated, with an undescribed meter and a "fastest" claim its own timing table contradicts - [[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]]
@@ -204,12 +209,12 @@ materially different angle, and that post must say what is new.
 
 <!-- Page - post date - cooldown ends. Prune entries once expired. -->
 
-- [[Human Deferral to AI]] - drafted 2026-11-06 - cooldown ends 2026-12-18
 - [[Multi-Agent Coordination]] - drafted 2026-11-13 - cooldown ends 2026-12-25
 - [[Inference Determinism]] - drafted 2026-11-20 - cooldown ends 2027-01-01
 - [[Legacy Code Modernization with AI Agents]] - drafted 2026-11-27 - cooldown ends 2027-01-08
 - [[RL Environment Design]] - drafted 2026-12-04 - cooldown ends 2027-01-15
 - [[Agent Security and Governance]] - drafted 2026-12-11 - cooldown ends 2027-01-22
+- [[Model Routing]] - drafted 2026-12-18 - cooldown ends 2027-01-29
 
 ## Related pages
 

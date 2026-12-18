@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-08-25
-updated: 2026-12-11
+updated: 2026-12-18
 entity_kind: organization
 tags:
   - entity
@@ -29,6 +29,9 @@ source_ids:
   - src-2026-12-05-zvi-mowshowitz-ai-cryptography
   - src-2026-12-03-anthropic-honeytokens
   - src-2026-12-04-kaplan-pacing-frontier-loss
+  - src-2026-12-16-xinming-tu-compressing-the-world
+  - src-2026-12-10-anthropic-ai-rd-risk-update
+  - src-2026-12-11-romeo-dean-deployment-lag
 status: active
 ---
 
@@ -224,6 +227,17 @@ Two points belong on this page because they concern how Anthropic discloses.
   credits Balaban with "a giant chunk of the ideas, maybe all the key ones". See
   [[AI for Mathematical Discovery]].
 
+- [[Xinming Tu - Compressing the World]] reports that Claude Fable 5.2 and Opus 5.5 continue a
+  protein's PDB coordinate file better than a baseline that copies similar known fragments. Median
+  next-residue angle error is **3.8°** for Fable and 5.7° for Opus 5.5 (4.4° and 5.9° on proteins
+  released after training), against 9.3° for the baseline; no other tested model beats it. On
+  sequence, the gain over shuffled proteins grows by generation: 2 percentage points (Opus 4.5), 10
+  (Opus 5), 27 (Opus 5.5), 45 (Fable 5.2). Fable's answers change by only 0.3° when the structure is
+  rotated, suggesting it learned geometry rather than text. But on the 57 of 123 new-protein cases
+  where Fable chose to think, its error rose from 3.9° to 23.0°. Tu's attribution to pretraining
+  ("most likely") is an inference; the experiments are in linked posts by Tu and L.T. Chen, not
+  Anthropic's.
+
 ## Disclosing AI-found cryptanalysis
 
 [[Zvi Mowshowitz - AI Makes Breakthroughs in Cryptography]] reports that on November 30 Anthropic released four lattice-cryptography papers "found using
@@ -305,6 +319,42 @@ FLOPs", and says Anthropic and OpenAI have committed to embedded evaluators. Thi
 by a lab executive, built on the lab's own index and self-reported chart data. See
 [[Recursive Self-Improvement]] and [[Benchmark Optimization]].
 
+## Declaring its automated-R&D threshold crossed, and a 14-day waiting period
+
+[[Anthropic - AI R&D Risk Update December 2026]], dated December 10, 2026, is Anthropic's
+off-cycle update to its August Risk Report. It says internal Model 7 crosses the RSP threshold
+"Automated R&D in key domains" through "dramatic acceleration" rather than full substitution for
+researchers, and is the first individual "highly capable" model under RSP v3.4. Model 7 is not
+externally deployed. Anthropic changes its description of catastrophic risk from this threat model
+from "low" to "uncertain". The stated responses are:
+
+- the next major pretraining run is delayed "by at least six weeks, from November 2026 to January
+  2027";
+- dozens of technical staff have moved to safety work, with "over 100 more" moving;
+- a risk assessment, approved by the Responsible Scaling Officer, is written before RL and before
+  internal deployment;
+- an experimental 14-day wait before a new frontier model is used for capabilities research, which
+  "was not in effect for the models in this report";
+- restricted clusters run all Model 7 internal deployments;
+- "over 18,000 security issues" found and fixed.
+
+Anthropic says monitoring has "important gaps". It "would most likely miss" sabotage by a model
+that tried only once or acted very strategically. Its best guess is that at least one competitor
+will soon have a model comparable to Model 7. All of this is self-reported. The report calls the
+METR study above "METR's assessment of AI R&D acceleration at Anthropic in October 2026", while this
+page and Zvi's capture describe it as a November 2026 assessment; the data may be October's and the
+publication November's, but neither source says so. The AECI figures and their sensitivity are on
+[[Recursive Self-Improvement]] and [[Benchmark Optimization]].
+
+The 14-day pilot also reaches the vault secondhand.
+[[Romeo Dean - On Dwarkesh's Deployment Lag Proposal]] relays that Dario Amodei, in "We Must Pace the
+Frontier, Part 2", proposed a legal "waiting period" of "perhaps 60 to 90 days initially, with
+discretion for a qualified agency (see below) to increase it substantially", and that "for now
+Anthropic is committing to piloting at 14 days." The report's own wording counts the 14 days "after
+training", that is, from the end of training. Dwarkesh Patel asks Anthropic to start its 14-day clock
+at public release "from its next model on", and OpenAI to match. Dean supports that change and argues
+90 days is too short. Neither Dario's essay nor Dwarkesh's post is in the vault.
+
 ## Related pages
 
 - [[Zvi Mowshowitz - AI R&D Is Accelerating Towards Potential RSI in 2027]]
@@ -360,3 +410,6 @@ by a lab executive, built on the lab's own index and self-reported chart data. S
 - [[Defensive Deception for Open Models]]
 - [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]]
 - [[Chain-of-Thought Monitoring]]
+- [[Anthropic - AI R&D Risk Update December 2026]]
+- [[Romeo Dean - On Dwarkesh's Deployment Lag Proposal]]
+- [[Xinming Tu - Compressing the World]]

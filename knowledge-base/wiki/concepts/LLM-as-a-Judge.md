@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-29
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - llm-evaluation
@@ -39,6 +39,7 @@ source_ids:
   - src-2026-11-30-commbank-sharp-decisions
   - src-2026-12-06-fidian-benchmarking-the-benchmarks
   - src-2026-12-03-greg-isenberg-dangerously-good-agents
+  - src-2026-12-17-meta-anonymizing-unstructured-data
 status: active
 ---
 
@@ -588,6 +589,15 @@ And a different-model judge is not shown to be independent: see the section abov
 sharing the first model's agreement bias. The recipe is experience-based with no measurements; the
 skill-editing loop it feeds is on [[Harness Optimization]].
 
+## A privacy guarantee that rests on a calibrated judge
+
+In [[Paul Rotilie and Sergey Volnov - A Framework for Anonymizing Unstructured Data]], [[Meta]] uses judges for a privacy decision, not a quality score. Two model judgments carry the weight:
+
+- An LLM reasons about whether a combination of identifiers could "narrow someone down to fewer than 100 people", because exact group sizes are infeasible to compute.
+- The residual-risk metric (RIDR) takes its real and synthetic identifier rates from "an LLM judge, calibrated to a human-annotated 'golden dataset'".
+
+The release bar, RIDR ≤ 1%, therefore inherits the judge's error. Meta publishes no error rate or calibration result for either model. Compare the golden-dataset release gate above: here the judge's output decides whether user data may enter training, so a systematic undercount of real identifiers would weaken a privacy claim rather than a ranking.
+
 ## Open questions
 
 - Threshold tuning needs labeled data. For a judge deployed where no labeled failures exist yet, what
@@ -688,3 +698,5 @@ skill-editing loop it feeds is on [[Harness Optimization]].
 - [[Fidian - Benchmarking the Benchmarks]]
 - [[Greg Isenberg - How to Get Dangerously Good with AI Agents]]
 - [[Harness Optimization]]
+- [[Paul Rotilie and Sergey Volnov - A Framework for Anonymizing Unstructured Data]]
+- [[Product Evals]]

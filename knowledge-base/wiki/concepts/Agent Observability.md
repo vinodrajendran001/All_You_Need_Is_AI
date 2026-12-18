@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-11
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - ai-agents
@@ -25,6 +25,8 @@ source_ids:
   - src-2026-11-24-uber-agent-skill-evals
   - src-2026-12-07-swyx-ai-systems-engineering
   - src-2026-10-14-jeremy-daly-context-assembly
+  - src-2026-12-16-splunk-token-meter
+  - src-2026-12-15-voyage-ai-ilogs
 status: active
 ---
 
@@ -344,6 +346,22 @@ of the SCN and checks the hash, which matched on Oracle AI Database 26ai Free. L
 "does not establish that the provider completed the call", replay depends on retained history, and
 manifests themselves need the source data's retention rules.
 
+## A local cost meter built from the agents' own session files
+
+[[Splunk - Token Meter - Local-First Usage and Cost Dashboard for AI Coding Agents]] does cost observability without instrumentation. It reads the session files nine coding-agent runtimes already store, opens their databases read-only, and serves a dashboard on loopback with "no telemetry".
+
+Its evidence rule suits this page: "Estimates are labelled; missing evidence stays unavailable, never zero."
+
+The dashboard reports:
+- per-session cost, context and subagent activity
+- spend by Git branch
+- unused tool definitions and MCP servers
+- four efficiency signals: output per dollar, reasoning ratio, context load (input per output token) and cache hit ratio
+
+The product is explicit about its limits. Its Compare view "measures effort, not answer quality". Its Git view is "A mechanical signal, not a productivity score".
+
+Its headline findings, for example "6% of tokens were 55% of the dollars", come from "one engineer's laptop, estimated at public list prices". Codex costs use API rates that "can differ from subscription billing". This is a vendor README, and its optional work labels come from a small local model ("Labels are estimates"). Its claim that a cache write costs 25 times a read does not match the ratios recorded on [[KV Cache]] (12.5 or 20 times); the source summary records the gap without resolving it.
+
 ## Open questions
 
 - Tail-based sampling at 5–20% of routine successes discards most of the population in which a *slow*
@@ -367,6 +385,8 @@ manifests themselves need the source data's retention rules.
 - Uber's skill telemetry excludes prompt text and file contents, yet its trajectory evals and planned
   trace indexing need session content. Which store holds that content, under what access rules, and
   how much of a skill's behavior can be judged from the content-free events alone?
+
+- What does it cost to keep every agent trace? [[Voyage AI - ilogs - 26x Faster Lossless Compression with LLMs]] argues that auditing agent logs "requires us first to keep them", citing logs OpenAI reported in the HuggingFace incident at "~10,000x the size of all Wikipedia text". Its LM-based compressor reaches about 14.5× on the authors' agent-log sample, but takes about 19 GPU-minutes per GB and is "much slower than classical tools", so the authors target logs "written once but not read often". They describe it as the start of an open-source "agent monitorability project". The trade-off this page has not yet priced is retention cost against the sampling and truncation that observability stacks use to keep traces affordable.
 
 ## Related pages
 
@@ -404,3 +424,6 @@ manifests themselves need the source data's retention rules.
 - [[Uber]]
 - [[swyx - The Case for AI Systems Engineering]]
 - [[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]]
+- [[Splunk - Token Meter - Local-First Usage and Cost Dashboard for AI Coding Agents]]
+- [[Voyage AI - ilogs - 26x Faster Lossless Compression with LLMs]]
+- [[Product Evals]]

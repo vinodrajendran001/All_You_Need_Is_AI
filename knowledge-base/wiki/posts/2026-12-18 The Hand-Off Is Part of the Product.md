@@ -56,7 +56,7 @@ The same team kept the lead model's cache alive while it waited for its helper. 
 
 The third is plain arithmetic: lifting a cache hit rate from 95% to 96% removes 20% of the input still to be processed.
 
-So the way I read it, the hand-off is part of the product. What you carry, drop or cache decides what the model knows, and what you pay for it to remember.
+So here's my view: the hand-off is part of the product. What you carry, drop or cache decides what the model knows, and what you pay for it to remember.
 
 From the serving side, my KV-cache-aware routing benchmarks for a vLLM/Kubernetes engineering assistant (sending each request to where its context is already cached) showed 93.6% lower shared-prefix median time to first token (TTFT) and 4.1x peak SLO-compliant multi-turn chat goodput. That's routing between copies of one model, so it proves nothing about theirs. The lesson rhymes, though: where context lives is a performance decision.
 
@@ -249,8 +249,7 @@ and every number sits next to what it measures.
 
 ## Takeaway and opinion basis
 
-- **Thesis, "the hand-off is part of the product":** the writer's interpretation, marked "the way
-  I read it". It rests on Perplexity's switch-versus-hand-off distinction ([[Model Routing]],
+- **Thesis, "the hand-off is part of the product":** the writer's interpretation, marked "here's my view". It rests on Perplexity's switch-versus-hand-off distinction ([[Model Routing]],
   [[Agent Delegation]]), Anand's client-side dropout ([[Reasoning Effort Control]]: "a client that
   strips that history teaches it not to"), and Gao's claim that routing and eviction decisions
   shape inference economics ([[KV Cache]]).

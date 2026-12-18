@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-11-20
+updated: 2026-12-18
 tags:
   - concept
   - speech
@@ -11,6 +11,7 @@ source_ids:
   - src-2026-08-30-halo-research-sopro-v2
   - src-2026-08-31-docmilanfar-lagrangian-flow-matching
   - src-2026-11-12-liquid-ai-liquidcodec
+  - src-2026-12-15-google-lyria-4
 status: active
 ---
 
@@ -85,6 +86,8 @@ trivially removable, so shipping one provides **false safety** rather than real 
 honest position and worth recording as such — but it leaves voice-cloning misuse entirely
 unaddressed, and the source offers no alternative mitigation.
 
+A hosted music model takes the opposite position. [[Google DeepMind - Lyria 4 - Evolving Music Generation into Co-Production]] says "every generated or edited track carries an imperceptible SynthID audio watermark", which anyone can check in the Gemini app or at synthid.com. It also offers to "start from a voice recording to generate an original song in that vocal style". The two positions need not conflict. A watermark applied by a closed service the user cannot bypass is a different object from one in an open pipeline that "trivially" strips it. Neither source shows the watermark's robustness. Google gives no evidence that SynthID survives re-recording, stem extraction or remixing, the edits Lyria 4 itself makes easy. The footnote governing voice-recording use is missing from the capture.
+
 ## A reported acoustic-head gain is not a proof of a general geometric mechanism
 
 Sopro's flow-matching component predicts mel spectrograms; its **Vocos vocoder is a separate
@@ -144,3 +147,5 @@ which partly answers this page's first open question. See [[Neural Audio Codec]]
 - [[Neural Audio Codec]]
 - [[Liquid AI - LiquidCodec High-Fidelity Audio Tokenization]]
 - [[Liquid AI]]
+- [[Google DeepMind - Lyria 4 - Evolving Music Generation into Co-Production]]
+- [[Google DeepMind]]

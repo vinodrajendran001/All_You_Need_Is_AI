@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-26
-updated: 2026-12-04
+updated: 2026-12-18
 tags:
   - concept
   - llm
@@ -23,6 +23,8 @@ source_ids:
   - src-2026-09-21-tiene-pruning-llms-ising
   - src-2026-10-27-bytebytego-apple-on-device
   - src-2026-11-30-ai2-olmicro
+  - src-2026-12-11-fermion-research-phonon-nano
+  - src-2026-12-16-cai-roberts-malladi-end-to-end-scaling-laws
 status: active
 ---
 
@@ -67,6 +69,8 @@ The article highlights three SLM training patterns:
 - **Overtraining relative to compute-optimal ratios** — small models may see far more tokens per parameter than Chinchilla-style compute-optimal scaling suggests, because better quality amortizes across many cheap inference calls.
 
 This complements [[LLM Training Pipeline]]: post-training and data mixture choices are not only about alignment, but also about fitting a model to a target deployment regime.
+
+[[Ziyang Jack Cai et al - How to Fit End-to-End Scaling Laws]] adds a reason to train smaller models on more tokens that does not depend on inference cost. Measured by accuracy after SFT and RL, the compute-optimal size is 2–3× below the pretraining-loss optimum. At 10²¹ FLOPs a 998M and a 1.6B model beat a pretraining-optimal 3.4B model by 6–8 pass@1 points on code and math, and also led on pass@32. In a Tool Use replication the post-RL pass@1 frontier flattened further (exponent ~0.2, favouring even smaller models), while pass@32 steepened (0.4–0.5), so how far "smaller" goes depends on whether one or many samples are used. These are small-scale academic fits. See [[Scaling Laws]].
 
 ### Deployment stacks multiple compression levers
 
@@ -285,6 +289,10 @@ comparison. On the vault's
 reading, and against the scale threshold above, they show a sub-3B base improving on single-answer
 math, not on the multi-turn agentic trajectories that threshold concerns.
 
+## Small outside text: an 8.4 MB speech recognizer
+
+[[Fermion Research - Introducing Phonon Nano]] argues the small-model case with an accuracy-per-megabyte metric: word accuracy (100 minus WER) divided by file size. Phonon Nano scores **10.2**, against **5.0** for Cactus Whistle and **0.6** for the Whisper-base checkpoints. The metric rewards the smallest model by construction, and the comparison uses fp16 sizes for Whisper and Moonshine even though quantized builds exist (whisper.cpp tiny.en Q5_1 is about 32 MB). Its plainer statement is more useful: "To get a lower average WER from any model we tested, you need one more than three times its size."
+
 ## Open questions
 
 - What is the right confidence signal for deciding when an SLM should escalate to a larger model?
@@ -335,3 +343,6 @@ math, not on the multi-turn agentic trajectories that threshold concerns.
 - [[Ai2]]
 - [[Linear Attention and Recurrent Memory]]
 - [[Open Model Ecosystems]]
+- [[Ziyang Jack Cai et al - How to Fit End-to-End Scaling Laws]]
+- [[Scaling Laws]]
+- [[Fermion Research - Introducing Phonon Nano]]

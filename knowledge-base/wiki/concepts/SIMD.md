@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-03
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - hardware
@@ -10,6 +10,7 @@ source_ids:
   - src-2026-07-22-mitchell-hashimoto-simd
   - src-2026-08-07-dean-ghemawat-performance-hints
   - src-2026-12-01-ash-vardanian-usearch-v3
+  - src-2026-12-16-huggingface-tokenizers-v1
 status: active
 ---
 
@@ -63,6 +64,10 @@ applies to atomics. "On an Apple M5 Pro, LSE's single instructions run 5× faste
 loops uncontended, and 3-4× faster with 18 threads". These are vendor microbenchmarks with no
 separate ablation of the inlining change.
 
+## A tokenizer rewrite answers the CPU-side question, partly
+
+[[Hugging Face - tokenizers v1.0.0 Faster Correct Everywhere]] is a detailed answer to this page's question about CPU work around LLM inference. Its SIMD pre-tokenizer, `bitcannon`, replaces the regex engine for the GPT-2, cl100k, o200k, Tekken and Kimi K2 patterns. It classifies 64 bytes at a time into bitstreams and applies the split rules as boolean algebra. Added tokens are found with a 16-byte SIMD nibble scan, and the word cache uses Swiss-table SIMD tag compares. The larger wins follow this page's ordering, though. "Fold tables" let tokens whose text encodes to themselves skip byte-pair merging, so "only 3%" of English pre-tokens reach the merge loop. Perfect hashing and zero-allocation scratch pools cut memory traffic. The release's "up to 50×" is not broken down by technique.
+
 ## Open questions
 
 - **When is explicit SIMD worth its readability cost?** Hashimoto avoids CPU-specific intrinsics in favor of
@@ -85,3 +90,5 @@ separate ablation of the inlining change.
 - [[GPU Kernel Optimization]]
 - [[LLM Inference]]
 - [[Approximate Nearest-Neighbor Search]]
+- [[Hugging Face - tokenizers v1.0.0 Faster Correct Everywhere]]
+- [[Hugging Face]]

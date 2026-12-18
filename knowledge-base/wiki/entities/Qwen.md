@@ -2,7 +2,7 @@
 type: entity
 entity_kind: model-family
 created: 2026-09-03
-updated: 2026-12-11
+updated: 2026-12-18
 tags: [entity, open-models, china, reasoning, architecture]
 source_ids:
   - src-2026-08-30-adlrocha-base-models-bottleneck
@@ -33,6 +33,9 @@ source_ids:
   - src-2026-12-06-eric-hartford-local-ai-daily-driver
   - src-2026-12-07-mikael-klabbet-local-llm-development
   - src-2026-12-07-alphasignal-local-llm-efficiency-playbooks
+  - src-2026-12-12-anand-dn-qwen4-gb10
+  - src-2026-12-14-alphasignal-qwen4-cloud-grade-local
+  - src-2026-12-11-cloudflare-clef-2
 status: active
 ---
 
@@ -279,6 +282,8 @@ Microsoft-Decision-1 and the two Base Labs scorers above, whose backbones are di
 Modaic's own Mo Lite and Mo 2.0, built on Qwen3.5-35B-A3B and Qwen3.8-27B. Modaic's throughput
 comparison used one of the Base Labs scorers, elephant-1, as its dense Qwen3.5-9B control.
 
+The inference for Jev now has a disclosed parallel. [[Cloudflare - Introducing Clef 2 on Workers AI]] states that Cloudflare's Clef 2 decision model is "built on a new mixture-of-experts Qwen4 backbone" and ships its weights under Apache 2.0. The post does not name the Qwen4 variant or describe how the decision head is trained. Its latency gains over the first Clef grow with input length (up to **2.7×**), consistent with a sparse base, though the post gives no mechanism.
+
 ## A common base for safety-removed derivatives
 
 [[Uncensored AI Free - Every Free Uncensored AI Model on the Internet]], an unattributed catalog of
@@ -342,7 +347,7 @@ post is dated December 4, 2026, and Hartford and Mikael both give December 4 as 
 while Khare writes that Qwen released the model "on 3 December", possibly a time-zone difference.
 The post gives **~3.8B** active parameters per token; Khare writes "only 3 billion per token", and
 Mikael that "3 billion parameters are activated for every prompt". "A3B" is a name, not the measured
-active count, and activation is per token rather than per prompt.
+active count, and activation is per token rather than per prompt. Two later sources add more versions, recorded below and also kept as written: Anand D N gives "roughly 3 billion" active per token, and Alpha Signal gives "3 billion" active and "around 57 billion" in total.
 
 The first independent behavioural study,
 [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]] (one rented RTX PRO 6000, vLLM,
@@ -373,6 +378,10 @@ requirements less well, including security steps: Copilot Review found **2** sec
 code and **0** in GPT's, with the caveat that the reviewer itself runs on GPT. The author's
 conclusion is "yes, but!": it could replace the frontier model if he wrote fuller requirements. One
 task, one run, and no hardware, quantization or runtime details.
+
+[[Anand D N - Beyond Tokens per Second - Qwen4-35B-A3B on a GB10]] runs Qwen4-35B-A3B (official FP8, vLLM) as a daily agent on one NVIDIA GB10. It gets half the 128 GB of memory while Qwen3.8-27B stays resident. The post gives the active count as "roughly 3 billion" per token, the name-level figure, against the launch post's ~3.8B. On twenty everyday tasks × three attempts, Qwen4 finished **2.5×** sooner at low effort and **3.8×** sooner at each model's default, clearing a pre-set 14-of-20 speed bar (17 and 18 jobs). It passed slightly fewer attempts: **55/60** at high against the 27B's **57/60** at xhigh. A 128K-token coding job passed 12/12, including four concurrent copies. The pinned `vllm/vllm-openai:qwen4` image was needed because "vLLM 0.35.0 can't load this checkpoint", and `medium` effort returns HTTP 400, consistent with the four-value vocabulary above. The reasoning-dropout finding is on [[Reasoning Effort Control]].
+
+A third count for the same model comes from [[Alpha Signal - How Qwen4-35B Brings Cloud-Grade Intelligence to Your Device]]. It says "around 57 billion parameters" in total, including "a 20B" PLE and "an optional 2B" MTP module, and "3 billion" active per token, against the launch post's ~56B and ~3.8B. It relays an Artificial Analysis Intelligence Index score of **25**, "one point behind Mistral Large 4", and a community test with **1.3%** confident wrong answers against **8.7%** for Qwen3.8-27B. It also gives weight sizes: BF16 **114 GB**, FP8 **60.2 GB**, quantized **21-37 GB**. It reports that Alibaba warns low effort "in multi-turn agent loops can backfire" and that the model defaults to high with `preserve_thinking` enabled. That answers, secondhand, the question left open above about whether Qwen4 ships the same `preserve_thinking` default. The newsletter's figures are relayed without linked sources, so the three parameter counts stay on record side by side.
 
 ## Qwen3.8 bases for agent-grade compression
 
@@ -447,3 +456,7 @@ results are not measurements of Qwen itself; the techniques are on
 - [[Model Quantization and Efficiency]]
 - [[On-Device Reasoning]]
 - [[Alpha Signal]]
+- [[Anand D N - Beyond Tokens per Second - Qwen4-35B-A3B on a GB10]]
+- [[Alpha Signal - How Qwen4-35B Brings Cloud-Grade Intelligence to Your Device]]
+- [[Cloudflare - Introducing Clef 2 on Workers AI]]
+- [[Cloudflare]]

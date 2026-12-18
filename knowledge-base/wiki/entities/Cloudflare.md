@@ -2,7 +2,7 @@
 type: entity
 entity_kind: organization
 created: 2026-10-27
-updated: 2026-12-11
+updated: 2026-12-18
 tags: [entity, organization, inference, prompt-caching, model-routing, code-review]
 source_ids:
   - src-2026-10-20-cloudflare-inference-bill
@@ -12,6 +12,7 @@ source_ids:
   - src-2026-10-08-talekar-decision-model-gold-rush
   - src-2026-09-28-bytebytego-agents-can-pay
   - src-2026-12-10-cloudflare-security-audit-skill
+  - src-2026-12-11-cloudflare-clef-2
 status: active
 ---
 
@@ -62,6 +63,10 @@ argues that agent-written code breaks the assumptions behind accepted-risk bugs,
 unnamed. The post's closing promotion of a paid service is excluded. See
 [[Cloudflare - Open-Sourcing the New Security-Audit Skill]], [[AI Code Review]] and [[Agent Skill]].
 
+## Open-weight decision models on Workers AI
+
+[[Cloudflare - Introducing Clef 2 on Workers AI]] records Cloudflare as a model builder, not only a host. It launched the Clef and Clef-flash decision models in October, and Clef 2 (`@cf/cloudflare/clef-2`) follows on a mixture-of-experts Qwen4 backbone, with weights on Hugging Face under Apache 2.0. It keeps the "System One" API that TypeSafe introduced for Jev (question types `noul`, `choice` and `score`; a 64-question limit). It accepts up to 32 images per request and costs $0.24 per million input tokens with no output charge. Audio and video go to a separate Clef-omni. All benchmark numbers are Cloudflare's own runs set against rivals' reported figures (see [[Typed Probabilistic Decision Models]]), and the post's prose claims run ahead of its own tables in places, so only the tabled figures are carried here. See also [[Qwen]] and [[TypeSafe AI]].
+
 ## Boundaries
 
 For the inference-bill post, the headline 68% is the average cost of one review against the two most expensive weeks, not the
@@ -85,3 +90,7 @@ evidence is self-reported telemetry from one workload, and the author is not nam
 - [[Cloudflare - Open-Sourcing the New Security-Audit Skill]]
 - [[AI Code Review]]
 - [[Agent Skill]]
+- [[Cloudflare - Introducing Clef 2 on Workers AI]]
+- [[Typed Probabilistic Decision Models]]
+- [[Qwen]]
+- [[TypeSafe AI]]

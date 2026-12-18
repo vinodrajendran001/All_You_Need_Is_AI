@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-17
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - kv-cache
@@ -47,6 +47,9 @@ source_ids:
   - src-2026-11-30-ai2-olmicro
   - src-2026-12-06-eric-zhang-inference-routing
   - src-2026-10-20-gupta-deepseek-deepinfer
+  - src-2026-12-16-splunk-token-meter
+  - src-2026-12-14-perplexity-collaboration-beats-routing
+  - src-2026-12-12-wenyao-gao-inference-advantage-half-life
 status: active
 ---
 
@@ -433,6 +436,12 @@ prefix that is written and never read loses money on those ratios. The article's
 a measurement: a prefix normally costing **$1** becomes **$1.25** to write plus **$0.10** to read,
 **$1.35** instead of **$2** across two uses.
 
+A practitioner dashboard shows what the write side of that asymmetry looks like in real spend. [[Splunk - Token Meter - Local-First Usage and Cost Dashboard for AI Coding Agents]] reports "**6% of tokens were 55% of the dollars.** On Claude Opus 5.5, cache writes cost 25 times as much as cache reads." The dashboard tracks a "Cache hit ratio" (cache-read share of input) as an efficiency signal.
+
+The 25x does not match the ratios above. A read at one tenth of input against a write at 1.25x or 2x gives 12.5 or 20 times. The README gives no prices or cache duration, so either Opus 5.5 is priced differently or the comparison is computed another way. It is also not stated outright that the 6% are cache writes. [[Perplexity - Collaboration Beats Routing]] independently quotes the same 25 times for Claude Opus 5.5 (see "Delegation waits are idle gaps" below), which points toward different Opus 5.5 pricing, but neither source states the prices, so the discrepancy stays open.
+
+The figures come from "one engineer's laptop, estimated at public list prices". Even so, they are the first spend-share figure on this page attributing most of a user's bill to cache writes.
+
 The hazard is the mirror image of the benefit. **The cache cannot discover that unchanged content has
 become obsolete** — a stale system prompt is maximally cacheable, so the better the hit rate on it, the
 longer and more cheaply a stale instruction is served. Supplying current content is the application's
@@ -568,6 +577,10 @@ Pinging costs tokens, so it needs a cap. The author's break-even is **3 pings** 
 session, not a measurement; the measured window saved **29-36%**. Each figure is a single small run
 by one author, and Google says nothing about its TTL, which "can shift under load".
 
+## Delegation waits are idle gaps, and a replay keeps the lead warm
+
+Multi-model delegation creates the idle gap described above by design: the lead waits while a partner works. [[Perplexity - Collaboration Beats Routing]] measured the cost. For Claude Opus 5.5, "writing those tokens cost 25 times as much as reading them from the cache", so a lead whose cache expired rewrites its whole context at full price on resume. The harness "periodically replays the lead's last request while the partner works". On 40 WANDR tasks, the replays cost **$0.12** per task and cut cache-miss cost from **$1.61** to **$0.18**. Total cost per task fell **36%** with "no measurable change in score". The technique "depends on provider support". The GPT-6.1 Sol provider rejected the replays, and Gemini 4 Neon "did not retain its cache across the wait". This is a second keep-alive measurement beside the Antigravity one, again from a single source, and it shows the tactic is provider-specific.
+
 ## A drop from 95% to 90% hit rate doubles uncached prefill, and an L3-only cache removes the routing constraint
 
 [[Eric Zhang - Inference Routing]] puts a number on cache location as routing state. In agentic
@@ -590,6 +603,8 @@ the README lists a KV cache system among the pieces missing from the released De
 The two fit if the 3FS cache layer is unreleased, but neither source confirms that, so the vault
 keeps both readings.
 
+[[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]] makes the same arithmetic point at the top of the range: "Raising KV cache hit rate from 95% to 96% sounds minor, but it removes 20% of the input tokens you still have to prefill." From this he concludes that whoever decides "how much SSD to provision, how to route conversations and which KV blocks to evict" has as much influence on inference economics as whoever writes the attention kernel. He expects inference engineers to move "out of the kernel and into storage, networking and distributed systems". It is an essay claim with no measurement.
+
 ## Open questions
 
 - Which KV-compression methods preserve retrieval accuracy best under 100K+ context lengths?
@@ -610,7 +625,7 @@ keeps both readings.
   reports speed and accuracy but no memory or precision figures.
 - An idle expiry turns human pauses into full-price prefills. What share of an interactive agent's
   cache misses come from TTL expiry rather than prefix edits, and should a harness pay keep-alive
-  pings or accept the miss? The vault has one author's measurement on one provider.
+  pings or accept the miss? The vault has one author's measurement on one provider. [[Perplexity - Collaboration Beats Routing]] has since added a second, from a delegation harness, and found the tactic provider-specific.
 - How large is the distinct prefix working set of real chat or agent traffic, relative to a serving
   pool's KV capacity? The vault's one measurement of that ratio (about 101%) is a synthetic benchmark
   workload in an independent reproduction.
@@ -678,3 +693,6 @@ keeps both readings.
 - [[intelligentLearn]]
 - [[Ai2 - Introducing Olmicro]]
 - [[Ai2]]
+- [[Splunk - Token Meter - Local-First Usage and Cost Dashboard for AI Coding Agents]]
+- [[Perplexity - Collaboration Beats Routing]]
+- [[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]]

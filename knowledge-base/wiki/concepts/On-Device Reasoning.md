@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-04
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - llm
@@ -26,6 +26,10 @@ source_ids:
   - src-2026-10-27-bytebytego-apple-on-device
   - src-2026-11-11-pytorch-executorch-webgpu
   - src-2026-12-06-eric-hartford-local-ai-daily-driver
+  - src-2026-12-11-fermion-research-phonon-nano
+  - src-2026-12-15-huggingface-diffusersjs
+  - src-2026-12-16-huggingface-tokenizers-v1
+  - src-2026-12-14-stratechery-ai-computers
 status: active
 ---
 
@@ -81,6 +85,8 @@ because European Portuguese is poorly served by hosted TTS. Local execution is w
 long-tail language economically viable at all, since no vendor has to justify the market. Privacy
 follows for free — no audio leaves the device. See [[Neural Text-to-Speech]].
 
+The recognition counterpart arrived with [[Fermion Research - Introducing Phonon Nano]]: an **8.4 MB** English ASR model whose weights take less space than "one minute of CD-quality audio". The vendor reports **1.8 s** per hour of audio on an M5 MacBook (Metal, greedy), **477×** real time on a 16-core CPU with no GPU, and a browser demo that downloads **8.7 MB** and runs as single-threaded WebAssembly. Only the Apple kernels are open; CUDA, x86, mobile and embedded kernels ship in a paid SDK. The weights are free for small companies (under US$1M revenue and funding) and need a commercial licence above that. On-device speech is therefore partly an open-weights story and partly a licensed-runtime one.
+
 ## Local-first deployment has several memory budgets and a separate cloud trust boundary
 
 [[ByteByteGo - How Apple Fits an LLM on Your iPhone]] turns the earlier Apple-style routing
@@ -128,6 +134,8 @@ quantized, alongside vision, speech-to-text and text-to-speech models, and the b
 LoRA and DiReFT fine-tuning on the device for three of them. The post calls the backend "still in
 early development".
 
+[[Hugging Face - Introducing Diffusers.js]] extends the browser tier from language models to generative media. A JavaScript port of the Diffusers API runs eight curated image, video and music models on **257** WebGPU kernels, loading GGUF, MLX 2-bit and NF4 checkpoints straight from the Hub with "no server and no API key". Unlike the ExecuTorch comparison above, the baseline is native: on one M4 Max, per-step denoising matched or beat PyTorch 2.14 on MPS (**1.00×** to **1.18×**). The browser computes in float32 and PyTorch in bfloat16, and the authors note small gaps are within run-to-run variation. The memory caveat above becomes explicit: "Browsers don't report how much GPU memory there is", and downloads run **3.6 to 13.1 GB**. [[Hugging Face - tokenizers v1.0.0 Faster Correct Everywhere]] adds a sub-2 MB WebAssembly tokenizer for the same tier.
+
 ## The year-lag argument for local by default
 
 [[Eric Hartford - Local AI Is Going to Be the Daily Driver]] argues the right comparison is the
@@ -147,6 +155,10 @@ personal memory, summarization, routine coding, tool calls and private data stay
 while hard reasoning, repo-wide debugging, high concurrency and second opinions escalate (see
 [[Model Routing]]). It speaks to the open question below on local versus cloud reasoning, but it is
 argued from cost and privacy, not measured.
+
+## The opposite bet: a thin client to a cloud agent
+
+[[Stratechery - AI Computers]] argues the reverse of local-by-default. Agents are not about syncing state; they are "a continuous process that you check in with at any time, from any device. That process does not live locally". It calls this "a thin client taken to the absolute extreme": "you don't need any local compute to accomplish real work. The AI on the server does it all." The author's workbench runs on a Raspberry Pi 5 with a mic, camera, screen and pedals, which he calls "the thickest thin client you've ever seen". Even transcription runs on "my own transcription service ... running on my own server". The essay does not weigh privacy, offline use, latency or cost, which are the reasons the sources above give for keeping work local. Read it as a strategic counter-position, not evidence about which tasks should run where.
 
 ## Open questions
 
@@ -189,3 +201,7 @@ argued from cost and privacy, not measured.
 - [[Qwen]]
 - [[Model Routing]]
 - [[Open Model Ecosystems]]
+- [[Fermion Research - Introducing Phonon Nano]]
+- [[Hugging Face - Introducing Diffusers.js]]
+- [[Hugging Face - tokenizers v1.0.0 Faster Correct Everywhere]]
+- [[Stratechery - AI Computers]]

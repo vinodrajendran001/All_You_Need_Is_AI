@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-07
-updated: 2026-11-27
+updated: 2026-12-18
 tags:
   - concept
   - performance
@@ -22,6 +22,7 @@ source_ids:
   - src-2026-11-24-intelligentlearn-inference-systems-part-4
   - src-2026-11-23-tomassetti-legacy-modernization-measured
   - src-2026-11-15-lewis-won-triton-to-cute-flashattention
+  - src-2026-12-16-huggingface-tokenizers-v1
 status: active
 ---
 
@@ -206,6 +207,10 @@ The authors say they "did not study it properly"; this is a first look, not a be
 remedy matches this page's argument: define benchmarks on representative data, decide what is
 acceptable, and examine what they did not, such as several users and jobs working in parallel.
 
+## A correctness survey as the release gate
+
+[[Hugging Face - tokenizers v1.0.0 Faster Correct Everywhere]] pairs a large speedup with a published parity check. Before calling the rewrite 1.0, the team encoded about 588 million documents and conversations with the most-used Hub tokenizers and compared IDs against 0.23.3. They report "exactly the same ids … in 99.99% of encodes", with differences confined to rare scripts on BERT-style tokenizers. Two caveats keep it honest: the survey ran on a release candidate (1.0.0-rc.6.dev.0), and an aggregate 99.99% can hide per-language regressions. The design choice is still worth recording. For a library whose output is another system's input, a behavioural diff across real usage is the correctness test, and the authors note that "other libraries are still ahead on some benchmarks".
+
 ## Open questions
 
 - How should this CPU-oriented framework be extended to GPU kernels and distributed ML systems?
@@ -239,3 +244,5 @@ acceptable, and examine what they did not, such as several users and jobs workin
 - [[intelligentLearn]]
 - [[Federico Tomassetti - Legacy Modernization with LLMs, Measured]]
 - [[Lewis Won - Rewriting My Triton FlashAttention Kernel in CuTe DSL, One Optimisation at a Time]]
+- [[Hugging Face - tokenizers v1.0.0 Faster Correct Everywhere]]
+- [[Hugging Face]]

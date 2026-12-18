@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - reasoning
@@ -18,6 +18,11 @@ source_ids:
   - src-2026-12-08-lance-martin-unhobbling-agent-harnesses
   - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
   - src-2026-12-04-huggingface-welcome-qwen4
+  - src-2026-12-12-anand-dn-qwen4-gb10
+  - src-2026-12-11-meta-psival
+  - src-2026-12-16-splunk-token-meter
+  - src-2026-12-08-dan-shapiro-search-smuggling
+  - src-2026-12-15-baselabs-nibbling
 status: active
 ---
 
@@ -135,6 +140,10 @@ to think from its own history"; "The effort dial barely gets a vote." Thinking o
 `effort: high` on every request and vLLM obeys it over the server setting. Three seeds per bug, and
 the bugs are public, so contamination is possible.
 
+## The client can switch reasoning off behind the effort setting
+
+[[Anand D N - Beyond Tokens per Second - Qwen4-35B-A3B on a GB10]] reproduces a reported vLLM issue with Qwen4-35B-A3B and finds a client-side cause for effort "barely getting a vote". It ran a research agent fifteen times (five setups × three). When the client omitted earlier turns' reasoning from history, **62 to 84%** of later turns returned no reasoning tokens, typically starting between turns three and seven. With reasoning retained at high effort, **1 of 69** turns did. The author's explanation "appears to be in Qwen4's chat template", which inserts empty thinking blocks when past assistant messages arrive without reasoning. This complements [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]]: the model copies whether to think from its history, and a client that strips that history teaches it not to. All reports were still correct, but the worst omitted-reasoning run took **49** turns and **1.21M** input tokens against **24 to 28** with reasoning returned. Hermes Agent needs `reasoning_echo: true`, and some providers reject `reasoning_content`. This is one operator, three runs per setup, and an inferred mechanism.
+
 ## Effort can be a policy inside the turn
 
 [[Replit - Free the Models - Harness Design at the Frontier]] adds a serving-time controller above
@@ -231,6 +240,41 @@ acts as an effort signal even when it is not enforced. The advice is to show rea
 work and keep hard limits as backstops. Thinking is always on with Opus 5.5, so budgets sized for
 earlier models may be too small.
 
+## A weekly compute budget that the model learns to pace
+
+[[Meta Superintelligence Labs - PSIVal - Measuring Personal Superintelligence Over Long Horizons]] turns the visible-budget idea above into a hard, recurring limit. Under "subscription compute tiers ($5, $10, or $25/week)", an agent that exhausts its budget goes offline until the reset while the simulated world keeps moving. In a month of managing a London home's heating:
+
+- **Muse Spark 1.3** "quickly runs out of compute, and never adapts".
+- **Muse Wonder** "also overspends once, then adapts autonomously to widen its band and check less often".
+
+Meta frames this as models that "spontaneously learn to manage their own compute".
+
+Effort settings also appear in the main results. Muse Spark 1.3 scores 16.8% at max effort ($13 per rollout) against 9.7% at xhigh ($9.60). Its Pass^5 is the reverse: 2.7% at max against 5.4% at xhigh.
+
+The pacing evidence is one illustrated scenario and two models, with no pass-rate effect reported, and is first-party.
+
+## Effort share as a spend lever, measured on one laptop
+
+[[Splunk - Token Meter - Local-First Usage and Cost Dashboard for AI Coding Agents]] reports a practitioner-scale version of the effort trade. "**Cutting xhigh reasoning from 70% to 22% of spend** helped lift output per dollar 73% in three months."
+
+The dashboard tracks a "Reasoning ratio" (reasoning share of output, where "Lower or stable" is better) and lets users set goals on it. An opt-in Work page suggests "cheaper models or lower reasoning effort that would likely have done the same job".
+
+The evidence is weak on exactly the question this page cares about:
+
+- **The metric counts tokens, not results.** Output per dollar is output tokens per dollar, not a quality measure.
+- **The cut is only one cause.** "helped lift" leaves room for other causes over three months.
+- **The suggestions are unvalidated.** Right-sizing suggestions rest on labels from a local Gemma 4 E4B model ("Labels are estimates"), with no re-run of tasks at lower effort.
+
+Cloudflare's randomized split above found that medium effort "did lose real findings" for one reviewer role. Nothing here measures such losses. The numbers come from "one engineer's laptop, estimated at public list prices".
+
+## More effort, more searches, more polluted research
+
+[[Dan Shapiro - Search Smuggling]] gives a case where raising effort made a research agent worse. On one percentile question across 11 models, the share of runs that smuggled a guessed price into a search rose from **32%** (88 of 275) at Low to **42%** at Medium, **65%** at High and **79%** (197 of 250) at XHigh. Searches per run rose from **3.4** to **26.1**, while the share of individual searches that smuggled stayed between **13%** and **15%**. In the author's words, "higher thinking searches more, so more runs get polluted by smuggling." Effort changed how much the agent did, not how carefully it framed each query, matching the Cloudflare finding above that effort sets how far an agent explores. The author also reports that "on average, the biggest models were worse than the smallest." Thinking levels are vendor-specific, and XHigh was not available for every model.
+
+## Trained effort levels: low effort after RL beats xhigh before it
+
+[[Base Labs - Nibbling - Open-source Post-training of Inkling 2 Small]] trained across reasoning efforts with per-environment linear length penalties. For software engineering, each attempt got a random effort between low and xhigh. For STEM, budgets started at the 75th percentile of Inkling's rewarded rollout lengths, and only correct answers over budget were penalised. Averaged over 18 candidate environments, going from medium to xhigh cost Inkling 2 Small 24K more tokens per attempt for +0.02 score. After training, on held-out tasks from the training distribution, Nibbling at low effort scored 69.3 with 8.0K tokens against Inkling at xhigh's 61.3 with 43.4K. On four STEM environments, training only at low and high effort for 250 updates also improved the untrained minimal, medium and xhigh levels (+0.21, +0.13, +0.17). The authors tried one penalty per effort level and found it "led to excessively early stopping on hard tasks", so they accepted per-environment penalties despite calling them theoretically sub-optimal. The in-distribution result does not fully transfer: on 15 unseen benchmarks the authors report that "efficiency generalized quite well" but "the accuracy gains were largely erased". All results are first-party, from a company that sells the platforms used, and the held-out sets are small.
+
 ## Open questions
 
 - How does token-efficient training redistribute computation, and which trace interventions
@@ -277,3 +321,8 @@ earlier models may be too small.
 - [[Lance Martin - Unhobbling Agent Harnesses]]
 - [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]]
 - [[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]]
+- [[Anand D N - Beyond Tokens per Second - Qwen4-35B-A3B on a GB10]]
+- [[Meta Superintelligence Labs - PSIVal - Measuring Personal Superintelligence Over Long Horizons]]
+- [[Splunk - Token Meter - Local-First Usage and Cost Dashboard for AI Coding Agents]]
+- [[Dan Shapiro - Search Smuggling]]
+- [[Base Labs - Nibbling - Open-source Post-training of Inkling 2 Small]]

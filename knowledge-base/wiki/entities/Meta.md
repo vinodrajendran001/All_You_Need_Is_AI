@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-09-04
-updated: 2026-11-27
+updated: 2026-12-18
 entity_kind: organization
 tags:
   - entity
@@ -18,6 +18,9 @@ source_ids:
   - src-2026-10-19-rath-thin-orchestrator
   - src-2026-11-18-meta-ads-technique-propagation
   - src-2026-11-23-alphasignal-e-means-rag
+  - src-2026-12-14-meta-ai-research-code-proof
+  - src-2026-12-11-meta-psival
+  - src-2026-12-17-meta-anonymizing-unstructured-data
 status: active
 ---
 
@@ -29,6 +32,11 @@ Technology company operating at very large scale, publisher of the Llama open-we
 vault's directly ingested Meta sources — an operator of internal domain-expert, data-onboarding, and ads-ranking technique-propagation
 agents. A relayed research item also credits Meta FAIR with the e-means clustering algorithm
 shipped in Faiss.
+
+December 2026 captures add three first-party research releases from Meta and Meta Superintelligence
+Labs (MSL): LLM-written code proofs checked in Lean, the held-out PSIVal benchmark for personal
+agents, and a framework for anonymizing user text before training. Each is described below with its
+limits.
 
 ## Why it matters here
 
@@ -163,6 +171,64 @@ newsletter's relay. And it concerns a released tool whose benchmark claims anyon
 self-hosted Faiss can check, whereas the deployment reports describe internal systems whose figures
 are estimates or lack baselines.
 
+## A research release: LLM-written code proofs checked in Lean
+
+[[Meta AI Research - Code Proof For Everybody]] is a Meta Superintelligence Labs release (contributors
+include Peter O'Hearn and Mark Harman) of Leanified Hoare Logic, the ProofCert verifier for sequential
+C, and an agent skill, code-proof. It reports three internal uses. **Cert** verified CVE patches,
+classic algorithms, and the fastLZ repo against CompCert's C semantics. **Flight** converted a **~62k
+LOC** C++ slice of an internal service ("Project Z") into **~252k LOC** of Lean, found "numerous bugs
+— some high severity", and proved "every range is copied to a new owner before it is deleted".
+**Breeze** found "hundreds of bugs in the first iteration" in an agent-built project ("Project J").
+The post also promotes Meta's Muse Code harness and Muse Wonder model. Results are first-party, the
+projects are pseudonymous, and no internal data is released. See [[Agentic Testing]] and
+[[AI Code Review]].
+
+## PSIVal: a held-out benchmark for personal agents
+
+[[Meta Superintelligence Labs - PSIVal - Measuring Personal Superintelligence Over Long Horizons]] is
+MSL's "North Star for evaluating personal superintelligence and Muse". The benchmark has 37
+long-horizon scenarios, such as coordinating 14 soccer households or care for a 78-year-old parent,
+built and audited largely by agents.
+
+Results on five Muse models (first-party, list API prices), best and cheapest shown:
+
+| Model | Pass rate | Cost per rollout |
+| --- | --- | --- |
+| Muse Wonder Full (max) | 27.6% | $23 |
+| Muse Ember 1.1 (max) | 10.9% | $0.25 |
+
+Meta's own reading of the results: "even our strongest model barely passes one run in four".
+
+The governance choice is notable for this page. PSIVal is "strictly held out, even inside Meta": its
+scenarios, graders, rollout logs and the scenario-creation process are "off-limits to training teams
+and their agents".
+
+Two points of caution:
+
+- The post's disclaimer says results "don't establish real world safety or reliability", and the
+  benchmark "doesn't describe current Muse features".
+- No external models are reported, although Meta says the suite puts Muse "on the same footing as
+  every external model".
+
+This sits beside, and is not connected to, the third-party Muse compute estimate already on this
+page. See [[Multi-Turn Evaluation]].
+
+## A first-party framework for anonymizing user text before training
+
+[[Paul Rotilie and Sergey Volnov - A Framework for Anonymizing Unstructured Data]] describes how
+Meta transforms free-form user content, such as "some of the posts people make in Facebook Groups",
+for model training. There are six steps: strip metadata, detect identifiers, assess identifiability,
+replace, measure residual risk, and ring-fence the result. The in-house detector PriNER, a
+fine-tuned GLiNER model with an mmBERT backbone, covers "31 granular personal identifier types"
+across 63 languages. Meta says it "performs as well or better" than leading tools, but gives no
+figures. An identifier is replaced if it could "narrow someone down to fewer than 100 people", and
+an LLM estimates that group size. Data counts as anonymous at RIDR ≤ 1%, a modeled-intruder
+measure. With Meta's chosen parameters, passing needs 92.52% to 98.36% recall, depending on how
+common identifiers are. Meta presents the framework as one of three tiers, between direct
+identifier removal and full synthetic generation. The intruder parameters are Meta's assumptions,
+and nothing is externally audited. See [[LLM-as-a-Judge]] and [[Synthetic Data Flywheel]].
+
 ## Open questions
 
 - All three first-party Meta reports lean on text, code, or templates over model capability alone, and
@@ -205,3 +271,10 @@ are estimates or lack baselines.
 - [[Alpha Signal - RAG Gets a 70-Year Upgrade with Meta's e-means Algorithm]]
 - [[Approximate Nearest-Neighbor Search]]
 - [[Alpha Signal]]
+- [[Meta AI Research - Code Proof For Everybody]]
+- [[Meta Superintelligence Labs - PSIVal - Measuring Personal Superintelligence Over Long Horizons]]
+- [[Paul Rotilie and Sergey Volnov - A Framework for Anonymizing Unstructured Data]]
+- [[Agentic Testing]]
+- [[AI Code Review]]
+- [[Multi-Turn Evaluation]]
+- [[Synthetic Data Flywheel]]

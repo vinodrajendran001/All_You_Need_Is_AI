@@ -2,7 +2,7 @@
 type: entity
 entity_kind: organization
 created: 2026-09-18
-updated: 2026-11-27
+updated: 2026-12-18
 tags: [entity, organization, decision-models]
 source_ids:
   - src-2026-09-17-almeida-system-one-jev
@@ -19,6 +19,8 @@ source_ids:
   - src-2026-10-29-raindrop-agent-swarm-leadership
   - src-2026-11-27-modaic-jev-latency-fingerprint
   - src-2026-11-22-nikolas-goebel-informal-verification
+  - src-2026-12-11-cloudflare-clef-2
+  - src-2026-12-14-perplexity-collaboration-beats-routing
 status: active
 ---
 
@@ -199,6 +201,14 @@ sentence); and it silently fills in facts it treats as common knowledge. This is
 measurement. No accuracy or false-acceptance rate is reported, the scoring demonstrations were interactive
 and were not captured, and the essay does not say whether Göbel is affiliated with TypeSafe.
 
+## A second vendor ships the System One API with open weights
+
+[[Cloudflare - Introducing Clef 2 on Workers AI]] says Clef 2 "uses the same System One API as Clef", so the interface TypeSafe introduced now has an open-weight implementation from a cloud provider. In Cloudflare's table, Clef 2 beats Jev 1.14 on all twelve shortlisted benchmarks, though by **0.2** points on ToolRet and **0.1** on BRIGHT. Cloudflare also ran TypeSafe's open-source workflow evals on Jev itself. Jev led on customer service (**78.3** vs **74.5**), and Clef 2 led on invoices, security incidents and agent traces. The Clef 2 and Jev workflow scores come from Cloudflare's runs, not TypeSafe's. See [[Cloudflare]].
+
+## A vendor benchmark places the hosted Jev Router below a no-choice baseline
+
+[[Perplexity - Collaboration Beats Routing]] evaluates "TypeSafe's Jev Router" as a hosted router on agentic work. Over eight models and 398 tasks it scored **36.7%** at **$3.57** per task, below a "no-choice frontier" of pass@k and random mixes. Restricted to Gemini 4 Neon and DeepSeek-V4.1-Flash on 158 tasks, it scored **40.9%** at **$6.94**, against **53.1%** at **$3.32** for a Neon-led collaboration. On TerminalBench 4.1, an Opus-led pair "matches Jev Router at 59% of the router's cost". As with earlier entries, this is task-specific evidence from a third party with a competing approach. Each router ran once per task. The capture does not say how Jev was configured beyond the model pool, and because OpenRouter Auto also classifies with Jev, the two routers' results may share a cause.
+
 ## Related pages
 
 - [[Abby Morgan - Train Your Own Decision Model]]
@@ -226,3 +236,7 @@ and were not captured, and the essay does not say whether Göbel is affiliated w
 - [[Raindrop]]
 - [[Modaic - Latency Doesn't Lie - Jev Is (Probably) Qwen3.5-35B-A3B]]
 - [[Nikolas Göbel - Informal Verification]]
+- [[Cloudflare - Introducing Clef 2 on Workers AI]]
+- [[Cloudflare]]
+- [[Perplexity - Collaboration Beats Routing]]
+- [[Perplexity]]

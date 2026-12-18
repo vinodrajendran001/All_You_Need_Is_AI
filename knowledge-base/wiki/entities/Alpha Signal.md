@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-05-18
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - entity
   - newsletter
@@ -24,6 +24,7 @@ source_ids:
   - src-2026-11-16-alphasignal-short-contexts
   - src-2026-11-23-alphasignal-e-means-rag
   - src-2026-12-07-alphasignal-local-llm-efficiency-playbooks
+  - src-2026-12-14-alphasignal-qwen4-cloud-grade-local
 status: active
 ---
 
@@ -192,6 +193,10 @@ Unusually for the newsletter, it flags that "launch figures remain vendor-report
 evaluating "inside your own agent harness". An editing slip ("Three decisions stand out" followed by
 two) fits the relay format. As with the earlier relays, no primary paper or model card was followed.
 
+## A Qwen4 explainer, again without metadata
+
+[[Alpha Signal - How Qwen4-35B Brings Cloud-Grade Intelligence to Your Device]] is another clipping without frontmatter, byline or date. It is attributed by its `app.alphasignal.ai` tracking redirects and three `alpha_signal_image` figures hosted on alphasignal.ai. The source ID uses the date Git first tracked the file (2026-12-14). It relays benchmark and community results for Qwen4-35B-A3B and explains four architectural choices against "memory capacity and memory bandwidth". Its parameter counts ("3 billion" active, "around 57 billion" total) differ from the Hugging Face launch post (~3.8B and ~56B), and one sentence on DeepSWE and Terminal-Bench is garbled. As with the earlier relays, no linked source was followed. The model content is on [[Qwen]] and [[Linear Attention and Recurrent Memory]].
+
 ## Related pages
 
 - [[Alpha Signal - RAG Gets a 70-Year Upgrade with Meta's e-means Algorithm]]
@@ -241,3 +246,4 @@ two) fits the relay format. As with the earlier relays, no primary paper or mode
 - [[Model Quantization and Efficiency]]
 - [[Speculative Decoding]]
 - [[Qwen]]
+- [[Alpha Signal - How Qwen4-35B Brings Cloud-Grade Intelligence to Your Device]]

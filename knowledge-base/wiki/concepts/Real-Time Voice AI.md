@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-03
-updated: 2026-11-20
+updated: 2026-12-18
 tags:
   - concept
   - voice-ai
@@ -17,6 +17,9 @@ source_ids:
   - src-2026-08-12-alyona-vert-agent-frameworks-sdks
   - src-2026-11-12-liquid-ai-liquidcodec
   - src-2026-11-17-paul-kinlan-voice-harness
+  - src-2026-12-11-fermion-research-phonon-nano
+  - src-2026-12-16-walidboulanouar-freefall
+  - src-2026-12-14-stratechery-ai-computers
 status: active
 ---
 
@@ -96,6 +99,10 @@ smaller "with minimal impact". These are vendor numbers from one laptop, single-
 V2's figures above, they cover one component, not end-to-end time-to-first-audio. See
 [[Neural Audio Codec]].
 
+## The recognition side shrinks too
+
+[[Fermion Research - Introducing Phonon Nano]] is an **8.4 MB** English ASR model, trained from scratch, that averages **14.59%** WER on the seven public Open ASR Leaderboard sets. That is below Whisper-tiny.en (**15.85%**, 75 MB fp16) and Moonshine-tiny (**15.87%**), but above VoxNexus-ASR-en-24M (**8.24%**, 31.1 MB). For a voice agent, two other numbers matter more. It returned empty transcripts on **100 of 100** silent clips, where four Whisper checkpoints wrote text on all 100, and on **98.1%** (beam) of 1,200 ESC-50 non-speech clips. It also runs at **2,023×** real time on an M5 MacBook and about **36×** single-threaded in a browser tab. All figures are first-party, and the accuracy comes from the same public sets that "The measurement problem underneath" warns about. Hume's advice to prefer fully held-out data applies here.
+
 ## Full duplex needs two serving clocks
 
 [[ByteByteGo - How OpenAI Built GPT-Live]] describes a continuously listening and speaking model
@@ -118,6 +125,12 @@ expensive to run". He lists real-time **local** speech models as missing from th
 privacy and cost, which ties to the local-synthesis section above. It is a single-developer prototype
 with no latency or reliability figures. See [[Coding Agent Harness]] and
 [[Agent Security and Governance]].
+
+[[walidboulanouar - Freefall - Open-Source Voice and Screen Agent for macOS]] is an open desktop version of this pattern. It "starts acting while you are still talking". An optional Live mode streams voice and "about 1 frame a second" of screen to a live model (Google by default, or OpenAI). The README says Live "is a preview" and "the OpenAI Realtime backend has not been run against the live API yet". `--stt whisper-local` keeps audio on a loopback address, and Live mode is refused while that is on, because Live streams the microphone to its model.
+
+## A user-side claim that voice in, text out is the AI workflow
+
+[[Stratechery - AI Computers]] calls "speaking and reading" "the ideal AI workflow": you talk to the device and read the large display. On its workbench, "the mic is live when I press the middle pedal, and it's how I talk to the agent". It also reports that platform dictation is the weak link: "Apple's transcription is so poor" that the author routes dictation through a self-hosted transcription service. This is one user's preference and setup, not a latency or accuracy measurement. It supports voice as an *input* channel while keeping output on screen, which differs from the full-duplex, voice-out systems this page mostly covers.
 
 ## Open questions
 
@@ -156,3 +169,6 @@ with no latency or reliability figures. See [[Coding Agent Harness]] and
 - [[Paul Kinlan]]
 - [[Coding Agent Harness]]
 - [[Agent Security and Governance]]
+- [[Fermion Research - Introducing Phonon Nano]]
+- [[walidboulanouar - Freefall - Open-Source Voice and Screen Agent for macOS]]
+- [[Stratechery - AI Computers]]

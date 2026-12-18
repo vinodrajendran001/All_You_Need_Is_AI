@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-06
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - inference
@@ -26,6 +26,8 @@ source_ids:
   - src-2026-11-20-ankit-gupta-vibecoding-inference-chip
   - src-2026-12-04-huggingface-welcome-qwen4
   - src-2026-12-07-alphasignal-local-llm-efficiency-playbooks
+  - src-2026-12-12-anand-dn-qwen4-gb10
+  - src-2026-12-15-voyage-ai-ilogs
 status: active
 ---
 
@@ -417,6 +419,12 @@ drafters in "One release can ship built-in and separate drafters" above. The art
 architectures, quantization formats, "speculative draft heads, and inference kernels" to converge
 "into vertically co-designed stacks".
 
+An independent measurement on a GB10 complicates the launch figure. [[Anand D N - Beyond Tokens per Second - Qwen4-35B-A3B on a GB10]] compares drafting configurations for Qwen4-35B-A3B against one-token MTP. Three-token MTP gained **+20.6%** on code and **+27%** on structured output but lost **9.3%** on an essay benchmark and **5.6%** on separate prose prompts. A DFlash2 drafter gained **+29%** and **+42%** but lost **9 to 18%** on the essay. The author keeps one-token MTP for a mixed research, writing and coding workload. Drafting depth is a workload-dependent choice, not a free speedup. No acceptance rates are given, and the measurements come from one shared box with another model resident.
+
+## Drafts that cost nothing: repeats in agent logs
+
+[[Voyage AI - ilogs - 26x Faster Lossless Compression with LLMs]] uses speculative decoding inside a lossless decompressor. Unzipping is autoregressive, one token at a time, because the decoder must recompute the model's probabilities to recover each token. Agent logs repeat commands and their output, so when a command repeats, the decoder drafts the tokens that followed it last time (up to 8) and the GPU checks the whole draft in one pass. The drafts "cost almost nothing to make". In the authors' ablation the measured gain is small: removing speculative unzip made unzip 1.09× slower (measured at 4K segments with copies and the n-gram mixture off on both sides), and the authors note that "time changes of a few percent are within run-to-run noise". Turning long repeats (at least 48 tokens) into copies before the model runs mattered more: without copies, zip was 1.25× and unzip 1.16× slower at 8K segments, and the ratio fell by 1.2 points. Repeat-heavy inputs may be better served by removing repeats than by drafting them. All figures are first-party.
+
 ## Open questions
 
 - How well do acceptance predictors such as DSpark's calibrate under traffic or target-model
@@ -470,3 +478,5 @@ architectures, quantization formats, "speculative draft heads, and inference ker
 - [[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]]
 - [[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]]
 - [[Qwen]]
+- [[Anand D N - Beyond Tokens per Second - Qwen4-35B-A3B on a GB10]]
+- [[Voyage AI - ilogs - 26x Faster Lossless Compression with LLMs]]

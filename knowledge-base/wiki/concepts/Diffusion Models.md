@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-23
-updated: 2026-11-06
+updated: 2026-12-18
 tags:
   - concept
   - diffusion
@@ -15,6 +15,7 @@ source_ids:
   - src-2026-08-31-docmilanfar-lagrangian-flow-matching
   - src-2026-10-19-alphasignal-next-concept-modeling
   - src-2026-11-03-nvidia-cosmos-interactive-world-models
+  - src-2026-12-15-huggingface-diffusersjs
 status: active
 ---
 
@@ -156,6 +157,10 @@ Caveat: this is vendor documentation. It reports no step count for the distilled
 quality comparison between the bidirectional and distilled variants, and no DiffusionNFT results.
 The capture describes denoising but does not detail the architecture further.
 
+## Few-step LoRAs move diffusion into the browser
+
+[[Hugging Face - Introducing Diffusers.js]] runs Qwen-Image 2.1, FLUX.3 Klein, Ideogram 4.6, DreamLite, Bonsai Image, Kandinsky ImageSR 2.0, Wan 2.1 and ACE-Step 1.5 locally in a browser. It names the enabler directly: "Few-step LoRAs make big models practical in the browser." Wan's CausVid LoRA brings video to **4** steps, and Ideogram's DMD2 LoRA goes "from 12 steps down to 2". Both LoRAs are non-commercial, and three of the eight default checkpoints carry non-commercial or research-only terms, so step-count distillation and licence terms travel together. Seeded generators match PyTorch's CPU and MPS noise, and each model is listed only after a seeded comparison against Python Diffusers. See [[On-Device Reasoning]].
+
 ## Open questions
 
 - How far can fast samplers, distillation, consistency models, flow matching, or rectified flow reduce sampling cost without losing quality?
@@ -187,3 +192,5 @@ The capture describes denoising but does not detail the architecture further.
 - [[@docmilanfar - A Lagrangian View of Flow Matching]]
 - [[@docmilanfar]]
 - [[Knowledge Distillation]]
+- [[Hugging Face - Introducing Diffusers.js]]
+- [[On-Device Reasoning]]

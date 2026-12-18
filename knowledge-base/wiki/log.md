@@ -3856,3 +3856,39 @@ remains deferred. No post, local query, synthesis, or lint report was created.
 Apart from the new companion note, all raw files are byte-identical to this ingest's baseline. The historical
 log body, templates, posts, queries, syntheses, and lint reports are unchanged. This ingest did not stage,
 commit, or push.
+
+## [2026-12-18] lint | Loose Quotes, Dropped Hedges, and Misread Tables After the December 18 Ingest
+
+The fifty-second pass checked the whole wiki's structure, then had six read-only reviewers, split
+along the ingest's page-ownership groups, compare the 42 December 18 summaries, the four new pages,
+every consumer passage the ingest added, and the December 18 control-page lines with the raw
+captures (the Anthropic report against its PDF text). The graph was clean: all 890 pages are
+reachable, parity holds at 570 IDs, and body-citation reciprocity is C 0. Only the two valid
+same-page heading links, the deferred Tristan0x capture, and the empty capture remain flagged. The
+report is [[2026-12-18 Lint Pass]].
+
+- Review confirmed 44 findings: 21 errors, 11 overclaims, 9 missing qualifiers, and 3
+  misattributions. None was rejected on recheck; all 44 were fixed in place.
+- Quotations that were not raw text: Hallie's "isn't a security boundary", Lyria's "trivial to
+  remove", Husain and Saha's "you'll opt", Khare's "The effort dial barely gets a vote", and a
+  paraphrase in the Sid Black summary.
+- Numbers and tables: ilogs' llama-zip and LLMZip times are per direction; Nibbling's
+  EnterpriseOps-Gym tokens hold at 3K and 0.77 was a peak; Clef 2's "about 7 to 9 points" fits the
+  three workflows it leads, and the real gap is the unmentioned customer-service drop.
+- Overreach: METR's hedges were restored on the summary, its consumer pages, and both control files; [[Product Evals]]
+  now credits Martin's confidence intervals and mixes outcome and trajectory grading; LinuxArena is
+  no longer the "harder" source; the 18,000 Anthropic issues are only called representative of
+  AI-driven discovery.
+- Dropped qualifiers: Epoch's no-plateau result is for long trajectories and swarms, Cohen's
+  Freehand claim is "when used with frontier models", and clients stop reasoning on most later
+  turns.
+- Wrong credit: "can backfire" is Alpha Signal's framing, not Alibaba's, and Shashank's pilot pane
+  was done with a cloud agent, not by hand.
+
+Fixes touched 39 content pages (20 summaries, 16 concepts, and 3 entities), the index, and the
+overview. The inventory is now **890 typed pages**, including **544 source summaries**, **154
+concepts**, **114 entities**, and **52 lint reports**, with **570 source IDs**. Standing buckets are
+unchanged apart from growth with the new captures, and raw metadata was not normalized.
+
+All raw files are byte-identical to the lint baseline, and the historical log is an exact prefix
+of this log. This pass did not stage, commit, or push.

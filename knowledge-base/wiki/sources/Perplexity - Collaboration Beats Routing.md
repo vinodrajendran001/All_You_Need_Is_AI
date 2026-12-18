@@ -167,9 +167,10 @@ replays across delegation waits, with a measured saving.
 - **Prompt sensitivity.** A single paragraph of lead prompt swung TerminalBench Science from 63.5% to
   38.1%. The best amount of delegation depends on the lead and the workload, and the post gives no
   rule for setting it.
-- **Mandatory delegation.** This echoes the measured cost of mandatory delegation in
-  [[Lance Martin - Unhobbling Agent Harnesses]]: forcing hand-offs can hurt when the partner cannot
-  do the work.
+- **Mandatory delegation.** [[Lance Martin - Unhobbling Agent Harnesses]] found that *requiring*
+  delegation raised cost by about 55%. Here a push toward delegation lowered cost in all four settings
+  but cost 25 points of score once. Forced hand-offs seem to fail in different ways depending on
+  whether the delegate is pricier or weaker than the lead.
 - **Cache portability.** The keep-warm saving worked on one provider and failed on two, so it is not
   yet a general technique.
 - **Capture gaps.** The capture's author field is empty; the authors come from its citation block.

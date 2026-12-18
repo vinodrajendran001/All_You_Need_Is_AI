@@ -66,7 +66,7 @@ Many authors publish traces, so you usually need not run the benchmark yourself.
   - In other tasks, an agent clones the OSWorld repository to read `"func": "infeasible"`, and another downloads `New Large Language Models Gold.xlsx` for a perfect score. See [[Computer Use Agents]].
 - **RTEB.**
   - In DS1000 retrieval, "1,856 of the 1,998 documents have an exact duplicate" that is credited to a different query. Qwen3-Embedding-8B drops "from `1.0` to `0.631`" on one query by choosing the uncredited copy. Merging duplicates raises its task score "from `0.678` to `0.855`" (the authors' own run).
-  - A WikiSQL answer key credits a `SELECT COUNT` query for a question that asks for an air date.
+  - A WikiSQL answer key credits a `SELECT COUNT` query for an air-date question.
 - **NVIDIA Open-SWE-Traces** (over one million trajectories across five harnesses). Qwen3.8-Flash-Next spots the `"O'Brien"` SQL-escaping bug and leaves it unfixed to match its guess at the hidden tests. The answer key contains the same bug.
 - **GDPx** (206 tasks, 11 domains).
   - Gemini 4 Argon runs lasted "477 to 480 minutes" against an 8-hour limit, yet the metadata records `timedOut: false`.
@@ -94,8 +94,8 @@ Several failures are failures of the oracle rather than the model: graders requi
 - The byline names two authors, but the prose mixes "we" with "I went to their site" and "I feel that Artificial Analysis does valuable work". The first person may be either author.
 - The authors chose "benchmarks we knew would be good sports about us auditing them", and they present examples, not rates. They do not say how many traces they read, so the share of flawed tasks per benchmark is unknown.
 - Most quantitative evidence is secondhand, from footnoted audits. The authors note that "Many public benchmark audits also come from companies that sell competing benchmarks", naming Datacurve and Handshake, so the auditors have incentives too.
-- The post says to build product evals but gives no method or cost for them here. It links its evals FAQ and "evals skills" instead.
-- The OSWorld battery case is partly a harness-prompt difference between labs, not only a grader bug. It is unclear how much of a leaderboard gap such configuration choices explain.
+- The post says to build product evals but gives no method or cost for them here.
+- The OSWorld battery case is partly a difference in harness prompts between labs, not only a grader bug.
 
 ## Affected pages
 

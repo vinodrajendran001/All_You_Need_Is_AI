@@ -50,7 +50,7 @@ They test the forecast out of sample at 10²¹ FLOPs by pretraining new models. 
 
 - **Tool Use replication (Appendix A):** SFT loss and capability follow power laws with b ≈ 0.35 and give the same **~2.7×** downward shift. After RL, pass@1 and pass@32 frontiers diverge (b ≈ 0.2 against 0.4–0.5). These RL runs used 0.5% of D, not the 1% of the main sweep.
 - **RL share (Appendix B):** extending RL at matched total compute shows 1% of D is "strongly under-allocated". Dropping one pretraining rung while raising RL to 20% of pretraining compute matches the larger rung's accuracy at "roughly two-thirds the total FLOPs". Joint 2D fits put the optimum near **15–23%**. Even then the optimal model stays ~2× below pretraining optimality.
-- Refitting on total rather than pretraining compute changes the exponent by less than 0.01, and the fit's error is under 5% MAPE.
+- Counting search FLOPs in total compute changes the exponent by less than 0.01. A Chinchilla Approach-3 surface forecasts the unseen 10²¹ post-RL −log E[p] with under 5% mean absolute percentage error.
 
 ## Why it matters
 

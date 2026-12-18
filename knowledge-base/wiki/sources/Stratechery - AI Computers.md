@@ -4,7 +4,7 @@ created: 2026-12-18
 updated: 2026-12-18
 source_id: src-2026-12-14-stratechery-ai-computers
 source_title: "AI Computers"
-source_author: "Stratechery (Ben Thompson)"
+source_author: "Stratechery"
 source_url: "https://stratechery.com/2026/ai-computers/"
 tags:
   - source/summary
@@ -133,8 +133,11 @@ agent's state in a cloud process. That cuts against the local-by-default routing
 
 - Canonical URL: <https://stratechery.com/2026/ai-computers/>
 - Published on Stratechery December 14, 2026; captured December 15, 2026. The capture's author field
-  is empty. Ben Thompson is attributed as Stratechery's author by publication, not by the capture. The
-  captured link carried a `utm_source` parameter, removed here.
+  is empty and no author is named in the text, which is written in the first person by Stratechery's
+  author (it cites "Wednesday's Update" and earlier Stratechery articles as his own). Following the
+  rule for unattributed captures, the publisher is used as author. A read-only fetch of the canonical
+  URL was refused (HTTP 403), so no byline was recovered. The captured link carried a `utm_source`
+  parameter, removed here.
 - Quoted within the essay: John Ternus's September iPhone keynote, Microsoft press releases (1996 and
   2007), Mark Gurman (Bloomberg), Stratechery's own "Thin Is In" and "The Gen AI Bridge to the Future",
   and Steve Jobs's iCloud keynote.

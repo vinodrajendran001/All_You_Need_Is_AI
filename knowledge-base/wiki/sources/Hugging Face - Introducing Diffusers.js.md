@@ -53,7 +53,7 @@ On an M4 Max, per-step denoising time ranges from parity to **1.18×** faster th
 | Wan 2.1 1.3B | Text-to-video | safetensors + GGUF | 6.7 GB | Apache 2.0 |
 | ACE-Step 1.5 XL Turbo | Text-to-music | safetensors | 10.8 GB | MIT |
 
-- Few-step LoRAs "make big models practical in the browser". Wan's CausVid LoRA brings it to **4** steps but is "licensed for non-commercial use only". Ideogram's DMD2 LoRA brings it "from 12 steps down to 2". Bonsai Image comes from PrismML's ternary Bonsai line (`prism-ml/bonsai-image-ternary-4B-mlx-2bit`).
+- Few-step LoRAs "make big models practical in the browser". Wan's CausVid LoRA brings it to **4** steps but is "licensed for non-commercial use only". Ideogram's DMD2 LoRA brings it "from 12 steps down to 2". Bonsai Image's default repository is `prism-ml/bonsai-image-ternary-4B-mlx-2bit`.
 - Ideogram is gated. The post warns developers to ask for the access token at runtime and "never hard-code it or ship it in your bundle".
 
 ### Performance on an M4 Max
@@ -88,7 +88,7 @@ One denoising step, Diffusers.js against PyTorch 2.14 on MPS, same GPU and same 
 
 ## Why it matters
 
-Diffusers.js is the third browser-native runtime in the vault, after [[PyTorch - ExecuTorch WebGPU - PyTorch Models on the GPU, in the Browser]] and the in-tab model use in [[Paul Kinlan - In-Browser LLM Router Without Exposing API Keys]]. It is the first for generative media. The browser tab described on [[On-Device Reasoning]] now covers images, video and music, with a privacy property stated as a design fact: no server and no key.
+Diffusers.js joins [[PyTorch - ExecuTorch WebGPU - PyTorch Models on the GPU, in the Browser]] as a WebGPU model runtime in the browser, and it is the first in the vault for generative media. [[Paul Kinlan - In-Browser LLM Router Without Exposing API Keys]] keeps provider keys out of the page; Diffusers.js removes the provider altogether. The browser tab described on [[On-Device Reasoning]] now covers images, video and music, with a privacy property stated as a design fact: no server and no key.
 
 The parity numbers matter more than the speedups. A WebGPU path within noise of native PyTorch MPS on the same Mac removes the main performance argument for a local Python install. The seed-matching and seeded-comparison gate also give [[Inference Determinism]] a concrete cross-runtime check.
 

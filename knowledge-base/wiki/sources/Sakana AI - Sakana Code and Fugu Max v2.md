@@ -125,8 +125,8 @@ the network was not isolated, is a concrete instance for [[Benchmark Optimizatio
 - **Mixed-protocol comparison.** Fugu's model-level scores are Sakana's runs, while competitors'
   scores come from third parties "under that source's own settings". On MMMU-Pro, Fugu's $0.03 per
   task is above the two compared models' costs. "At a fraction of the cost" does not hold there.
-- **Terminal-Bench 4.0 differs between the tables** (72.2 vs 65.6 at xhigh) because the scaffold
-  differs. The post says so, and it shows how much the scaffold moves a score.
+- **Terminal-Bench 4.0 differs between the tables** (72.2 with mini-swe-agent vs 65.6 inside Sakana
+  Code, both xhigh) because the scaffold differs. The post says so, and it shows how much the scaffold moves a score.
 - **RSI framing exceeds the evidence.** The post describes a loop that is meant to run, "the first turn
   of the loop". It reports no model update trained on Sakana Code traces.
 - Vendor first-party throughout. The capture's promotional credit offer and install command are

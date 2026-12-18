@@ -97,7 +97,7 @@ Clef 2 adds evidence for two threads on [[Typed Probabilistic Decision Models]]:
 - **The base model is the cost and latency lever.** [[Modaic - Latency Doesn't Lie - Jev Is (Probably) Qwen3.5-35B-A3B]] inferred that Jev runs on a sparse Qwen MoE. Clef 2 is now openly built on a MoE Qwen4 backbone, and its speedups grow with input length (1.1× on short MMLU prompts, 2.4–2.7× on retrieval and tool catalogs). That pattern fits a sparse-attention or MoE base doing less work per input token. The post does not name the variant or explain the gain.
 - **Calibration-weighted scoring.** The Decision Score penalises confident mistakes, the property the category is sold on. Clef 2 leads Microsoft-Decision-1.1 by 4.4 points on When2Call and 14.0 on HLE.
 
-Clef also extends the [[TypeSafe AI]] "System One" interface. Another vendor now ships open weights on the same API, which [[Swapnil Talekar - The Decision Model Gold Rush]] anticipated when it described Clef as a drop-in Jev replacement.
+Clef also extends the "System One" interface that [[TypeSafe AI]] introduced: a second vendor now ships open weights on the same API. [[Swapnil Talekar - The Decision Model Gold Rush]] had already described the first Clef as a drop-in Jev API replacement.
 
 ## Tensions / open questions
 

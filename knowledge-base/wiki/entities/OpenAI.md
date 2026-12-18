@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-07-03
-updated: 2026-12-11
+updated: 2026-12-18
 entity_kind: organization
 tags:
   - entity
@@ -22,6 +22,7 @@ source_ids:
   - src-2026-11-24-zanichelli-swarms-raise-the-roof
   - src-2026-12-09-charlie-wood-ai-yang-mills
   - src-2026-12-05-zvi-mowshowitz-ai-cryptography
+  - src-2026-12-17-openai-dynamic-weird-machine-programming
 status: active
 ---
 
@@ -234,6 +235,21 @@ NSA asked the labs to pause cryptography research. On December 4 Chen publicly d
 proof. All of this is secondhand through Zvi, and the undisclosed findings are not described anywhere
 in the vault. See [[AI-Discovered Cryptographic Attacks]].
 
+## Measuring exploit reliability with a model in the loop
+
+In [[OpenAI - Dynamic Weird Machine Programming]], Dave Aitel describes "dynamic weird machine
+programming": GPT‑6 Cyber runs inside a live exploit and chooses its next step from disclosed heap
+memory. Against an NGINX HTTP/2 heap bug (CVE-2026-123007, found by Ikotas Labs "using Codex"), the
+hardcoded exploit "stopped in every run we observed" on a heavily loaded Rocky Linux server. The
+model-in-the-loop exploit "reached code execution in every run under the same conditions", without
+knowing in advance that the target was Rocky Linux. Run counts are not given. OpenAI frames this as
+defensive work. Its rubric is "impact ≈ reliability of exploitation × number of vulnerable systems on
+the internet × importance of those systems". It asks defenders to revise CVSS scores "where the
+evidence indicates higher exploitability". The work comes from the Aardvark line, now Codex Security
+within Daybreak. It sits alongside OpenAI's restriction of cryptography research above: both are
+cases of the lab managing offensive findings from its own models. See
+[[Agent Security and Governance]].
+
 ## Open questions
 
 - The monitorability re-analysis covers o1 through GPT-5.6 Sol under a single monitor and excludes GPT-6
@@ -287,3 +303,4 @@ in the vault. See [[AI-Discovered Cryptographic Attacks]].
 - [[AI for Mathematical Discovery]]
 - [[AI-Discovered Cryptographic Attacks]]
 - [[Anthropic]]
+- [[OpenAI - Dynamic Weird Machine Programming]]

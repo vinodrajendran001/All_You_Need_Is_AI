@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-05
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - ai-agents
@@ -72,6 +72,11 @@ source_ids:
   - src-2026-12-08-langchain-building-persistent-agents
   - src-2026-12-05-alook-agents-need-a-discord
   - src-2026-12-04-paul-kinlan-in-browser-ai-router
+  - src-2026-12-17-openai-dynamic-weird-machine-programming
+  - src-2026-12-10-anthropic-ai-rd-risk-update
+  - src-2026-12-16-walidboulanouar-freefall
+  - src-2026-12-16-lydia-hallie-claude-code-best-practices
+  - src-2026-12-16-luca-rossi-feature-management
 status: active
 ---
 
@@ -884,6 +889,21 @@ judgement. The capability needs no special tool at all: a cheap model, a free di
 skills. The vault's summary keeps to method and omits anything aimed at defeating protections. All
 results are self-reported.
 
+A frontier lab's own example raises the stakes from finding bugs to exploiting them reliably.
+[[OpenAI - Dynamic Weird Machine Programming]] reports that a model running inside a live exploit
+reached code execution on an NGINX HTTP/2 heap bug "in every run", where a conventional hardcoded
+exploit "stopped in every run we observed". The model inspected leaked memory, found "another usable
+object", and adapted on the fly. In OpenAI's words, "No 'final version' of the exploit ever needs to
+exist." For governance, this weakens a long-standing assumption that "hard to exploit" bugs can
+wait: OpenAI says "the gap between 'vulnerable' and 'reliably exploitable' has always bought time",
+and recommends AI-assisted vulnerability triage and revised CVSS scores. It also describes models
+chaining small web bugs, such as an SQL injection plus a password-reset token, into account
+takeover. Separately, [[Anthropic - AI R&D Risk Update December 2026]] says Anthropic has found and
+fixed "over 18,000 security issues", in the same list that says restricted clusters now run all
+Model 7 internal deployments; it does not say how the issues were found, so reading it alongside
+OpenAI's claim is the vault's inference. All of these are vendor claims: no run counts, harness or
+exploit are published.
+
 ## Personal browser agents, and injection through voice, screen, and page
 
 [[Paul Kinlan - My Voice Harness Is My New Operating System]] states the confused-deputy risk for a personal voice harness without softening it. Anything
@@ -910,6 +930,17 @@ in-browser changes, and granted tools have no stated per-call approval.
 
 Both posts describe [[Paul Kinlan]]'s own prototypes, with no incident or detection data. Their value
 here is that the author marks where his own isolation stops.
+
+A desktop example is [[walidboulanouar - Freefall - Open-Source Voice and Screen Agent for macOS]].
+It "Asks only before what you cannot undo" (sending, deleting, "purchases and payments", "entering
+credentials"), but "Settings > Safety turns confirmations off entirely". Confirmations show a
+countdown pill ("Press Search in 30 seconds"), and the README does not say whether the action runs
+when the countdown ends. "Esc twice" within one second stops everything. Password fields are never
+read, and Private mode captures one app only. There is "No telemetry", but by default the whole
+screen goes to the chosen model providers. The MCP server's bearer token is powerful: "Anyone with
+the token can use the same brain and see screen images." The README does not address prompt
+injection from screen content, which is the gap Kinlan names above. The project is open source with
+thin testing; see [[Computer Use Agents]].
 
 ## An always-on agent's permissions: a credential proxy, classifiers, and deferred approvals
 
@@ -1006,6 +1037,35 @@ Actions workflows, "which matters because workflows are code with credentials at
 
 Code scanning findings "don't block merges unless you configure that separately". A baseline that only
 notifies does not constrain an agent that merges on its own. See [[GitHub]].
+
+## A vendor's own enforcement hierarchy for a coding agent
+
+[[Lydia Hallie - Rethinking Claude Code Best Practices]] ranks Claude Code's controls by how hard
+they bind. A "never or always in your CLAUDE.md **is still up to the model**", so unbreakable rules
+belong in "a deny rule, a hook or a CI check". The auto-mode classifier is "really just a second
+model". In an August study of "1,053 paid testers", "Only about 14% of people caught" a planted
+dangerous command, and "Auto mode blocked 89% of those same commands". The post itself warns that
+these numbers "don't tell you how often a command like that comes up or gets through in a normal
+session." Deny rules are deterministic but match text only: `Bash(git push *)` "also matches
+`git push --force`", and they "only see the command, not what it does". The OS sandbox "isn't a
+security boundary", and a cloned repo's `.claude/settings.json` "can loosen these settings or even
+turn the sandbox off". Cloud threads "don't read the `.claude/settings.json` in your repo", so CI
+and review must catch what they do. This is the vendor's own ordering of its controls, consistent
+with the hierarchy at the top of this page; the only measurement is the single planted-command
+study.
+
+## An agent's model, prompt and tools as runtime flags, and who owns the kill switch
+
+[[Luca Rossi - Feature Management in the Age of AI]] applies feature-flag practice to agents. The
+same switch that separates deploy from release can change "an agent's model provider, system prompt
+and tool access in production, without redeploying". This is how LaunchDarkly's AgentControl is
+described, in a piece the vendor sponsored. That gives an operator a way to cut a misbehaving
+agent's tools or swap its model without a code change. Rossi's checklist asks an ownership question
+this page has not: "for each risky area, is there a person who can turn things off, and do they know
+it?" The caveat is that a flag service becomes a dependency of every flagged path. Rossi warns it
+easily becomes "the system with the highest throughput in your product", where "an outage in it can
+hit everything that depends on it". A runtime control is only as available as the service that holds
+it.
 
 ## Open questions
 
@@ -1160,3 +1220,9 @@ notifies does not constrain an agent that merges on its own. See [[GitHub]].
 - [[Alook - Your Agents Need a Discord Not a Terminal]]
 - [[Paul Kinlan - In-Browser LLM Router Without Exposing API Keys]]
 - [[GitHub]]
+- [[OpenAI - Dynamic Weird Machine Programming]]
+- [[Anthropic - AI R&D Risk Update December 2026]]
+- [[walidboulanouar - Freefall - Open-Source Voice and Screen Agent for macOS]]
+- [[Lydia Hallie - Rethinking Claude Code Best Practices]]
+- [[Luca Rossi - Feature Management in the Age of AI]]
+- [[Computer Use Agents]]

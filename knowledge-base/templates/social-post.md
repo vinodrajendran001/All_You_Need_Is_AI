@@ -138,7 +138,8 @@ status: draft
 
 <!-- Same idea, different room. Give BOTH forms below and mark which one to ship.
 
-     A) Standalone post - one self-contained post, <= 280 characters including the link.
+     A) Standalone post - one self-contained post, <= 280 characters including the primary
+        article's link.
         It must contain the situation, the core idea, and the practical meaning — not merely tease
         the thread. Use one number only when its condition also fits.
         Print the character count next to it. Count it, do not estimate.
@@ -163,7 +164,8 @@ status: draft
      no "1/n" if the platform already numbers posts, and no engagement bait.
 
      Same hard rules as LinkedIn: no claim outside `pages_used`, numbers verbatim, no author or
-     publication names, every source link present in the thread, and anything the vault flags as uncertain or
+     publication names, every source link present in the thread, and anything the vault flags as
+     uncertain or
      self-reported stays hedged. -->
 
 **A) Standalone** (n chars):

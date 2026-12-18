@@ -3892,3 +3892,36 @@ unchanged apart from growth with the new captures, and raw metadata was not norm
 
 All raw files are byte-identical to the lint baseline, and the historical log is an exact prefix
 of this log. This pass did not stage, commit, or push.
+
+## [2026-12-18] lint | Empty Capture Removed at the Owner's Request
+
+At the owner's request, the empty (0-byte) raw capture
+`Is the new model better for your work - Here is how to check.md` was deleted from
+`raw/sources/`. It had no content, no source ID, and no summary, and [[2026-12-18 Lint Pass]] listed
+it as a standing uncited capture. No other raw file changed. The raw collection is now **577
+top-level captures / 648 files**, and the overview's current picture and December 18 section say
+so. Earlier log entries and the lint report keep their historical wording.
+
+## [2026-12-18] post | Author Lens and Multi-Article Posts
+
+The vault owner asked for two Post workflow changes, effective from the next run. The rules
+changed in the root `CLAUDE.md` Post workflow, `templates/social-post.md`, and [[Post Archive]].
+
+- **Author lens.** Every post now reads its articles through the owner's professional focus:
+  production LLM inference, request routing, GPU co-scheduling, Kubernetes model serving, compute
+  efficiency, and on-device or automotive systems under tight latency and hardware limits. The
+  owner's summary is recorded under `## Author lens` in [[Post Archive]], and it is the only
+  permitted source of first-person experience. A recorded result may be quoted with the same
+  numbers, conditions, and scope, at most once per post. Invented experience and employer-internal
+  detail remain banned, and the lens may interpret articles but not change their findings.
+- **Multi-article synthesis.** A post now combines two to four articles, at least two from the
+  window, into one interpreted thesis. Each article has a stated role and keeps its own numbers
+  and caveats; cross-article claims need support from the articles or the vault.
+- Candidate scoring gained a **lens fit** hard gate alongside clarity and completeness. The
+  LinkedIn anatomy gained per-article paragraphs, a connection, and a "from where I sit" passage;
+  the target is now 400-600 words. The X thread is now 6-8 posts, and the closing posts carry
+  every source link. The reader and fact checks now cover each article's role, per-article number
+  conditions, and experience statements against the Author lens.
+
+The voice rules, ByteByteGo exclusion, window rules, and cooldown are unchanged. Earlier posts
+keep their single-article form. No post, source, or page total changed.

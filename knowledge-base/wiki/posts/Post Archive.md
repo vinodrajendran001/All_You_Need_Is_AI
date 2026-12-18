@@ -1,7 +1,7 @@
 ---
 type: post-archive
 created: 2026-08-29
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - post
 status: active
@@ -9,8 +9,8 @@ status: active
 
 # Post Archive
 
-Ledger of LinkedIn and X posts drafted from this vault. Each run produces **one idea in one file, written for both
-platforms** — a long-form LinkedIn post plus an X standalone and thread. The **Post** workflow in the root `CLAUDE.md`
+Ledger of LinkedIn and X posts drafted from this vault. Each run produces **one thesis built from two to four
+articles, in one file, written for both platforms** — a long-form LinkedIn post plus an X standalone and thread. The **Post** workflow in the root `CLAUDE.md`
 reads this page first, then the newest non-superseded ready/published post's `covers_through`
 date, to work out which ingest window it should cover next. Editorial replacements reuse and
 rescan the rejected draft's original window, including later same-day ingests.
@@ -31,12 +31,60 @@ from ingestion, wiki evidence, or historical posts.
 - Open LinkedIn with an honest curiosity hook that would stop any reader, technical or not. It
   must be true and answered by the post.
 - Write the body in the first person, as the owner's own understanding explained to readers.
-- Leave author and publication names out of the post bodies; end each body with the source link.
+- Leave author and publication names out of the post bodies; end each body with the source links.
 - Close with **My takeaway** and, when the vault supports it, **My opinion** on what could be done
   further or better.
 - First person covers understanding and opinion only, never invented experience.
 
 Posts drafted before this date keep their original style.
+
+**Multi-article synthesis (2026-12-18 onward).** Each post combines two to four articles, at
+least two from the window, into one interpreted thesis. Each article has a stated role
+(evidence, contrasting result, mechanism, limitation, or practical case), keeps its own numbers
+and caveats, and is linked at the end of the body. Posts drafted before this date are
+single-article and keep that form.
+
+## Author lens
+
+Every post from 2026-12-18 onward is read through this lens. It is the owner's own professional
+summary, supplied on 2026-12-18. It is the **only** permitted source of first-person experience
+in a post. Quote results with the same numbers, conditions, and scope; use at most one per post,
+and only where it illuminates the articles. Do not add employer-internal detail or imply
+that a technique from an article was tried at work.
+
+**Focus.** Building and optimizing production AI systems, with a focus on LLM inference, AI
+workload orchestration, and compute efficiency. Current work at AUMOVIO (formerly Continental
+Automotive) spans Kubernetes-based model serving and resource-constrained automotive systems;
+orchestration work covers request routing and GPU co-scheduling under timing constraints. Also
+develops on-device multimodal and agentic systems, including real-time video question answering
+and conversational assistants that monitor vehicle signals and execute actions. The work covers
+model development, evaluation, and deployment, with attention to latency and the constraints of
+the target hardware.
+
+**Recorded results (quote exactly).**
+- KV-cache-aware routing benchmarks for a vLLM/Kubernetes engineering assistant: **93.6%** lower
+  shared-prefix median time to first token (TTFT) and **4.1x** peak SLO-compliant multi-turn chat
+  goodput.
+- A GPU co-scheduling runtime on NVIDIA Jetson AGX Thor: **29%** lower end-to-end
+  driving-pipeline time versus uncoordinated execution while running a multimodal driving model
+  alongside LLM inference on one GPU.
+- Fine-tuned and quantized small language models for embedded cockpit systems: **20 tokens/sec**
+  inference.
+- Earlier, at Siemens Mobility and Rolls-Royce: transformer-based diagnostics, demand
+  forecasting, physics-guided digital twins, and industrial computer vision, with a **20%**
+  reduction in inventory costs and digital-twin calibration time cut from **two weeks to two
+  hours**; led cross-functional teams deploying ML systems for early engine failure detection.
+
+**Audience aim.** Interest in inference, model optimization, and AI workload orchestration roles
+where performance gains translate into usable systems, including Applied AI and Forward Deployed
+Engineering work with hands-on responsibility for taking models into production. Posts should
+show that judgment: what holds up under real latency, GPU, and device limits, and what does not.
+They are not job ads; never close with a hiring pitch.
+
+**Lens questions for every post.**
+- What does this change for serving, routing, scheduling, or deploying models?
+- Does the result survive a latency budget, a shared GPU, or a fixed edge device?
+- What would I measure before trusting it in production?
 
 ## Cooldown rule
 

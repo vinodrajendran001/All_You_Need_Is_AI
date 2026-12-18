@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-22
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - recursive-self-improvement
@@ -34,6 +34,9 @@ source_ids:
   - src-2026-11-22-zhang-li-recursive-self-editing
   - src-2026-12-08-benjamin-todd-verifiable-tasks
   - src-2026-12-04-kaplan-pacing-frontier-loss
+  - src-2026-12-14-sakana-ai-sakana-code-fugu-max-v2
+  - src-2026-12-10-anthropic-ai-rd-risk-update
+  - src-2026-12-11-romeo-dean-deployment-lag
 status: active
 ---
 
@@ -166,6 +169,15 @@ directions.
 SIA updates both a task agent's harness and its weights; Recursive Harness Self-Improvement edits a
 harness partly to produce **better traces for training future models**. This is the least speculative
 description of where the field is going, and it is the one the evidence supports.
+
+Sakana AI ships this pattern as a product ([[Sakana AI - Sakana Code and Fugu Max v2]]). Sakana Code
+is an open-source (Apache 2.0) harness custom-tuned for its Fugu orchestration model. The stated loop
+is that "Execution signals from the harness continuously improve the model, while the model in turn
+refines and extends the harness itself", which it calls "closing the loop for recursive
+self-improvement (RSI)". The Japanese text describes MASS (Multi-Agent Self-Supervision): one model
+acts as solver, workflow improver and evaluator, then retrains on successful workflow traces. The
+release calls itself "just the first turn of the loop" and reports no model update trained on Sakana
+Code traces yet, so this is a stated plan rather than a measured self-improvement result.
 
 ### Why the verifier has to stay out of reach
 
@@ -562,6 +574,29 @@ of the cost, because being first matters. Races in compute spending would move f
 inference. This is Tillman's argument, not an observation. See [[Automated AI Research]] and
 [[Test-Time Scaling]].
 
+## The lab's own verdict: a threshold crossed through acceleration, not substitution
+
+In [[Anthropic - AI R&D Risk Update December 2026]], [[Anthropic]] says its internal "Model 7"
+crosses the RSP threshold "Automated R&D in key domains" through "dramatic acceleration", meaning
+an observed or expected doubling of the rate of progress. It does not cross through full
+substitution for researchers. Anthropic says its models cannot fully automate AI R&D, but "as
+complements to humans, they are capable of accelerating progress significantly". Its central AECI
+estimate is a **2.17×** slope increase (95% CI 1.74× to 2.67×). The method moves this number.
+Including excluded computer-use scores gives 1.78×. The August method gives 1.9×. Other link
+functions give 4.0× or 1.1×. Anthropic says the late-2026 acceleration "seems likely to be
+substantially AI-driven". Fully autonomous production contributions now occur but "are still not
+a large contributor", which the report presents as an update on METR's "signs of life" above. It
+changes its catastrophic-risk description from "low" to "uncertain", and says substantial further
+acceleration "might become technically feasible in the next 3–12 months". Its responses include a
+pretraining delay of at least six weeks and an experimental 14-day wait before new frontier models
+are used for capabilities research (see the deployment-lag section below).
+
+*Reading rule:* The report says its AECI scores are "not directly comparable" with earlier outputs.
+Do not treat 2.17× as confirming or contradicting METR's 1.9× above. Both are first-party data on
+internal benchmarks. The report's note that METR found a range of 1.1× to 2.9× across link
+functions on October data makes Zvi's link-function caveat above concrete. Under this page's editable-set test, the lab's own reading is
+still acceleration through assistance, not yet recursion.
+
 ## Two labs argue over what number to pace with
 
 [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]] answers a proposal from OpenAI's Jakub Pachocki for "common limits" based on loss and other
@@ -578,6 +613,28 @@ track with an evaluation or metric" and gives no method. This links the policy d
 lab-internal speed-up measurement above, which is itself reported on AECI. It is a lab executive's
 position, built on Anthropic's own index and self-reported chart data; Pachocki's post is not in the
 vault.
+
+## Pacing by which model may do the research: deployment lags
+
+[[Romeo Dean - On Dwarkesh's Deployment Lag Proposal]] analyzes a different lever from Kaplan's
+metrics. A new model "can't be used in the development process of future AI models" for N days, and
+Dwarkesh Patel's version starts the clock at public release. Dean supports it but warns of "too
+little, too late". By April 2027, the earliest a law like California's SB 27 could start, his
+modeling gives "a 20% chance on Eli's views (37% on Daniel's) that SAR has already been achieved",
+cut to "7% (22%)" by an immediate voluntary 90-day lag. A 90-day legal lag delays median SAR "~3
+months" and TED-AI "~6 months", so he recommends "9-12+ months" and/or an R&D compute ceiling. Lags
+slow the loop more as takeoff speeds up: "a 90-day waiting period makes the time from SAR to TED-AI
+a median of 1.6x longer". But "a lag ... can't stop progress". Even 24 months "still leaves a 52%
+chance of SAR before 2029 on Eli's parameters (72% on Daniel's)". All figures are model outputs from
+distributions that "imperfectly attempt to replicate" the forecasters' views.
+
+The two framings of the 14-day figure differ, and both are kept. Dean relays, from Dario Amodei's
+essay, that Anthropic "is committing to piloting at 14 days". Anthropic's own report
+([[Anthropic - AI R&D Risk Update December 2026]]) words the pilot as an experimental policy that,
+"for the first 14 days after training" a frontier-advancing model, it will not be applied to
+capabilities research, and says the policy "was not in effect" for the models it describes. That
+clock starts at the end of training. Dwarkesh's proposal, which Dean endorses, is to start it at
+public release instead.
 
 ## Open questions
 
@@ -689,3 +746,7 @@ vault.
 - [[Linghua Zhang and Yunhe Li - Recursive Self-Editing - LLMs Program Their Own Weight Edits]]
 - [[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]]
 - [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]]
+- [[Anthropic - AI R&D Risk Update December 2026]]
+- [[Romeo Dean - On Dwarkesh's Deployment Lag Proposal]]
+- [[Sakana AI - Sakana Code and Fugu Max v2]]
+- [[Sakana AI]]

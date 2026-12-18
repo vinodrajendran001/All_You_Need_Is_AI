@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-06
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - ai-agents
@@ -27,6 +27,7 @@ source_ids:
   - src-2026-12-05-alook-agents-need-a-discord
   - src-2026-12-06-michal-przadka-factory-worker
   - src-2026-12-03-yc-software-qm-readme
+  - src-2026-12-16-epoch-inference-scaling-research-math
 status: active
 ---
 
@@ -292,6 +293,14 @@ model". The study is one lab's work with three runs for most settings. Claude's 
 stopped early, so Claude's teams and single agents were not compared at matched spend. See
 [[Benchmark Optimization]] and [[Test-Time Scaling]].
 
+### A research-math test with no parallelization penalty
+
+[[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]] reaches the opposite result to the matched-budget test above, on different work. Epoch gave GPT-6 Astra and GPT-6.2 Astra 32 times the $300 default budget on each of 68 open Erdős problems, spent at equal cost as best-of-32, one long trajectory, or a 32-agent leaderless swarm whose agents shared a virtual filesystem used as a message board. GPT-6.2 Astra's swarm solved **25%** against **21%** for the long trajectory, and "every problem solved by the long trajectory was also solved by the swarm", though an exact McNemar test does not separate the two (p = 0.25). GPT-6 Astra's swarm and trajectory (7% and 9%) differed "on a single problem". Epoch uses the same Toby Ord "stepping on toes" model as Zanichelli. If λ were 0.5, the swarm should have matched the trajectory at $1,076 of spend; there the trajectory had solved 12% against the swarm's 25% (p = 0.004), so Epoch says GPT-6.2 Astra's results "reject at the 5% level" values as low as Ord's **0.48**–**0.68**. GPT-6 Astra "solved too few problems to be informative" on λ.
+
+Structure did not matter. A leader swarm, with leadership set by the prompt alone, was run only on 16 easier problems, and it and the leaderless swarm "solved all 16, at similar costs". A tree swarm with a strictly enforced hierarchy (a root, 5 managers and 26 members, no shared board) was "essentially the same" as leaderless up to $4,280 per problem.
+
+The vault keeps both results. Zanichelli found teams below a single agent in 54 of 70 comparisons, and a restarted single agent removed the one apparent team premium. Epoch found a swarm at least as effective as one long trajectory, with no restarted-agent arm. The studies differ in task (unsolved proofs with a Lean verifier against bounded engineering and optimization tasks), budget and harness, and the vault cannot yet isolate the cause. Epoch's agents lacked programmatic access to their board, which Epoch expects "reduced swarm performance somewhat", and each method ran once per problem. Epoch also calls its findings "mostly contrasting" with [[METR]]'s Q4 2026 swarm experiments, which the vault knows only through Epoch's description.
+
 ### A self-built bureaucracy, and swarms past their training size
 
 [[Ethan Mollick - Fable 5.2 and Jagged AGI]] gives a first-person account of an emergent
@@ -384,7 +393,8 @@ review quorums do not always converge.
 - When peers share models and prompts, how should a coordination layer discount agreement that comes
   from common provenance?
 - Would the team gains reported by Cohere and General Reasoning survive a single agent restarted
-  into fresh sessions at the same budget, the control that removed the git-to-zig premium?
+  into fresh sessions at the same budget, the control that removed the git-to-zig premium? Epoch's
+  swarm result on open Erdős problems was also measured without that control.
 
 ## Related pages
 
@@ -428,3 +438,6 @@ review quorums do not always converge.
 - [[Alook - Your Agents Need a Discord Not a Terminal]]
 - [[Michal Przadka - I Am a Factory Worker Now]]
 - [[Y Combinator Software - QM Multiplayer Agent Harness for Teams]]
+- [[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]]
+- [[Epoch AI]]
+- [[METR]]

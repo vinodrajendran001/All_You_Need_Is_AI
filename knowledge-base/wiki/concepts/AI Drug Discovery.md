@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-18
 tags:
   - concept
   - drug-discovery
@@ -10,6 +10,8 @@ tags:
 source_ids:
   - src-2026-11-06-koller-data-grow-in-dish
   - src-2026-07-30-teaching-open-model-science
+  - src-2026-12-10-google-deepmind-alphafold-kinome
+  - src-2026-12-16-xinming-tu-compressing-the-world
 status: active
 ---
 
@@ -95,6 +97,10 @@ raised coverage more than **eightyfold**, while scientists set the standards and
 with each flag. That is [[LLM-as-a-Judge]] applied to lab images rather than text, without a
 reported inter-expert baseline.
 
+### A third kind of contribution: structure-based maps of what to test
+
+The two layers above are manufacturing new measurements and training agents to gather existing evidence. [[Google DeepMind - AlphaFold Kinome - Mapping the Internal Wiring of the Cell]] adds a third: a structure predictor that turns an unmapped biological space into ranked, testable hypotheses. For "more than 95% of known protein phosphate sites across species", the responsible kinase is unknown. AlphaFold Kinome, "built on AlphaFold 3", models the kinase, the full-length target and cofactors together and ranks every candidate kinase for a site. By the developer's account it would cut "the typical shortlist" a biologist must test "by nearly two-thirds" (a known kinase typically in the top 12 of 372 human Ser/Thr kinases, against the top 33 for wet-lab peptide screens). Each site gets a five-tier trust score. The top four tiers "contain roughly 80% of catalogued human protein sites", and the Very Low tier "flags predictions for abstention". One live-cell check, on the yeast kinase Ark1 with Sir Paul Nurse's lab, saw newly predicted targets lose their phosphate tags "within minutes". Like the sources above, it stops short of the clinic. The post mentions cancer mechanisms but reports no drug-discovery outcome, every figure is first-party, and the preprint is not in the vault.
+
 ## Open questions
 
 - How do a lab's data-quality metrics, such as barcode efficiency or agreement with expert QC,
@@ -105,6 +111,7 @@ reported inter-expert baseline.
   found?
 - Which biological questions admit synthetic or simulated data, given Koller's claim that biology
   cannot be reasoned to from first principles?
+- How much can models learn from existing biological records before experiments become the bottleneck? [[Xinming Tu - Compressing the World]] argues that compressing data "can only find what is in the data". The PDB adds only about seventeen thousand structures a year. Of generated data (a model's own output, another model's output such as AlphaFold predictions, or simulator output), Tu writes that "none can tell it what has never been tested in the world". His case for labs in the loop is that experiments supply new answers, and because each takes weeks in biology, the choice of question matters most. This sits alongside Koller's claim on this page that biology cannot be reasoned to from first principles. Tu's own measurements (Claude models predicting protein geometry from PDB files) show local learning only: without a related structure, Fable 5.2 reaches 0.37 lDDT against ESMFold's 0.87. See [[Language Modeling as Compression]].
 
 ## Related pages
 
@@ -116,3 +123,8 @@ reported inter-expert baseline.
 - [[LLM-as-a-Judge]]
 - [[Reward Design for RL]]
 - [[Automated AI Research]]
+- [[Google DeepMind - AlphaFold Kinome - Mapping the Internal Wiring of the Cell]]
+- [[Xinming Tu - Compressing the World]]
+- [[Google DeepMind]]
+- [[Agent Skill]]
+- [[Language Modeling as Compression]]

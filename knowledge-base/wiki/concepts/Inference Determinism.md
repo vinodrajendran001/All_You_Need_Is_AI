@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-20
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - inference
@@ -15,6 +15,7 @@ source_ids:
   - src-2026-11-11-cam-pedersen-derive-kernels
   - src-2026-11-20-ankit-gupta-vibecoding-inference-chip
   - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
+  - src-2026-12-15-voyage-ai-ilogs
 status: active
 ---
 
@@ -112,6 +113,7 @@ long generations.
   paying — evaluation, regulated decisions, incident reproduction, RL rollouts?
 - Can integer-only inference scale beyond a 0.6B model with acceptable quality and prefill speed?
   DetLLM's int8 prefill still runs at about 0.13× fp16.
+  - 2026-12-18: [[Voyage AI - ilogs - 26x Faster Lossless Compression with LLMs]] is a production use of integer-only inference where exactness is the whole point: a lossless compressor's decoder must reproduce the encoder's probabilities bit for bit. Its model is Qwen3-0.6B-Base pruned from 28 to 13 layers, with integer weights, activations and cache, fixed tile shapes, and the arithmetic coder on the GPU. On an Apple M5 Max laptop, all 7 test archives matched the H100's "byte for byte" and unzipped exactly, at about 11× slower than the H100. The authors credit Thinking Machines' batch-size nondeterminism finding for choosing integer kernels. It does not answer the scaling question: the model is a pruned 0.6B model, and ilogs reports compression ratios rather than generation quality. It does show the approach is fast enough (about 19 minutes per GB of zip plus unzip, first-party and extrapolated from small samples) for a real workload. See [[Language Modeling as Compression]].
 - How often do near-ties change outputs on real workloads, as opposed to one prompt?
 - Is variable-length speculation fundamentally incompatible with batch invariance, or only in
   DeepInfer's configuration?
@@ -140,3 +142,5 @@ long generations.
 - [[Sparse Attention]]
 - [[Mixture of Experts]]
 - [[Qwen]]
+- [[Voyage AI - ilogs - 26x Faster Lossless Compression with LLMs]]
+- [[Language Modeling as Compression]]

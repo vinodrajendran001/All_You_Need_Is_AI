@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-18
 entity_kind: organization
 tags:
   - entity
@@ -12,6 +12,7 @@ source_ids:
   - src-2026-12-06-eric-zhang-inference-routing
   - src-2026-12-08-daniel-kang-formally-verified-zdr
   - src-2026-12-04-paul-kinlan-in-browser-ai-router
+  - src-2026-12-14-perplexity-collaboration-beats-routing
 status: active
 ---
 
@@ -52,6 +53,7 @@ The sources that discuss it directly give it three roles:
 - 2026-12-04: [[Paul Kinlan - In-Browser LLM Router Without Exposing API Keys]] lists OpenRouter as
   one of five provider routes (with Anthropic, OpenAI, Gemini, and local Ollama) in a browser-side
   key-custody router.
+- 2026-12-18: [[Perplexity - Collaboration Beats Routing]] benchmarks OpenRouter's Auto Router on agentic tasks. Over eight models and 398 tasks it scored **38.8%** at **$3.32** per task, "more than 15 percentage points below a single run of GPT-6.1 Sol at nearly twice the cost", and below a no-choice frontier of pass@k and random mixes. Restricted to Gemini 4 Neon and DeepSeek-V4.1-Flash on 158 tasks, it scored **41.4%** at **$7.06**, against **53.1%** at **$3.32** for Neon leading Flash. This is a competitor's evaluation, run once per task, and the restriction to two models may not match how Auto is normally configured. Since Auto classifies with Jev (per [[Eric Zhang - Inference Routing]]), its result is not fully independent of the Jev Router's.
 - OpenRouter's own posts are vendor sources. Its routing-policy descriptions in the vault come from
   third parties relaying its blog.
 
@@ -63,3 +65,5 @@ The sources that discuss it directly give it three roles:
 - [[Context Engineering]]
 - [[Tool Roster Economics]]
 - [[Model Context Protocol]]
+- [[Perplexity - Collaboration Beats Routing]]
+- [[Perplexity]]

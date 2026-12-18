@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-13
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - mathematics
@@ -21,6 +21,8 @@ source_ids:
   - src-2026-12-05-zvi-mowshowitz-ai-cryptography
   - src-2026-12-07-vitalik-buterin-sub-n-log-n-multiplication
   - src-2026-12-08-benjamin-todd-verifiable-tasks
+  - src-2026-12-16-epoch-inference-scaling-research-math
+  - src-2026-12-14-meta-ai-research-code-proof
 status: active
 ---
 
@@ -51,6 +53,7 @@ The vault's cases, ordered roughly by how strongly the result has been checked:
 | Case | Who did the work | What checked it | Caveat |
 | --- | --- | --- | --- |
 | Aaronson-Ambainis conjecture, open since 2008 ([[PSI Research - A Proof of the Aaronson-Ambainis Conjecture]]) | PSI's internal research system, using a non-public Anthropic model. A human scoped, ran, and reviewed the work. | Lean accepted the proof, and later an improved version. An advisor audited the proof. Stanford researchers are reading it. | First-party; no peer review recorded; the Lean statement and code are not shown |
+| Six Erdős problems with no prior published solution: #66, #101, #104, #595, `Erdos713.parts.i`, #773 ([[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]]) | GPT-6 Astra and GPT-6.2 Astra agents (independent attempts, long trajectories and swarms) with up to 32× the benchmark's $300 default per problem, about $4.5 million in total | Lean, through the Comparator checker, "robust to a submission that actively tries to cheat"; experts vetted the formal statements when the benchmark was built, and "AI did not find any exploitable misformalizations" | Run and reported by the benchmark's maker; compute is disclosed in dollars, unlike most rows; the six bring FrontierMath Erdős to 26 of 68 solved publicly; each method ran once per problem |
 | Yang-Mills construction, short-distance step only ([[Charlie Wood - AI Comes for Quantum Field Theory]]) | Two groups: OpenAI, announced October 26 and handed to a committee of physicist "shepherds"; separately Ethan Sussman and Levent Alpöge (Anthropic) with Claude, extending Tadeusz Balaban's 1980s program | OpenAI: Lean code that "runs to over 1 million lines". Sussman-Alpöge: a 1,400-page proof plus a Lean version described as "certifying its correctness". Named experts assessed the short-distance step | Partial: neither construction controls long distances, and OpenAI's "proof made no progress on the mass gap"; OpenAI's long-distance step is "a bit of a cop-out" (Imbrie); who checked that the Lean statements match the claimed theorems is not reported |
 | 48-multiplication algorithm for 4x4 complex matrices ([[Philipp Schmid - Recursive Self-Improvement]]) | AlphaEvolve's automated search | The result is a concrete algorithm, one multiplication fewer than Strassen's **49** | Reported through a survey |
 | Formal-math benchmarks ([[Ramez Naam - Can a Million AI Agents Create Superintelligence]]) | Agent teams on predeclared theorem statements | Scored tasks: Opus 5.5 on **49** weighted statements; a Lean speed exponent | Measures scaling, not discovery |
@@ -89,6 +92,8 @@ Bauerschmidt's open group meets weekly; "You definitely have to use agents to de
 he says. The article reports researchers' assessments and checks no proof. Who checked that the Lean
 statements match the claimed theorems is not reported, which is the gap described in the next
 subsection.
+
+The same two-place shift appears when the proof is about software. [[Meta AI Research - Code Proof For Everybody]] calls it the "semantic gap": a Lean proof "ties together an idealized program and an idealized intent, neither of which is the physical system or the human thinking behind it." For code, the formal statement has a second unchecked layer, the semantics of the programming language. Meta's options run from a certified C semantics (CompCert) to semantics an LLM "vibes" for a single program and tests against compiler conformance suites. The authors expect these vibed, tested semantics to serve as "a placeholder" until more rigorous, CompCert-style semantics exist. Their appendix also reports a small proof-method comparison on one program: on Quicksort, a direct semantic proof used **1.38M tokens** and a VCGen proof **1.08M tokens**, "a modest win for VCGen". The work is first-party. See also [[Nikolas Göbel - Informal Verification]].
 
 ### The statement gap is reported, not hypothetical
 
@@ -245,3 +250,7 @@ and the open questions below).
 - [[AI-Discovered Cryptographic Attacks]]
 - [[OpenAI]]
 - [[METR]]
+- [[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]]
+- [[Epoch AI]]
+- [[Meta AI Research - Code Proof For Everybody]]
+- [[Meta]]

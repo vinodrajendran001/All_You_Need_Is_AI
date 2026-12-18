@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-10
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - routing
@@ -39,6 +39,8 @@ source_ids:
   - src-2026-11-25-cheng-platos-key
   - src-2026-12-06-eric-hartford-local-ai-daily-driver
   - src-2026-12-07-mikael-klabbet-local-llm-development
+  - src-2026-12-14-perplexity-collaboration-beats-routing
+  - src-2026-12-14-sakana-ai-sakana-code-fugu-max-v2
 status: active
 ---
 
@@ -411,6 +413,8 @@ the cheapest destination for a stable, well-labelled prediction may be a convent
 than any foundation model. The example is a design sketch, with no reported deployment, latency, or
 cost; see [[Tabular Foundation Models]] and [[Typed Probabilistic Decision Models]].
 
+[[Sakana AI - Sakana Code and Fugu Max v2]] makes the router itself a trained model and the default inside a harness. Fugu Max v2 is "trained end-to-end to schedule each piece of work to the most suitable model" among "open, closed, and customized models", so routing becomes a model capability rather than a router in front of the agent. Training starts with "pure performance maximization" and then rewards "cost-efficient orchestration strategies", and "Adaptive mid-response re-routing" handles provider outages. It is priced at "$1.0/$4.5/$0.1 per 1M input/output/cached tokens". On vendor runs it scores 85.0 on DeepSWE at $0.56 per task, against Gemini 4 Carbon's 79.6 at $6.15. The competitor figures are third-party numbers "under that source's own settings", so the comparison mixes protocols, and on MMMU-Pro Fugu's cost per task is higher than the compared models'. See [[Sakana AI]].
+
 ## A product agent routes by task type between its own model and third-party models
 
 [[Josh Clemm - How We're Training a Figma-Fluent Editing Model]] describes routing inside Figma's
@@ -485,6 +489,12 @@ for planning and Qwen4 for implementation", because the local model generated co
 "worse in guessing what I really wanted" (**10** corrections against GPT's **4**). Neither reports a
 measured router. Hartford's case is argued from cost and privacy, and Mikael's comes from one run.
 
+## The usual oracle overstates routing headroom, and in-task delegation beat hosted routers
+
+[[Perplexity - Collaboration Beats Routing]] questions how this page's gains are measured. A single-run look-ahead oracle, which keeps each task's best model on the runs it is graded on, rewards luck. With eight models × 398 tasks × eight runs, it scores **78.2%**, but its choices score **57.9%** on fresh runs, "below the 60.5% that Gemini 4 Neon achieves on its own". A cross-fit oracle (choose on earlier runs, grade on a fresh one) cuts the gain over the best single model from **17.7** to **8.6** points with seven prior runs. Against a "no-choice frontier" of single models, pass@k and random mixes, the hosted [[OpenRouter]] Auto Router (**38.8%** at **$3.32**) and [[TypeSafe AI]]'s Jev Router (**36.7%** at **$3.57**) each score "more than 15 percentage points below a single run of GPT-6.1 Sol at nearly twice the cost". Since Auto classifies with Jev (per [[Eric Zhang - Inference Routing]]), the two router results may not be independent.
+
+The alternative tested is a strong lead delegating subtasks to a cheap partner with a written brief. On 158 tasks, Gemini 4 Neon leading DeepSeek-V4.1-Flash scored **53.1%** at **$3.32**, against **41.4%** (**$7.06**) and **40.9%** (**$6.94**) for the two routers restricted to the same two models, at about twice the cost. This extends "A team can route by role" above with dollar figures. Caveats: it is vendor research, the largest savings come on Perplexity's own WANDR benchmark, the routers were restricted to two models they may not be tuned for, and the pairs and routers ran once per task. See [[Agent Delegation]].
+
 ## Open questions
 
 - A typed router's latency advantage assumes one shot at a bounded option set. What happens to the
@@ -513,6 +523,7 @@ measured router. Hartford's case is argued from cost and privacy, and Mikael's c
 - Uber's worker-model downgrade cut one skill's cost by 46% and another's not at all in a week. Can
   a skill's suitability for a cheaper worker be predicted from what it does, or must every skill be
   measured after the change, as Uber does?
+- Perplexity's cross-fit oracle roughly halves the headroom a single-run look-ahead oracle suggests. How much of the routing gain reported elsewhere on this page would survive a cross-fit oracle and a no-choice frontier of pass@k and random mixes?
 
 ## Related pages
 
@@ -578,3 +589,7 @@ measured router. Hartford's case is argued from cost and privacy, and Mikael's c
 - [[Tool Roster Economics]]
 - [[Bas Nijholt - I Used to Orchestrate Agents, Now I Orchestrate Orchestrators]]
 - [[OpenRouter]]
+- [[Perplexity - Collaboration Beats Routing]]
+- [[Perplexity]]
+- [[Sakana AI - Sakana Code and Fugu Max v2]]
+- [[Sakana AI]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-03
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - reasoning
@@ -24,6 +24,8 @@ source_ids:
   - src-2026-11-18-bytebytego-thinking-more-dumb
   - src-2026-11-24-zanichelli-swarms-raise-the-roof
   - src-2026-01-18-avi-chawla-llmops-decoding
+  - src-2026-12-16-epoch-inference-scaling-research-math
+  - src-2026-12-16-xinming-tu-compressing-the-world
 status: active
 ---
 
@@ -307,6 +309,12 @@ than a solo agent on 35% of benchmarks and lower on 43%, and finds no score prem
 once the single agent can restart. The restart was run post-hoc on one task, and most settings ran three
 times.
 
+## Thousands of dollars per problem: no plateau, except for resampling
+
+[[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]] runs the width-against-depth comparison at research scale. It spent "about $4.5 million at API prices" on 68 open Erdős problems. GPT-6 Astra and GPT-6.2 Astra each got 32 times the $300 default, at equal cost per problem, as 32 independent attempts, one long trajectory (median "21 days" and "about 80 million tokens of output"), or a 32-agent swarm. "The last tenfold increase in budget solved at least as many problems as the one before it" for long trajectories and swarms. Independent attempts tracked long trajectories "up to about $1,500 per problem for GPT-6.2 Astra and $2,500 for GPT-6 Astra" and then plateaued. Epoch reads this as evidence that "only the hardest problems benefit from conditioning on previous work". A model 75 days newer beat 32× scaling: one $300 GPT-6.2 Astra attempt solved 12%, against "at most 9%" for GPT-6 Astra at $9,600. Epoch's logistic fit treats a better model as worth "about 40 times" the budget. The cost of solving the same problem also varied 2–10× between independent attempts.
+
+This sits uneasily with the matched-budget section above, and the vault keeps both readings. There, a single agent restarted into fresh sessions beat one long session and teams on git-to-zig, and teams scored below a single agent in most comparisons. Here one long trajectory kept improving with no restart arm reported, and GPT-6.2 Astra's swarm was at least as effective as the trajectory (25% against 21%; see [[Multi-Agent Coordination]]). The capture does not say how a 21-day trajectory managed its context, the tasks differ (unsolved proofs with a Lean verifier against bounded benchmarks), and each Epoch method ran once per problem. The "$1–$30 million per benchmark problem" needed to solve half the set is an explicitly "naive" extrapolation from budgets topping out near $9,600.
+
 ## Does the payoff stop where training stopped?
 
 Every curve above shows returns from more compute. None asks whether the gains continue past the
@@ -375,6 +383,9 @@ for a length-only rule (first-party, no error bars).
   eight fresh sessions. The restarted agent scored highest there, and teams finished soonest. The restart
   was added post-hoc, most settings ran three times, and these are agent sessions rather than single
   reasoning traces, so the question stays open for other tasks.
+  [[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]] (2026-12-18 ingest) adds a matched-dollar comparison of best-of-32, one long trajectory
+  and a 32-agent swarm on open Erdős problems: resampling plateaued while the other two did not, but
+  there was no restarted-agent arm and each method ran once per problem.
 - **What determines N?** The saturation points above range from 8 agents in the diversity study to beyond 100
   in formal math, and nothing in the evidence explains the spread — the formal-math results in particular do
   not distinguish a sequential bottleneck from a missing insight. Within one testbed,
@@ -393,6 +404,7 @@ for a length-only rule (first-party, no error bars).
   math, and the frontier-model evidence is weak or contrary. No source here measures N, the ceiling, or
   the slope on an agentic task. For frontier models, Tillman says outsiders cannot, because labs do not
   publish how training compute is spread across tasks.
+- **When does thinking hurt a model that already knows the answer?** [[Xinming Tu - Compressing the World]] reports that Claude Fable 5.2 predicts the next residue of a protein from its PDB file best without thinking. On the 57 of 123 new-protein cases where Fable chose to think, its error rose from **3.9° to 23.0°**, while a model that did not know the answer was helped by thinking. Tu reads this as compressed knowledge and explicit reasoning interfering today, and expects future models to combine them. The result is from one task and a linked post the vault has not read, but it is a concrete case where extra test-time compute made accuracy much worse.
 
 ## Related pages
 
@@ -444,3 +456,6 @@ for a length-only rule (first-party, no error bars).
 - [[Niccolò Zanichelli - Swarms Do Not Yet Raise the Roof]]
 - [[Multi-Agent Coordination]]
 - [[Avi Chawla - Building Blocks of LLMs - Decoding Strategies]]
+- [[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]]
+- [[Epoch AI]]
+- [[Xinming Tu - Compressing the World]]

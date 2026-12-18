@@ -590,11 +590,12 @@ This wiki is the persistent knowledge layer for the `All_You_Need_Is_AI` vault. 
 
 As of December 18, 2026, the wiki has **890 typed pages**, including **544 source summaries**
 owning **570 source IDs**, **154 concepts**, and **114 entities**; page totals exclude git-ignored
-local query files. The raw collection contains **578 top-level captures** and **649 files in
+local query files. The raw collection contains **577 top-level captures** and **648 files in
 total**, not counting the four Obsidian settings files under `raw/sources/.obsidian/`;
 recaptures and equivalent clippings remain preserved without being counted as independent
 evidence. One off-domain capture, a smart-TV privacy guide clipped on October 27, is deferred
-and has no summary, as is an empty (0-byte) capture added before the December 18 ingest.
+and has no summary. An empty (0-byte) capture added before the December 18 ingest was deleted
+at the owner's request on December 18.
 
 The workspace now implements Karpathy's three-layer pattern:
 
@@ -2257,7 +2258,8 @@ included and excluded.
 Forty-two new source summaries were ingested: forty-one from Markdown captures under `raw/sources/`
 and one from a PDF, which received a companion raw note during this ingest. They add three concepts, [[Product Evals]], [[Scaling Laws]], and
 [[Language Modeling as Compression]], and one entity, [[Sakana AI]]. One empty capture,
-`Is the new model better for your work - Here is how to check.md`, is deferred.
+`Is the new model better for your work - Here is how to check.md`, was deferred and later deleted
+at the owner's request.
 
 **Anthropic says its models now accelerate its own R&D.**
 [[Anthropic - AI R&D Risk Update December 2026]] is a 49-page off-cycle update saying an internal

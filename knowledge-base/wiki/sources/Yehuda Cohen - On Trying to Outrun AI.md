@@ -45,7 +45,7 @@ Codex agents", and recently Google's Antigravity "with Gemini Neon primarily", w
 His claim: newer models "are constrained rather than liberated when harnesses aim to guide them", and
 "a light guiding touch is far more effective than rigorous ceremony." He cites Microsoft's Freehand,
 "a minimal 200-word prompt, a bash tool, and control over its own context", as corroboration and says
-it "outperforms other harnesses both in speed and outcomes".
+it "outperforms other harnesses both in speed and outcomes when used with frontier models".
 
 ### What agents still do badly
 

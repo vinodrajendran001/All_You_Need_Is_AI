@@ -39,7 +39,7 @@ On held-out tasks from the training distribution, Nibbling at low effort beats I
 - Each run used up to **400 B200s**: a trainer on 8–24 nodes of eight B200s and up to 40 8×B200 inference replicas "depending on the run". They ran a modified MILES with quantization-aware training matching Inkling's NVFP4/MXFP8 layout.
 - Kernel work: a split attention backward (~3× faster on full-attention layers); fused score centering (peak memory 157.5 → 112.8 GiB); a MegaMoE sampler with 1.9–3.6× decode throughput; a once-fine-tuned DSPARK draft head (+2.4% throughput). Moving ~1 KB of metadata per token off the critical path cut update time 652 → 254 s (2.6×).
 - Rollouts range from 727 tokens to 2.3 million, so they added a latency lane for long rollouts (16 requests with 200K prefixes: 227 tok/s per request, 367 per GPU, against 120 and 1,500 for the 128-request lane).
-- Weight sync sends a compressed XOR delta: ~5 GB per update for 394 GB of weights, median **23.2 s** (p99 51.8). Over 188 updates mean reward rose 0.42 → 0.77, median KL 0.00256.
+- Weight sync sends a compressed XOR delta: ~5 GB per update for 394 GB of weights, median **23.2 s** (p99 51.8). Over 188 updates mean reward rose from 0.42 to a peak of 0.77, median KL 0.00256.
 - Pausing idle sandboxes saved about **80%** of CPU time.
 
 ### Rewards, effort and compaction
@@ -55,7 +55,7 @@ On held-out tasks from the training distribution, Nibbling at low effort beats I
 ### Results
 
 - In-distribution: Nibbling at low effort scored **69.3** with 8.0K output tokens; Inkling at xhigh scored **61.3** with 43.4K. At high effort Inkling scored 62.0, the teachers 74.7, Nibbling **74.0**, with 40% fewer tokens than Inkling.
-- Out-of-distribution (Table 3, high effort): SWE-bench Pro 60.1 (53K) → 59.0 (34K); SWE-Atlas RF 50.0 → 44.6; Terminal-Bench 4.0 16.7 (226K) → 18.2 (149K); BrokenArXiv 58.8 → 64.1; GDP.pdf v2 17.0 → 21.0; HLE-Diamond 22.7 → 21.6. Tokens fall on every row; scores move both ways.
+- Out-of-distribution (Table 3, high effort): SWE-bench Pro 60.1 (53K) → 59.0 (34K); SWE-Atlas RF 50.0 → 44.6; Terminal-Bench 4.0 16.7 (226K) → 18.2 (149K); BrokenArXiv 58.8 → 64.1; GDP.pdf v2 17.0 → 21.0; HLE-Diamond 22.7 → 21.6. Tokens fall or hold on every row (EnterpriseOps-Gym stays at 3K); scores move both ways.
 
 ## Why it matters
 

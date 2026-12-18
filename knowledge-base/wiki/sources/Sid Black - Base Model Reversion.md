@@ -23,7 +23,7 @@ status: active
 
 Most labs release only post-trained models. Thinking Machines (comparing its Inkling 2 Small release against "base-recovered" models) and Morris (2025, on gpt-oss-20b) have claimed that fine-tuning a chat model on plain pretraining-like text recovers the base. Sid Black tests that claim openly on [[Ai2]]'s OLMo 3 7B, where the real bases are public. He fine-tunes `OLMo-3-7B-Instruct` and compares the result against two references: the released **midtrain base** (`OLMo-3-1025-7B`) and the **pretrain base** (the last checkpoint before mid-training).
 
-The answer is "partly, in predictions, and barely at all in weights". About **60–70%** of the loss gap closes, mostly in the first few million tokens. After 20M tokens every reverted model, including an oracle trained directly against the base's predictions, undoes **less than 0.1%** of the weight change post-training made. Some assistant behaviour survives. Black concludes that a reverted model is "closer to creating a new model that imperfectly imitates" the base than to recovering it.
+The answer is partly, in predictions, and barely at all in weights. About **60–70%** of the loss gap closes, mostly in the first few million tokens. After 20M tokens every reverted model, including an oracle trained directly against the base's predictions, undoes **less than 0.1%** of the weight change post-training made. Some assistant behaviour survives. Black concludes that a reverted model is "closer to creating a new model that imperfectly imitates" the base than to recovering it.
 
 ## Key claims
 

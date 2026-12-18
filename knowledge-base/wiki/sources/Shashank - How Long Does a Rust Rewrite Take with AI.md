@@ -68,7 +68,8 @@ verifiability and a shorter lifespan."
 - **Planning** is "the most human intensive part": profile the production workload, benchmark options,
   estimate cost, and pick a strategy. He recommends "high-end models" here. The strategy is either an
   in-place, piece-by-piece replacement (the strangler fig pattern, as GitHub did) or a full rewrite (as
-  Bun did). The first is slower but "less risky", because bugs can be attributed to specific releases.
+  Bun did). The first is "less risky" than migrating everything at once, because bugs can be attributed
+  to specific releases.
 - **Dependency graph and pilot.** Build a task queue with dependencies to maximize parallel work. Run
   one task with a human watching to tune prompts. Then loop through the graph.
 - **Build, verify, review.** Give agents the full development environment. Cheaper models can do
@@ -93,8 +94,9 @@ verifiability and a shorter lifespan."
 
 ### The MarkText experiment
 
-- "~4 hours of my time" to move the settings window from Electron/Vue to Rust/GPUI. After one pane was
-  done by hand with a cloud agent and the lessons were written to `MEMORY.md` and `AGENTS.md`, six
+- "~4 hours of my time" to move the settings window from Electron/Vue to Rust/GPUI. After the author worked
+  through one pane with a cloud agent and tested it himself, and the lessons were written to
+  `MEMORY.md` and `AGENTS.md`, six
   Cursor Cloud Agents took the remaining panes in parallel: "All 6 PRs opened and merged in **39
   minutes**", plus "Several more manual runs for setup, bug fixes and polish".
 - "5,595 lines migrated. That's 99.6% of the settings code." Opening Settings used "77% less RAM" (180 MB
@@ -123,10 +125,11 @@ with a shutdown date makes it a natural first factory for teams.
   strangler fig with adapters.
 - **"Anthropic Bun"** attributes Bun to Anthropic and calls its lead "Anthropic's Bun lead"; the
   capture gives no further explanation.
-- The ~3-month gap after Bun's 11-day rewrite is the author's guess ("probably"). Speed of the merge
-  and time to a stable release are different measures.
+- The reason for the ~3-month gap between releases after Bun's 11-day rewrite (to "squash the long
+  tail of bugs") is the author's guess ("probably"). Speed of the merge and time to a stable release
+  are different measures.
 - The MarkText experiment is one run, by the author, on 5,595 lines. Its "39 minutes" excludes setup,
-  the hand-done first pane, and polish.
+  the supervised first pane, and polish.
 - The timeline chart, which carries the title question's answer, is an image only.
 
 ## Affected pages

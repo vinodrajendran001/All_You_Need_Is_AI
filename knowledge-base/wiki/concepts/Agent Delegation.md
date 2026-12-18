@@ -434,7 +434,7 @@ routers restricted to the same models (**41.4%** and **40.9%**). The savings com
 tasks (WANDR), where Neon "delegates every time, averaging about seven hand-offs per task" and cost
 falls from **$13.77** to **$4.38**. On terminal tasks it delegates on "fewer than one in five". Lead
 quality sets the ceiling, as in Cohere's study. Reversed roles score **33.5%** against **53.1%**, and
-a weak lead gives the strong partner "fewer than 3% of turns".
+on WANDR v1.1, a weak lead gives the strong partner "fewer than 3% of turns".
 
 Pushing delegation by prompt is workload-dependent. On TerminalBench 4.1, Neon went from 10 to 55 of
 55 tasks delegated with the same 30 passes at lower cost. On TerminalBench Science the same paragraph

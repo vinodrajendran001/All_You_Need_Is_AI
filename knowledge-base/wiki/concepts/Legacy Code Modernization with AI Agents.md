@@ -263,7 +263,7 @@ a strangler fig with adapters, where ByteByteGo describes one pull request per c
 code deleted in the same change; both are recorded here, not resolved. It proposes a factory with
 adversarial review by "a separate high-end model", citing "more than 100 weakened assertions"
 Anthropic found in migrated tests. The author's own MarkText port: **5,595** lines, "77% less RAM", six
-parallel agents merging six PRs in **39 minutes** after a hand-done pilot pane. That is a single run.
+parallel agents merging six PRs in **39 minutes** after a supervised pilot pane. That is a single run.
 The factory design is described under [[AI-Native Software Development Lifecycle]].
 
 ## Open questions

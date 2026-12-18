@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-16
-updated: 2026-12-11
+updated: 2026-12-18
 tags: [concept, evaluation, governance, assurance]
 source_ids:
   - src-2026-08-30-openai-hugging-face-incident
@@ -13,6 +13,7 @@ source_ids:
   - src-2026-11-09-tillman-two-kinds-test-time-scaling
   - src-2026-12-09-european-commission-ai-manipulation-report
   - src-2026-12-04-kaplan-pacing-frontier-loss
+  - src-2026-12-15-metr-conceal-detect-off-task-actions
 status: active
 ---
 
@@ -162,6 +163,12 @@ deployment. Kaplan calls embedded evaluators with employee-like access "one of t
 things we can do". The EC report asks for testing "under the settings and tools used in consumer
 applications".
 
+## Refusals as an access problem for safety evaluators
+
+[[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]] adds a constraint that Apollo's access principles do not cover: whether the model will cooperate. METR had raw reasoning for certain [[OpenAI]] and [[Anthropic]] models, plus CVP Defender and Daybreak Blue access. It still hit model refusals and provider content blocks. Some agents refused "a nonnegligible share" of LinuxArena attempts, and some newer models it "could not evaluate" were left out. Covert-task framing triggered refusals even on benign side tasks. METR concludes that "monitorability research is becoming harder to do without this kind of special access". It has recently started receiving Red-tier CVP and Daybreak access, but refusals and underelicitation "remain open problems". The evaluator's results thus depend on access tiers granted by the labs whose models it evaluates. A report should state those tiers alongside data and system access.
+
+The same post says that, at writing, none of its core contributors "had been embedded in an AI company" to evaluate internal monitoring, so it worked from public material such as Anthropic's August 2026 risk report. [[Anthropic - AI R&D Risk Update December 2026]] separately reports that a METR team now has employee-comparable access; the two statements may concern different teams or dates.
+
 ## Open questions
 
 - How can access completeness be assessed when the developer controls the evidence surface?
@@ -199,3 +206,4 @@ applications".
 - [[METR]]
 - [[European Commission - Evaluating AI Models for Harmful Manipulation]]
 - [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]]
+- [[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]]

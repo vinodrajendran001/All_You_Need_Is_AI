@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-04
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - ai-agents
@@ -15,6 +15,7 @@ source_ids:
   - src-2026-11-04-axjns-post-kubernetes-genai
   - src-2026-11-13-william-hu-always-on-agents
   - src-2026-12-09-alexander-osmonov-harness-plugins
+  - src-2026-12-15-georgios-konstantopoulos-nanocode
 status: active
 ---
 
@@ -204,6 +205,23 @@ questions on this page open. If a team's plugin owns the store, the post does no
 or audit those sessions, or how the shared runtime recovers them after a crash. The account is a
 vendor opinion piece with code but no measurements.
 
+## One append-only log as the only authority, and the forking it gives up
+
+[[Georgios Konstantopoulos - Introducing Nanocode 1.0]] builds its harness on GateLog. A session is
+"a single append-only log backed by SQLite, Postgres, or Cloudflare Durable Objects", and resumes,
+live UIs and payment receipts are all derived from it. Stateless workers pick up a turn, commit one
+row and exit, while readers tail the log. Against Pi-Durable 1.8 on Durable Objects, the vendor
+chart caption gives "rows written per turn (1.01 vs 148)" and "DO SQLite database size (2.6 MB vs
+37.3 MB at 6,400 turns)"; the main durability chart compares against Pi-Durable 1.7 instead. The
+design is explicit about its cost. The linear log is what allows one row per turn "instead of ~148
+normalized rows per turn", so there is no in-place tree forking; a fork starts a new session from a
+snapshot. That gives up the rewind-and-fork property this page's tree-shaped authority offers. After
+a crash, partial streams are dropped and read-only tool calls replayed, while "External side effects
+(like posting a comment or sending a payment) are still fenced so they never run twice." This is the
+single-authority principle built in from the inside, in contrast to the outside-in journaling of
+[[Pranay Prakash and Eric Dodds - Making Every Harness Durable]], which wraps an existing harness.
+All figures are vendor-run, and the side-effect fencing is stated without failure-injection results.
+
 ## Open questions
 
 - **Does a single authoritative tree survive contention?** The design targets many agents in one workspace, but
@@ -259,3 +277,4 @@ vendor opinion piece with code but no measurements.
 - [[Can Bölük]]
 - [[William Hu - Building Always-On Agents]]
 - [[Alexander Osmonov - What Every Agent Harness Is Missing]]
+- [[Georgios Konstantopoulos - Introducing Nanocode 1.0]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-26
-updated: 2026-12-04
+updated: 2026-12-18
 tags:
   - concept
   - ai-agents
@@ -17,6 +17,8 @@ source_ids:
   - src-2026-11-24-uber-agent-skill-evals
   - src-2026-11-23-tomassetti-legacy-modernization-measured
   - src-2026-11-26-philipp-schmid-mcp-2027
+  - src-2026-12-15-georgios-konstantopoulos-nanocode
+  - src-2026-12-07-arun-patro-browser-automation-code
 status: active
 ---
 
@@ -175,6 +177,17 @@ that never vary run in scripts", so code takes the deterministic part of a workf
 keeps the judgement, which is closer to the boundary question below than to "all tools become
 functions". It also blocks `.mcp.json` files, which install tool servers, in skills and plugins.
 
+Nanocode ([[Georgios Konstantopoulos - Introducing Nanocode 1.0]]) makes Code Mode the default tool
+surface of a durable cloud harness: every tool is an async JavaScript function in an embedded
+runtime. On the vendor's 20-service-log example, direct tool calls put "~321k raw tokens" into
+context, while one JS cell "emits ~172 tokens". The same cell can spawn subagents with typed
+`output_contract` schemas and await them with `wait_agent`, so delegation also happens inside code
+rather than through separate tool round trips. Most turns run in-process against a database-backed
+virtual filesystem with a WASM-compiled POSIX shell, and a remote sandbox is woken only for
+`cargo test`, Docker, a browser or a GPU. The token figures are a single illustrative task, not a
+benchmark, and the post gives no permission model for what a cell may send to a remote execution
+node. The harness itself is on [[Coding Agent Harness]].
+
 ## An agent that wrote its own translators
 
 [[Federico Tomassetti - Legacy Modernization with LLMs, Measured]] reports the same move at project
@@ -187,6 +200,21 @@ This is the stale-script question above in another form: once a model writes a p
 artifacts, the program and its outputs can drift apart, and nothing in the run checks one against the
 other. The article does not say how much of the project the generators produced, and the consistency
 finding comes from two models measuring the files, not from human review.
+
+## A browser agent that writes code, measured on real sites
+
+[[Arun Patro et al - Browser Automation as a Code Optimization Problem]] reports Ramp replacing
+**13** browser tools with one `RunCode` tool, which "more than doubled our eval pass rate". On
+**28** purchase sites, the non-blocked pass rate went "from 33.5% to 81.5%, with 59% fewer tokens
+per passing run". On a MacBook-to-cart task, the old agent averaged **4:45**, about **40** calls,
+**1.63M** tokens and **$0.75**, against **1:10**, **7** calls, **119K** tokens and **$0.09** for the
+new one (eval averages). Three design choices are worth noting. The API mirrors Playwright because
+"the model has read a lot of Playwright and TypeScript and none of ours". Partial success is
+reported (`actions_completed`, and "safe to retry" only when the action never reached the page).
+Errors are compact: "a missed locator lists up to five similar controls". The sandbox allows no
+shell, no filesystem beyond downloads, and no network beyond the page. These are first-party results
+from Ramp's own eval system. The click-agent comparison is on [[Computer Use Agents]], and the
+per-site playbook optimizer on [[Harness Optimization]].
 
 ## Open questions
 
@@ -224,3 +252,7 @@ finding comes from two models measuring the files, not from human review.
 - [[Cloudflare]]
 - [[Federico Tomassetti - Legacy Modernization with LLMs, Measured]]
 - [[Philipp Schmid - Why I'm Bullish on MCP for 2027]]
+- [[Georgios Konstantopoulos - Introducing Nanocode 1.0]]
+- [[Arun Patro et al - Browser Automation as a Code Optimization Problem]]
+- [[Computer Use Agents]]
+- [[Harness Optimization]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-30
-updated: 2026-10-19
+updated: 2026-12-18
 tags:
   - concept
   - ai-agents
@@ -10,6 +10,7 @@ tags:
   - governance
 source_ids:
   - src-2026-09-28-bytebytego-agents-can-pay
+  - src-2026-12-15-georgios-konstantopoulos-nanocode
 status: active
 ---
 
@@ -73,6 +74,17 @@ Adoption is small: the source reports MPP in production since March 2026 with **
 transactions as of August 2026**, a volume it itself calls "relatively small" while comparing the
 trajectory to the early App Store.
 
+**A coding harness that pays natively.** [[Georgios Konstantopoulos - Introducing Nanocode 1.0]]
+describes the first harness in the vault with built-in machine payments. Nanocode speaks HTTP `402`
+through the Machine Payments Protocol on Tempo. A proxy signs pay-as-you-go session vouchers for
+streaming inference, or makes one-time charges for paid tools, "checking spend caps" and "logging
+each `payment-receipt` in GateLog", the session's append-only log. Agents hold "zero wallet keys",
+and payment side effects are fenced so a crash-resume never pays twice. This places spend control in
+the harness's durable state rather than in the agent's prompt (see [[Harness State Authority]]). It
+is an interested-party account: Tempo co-authored MPP, and Nanocode runs in Tempo's internal agent
+platform. The post gives no usage figures, no permission model for paid tools beyond spend caps, and
+no failure-injection test of the fencing.
+
 ## Open questions
 
 - Without customer identity, what supplies the reputation and abuse signals that card networks
@@ -95,6 +107,11 @@ trajectory to the early App Store.
 - Payment proves **control of a key, not customer identity**, so reputation, abuse prevention, and
   disputes are out of scope by construction rather than by omission.
 
+- The "sole source" limit above no longer holds strictly: a second source,
+  [[Georgios Konstantopoulos - Introducing Nanocode 1.0]], describes a harness integration of MPP.
+  It is a party close to the protocol, not an independent audit or measurement, so the mechanisms
+  remain reported rather than observed.
+
 ## Related pages
 
 - [[Agent Security and Governance]]
@@ -104,3 +121,5 @@ trajectory to the early App Store.
 - [[Tool Roster Economics]]
 - [[Model Context Protocol]]
 - [[Agentic Loop]]
+- [[Georgios Konstantopoulos - Introducing Nanocode 1.0]]
+- [[Harness State Authority]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - safety
@@ -25,6 +25,7 @@ source_ids:
   - src-2026-11-12-schulz-tvb-filler-token-reasoning
   - src-2026-11-22-nikolas-goebel-informal-verification
   - src-2026-12-04-kaplan-pacing-frontier-loss
+  - src-2026-12-15-metr-conceal-detect-off-task-actions
 status: active
 ---
 
@@ -442,6 +443,18 @@ He expects this risk to grow with pretraining scale but does not think it outwei
 a loss cap. He proposes internal evaluations of monitor evasion as one of three pacing metrics. The
 OpenAI monitorability study he cites was not captured. See [[Recursive Self-Improvement]].
 
+## When reasoning is hidden, monitors have kept pace so far
+
+[[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]] fits a common ability scale to 13 agent models and 27 monitor models on 491 SHUSHCAST and LinuxArena task pairs. That gave about 367,000 combinations across four reasoning conditions and 1.64 million observations, from August 2024 to July 2026. Agents were prompted to complete a side task covertly. Both sides improved, and both tracked ECI. With reasoning hidden, monitors improved "at least as fast" as agents, at least up to Opus 5, but the difference "was uncertain" and depends on the task mixture. Strategies became subtler. Opus 5 tied its sabotage to the main task and skipped a test that would have revealed it. Its reasoning summary said the check could "reveal the side task to the monitor"; reading that summary as the motive is itself an assumption. METR's caveats:
+
+- likely underelicitation, so agent ability is a floor;
+- refusals that kept newer models out;
+- only 5 to 10 runs per task;
+- small false-positive pools (62–65 benign runs per pool on SHUSHCAST);
+- the reasoning-visibility conditions differ in their instructions, so they "do not isolate the effect of reasoning visibility".
+
+METR also warns about correlated failures, where a monitor shares the agent's flawed rationalization. The study measures prompted concealment, not propensity, and explicitly does not claim that agents are becoming more likely to deceive.
+
 ## Open questions
 
 - How faithful are the traces monitoring depends on, and how would a lab know if faithfulness degraded?
@@ -516,3 +529,5 @@ OpenAI monitorability study he cites was not captured. See [[Recursive Self-Impr
 - [[Nikolas Göbel - Informal Verification]]
 - [[Programmatic Tool Calling]]
 - [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]]
+- [[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]]
+- [[METR]]

@@ -106,7 +106,7 @@ vault captures are about finding and chaining bugs, for example
 *reliability* across real deployments, long a practical barrier for defenders, also yields to
 models. If that holds, triage based on "hard to exploit" loses value. That matches
 [[Anthropic - AI R&D Risk Update December 2026]]'s report of over 18,000 internal security issues
-fixed with AI-driven discovery. It also parallels [[AI-Discovered Cryptographic Attacks]] in
+fixed, a count it calls representative of AI-driven vulnerability discovery. It also parallels [[AI-Discovered Cryptographic Attacks]] in
 another domain.
 
 ## Tensions / open questions

@@ -598,7 +598,7 @@ built two harnesses of his own, then dropped them when new model releases "rende
 overhead wasteful and token-hungry" and "Vanilla Codex started feeling better". He now runs "Claude
 Code supervising and orchestrating several Codex agents", on the view that "a light guiding touch is
 far more effective than rigorous ceremony." He cites Freehand as outperforming other harnesses "both
-in speed and outcomes". That overstates the source: Freehand's own table has it slower than Codex on
+in speed and outcomes when used with frontier models". That overstates the source: Freehand's own table has it slower than Codex on
 Terminal-Bench Science (**58.9** against **35.3** minutes), and first-party harnesses lead on
 lower-tier models. The account is one services-firm engineer's anecdote.
 

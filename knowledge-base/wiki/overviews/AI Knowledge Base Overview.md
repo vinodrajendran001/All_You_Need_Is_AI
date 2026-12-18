@@ -2274,8 +2274,9 @@ for the models in this report". [[Romeo Dean - On Dwarkesh's Deployment Lag Prop
 that starts at public release but calls 90 days probably "too little, too late", on takeoff-model
 forecasts rather than measurements.
 [[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]] finds prompted concealment
-and monitoring both improving with general capability across 13 agent and 27 monitor models; with
-reasoning hidden, monitors improved "at least as fast" as agents, at least up to Opus 5, but the
+and monitoring both improving, apparently in step with general capability, across 13 agent and 27
+monitor models; with reasoning hidden, monitors improved "at least as fast" as agents on METR's task
+distribution, at least up to Opus 5, but the
 difference "was uncertain". METR says no core contributor had been embedded at an AI company, while
 Anthropic's report says a METR team now has employee-comparable access; the two may concern
 different teams. [[OpenAI - Dynamic Weird Machine Programming]] reports a model-in-the-loop NGINX
@@ -2357,10 +2358,10 @@ whose transcript was not captured.
 ~56B; with [[Anand D N - Beyond Tokens per Second - Qwen4-35B-A3B on a GB10]]'s name-level "roughly
 3 billion", the vault's sources do not agree on the counts (see [[Qwen]]). Anand's single-operator
 tests on one GB10 found everyday tasks "up to 3.8× as fast" as Qwen3.8-27B "with two fewer passes
-out of sixty", and that clients which drop past reasoning stop the model reasoning on later turns.
+out of sixty", and that clients which drop past reasoning stop the model reasoning on most later turns.
 [[Cloudflare - Introducing Clef 2 on Workers AI]] moves a decision model (see
 [[Typed Probabilistic Decision Models]]) onto a Qwen4 backbone, but its prose outruns its tables:
-customer service fell from **76.3** to **74.5**, agent trace rose **6.7** points rather than 7 to 9,
+customer service fell from **76.3** to **74.5** without mention,
 ToolRet fell from **69.1** to **65.3**, and the latency table has seven rows and no 1.9× for the
 claimed "eight benchmarks" at "1.9x to 2.7x faster". [[Fermion Research - Introducing Phonon Nano]]
 averages **14.59%** WER at **8.4 MB**, but its "nine times its size" claim is bounded by its own

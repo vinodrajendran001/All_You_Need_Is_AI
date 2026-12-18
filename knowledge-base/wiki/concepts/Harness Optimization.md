@@ -314,13 +314,14 @@ on per-site browser playbooks, and its guardrails come from failures. "One playb
 run and 198s on the next, so at two runs a side, an unchanged playbook performs better about one
 time in five." Ramp's harness-opt measures variance with no change, alternates candidate and main
 "up to six times each", and accepts only gains above an RRSI-derived noise threshold that also pass
-held-out sibling cases. The grader and eval case stay locked. Simulated campaigns caught twice as
-fast a promoted playbook whose pass rate had "fallen from 100% to 50%", so "a lower pass rate must
-reject a candidate, however fast it is." Results: **19** of **39** sites passed, with median latency
-**-41%** and cost **-65%**. A Domino's candidate "46% faster never shipped" after one function
-failure, and engineers still merge. This is the attribution rule of the previous section applied
-with a measured noise floor. The results are first-party; the overfitting defences are on
-[[Benchmark Optimization]] and the code-writing agent on [[Programmatic Tool Calling]].
+held-out sibling cases. The grader and eval case stay locked. Simulated campaigns caught a playbook
+whose passing runs were twice as fast but whose pass rate had "fallen from 100% to 50%", and which
+was being promoted every round, so "a lower pass rate must reject a candidate, however fast it is."
+Results: **19** of **39** sites passed, with median latency **-41%** and cost **-65%**. A Domino's
+candidate "46% faster never shipped" after one function failure, and engineers still merge. This is
+the attribution rule of the previous section applied with a measured noise floor. The results are
+first-party; the overfitting defences are on [[Benchmark Optimization]] and the code-writing agent
+on [[Programmatic Tool Calling]].
 
 ## A consumer version of the loop, with a weaker keep rule
 

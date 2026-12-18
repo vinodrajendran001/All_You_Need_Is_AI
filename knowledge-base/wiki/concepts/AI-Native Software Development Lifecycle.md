@@ -483,10 +483,10 @@ oracle, and the factory shuts down when the legacy path is deleted. Its stations
 above. The human-heavy part is planning ("I recommend using high-end models"). Then come a dependency
 task queue with one supervised pilot; cheaper models on scoped tasks; "a separate high-end model" for
 adversarial review; and a merge agent where "A decision model" decides whether to escalate sensitive,
-large or complex changes to a human. An hourly QA agent runs "at most a single run at any given point", a triage agent
-groups bugs, and a shared `MEMORY.md` carries lessons. A retrospective decides when to "shut down the
-factory". This is a design proposal tested on one small desktop-app port by the author. See
-[[Legacy Code Modernization with AI Agents]].
+large or complex changes to a human. An hourly QA agent runs "at most a single run at any given point",
+a triage agent groups bugs, and a shared `MEMORY.md` carries lessons. A retrospective decides when to
+"shut down the factory". This is a design proposal tested on one small desktop-app port by the author.
+See [[Legacy Code Modernization with AI Agents]].
 
 ## A services firm drops story-level process
 

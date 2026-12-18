@@ -46,7 +46,7 @@ Almost every number is secondhand. The architecture section restates the launch 
 ### Deployment
 
 - Apache 2.0. Weights in "BF16 (114 GB) and FP8 (60.2 GB)", with "quantized versions at 21-37GB of memory".
-- "The model defaults to 'high' with 'preserve_thinking' enabled." Alibaba warns that lowering effort to low "in multi-turn agent loops can backfire": "shallow analysis causes failures and retries that increase total latency and token usage". The article advises reserving xhigh "for complex problems to limit verbosity".
+- "The model defaults to 'high' with 'preserve_thinking' enabled." The article says lowering effort to low "in multi-turn agent loops can backfire", citing Alibaba's warning that "shallow analysis causes failures and retries that increase total latency and token usage". The article advises reserving xhigh "for complex problems to limit verbosity".
 - Flavio Copes, testing on a **48 GB** MacBook Pro, "called it the first local model worth keeping installed for daily work".
 
 ## Why it matters

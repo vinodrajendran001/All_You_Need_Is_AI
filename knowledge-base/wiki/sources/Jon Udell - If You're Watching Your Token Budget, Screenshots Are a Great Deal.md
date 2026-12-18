@@ -59,7 +59,7 @@ No frontier API runs a text BPE tokenizer over base64. The image goes in a typed
 - **OpenAI.**
   - Tile models cost 85 + 170 per tile (gpt-4o, gpt-4.1), so a 1920×1080 screen is 6 tiles = 1,105 tokens.
   - gpt-5.1 uses 70 + 140 per tile.
-  - Newer models use a 32×32 patch budget "multiplied by 1.2", so 1024×1024 costs 1,229.
+  - Newer models use a 32×32 patch budget, "multiplied by 1.2 for most current models", so 1024×1024 costs 1,229.
 - **Gemini.**
   - 258 tokens per 768×768 tile; the documentation's 960×540 example is 1,548.
   - On Gemini 3 and 4 the setting is per image, at levels of 280, 560, 1,120 and 2,240. The default of 1,120 is the standard cost, not an opt-in high-resolution mode.

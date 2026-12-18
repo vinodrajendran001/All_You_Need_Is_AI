@@ -900,9 +900,10 @@ and recommends AI-assisted vulnerability triage and revised CVSS scores. It also
 chaining small web bugs, such as an SQL injection plus a password-reset token, into account
 takeover. Separately, [[Anthropic - AI R&D Risk Update December 2026]] says Anthropic has found and
 fixed "over 18,000 security issues", in the same list that says restricted clusters now run all
-Model 7 internal deployments; it does not say how the issues were found, so reading it alongside
-OpenAI's claim is the vault's inference. All of these are vendor claims: no run counts, harness or
-exploit are published.
+Model 7 internal deployments. It calls the count "representative of what AI-driven vulnerability
+discovery is finding across the industry" and plans to "keep using our best models to find and fix
+more", but gives no breakdown of how the issues were found. All of these are vendor claims: no run
+counts, harness or exploit are published.
 
 ## Personal browser agents, and injection through voice, screen, and page
 

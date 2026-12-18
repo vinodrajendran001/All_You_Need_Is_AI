@@ -59,7 +59,7 @@ Twenty tasks, three attempts each, against a fixed grader:
 
 ### Reasoning dropout when the client omits history
 
-- He reproduced a reported vLLM issue (#72149) with a research agent: **48** documents, a report with **13** verifiable facts, **15** runs (five setups × three).
+- He tested a reported vLLM issue (#72149) with a research agent; the reasoning dropout appeared, the issue's tool loops did not: **48** documents, a report with **13** verifiable facts, **15** runs (five setups × three).
 - "Every run produced a correct report and none got stuck in a tool loop."
 - With earlier reasoning omitted, Qwen4 returned zero reasoning tokens on most later turns, "typically starting between turns three and seven". Turns with no reasoning:
   - low effort, omitted: **65 to 84%**

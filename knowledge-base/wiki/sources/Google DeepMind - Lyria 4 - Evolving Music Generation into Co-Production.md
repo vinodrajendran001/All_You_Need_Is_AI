@@ -105,12 +105,12 @@ shifts, and lyric pronunciation across certain languages are still improving."
 
 This is the vault's first music-generation source. Its design claim connects to themes recorded
 elsewhere. Lyria 4 produces an editable intermediate plan (structure, tempo, instrumentation, lyrics)
-before rendering, so later edits target one part of the plan rather than regenerating everything.
-The same pattern of planning first and editing locally runs through agentic tools. On provenance it
-takes a clear position: every output is watermarked, including edits of user material. That is the
-opposite stance from the open TTS model in [[Neural Text-to-Speech]], which ships no watermark because
-in an open-source pipeline it would be "trivial to remove". Both claims can hold. A watermark is meaningful in a
-closed, hosted service and weak in an open one. Together they define the trade-off rather than
+before rendering, so later edits target one part of the plan rather than regenerating everything. The
+same pattern of planning first and editing locally runs through agentic tools. On provenance it takes
+a clear position: every output is watermarked, including edits of user material. That is the opposite
+stance from the open TTS model in [[Neural Text-to-Speech]], which ships no watermark because in an
+open-source pipeline it would be "trivial to remove". Both claims can hold. A watermark is meaningful
+in a closed, hosted service and weak in an open one. Together they define the trade-off rather than
 settle it. The voice-style feature (an original song "in that vocal style" from a voice recording)
 also brings voice cloning into music, which is the misuse concern [[Real-Time Voice AI]] and
 [[Neural Text-to-Speech]] track for speech.

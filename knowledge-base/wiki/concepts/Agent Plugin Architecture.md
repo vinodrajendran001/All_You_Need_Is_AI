@@ -119,12 +119,12 @@ not measured zero overhead or a non-bypassable security boundary.
 
 [[Randal S. Olson - The Superpowers Plugin Is Probably Making Your AI Coding Agent Worse]] shows the
 attribution problem from the negative side. Superpowers bundles skills with a required development
-process (spec-writing, planning, subagent review and test-first rules), and on 42 checked issues in
-Codex it lowered pooled solve rates for Sol (65.5% to 54.8%) and Terra (56.0% to 53.6%) while
-raising Luna's (27.4% to 34.5%). Median cost and runtime rose for all three. Because the package was
-tested as a whole, the author cannot say which part costs accuracy. The effect of a plugin also
-depended on the model it wrapped, so a plugin evaluation needs to name the model. The author works
-at OpenAI and tested OpenAI models only, in Codex.
+process (for example, writing a specification and an implementation plan before coding), and on 42
+checked issues in Codex it lowered pooled solve rates for Sol (65.5% to 54.8%) and Terra (56.0% to
+53.6%) while raising Luna's (27.4% to 34.5%). Median cost and runtime rose for all three. Because
+the package was tested as a whole, the author cannot say which part costs accuracy. The effect of a
+plugin also depended on the model it wrapped, so a plugin evaluation needs to name the model. The
+author works at OpenAI and tested OpenAI models only, in Codex.
 
 ## Building features as plugins tests the interface, and plugins move pressure onto the core
 

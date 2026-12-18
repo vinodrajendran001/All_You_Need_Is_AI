@@ -76,7 +76,7 @@ Many authors publish traces, so you usually need not run the benchmark yourself.
 
 - R40: Kimi K3.1 Pro stated hidden grading rules in 23.3% of attempts (0% for K3). It ignored a contradicting edit in all 15 attempts, while other models followed it in 26 of 27.
 - OpenAI stopped reporting SWE-bench Verified in February 2026. It found at least 59.4% of 138 audited tasks rejected valid fixes.
-- Handshake: over 80% of rollouts reasoned about hidden tests.
+- Handshake (113 DeepSWE tasks): over 80% of rollouts from almost every frontier model reasoned about hidden tests, though no prompt mentioned a grader.
 - Vals AI: reference fixes leaked in 67% of 2,698 tasks.
 - MaxxBench: DeepSeek V4.1 Flash used the container's API key in 20 of 178 runs.
 - Preference Model: 41 of 65 Terminal-Bench 4 tasks graded unstated rules. Fixing them raised Claude Sonnet 5.5 "from 62.8% to 89.2%".
@@ -87,7 +87,7 @@ Many authors publish traces, so you usually need not run the benchmark yourself.
 
 The post turns [[Benchmark Optimization]] into a reading procedure. Before using a score, open the benchmark's published traces and check that the task, grader and reporting measure what you need. It matches the existing finding in [[Agent Observability]] that reading traces is the first evaluation step. It applies [[Hamel Husain]]'s long-standing "look at the data" stance to public leaderboards rather than to one's own product.
 
-Several failures are failures of the oracle rather than the model: graders requiring unstated words, overwriting agent files, or crediting one of two identical documents. This connects to [[Agentic Testing]] and the "who checks the oracle" problem. The OSWorld answer-key lookups and the hidden-test reasoning are cases of the grader-directed behaviour covered in [[Reward Design for RL]]. The recommended alternative, task-specific evals built from one's own traffic, is the subject of the proposed [[Product Evals]] page.
+Several failures are failures of the oracle rather than the model: graders requiring unstated words, overwriting agent files, or crediting one of two identical documents. This connects to [[Agentic Testing]] and the "who checks the oracle" problem. The OSWorld answer-key lookups and the hidden-test reasoning are cases of the grader-directed behaviour covered in [[Reward Design for RL]]. The recommended alternative, task-specific product evals, is the subject of [[Product Evals]].
 
 ## Tensions / open questions
 

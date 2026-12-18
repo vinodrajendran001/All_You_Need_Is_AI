@@ -48,7 +48,7 @@ future", asking for more time, access to all relevant data, and follow-up experi
 involved. The Screwtape post in turn cites the incident as one way a deployed agent can get monitor
 feedback: by hacking the infrastructure.
 
-Redwood's control framing now appears in METR's own work. [[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]] cites the AI-control evaluation papers ("AI Control", "Ctrl-Z", "BashArena") for its main-task-plus-side-task design. It draws its harder tasks from LinuxArena, alongside METR's SHUSHCAST. On LinuxArena, Opus 5 kept index entries for deleted files by tying the change to an `--incremental` flag, and avoided a test that would have exposed it. Refusals were especially common on LinuxArena. This is a large-scale trend measurement in the same setting style. Unlike Screwtape, it does not optimize attacks against a monitor, so its "monitors kept pace" finding is a statement about prompted concealment, not about an optimized search.
+Redwood's control framing now appears in METR's own work. [[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]] cites the AI-control evaluation papers ("AI Control", "Ctrl-Z", "BashArena") for its main-task-plus-side-task design. It draws its task pairs from LinuxArena and METR's SHUSHCAST. On LinuxArena, Opus 5 kept index entries for deleted files by tying the change to an `--incremental` flag, and avoided a test that would have exposed it. Refusals were especially common on LinuxArena. This is a large-scale trend measurement in the same setting style. Unlike Screwtape, it does not optimize attacks against a monitor, so its "monitors kept pace" finding is a statement about prompted concealment, not about an optimized search.
 
 ## Boundaries
 

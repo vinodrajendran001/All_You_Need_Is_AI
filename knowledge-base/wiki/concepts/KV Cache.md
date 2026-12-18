@@ -440,7 +440,7 @@ A practitioner dashboard shows what the write side of that asymmetry looks like 
 
 The 25x does not match the ratios above. A read at one tenth of input against a write at 1.25x or 2x gives 12.5 or 20 times. The README gives no prices or cache duration, so either Opus 5.5 is priced differently or the comparison is computed another way. It is also not stated outright that the 6% are cache writes. [[Perplexity - Collaboration Beats Routing]] independently quotes the same 25 times for Claude Opus 5.5 (see "Delegation waits are idle gaps" below), which points toward different Opus 5.5 pricing, but neither source states the prices, so the discrepancy stays open.
 
-The figures come from "one engineer's laptop, estimated at public list prices". Even so, they are the first spend-share figure on this page attributing most of a user's bill to cache writes.
+The figures come from "one engineer's laptop, estimated at public list prices". Even so, they are the first spend-share figure on this page that, read alongside the cache-write ratio, suggests most of one user's bill went to cache writes, though the README does not say so.
 
 The hazard is the mirror image of the benefit. **The cache cannot discover that unchanged content has
 become obsolete** — a stale system prompt is maximally cacheable, so the better the hit rate on it, the

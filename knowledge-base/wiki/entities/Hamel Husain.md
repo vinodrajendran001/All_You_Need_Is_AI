@@ -92,7 +92,7 @@ claims, unverified here. The excerpt's copyright line reads "© 2027".
 - read the failures first when the pass rate is above 75%
 - spend "an hour reading a handful of traces before trusting a benchmark"
 
-The authors found grader, answer-key and reporting flaws in five benchmarks, and expect readers who do this "will opt to build task-specific product evals instead" (see [[Product Evals]] and [[Benchmark Optimization]]). The post points to the authors' public "evals skills" for building viewers. The byline names both authors, but some passages use "I", so attribution of individual passages within the post is unclear.
+The authors found grader, answer-key and reporting flaws in five benchmarks, and expect that readers who do this will "opt to build task-specific product evals instead" (see [[Product Evals]] and [[Benchmark Optimization]]). The post points to the authors' public "evals skills" for building viewers. The byline names both authors, but some passages use "I", so attribution of individual passages within the post is unclear.
 
 ## Related pages
 

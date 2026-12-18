@@ -40,7 +40,7 @@ Several sources now draw the same line. Public scores are useful "for getting a 
 3. grading on observable outcomes
 4. validation of each task against a reference solution, a second valid solution and a deliberately broken control
 
-**Grade mostly on trajectory, and keep pass rates below the ceiling.**
+**Mix outcome and trajectory grading, and keep pass rates below the ceiling.**
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]] suggests about 5% golden cases, 80% real prompts graded on trajectory and 15% judged by the author. It notes that "evals that pass 70%-90% of runs can be more useful than those that pass 100%".
 - Martin's `build-eval` warns when the baseline is about 95% or higher.
 - [[Vercel]]'s private Next.js suite, reported secondhand by Marquardt, shows the effect of a fresh private suite: "Smaller models that scored near 100 percent on the earlier public suite dropped to between 0 and 4 percent on pass@1, while frontier models landed between 8 and 42 percent." The suites contain different tasks, so the drop shows the private tasks are harder, not how much any one model was overrated.
@@ -55,7 +55,7 @@ Several sources now draw the same line. Public scores are useful "for getting a 
 
 ## Open questions
 
-- How large must a private suite be before a model comparison is more than noise? No source here gives a sizing rule or reports confidence intervals for a product suite.
+- How large must a private suite be before a model comparison is more than noise? No source here gives a fixed sizing rule. Martin's `build-eval` prints the baseline score with a confidence interval, and his hillclimb loop checks that eval noise is below the smallest improvement worth acting on, but no source reports suite sizes or intervals from a real product suite.
 - How should corrections to non-code outputs (translations, summaries, entity resolution) become automated checks without a model grader that has its own blind spots?
 - When a product suite and a public benchmark disagree on a model ranking, which disagreements come from the benchmark's flaws and which from the product's narrowness?
 - Can a private suite stay uncontaminated once its cases are used to tune prompts and harnesses, and how often must it be refreshed from new failures?

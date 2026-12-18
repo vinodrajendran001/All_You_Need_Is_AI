@@ -27,7 +27,7 @@ don't." Two things are needed first:
 1. "a strong understanding of what you are iterating towards", ideally measurable;
 2. "tolerance for a level of regression", with the ability to test, control and revert.
 
-The principles are framed with control-theory and queueing language. Each is backed by his own
+The principles are framed with control-theory and queueing language. Several are backed by his own
 operating figures: a throughput formula, CI times and cold-read grade rates. All numbers are
 self-reported from one company's practice, and the post links to many of his earlier posts for
 detail.

@@ -72,7 +72,7 @@ The README does not say what the 6% of tokens were, though the next sentence imp
 | Context load | Input tokens per output token | Lower |
 | Cache hit ratio | Cache-read share of input | Higher |
 
-  Goals can target spend, tokens, these ratios, frontier share or cost per 1K pushed lines.
+  Goals can target spend, tokens, output per dollar, context load, reasoning ratio, frontier share or cost per 1K pushed lines.
 - **Work** (macOS only). Opt-in "Work insights" use a local Gemma 4 E4B model in Ollama (a "~5 GB model", needing "about 10 GB of memory") to label each request's area, kind of work and complexity, and to spot pushback. The page then offers three things:
   - right-sizing suggestions: cheaper models or lower effort "that would likely have done the same job"
   - cost per resolved task
@@ -104,7 +104,7 @@ The Compare page's caveat, "effort, not answer quality", marks where this kind o
 - **Every headline number is one engineer's estimate at list prices**, with no stated period beyond "in a month" and "in three months", no workload description, and no quality check. "Output per dollar" counts output tokens. More output per dollar is not the same as more useful work, which the README partly concedes ("effort, not answer quality"; "not a productivity score").
 - **The cache-write ratio does not match the vault's recorded prices.** The vault's [[KV Cache]] page records Anthropic's standard-tier ratios: a read at one tenth of input, and a write at 1.25x (5-minute) or 2x (1-hour). Those ratios make a write 12.5 or 20 times a read, not 25. The README gives the ratio, not the underlying prices or cache duration, so it is unclear whether Opus 5.5 is priced differently or the comparison is computed another way.
 - **The right-sizing suggestions are unvalidated.** They rest on a small local model's labels ("Labels are estimates") and say what "would likely have done the same job". The README does not say whether any suggestion was tested by re-running a task.
-- **Cost can be wrong where billing is not per token.** Subscription users (Codex and others) see API-rate estimates, so the dashboard's dollar figures may not match what they pay.
+- **Cost can be wrong where billing is not per token.** Codex subscription users see API-rate estimates, so the dashboard's dollar figures may not match what they pay.
 - **Privacy has an opt-in exception.** With Work insights on, prompts and commit messages go to a local model. They stay on the machine, but they are a wider input than the rest of the product reads.
 
 ## Affected pages

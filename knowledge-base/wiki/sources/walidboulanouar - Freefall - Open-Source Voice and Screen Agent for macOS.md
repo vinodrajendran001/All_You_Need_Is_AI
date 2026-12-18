@@ -90,10 +90,11 @@ planner from a typed decider, which puts [[Typed Probabilistic Decision Models]]
 proponents describe: a fast specialist answering bounded questions inside a larger agent, with an
 offline floor when the decider is weak. It also gives
 [[Agent Security and Governance]] a concrete list of controls for an agent that sees the whole screen
-and hears the room. These are irreversibility-scoped confirmations, a two-key kill switch, re-checking
-an element before acting, and per-app scoping. Prompt injection from screen content is not discussed.
-For [[Real-Time Voice AI]], it is another case of voice as the front end to a general tool-using
-agent. That pattern also appears in [[Paul Kinlan - My Voice Harness Is My New Operating System]].
+and hears the room. These are irreversibility-scoped confirmations, a double-Esc kill switch,
+re-checking an element before acting, and per-app scoping. Prompt injection from screen content is
+not discussed. For [[Real-Time Voice AI]], it is another case of voice as the front end to a general
+tool-using agent. That pattern also appears in
+[[Paul Kinlan - My Voice Harness Is My New Operating System]].
 
 ## Tensions / open questions
 

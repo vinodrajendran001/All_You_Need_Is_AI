@@ -397,7 +397,8 @@ MMLU prompts and **2.4 to 2.7×** on BRIGHT, ToolRet and API-Bank. It reports a 
 Microsoft-Decision-1.1. The vendor's prose runs ahead of its tables in places. Clef 2 fell against
 Clef on ToolRet (**65.3** vs **69.1**) and on TypeSafe's customer-service workflow (**74.5** vs
 **76.3**), and its "every benchmark" lead over Jev 1.14 is **0.1-0.2** points on ToolRet and BRIGHT.
-Rival scores are reported, not rerun.
+Rival scores are reported, not rerun, except Jev 1.14 on TypeSafe's workflow evals, which
+Cloudflare ran itself.
 
 ## A bank builds its own fixed-label scorers, and size is not the lever
 

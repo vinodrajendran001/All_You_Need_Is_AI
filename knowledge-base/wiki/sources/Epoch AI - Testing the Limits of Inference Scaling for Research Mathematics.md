@@ -31,10 +31,10 @@ trajectory, or a 32-agent swarm. Proofs are checked in Lean. Along the way the m
 problems with no previous published solution**: #66, #101, #104, #595, `Erdos713.parts.i` and #773.
 
 There are four headline results. Returns to long trajectories and swarms did not plateau within the
-budget range (independent attempts did). For GPT-6.2 Astra a swarm was at least as
-effective as the other two methods, with no measurable parallelization penalty. One $300 attempt by
-the newer model beat the older model at $9,600 per problem. And the cost of solving the same problem
-varied 2–10× between attempts.
+budget range (independent attempts did). For GPT-6.2 Astra a swarm was at least as effective as the
+other two methods, with no measurable parallelization penalty. One $300 attempt by the newer model
+beat the older model at $9,600 per problem. And the cost of solving the same problem varied 2–10×
+between attempts.
 
 ## Key claims
 

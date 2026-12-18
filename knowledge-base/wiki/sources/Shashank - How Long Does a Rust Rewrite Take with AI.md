@@ -94,11 +94,11 @@ verifiability and a shorter lifespan."
 
 ### The MarkText experiment
 
-- "~4 hours of my time" to move the settings window from Electron/Vue to Rust/GPUI. After the author worked
-  through one pane with a cloud agent and tested it himself, and the lessons were written to
-  `MEMORY.md` and `AGENTS.md`, six
-  Cursor Cloud Agents took the remaining panes in parallel: "All 6 PRs opened and merged in **39
-  minutes**", plus "Several more manual runs for setup, bug fixes and polish".
+- "~4 hours of my time" to move the settings window from Electron/Vue to Rust/GPUI. After the author
+  worked through one pane with a cloud agent and tested it himself, and the lessons were written to
+  `MEMORY.md` and `AGENTS.md`, six Cursor Cloud Agents took the remaining panes in parallel: "All 6 PRs
+  opened and merged in **39 minutes**", plus "Several more manual runs for setup, bug fixes and
+  polish".
 - "5,595 lines migrated. That's 99.6% of the settings code." Opening Settings used "77% less RAM" (180 MB
   → 41 MB). Codex reviewed the work "because I wanted a different model checking the work". The Rust
   panes ran first inside Electron through WebAssembly, then in a native GPUI window.

@@ -96,7 +96,7 @@ For [[Diffusion Models]], few-step distillation LoRAs are what make browser gene
 
 ## Tensions / open questions
 
-- **The speed comparison mixes precisions.** The browser computes in float32 and PyTorch in bfloat16. The browser's small lead is therefore not a like-for-like kernel comparison, and output equivalence across precisions is not reported beyond the pre-listing seeded check.
+- **The speed comparison mixes precisions.** Apart from Wan, which ran its float16 checkpoint, the browser computes in float32 and PyTorch in bfloat16. The browser's small lead is therefore not a like-for-like kernel comparison, and output equivalence across precisions is not reported beyond the pre-listing seeded check.
 - **One machine.** All timings are on an M4 Max with experimental WebGPU flags on. There are no numbers for Windows or Linux GPUs, integrated graphics, or Chrome without the flag.
 - **Licensing is mixed.** Three of eight defaults are non-commercial or research-only (Ideogram, DreamLite, Qwen research), and the step-reducing CausVid LoRA is non-commercial too. A commercial builder's usable set is smaller than the headline eight.
 - **No end-to-end latency.** Per-step medians exclude loading and shader compilation, the costs a first-time visitor pays.

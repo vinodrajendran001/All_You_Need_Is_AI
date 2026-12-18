@@ -101,7 +101,7 @@ Clef also extends the "System One" interface that [[TypeSafe AI]] introduced: a 
 
 ## Tensions / open questions
 
-- **The workflow summary contradicts its table.** Clef 2 *fell* on customer service (**74.5** against Clef's **76.3**), and agent trace rose **6.7** points, not 7 to 9. Only invoice (+7.5) and security incidents (+8.8) fit the claim.
+- **The workflow summary omits a regression.** The claimed "about 7 to 9 points" holds roughly for the three workflows Clef 2 leads (+7.5, +8.8, +6.7), but Clef 2 *fell* on the fourth, customer service (**74.5** against Clef's **76.3**), which the prose does not mention.
 - **"Large gains on tool calling" is mixed.** BFCL and API-Bank rose, but ToolRet fell from **69.1** to **65.3**, and BRIGHT fell from **47.5** to **47.2**. Home appliances stays below Clef-flash (**97.7**) and Bison (**100.0**).
 - **"Every benchmark" over Jev is narrow in places:** ToolRet 65.3 vs 65.1, and BRIGHT 47.2 vs 47.1.
 - **The latency prose does not match the table.** The text cites "the eight benchmarks with the longest inputs" at "1.9x to 2.7x faster". The table lists seven rows, none at 1.9×, and includes short-input MMLU and PhishNChips. The latency table says "MMLU" while the accuracy table says "MMLU-Pro".

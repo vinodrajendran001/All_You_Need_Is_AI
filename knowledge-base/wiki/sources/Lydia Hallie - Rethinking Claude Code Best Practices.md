@@ -103,7 +103,7 @@ is from an earlier Anthropic study, and the post itself limits how that result s
 
 This is a vendor restating its own harness as a hierarchy of enforcement. Prompts are advisory, the
 classifier is probabilistic, deny rules are deterministic but match text only, the sandbox is
-OS-enforced but "not a security boundary", and CI and branch rules are the final backstop. That
+OS-enforced but "isn't a security boundary", and CI and branch rules are the final backstop. That
 gives [[Agent Security and Governance]] a first-party map of what each layer cannot catch.
 
 For [[Coding Agent Harness]] it extends [[Lance Martin - Unhobbling Agent Harnesses]] from "delete
@@ -117,12 +117,14 @@ the Stop-hook exit-code semantics are a concrete stop rule with a retry cap.
   environment. The post explicitly declines to turn it into a real-world rate, and it reports no
   false-positive rate.
 - **Layer gaps are admitted, not closed.** Text-only Bash rules, Read-rule bypasses, a sandbox that
-  repo settings can loosen, and cloud threads that ignore repo settings each leave a gap, and the
-  post assigns all of them to CI.
+  repo settings can loosen, and cloud threads that ignore repo settings each leave a gap. The post
+  hands the cloud-thread gap to CI and review; the others fall back to the classifier, the sandbox or
+  a manual check of the repo's settings file.
 - **The three-try give-up lets failing code through**, and the post says so ("failing code can still
   get past this hook").
-- **Product promotion.** Projects, Claude Ship, PR Steward, Approvals and scheduled tasks are beta or
-  research preview, and the guide doubles as a product tour.
+- **Product promotion.** Projects, PR Steward and Approvals are in beta, scheduled tasks are a
+  research preview, Claude Ship is limited to Team and Enterprise, and the guide doubles as a product
+  tour.
 - How does the advice not to over-steer square with the many deny rules, hooks and CODEOWNERS
   entries it recommends? The post's answer is that enforcement belongs outside the model, not in the
   prompt.
@@ -143,7 +145,8 @@ the Stop-hook exit-code semantics are a concrete stop rule with a retry cap.
 - Canonical URL: <https://claude.dev/blog/rethinking-claude-code-best-practices/> (utm parameter
   removed).
 - Post by Lydia Hallie on Anthropic's claude.dev blog, published December 16, 2026; captured
-  December 18, 2026. It links to the Unhobbling post and to an Addy Osmani post on verification.
+  December 18, 2026. It links to an Addy Osmani post on verification and to Anthropic's code-review
+  post; the Unhobbling post appears only in the site's article list.
 
 ## Related pages
 

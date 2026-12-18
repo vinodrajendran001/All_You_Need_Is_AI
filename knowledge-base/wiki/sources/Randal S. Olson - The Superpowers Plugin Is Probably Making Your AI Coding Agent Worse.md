@@ -89,7 +89,8 @@ prescriptive scaffolding written for weaker models can become a cost on stronger
 ## Tensions / open questions
 
 - **No per-step ablation.** The author says he cannot attribute the loss to any part of the workflow.
-  Spec-writing, planning, subagent review and test-first rules are bundled together.
+  Skills and a required process (for example, a specification and an implementation plan before
+  coding) are bundled together.
 - **Run counts are not stated.** Rates are "pooled", but the post does not say how many runs per
   issue there were. *Reviewer inference:* every reported rate is a whole number out of 84
   (for example, 55/84 = 65.5%), which suggests two runs per issue. On that reading Sol's drop is

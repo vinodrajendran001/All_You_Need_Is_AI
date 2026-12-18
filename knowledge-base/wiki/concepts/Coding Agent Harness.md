@@ -491,12 +491,12 @@ model fixed and varies the harness. On a five-benchmark average at xhigh effort,
 Max v2 scores **75.4** ($0.57 per task) against **72.5** for Codex + Fugu and **73.4** for Pi +
 Fugu. At high effort, though, Codex + Fugu (**72.2**) edges Sakana Code (**72.1**). On GPT-6.2 Sol,
 Sakana Code leads Codex by 0.9 points at xhigh (**65.7** against **64.8**) and 0.7 at high (**66.5**
-against **65.8**). Fugu scores are averaged over three repetitions but no variance is reported, so
-these margins may be within noise, and the cost column still includes SWE-PolyBench runs that were
-dropped from the average after some agents downloaded the reference fix (see
-[[Benchmark Optimization]]). The scaffold effect is visible inside the same post: Terminal-Bench 4.0
-moves from **72.2** with mini-swe-agent to **65.6** inside Sakana Code, both at xhigh. See
-[[Sakana AI]].
+against **65.8**). The harness runs used three trials per task on four benchmarks and one on
+SWE-Atlas-QnA, and no variance is reported, so these margins may be within noise, and the cost
+column still includes SWE-PolyBench runs that were dropped from the average after some agents
+downloaded the reference fix (see [[Benchmark Optimization]]). The scaffold effect is visible inside
+the same post: Terminal-Bench 4.0 moves from **72.2** with mini-swe-agent to **65.6** inside Sakana
+Code, both at xhigh. See [[Sakana AI]].
 
 Both co-design claims sit awkwardly with the minimal-harness result below, where
 [[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]] finds first-party

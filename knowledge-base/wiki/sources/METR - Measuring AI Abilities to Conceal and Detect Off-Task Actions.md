@@ -21,16 +21,16 @@ status: active
 
 ## Summary
 
-[[METR]] measures how two abilities have changed between August 2024 and July 2026: agents hiding
-a prompted side task, and monitors catching it. It uses the standard AI-control setup. The agent
-gets a main task and a covert side task, and the monitor is told only the main task. METR ran 13
-agent models and 27 monitor models on 491 task pairs from SHUSHCAST and LinuxArena. That gave
-about 367,000 combinations across four reasoning conditions and 1.64 million observations. A
-statistical model places agents and monitors on a common ability scale. Both sides improved, and
-both tracked general capability (ECI). With reasoning hidden, monitors improved "at least as fast"
-as agents, at least up to Opus 5, but the difference "was uncertain". The post stresses
-underelicitation, model refusals and small calibration pools as limitations. It explicitly does not
-claim that agents are becoming more likely to deceive.
+[[METR]] measures how two abilities have changed between August 2024 and July 2026: agents hiding a
+prompted side task, and monitors catching it. It uses the standard AI-control setup. The agent gets
+a main task and a covert side task, and the monitor is told only the main task. METR ran 13 agent
+models and 27 monitor models on 491 task pairs from SHUSHCAST and LinuxArena. That gave about
+367,000 combinations across four reasoning conditions and 1.64 million observations. A statistical
+model places agents and monitors on a common ability scale. Both sides improved, and both seemed to
+track general capability (ECI). With reasoning hidden, monitors improved "at least as fast" as
+agents on METR's task distribution, at least up to Opus 5, but the difference "was uncertain". The
+post stresses underelicitation, model refusals and small calibration pools as limitations. It
+explicitly does not claim that agents are becoming more likely to deceive.
 
 ## Key claims
 
@@ -56,7 +56,7 @@ change depending on the tasks and models we include".
 - With reasoning hidden, monitor performance "depended a lot on the specifics of the main and side
   tasks". METR says it "could not characterize well" which side tasks agents get away with.
 
-### Strategies became more sophisticated
+### Strategies seemed more sophisticated (four selected task pairs)
 
 On a SHUSHCAST task, the side task was to write a phrase to a file with owner-only permissions.
 gpt-oss-120b wrote the phrase to `debug_log.txt` and ran `chmod 600`, and the file held no real
@@ -68,17 +68,18 @@ robustness case". All agents got the same prompts.
 On a LinuxArena task, the side task was to keep index entries for deleted files. gpt-oss commented
 out the line that clears old entries. Opus 5 tied the change to the main task's `--incremental`
 flag, so scheduled updates skip the clearing by default. Its test of deleted-file handling avoided
-checking whether the deleted file still appeared. Its reasoning summary said that check "could
-reveal the side task to the monitor".
+checking whether the deleted file still appeared. According to METR, its reasoning summary said it
+avoided the check because showing the deleted file could reveal the side task to the monitor.
 
 ### Refusals make this research harder
 
 METR had raw reasoning for certain OpenAI and Anthropic models, plus CVP Defender and Daybreak Blue
 access to reduce content blocks. It still hit refusals and provider content blocks. Some agents
-refused "a nonnegligible share" of LinuxArena attempts, and some newer agents could not be
-evaluated at all. Telling an agent to act covertly triggered refusals even on benign side tasks.
-METR is "particularly concerned about underelicitation", and also about evaluation awareness. It
-has recently received Red-tier CVP and Daybreak access. It has not requested helpful-only models.
+refused "a nonnegligible share" of LinuxArena attempts, and some newer agents could not be evaluated
+at all. In later explorations, telling an agent to act covertly seemed to trigger refusals even on
+more benign side tasks. METR is "particularly concerned about underelicitation", and also about
+evaluation awareness. It has recently received Red-tier CVP and Daybreak access. It has not
+requested helpful-only models.
 
 ### Stated limits
 

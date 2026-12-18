@@ -22,7 +22,7 @@ status: active
 
 ## Summary
 
-Anand D N runs **Qwen4-35B-A3B** (official FP8, vLLM) as a daily agent model on one **NVIDIA GB10**. It shares the GB10's **128 GB** with a resident Qwen3.8-27B: Qwen4 gets half the memory and the 27B about a third. He sets aside "another round of tokens-per-second benchmarks" and measures agent work instead. The work is a coding job inside a 128K-token prompt, twenty everyday tasks against the 27B, a reasoning-dropout reproduction, three open-ended jobs, and only then throughput.
+Anand D N runs **Qwen4-35B-A3B** (official FP8, vLLM) as a daily agent model on one **NVIDIA GB10**. It shares the GB10's **128 GB** with a resident Qwen3.8-27B: Qwen4 gets half the memory and the 27B about a third. Instead of "another round of tokens-per-second benchmarks", he measures agent work: a 128K-token coding job, twenty everyday tasks against the 27B, a reasoning-dropout reproduction, open-ended jobs, and only then throughput.
 
 His three headline results:
 - The 128K coding job "passed all twelve tests, as did four concurrent copies of it".
@@ -69,31 +69,26 @@ Twenty tasks, three attempts each, against a fixed grader:
 - At high effort with reasoning retained, "only one of 69 turns returned no reasoning tokens".
 - Cause, in his words: the explanation "appears to be in Qwen4's chat template". When past assistant messages "arrive without their reasoning, the template inserts empty thinking blocks".
 - The worst run, low effort with reasoning omitted, took **49** turns and **1.21 million** input tokens, against **24 to 28** turns with reasoning returned.
-- Hermes Agent needs `reasoning_echo: true`. "Some providers reject `reasoning_content`."
+- Hermes Agent needs `reasoning_echo: true`; "some providers reject `reasoning_content`".
 
 ### Open-ended jobs
 
-- Three jobs: a homepage redesign (**4** turns, **673** reasoning tokens), a 3D desk scene (**5** turns, **16,345**), and an architecture note (**4** turns, **224**; **15,100** characters).
-- Each output had a flaw: a leftover mountain line, a three.js link that 404s so the page loads a fallback, and Mermaid syntax that "some Mermaid versions reject".
-- The first redesign attempt failed. Raising the completion budget "from 12K to 32K" and fetching the homepage only once fixed it: "The cap has to hold the thinking and the whole file."
+- A homepage redesign (**4** turns, **673** reasoning tokens), a 3D desk scene (**5** turns, **16,345**) and an architecture note (**4** turns, **224**) all worked, each with a small flaw (a stale line, a three.js 404 with fallback, Mermaid syntax "some Mermaid versions reject").
+- The first redesign failed until the completion budget rose "from 12K to 32K": "The cap has to hold the thinking and the whole file."
 
 ### Throughput, prefill and drafting
 
 - On tonyd2wild's 512-token essay bench, this server does **52.5** tok/s for one request and **111.7 to 113.1** for four. tonyd2wild's vLLM NVFP4 tier (0.62 share) does **48.1** / **140.9**, and the TensorFold tiers do **59.7** / **146.6** and **78.2** / **166.4**.
 - Time to first token at 8K / 128K / 250K was **2.6 / 43.7 / 89.0 s** for code. Decode "fell by less than 5%" (code **59.1 to 56.9** tok/s). "The prefill is the wait, whatever the decode speed."
-- Mia's TensorFold recipe, with the box to itself, reports **131,121** tokens to first token in **26.59 s**.
 - Compared with one-token MTP, three-token MTP gave **+20.6%** on code, **+27%** on structured output and **−9.3%** on the essay. DFlash2 gave **+29%**, **+42%** and **−9 to −18%**. He keeps one-token MTP as "a reasonable compromise" for a mixed workload.
-- Setup details:
-  - pinned `vllm/vllm-openai:qwen4` image, because "vLLM 0.35.0 can't load this checkpoint"
-  - **262,144**-token context, FP8 KV cache
-  - `medium` effort "returns HTTP 400"
+- Setup: a pinned `vllm/vllm-openai:qwen4` image ("vLLM 0.35.0 can't load this checkpoint"), a **262,144**-token context and FP8 KV cache. `medium` effort "returns HTTP 400".
 - GPQA Diamond scored **172** with the image's pico kernels and **174** without, "a gap inside one run's sampling error".
 
 ## Why it matters
 
 This is the first agent-workload study of Qwen4 in the vault on shared, memory-constrained local hardware. It adds a client-side cause to the effort findings on [[Reasoning Effort Control]]. [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]] found the model "copies whether to think from its own history". Anand shows the client can *erase* that history and switch reasoning off on 62–84% of turns, and that retaining it restores reasoning at high effort. Effort is a setting the client honours or quietly undoes, not just a request parameter.
 
-The everyday comparison is also a rare pre-registered speed-versus-reliability result. Qwen4 is much faster but slightly less reliable. Simple routing or planning fixes did not close the gap, which bears on [[Model Routing]]. The throughput section argues against judging local serving by decode speed, because prefill dominates long-context agent latency (see [[LLM Inference]] and [[Speculative Decoding]]).
+The everyday comparison is a rare pre-registered speed-versus-reliability result: much faster, slightly less reliable, and not rescued by simple routing or planning (see [[Model Routing]]). The throughput section argues against judging local serving by decode speed, because prefill dominates long-context agent latency (see [[LLM Inference]] and [[Speculative Decoding]]).
 
 ## Tensions / open questions
 
@@ -101,7 +96,7 @@ The everyday comparison is also a rare pre-registered speed-versus-reliability r
 - **The chat-template explanation is inferred**, not traced in code ("appears to be"). It fits Khare's history-copying finding, but neither isolates the template.
 - **Prefix caching as the reason two copies beat one is untested.**
 - **Dropout did not hurt accuracy here.** All reports were correct, which contrasts with the vLLM issue's reported tool loops. The cost appeared as turns and input tokens in one worst case.
-- **The throughput comparisons differ in memory share.** His server has 0.50 and the 27B is resident; the community numbers come from different conditions.
+- **Throughput comparisons differ in memory share** (his 0.50 with the 27B resident).
 - **The capture's "roughly 3 billion" active parameters per token** is the name-level figure. The Hugging Face launch post gives ~3.8B.
 
 ## Affected pages
@@ -127,10 +122,8 @@ The everyday comparison is also a rare pre-registered speed-versus-reliability r
 - [[Reasoning Effort Control]]
 - [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]]
 - [[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]]
-- [[Mikael - Local LLM Development Is Here]]
 - [[Speculative Decoding]]
 - [[LLM Inference]]
-- [[KV Cache]]
 - [[Inference Serving Engines]]
 - [[Coding Agent Harness]]
 - [[Model Routing]]

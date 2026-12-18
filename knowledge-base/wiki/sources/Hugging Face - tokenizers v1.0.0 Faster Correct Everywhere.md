@@ -88,7 +88,7 @@ The parity survey is the other contribution. A tokenizer change silently changes
 
 ## Raw capture
 
-- [[knowledge-base/raw/sources/tokenizers v1.0.0 Faster. Correct. Everywhere.]]
+- [[knowledge-base/raw/sources/tokenizers v1.0.0 Faster. Correct. Everywhere]]
 
 ## Citations
 

@@ -127,7 +127,6 @@ another domain.
 
 - [[OpenAI]]
 - [[Agent Security and Governance]]
-- [[AI-Discovered Cryptographic Attacks]]
 
 ## Raw capture
 

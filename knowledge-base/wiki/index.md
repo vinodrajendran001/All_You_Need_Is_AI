@@ -1,7 +1,7 @@
 ---
 type: index
 created: 2026-05-08
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - index
 source_ids:
@@ -533,6 +533,48 @@ source_ids:
   - src-2026-12-09-rene-corail-gh-secure
   - src-2026-12-09-will-vincent-1m-token-ceiling
   - src-2026-12-10-cloudflare-security-audit-skill
+  - src-2026-12-07-arun-patro-browser-automation-code
+  - src-2026-12-15-georgios-konstantopoulos-nanocode
+  - src-2026-12-14-sakana-ai-sakana-code-fugu-max-v2
+  - src-2026-12-13-randal-olson-superpowers-plugin
+  - src-2026-12-16-lydia-hallie-claude-code-best-practices
+  - src-2026-12-14-jon-williams-loop-engineering-principles
+  - src-2026-12-17-jon-udell-screenshots-token-budget
+  - src-2026-12-16-walidboulanouar-freefall
+  - src-2026-12-14-perplexity-collaboration-beats-routing
+  - src-2026-12-16-splunk-token-meter
+  - src-2026-12-17-hamel-husain-ai-benchmarks
+  - src-2026-12-14-lukas-marquardt-postmortems-eval-set
+  - src-2026-12-11-meta-psival
+  - src-2026-12-08-dan-shapiro-search-smuggling
+  - src-2026-12-16-luca-rossi-feature-management
+  - src-2026-12-14-shashank-rust-rewrite-ai
+  - src-2026-12-10-yehuda-cohen-outrun-ai
+  - src-2026-12-14-meta-ai-research-code-proof
+  - src-2026-12-16-gergely-orosz-angie-jones
+  - src-2026-12-14-alphasignal-qwen4-cloud-grade-local
+  - src-2026-12-12-anand-dn-qwen4-gb10
+  - src-2026-12-11-cloudflare-clef-2
+  - src-2026-12-11-fermion-research-phonon-nano
+  - src-2026-12-15-huggingface-diffusersjs
+  - src-2026-12-16-huggingface-tokenizers-v1
+  - src-2026-12-15-baselabs-nibbling
+  - src-2026-12-12-sid-black-base-model-reversion
+  - src-2026-12-16-cai-roberts-malladi-end-to-end-scaling-laws
+  - src-2026-12-15-ian-barber-hardware-co-design
+  - src-2026-12-12-wenyao-gao-inference-advantage-half-life
+  - src-2026-12-15-voyage-ai-ilogs
+  - src-2026-12-17-meta-anonymizing-unstructured-data
+  - src-2026-12-16-epoch-inference-scaling-research-math
+  - src-2026-12-10-google-deepmind-alphafold-kinome
+  - src-2026-12-15-google-lyria-4
+  - src-2026-12-16-xinming-tu-compressing-the-world
+  - src-2026-12-14-stratechery-ai-computers
+  - src-2026-12-15-asirvatham-mokski-judgement-bubble
+  - src-2026-12-11-romeo-dean-deployment-lag
+  - src-2026-12-10-anthropic-ai-rd-risk-update
+  - src-2026-12-15-metr-conceal-detect-off-task-actions
+  - src-2026-12-17-openai-dynamic-weird-machine-programming
 status: active
 ---
 
@@ -540,8 +582,8 @@ status: active
 
 Start here. This file is the content-oriented routing layer for the wiki.
 
-As of December 11, 2026: **843 typed wiki pages**, including **502 source summaries**
-representing **528 source IDs**, **151 concepts**, **113 entities**, and **51 lint reports**.
+As of December 18, 2026: **889 typed wiki pages**, including **544 source summaries**
+representing **570 source IDs**, **154 concepts**, **114 entities**, and **51 lint reports**.
 Duplicate captures
 do not create additional evidence sources. Page totals are counted from the working tree and
 exclude git-ignored local query files.
@@ -705,6 +747,9 @@ exclude git-ignored local query files.
 - [[Emergent Misalignment]] - Behavioral spillover from narrow fine-tuning, bounded self-modeling interventions, and limits of causal interpretation.
 - [[AI-Discovered Cryptographic Attacks]] - Cryptanalysis found with substantial AI help: what was disclosed or withheld, defender reactions, and whether asymptotic results are practical.
 - [[Enterprise AI Adoption]] - The organisational layer around agents: ownership, funding, data readiness, and measuring verified return instead of usage.
+- [[Product Evals]] - Private, task-specific eval suites built from a product's own traffic, failures, and corrections as the alternative to public benchmark scores: real-case sourcing, incident-to-task recipes, trajectory grading, and the noise and leakage of small suites.
+- [[Scaling Laws]] - Power-law fits for compute-optimal model size, and the evidence that post-training and deployment costs move the optimum away from the pretraining-only Chinchilla answer.
+- [[Language Modeling as Compression]] - Next-token prediction as lossless compression: language-model-plus-arithmetic-coding compressors such as ilogs, and the looser argument that compressing varied data forces a model to learn its generating rules.
 
 ## Entities
 
@@ -825,6 +870,7 @@ exclude git-ignored local query files.
 - [[Cloudflare]] - Company whose internal AI code reviewer supplies a self-reported case study in cutting per-review inference cost.
 - [[Lauren Tan]] - Engineer cited secondhand across December 2026 software-factory sources for very high agent throughput and verification-heavy practice; affiliation and PR counts conflict across sources.
 - [[OpenRouter]] - Hosted inference aggregator routing across providers and models; appears as a provider router, a zero-data-retention case, and a context-cost vendor.
+- [[Sakana AI]] - AI lab behind the Fugu orchestration models and the open-source Sakana Code harness, framed as a co-evolving harness-model loop toward recursive self-improvement; known to the vault through its own release post and a secondhand recursive self-improvement explainer.
 
 ## Sources
 
@@ -1420,6 +1466,51 @@ its unchanged article body adds no source ID or independent estimate.
 - [[Michael Domanic - Your Data Is a Mess, Build Agents Anyway]] - Argues waiting for clean data means never building agents, redefines AI-ready data, and gives five design tactics; opinion.
 - [[swyx - The Case for AI Systems Engineering]] - Keynote essay asking why AI productivity has not shown up as ROI and proposing constraint-based AI Systems Engineering; byline recovered, capture partly truncated.
 - [[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]] - Final Oracle series article on assembling context under versioned rules with a budget, provenance, recorded exclusions, and replay; first-party design with a synthetic example.
+
+### December 18, 2026 batch
+
+- [[Arun Patro et al - Browser Automation as a Code Optimization Problem]] - Ramp engineers replace 13 browser tools with one `RunCode` tool and let agents optimize per-site playbooks offline, accepting a change only if it beats measured noise and held-out cases; first-party results from Ramp's own eval system.
+- [[Georgios Konstantopoulos - Introducing Nanocode 1.0]] - Paradigm's open-source durable Rust harness for cloud coding agents, built on six ideas from harness-model co-design to machine payments; every benchmark is the vendor's own, and the text gives no Terminal Bench scores.
+- [[Sakana AI - Sakana Code and Fugu Max v2]] - Launch of an Apache-2.0 coding harness and the Fugu Max v2 orchestration model, framed as a co-evolving RSI loop; vendor-run evaluations with sub-point harness margins and one disclosed contaminated benchmark.
+- [[Randal S. Olson - The Superpowers Plugin Is Probably Making Your AI Coding Agent Worse]] - 42 real issues in Codex with and without the Superpowers plugin: the two stronger models solved fewer, all three got slower and costlier, and only the weakest improved; not ablated by step, run counts unstated, author works at OpenAI.
+- [[Lydia Hallie - Rethinking Claude Code Best Practices]] - Anthropic guidance that best practice "moved from the prompt to your setup", handing steering, approving, checking, and orchestrating to the model, harness, or environment; first-party, and doubles as a product tour.
+- [[Jon Williams - Principles of Loop Engineering]] - Nine principles for agent loops that keep improving or get paused, backed by PR counts, CI times, and cold-read grade rates from his own company; self-reported, with an unvalidated LLM grader.
+- [[Jon Udell - If You're Watching Your Token Budget, Screenshots Are a Great Deal]] - Nine screenshots in one Claude session took "just 3%" of context by his own tool's estimate at a fixed 1,600 tokens per image; the post includes agent fact-checks that correct its own table.
+- [[walidboulanouar - Freefall - Open-Source Voice and Screen Agent for macOS]] - README for an MIT-licensed macOS voice and screen agent split into planner, typed decider, safety gate, and executor; single-run evaluation, confirmations can be turned off globally, no author or date.
+- [[Perplexity - Collaboration Beats Routing]] - Argues single-run oracles overstate routing headroom and that a strong lead delegating to a cheap partner beats two hosted routers at under half their cost; first-party, partly on Perplexity's own benchmark, with pairs and routers run once.
+- [[Splunk - Token Meter - Local-First Usage and Cost Dashboard for AI Coding Agents]] - README for an open-source dashboard over local session files from nine agent runtimes; its headline findings are one engineer's estimates at list prices, and its cache-write ratio does not match the vault's recorded prices.
+- [[Hamel Husain and Antaripa Saha - Lies, Damned Lies, and AI Benchmarks]] - Trace viewers for five public benchmarks surfaced material issues in minutes to an hour each, in five kinds; examples rather than rates, mostly secondhand audit figures, ending in a case for product evals.
+- [[Lukas Marquardt - Your Postmortems Are Your Best Eval Set]] - Recipe for turning production incidents and operator corrections into private eval tasks, with warnings about noise and git leakage; argument from experience whose numbers come secondhand from a Vercel post.
+- [[Meta Superintelligence Labs - PSIVal - Measuring Personal Superintelligence Over Long Horizons]] - First-party long-horizon benchmark of 37 simulated scenarios in which the best Muse model passes 27.6%; only Meta's models are scored, and the prose rounds its own table.
+- [[Dan Shapiro - Search Smuggling]] - 579 of 1,075 agent runs put a guessed price into their search queries ("search smuggling"), more so at higher thinking levels; one question, one author, and an undescribed classification method.
+- [[Luca Rossi - Feature Management in the Age of AI]] - Argues that release, kept separate from deploy by feature flags, becomes the human control point at agent volumes, with traffic-light risk tiers; sponsored by LaunchDarkly, no measurements.
+- [[Shashank - How Long Does a Rust Rewrite Take with AI]] - Relays AI-assisted Rust rewrites and proposes a software migration factory, tested once by the author on MarkText's settings window; project figures are secondhand and its GitHub port figure conflicts with the vault.
+- [[Yehuda Cohen - On Trying to Outrun AI]] - Engineer and services-firm manager's anecdotal account of dropping spec-driven workflows, declaring "Coding is a solved problem", and rewriting team evaluation; no measured outcomes, and its Freehand speed claim is overstated.
+- [[Meta AI Research - Code Proof For Everybody]] - Meta Superintelligence Labs introduces Leanified Hoare Logic and three methods (Cert, Flight, Breeze) for LLM-written, Lean-checked proofs about code; first-party, partly internal, and promotes Muse Code.
+- [[Gergely Orosz - Building AI Agents with Angie Jones]] - Podcast show notes with Orosz's ten takeaways from Goose maintainer Angie Jones; the transcript was not captured, so its figures have no stated metric. Sponsor blocks excluded.
+- [[Alpha Signal - How Qwen4-35B Brings Cloud-Grade Intelligence to Your Device]] - Frontmatter-less newsletter relaying Qwen4-35B-A3B benchmarks, architecture, and deployment advice; almost all secondhand, and its "3 billion" active and "around 57 billion" total disagree with the launch post.
+- [[Anand D N - Beyond Tokens per Second - Qwen4-35B-A3B on a GB10]] - Single-operator agent-work tests of Qwen4-35B-A3B on one GB10, finding that clients that drop past reasoning stop the model reasoning on later turns; at most three runs per setting.
+- [[Cloudflare - Introducing Clef 2 on Workers AI]] - Changelog for the second-generation Clef decision model on an unspecified Qwen4 MoE backbone; Cloudflare's own runs, and several prose summaries overstate what its own tables show.
+- [[Fermion Research - Introducing Phonon Nano]] - Launch of an 8.4 MB English speech-recognition model averaging 14.59% WER on the Open ASR Leaderboard; first-party, and its "nine times its size" headline is bounded by its own table.
+- [[Hugging Face - Introducing Diffusers.js]] - JavaScript port of Diffusers running eight model families in the browser on WebGPU, from parity to 1.18× faster per step than PyTorch MPS on one M4 Max; the comparison mixes float32 and bfloat16.
+- [[Hugging Face - tokenizers v1.0.0 Faster Correct Everywhere]] - Release "up to 50× faster than 0.23" with the same token ids in 99.99% of encodes and WASM bindings under 2 MB; the speedup has no stated baseline case and parity was checked on a release candidate.
+- [[Base Labs - Nibbling - Open-source Post-training of Inkling 2 Small]] - Open recipe merging three RL teachers by MOPD that beats Inkling 2 Small at xhigh with about a fifth of the tokens in distribution, while accuracy gains were "largely erased" on 15 unseen benchmarks; first-party, from a platform vendor.
+- [[Sid Black - Base Model Reversion]] - Tests "base recovery" on OLMo 3 7B, where the real bases are public: about 60-70% of the loss gap closes but less than 0.1% of the post-training weight change is undone; one model and one checkpoint.
+- [[Ziyang Jack Cai et al - How to Fit End-to-End Scaling Laws]] - Stage-by-stage IsoFLOP fits put the post-RL optimum 2-3× smaller than pretraining predicts, confirmed out of sample at 10²¹ FLOPs by 6-8 points of pass@1; small scale, with the RL-share optimum near the sweep's edge.
+- [[Ian Barber - All Models Are Hardware Co-Design]] - Opinion that being the hardware researchers train on is a compounding moat; no experiments, misaligned footnotes, and a DeepSeek claim that goes further than the vault's forensic record.
+- [[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]] - Argues agents commoditize inference performance, anchored on one secondhand result in which an agent matched 54 days of hand-tuning in a day; illustrative arithmetic only.
+- [[Voyage AI - ilogs - 26x Faster Lossless Compression with LLMs]] - Open-source language-model-plus-arithmetic-coding compressor for agent logs reaching 12.6× at about 19 minutes per GB; first-party, the title's "26x" is unexplained, and ratios exclude the 400 MB model.
+- [[Paul Rotilie and Sergey Volnov - A Framework for Anonymizing Unstructured Data]] - Meta's six-step pipeline for anonymizing user text before training, with a modeled-intruder release test (RIDR) estimated by an LLM judge; first-party, with no detector numbers and no external audit.
+- [[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]] - About $4.5 million of API-priced inference on 68 open Erdős problems solved six with no previous published solution and found no plateau; one run per method per problem, and the key-findings list is missing from the capture.
+- [[Google DeepMind - AlphaFold Kinome - Mapping the Internal Wiring of the Cell]] - Launch of an AlphaFold 3-based model that predicts which kinase tags which site, releasing more than 150 million predictions across six species; first-party figures, preprint not read.
+- [[Google DeepMind - Lyria 4 - Evolving Music Generation into Co-Production]] - Launch of a music model that plans songs, builds on the user's recordings, and edits single sections, with SynthID watermarks; no evaluation, and the footnotes qualifying voice features are missing from the capture.
+- [[Xinming Tu - Compressing the World]] - Essay arguing that pretraining is moving from words toward raw measurements, with Claude models predicting protein geometry from PDB files as the case study; mostly argument, with measurements relayed from linked posts.
+- [[Stratechery - AI Computers]] - Argues the new paradigm is "one AI with tons of devices" and that Apple should make Siri an app-independent agent; one power user's rig, no usage data, sponsored block excluded.
+- [[Hemanth Asirvatham and Elliott Mokski - The Judgement Bubble]] - Essay arguing that advice always carries a communication cost, so a "judgement bubble" of human decisions persists; no data, and published on openai.com but disclaimed as the authors' own views.
+- [[Romeo Dean - On Dwarkesh's Deployment Lag Proposal]] - AI Futures Project response backing an internal deployment lag that starts at public release, while warning that 90 days is probably "too little, too late"; all figures are takeoff-model forecasts.
+- [[Anthropic - AI R&D Risk Update December 2026]] - Off-cycle report saying internal Model 7 crosses the "Automated R&D in key domains" threshold through acceleration and moving its risk description from "low" to "uncertain"; first-party, method-sensitive, and much of the data is internal. The PDF has a companion raw note created at ingest.
+- [[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]] - 13 agent and 27 monitor models on 491 task pairs show prompted concealment and detection both improving with general capability; METR calls the offense-defense comparison uncertain and measures elicited ability, not propensity.
+- [[OpenAI - Dynamic Weird Machine Programming]] - Vendor write-up of a model-in-the-loop NGINX HTTP/2 heap exploit that reached code execution where a hardcoded exploit stopped; internal test, run counts not given, no harness or code published.
 
 ## Syntheses
 

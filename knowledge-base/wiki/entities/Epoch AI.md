@@ -2,7 +2,7 @@
 type: entity
 entity_kind: organization
 created: 2026-09-18
-updated: 2026-12-11
+updated: 2026-12-18
 tags: [entity, organization, ai-research]
 source_ids:
   - src-2026-09-14-li-long-context-latency
@@ -11,6 +11,9 @@ source_ids:
   - src-2026-11-09-zvi-ai-rd-acceleration-rsi
   - src-2026-12-04-kaplan-pacing-frontier-loss
   - src-2026-12-06-eric-hartford-local-ai-daily-driver
+  - src-2026-12-17-hamel-husain-ai-benchmarks
+  - src-2026-12-10-anthropic-ai-rd-risk-update
+  - src-2026-12-16-epoch-inference-scaling-research-math
 status: active
 ---
 
@@ -75,6 +78,13 @@ differ slightly from the prose, and the caption says Claude models were tested "
 internal settings" while OpenAI's come from public settings, "so the two lines are not
 like-for-like".
 
+[[Anthropic - AI R&D Risk Update December 2026]] revises AECI and documents its sensitivities. The model is an IRT fit with a logistic link over 500 versions of 206 benchmarks. It uses internal release dates and fits only frontier-advancing models. The central slope increase is 2.17× (95% CI 1.74× to 2.67×). Applying the August method (released models, public release dates, Model 2 included) to today's data would give 1.9× instead; that is Anthropic's own sensitivity check, and it only coincides in value with METR's separate 1.9× estimate above. The report calls the scores "not directly comparable" to earlier ones. Two points involve Epoch directly:
+
+- An audit found that "Epoch's runs for recent models had a cap on output replies of 128,000" tokens. Most of Anthropic's own runs had no such cap. Rerunning eight recent models under the limit on more than 20 evaluations lowered their AECI "by up to about three points on average". Runs are now scored with and without the cap separately.
+- The index is losing resolution at the top. "Only four of the benchmarks shown" are estimated to be harder than Model 7's AECI score, and near Model 7 the benchmarks are "about one-fourth as sensitive" as they are around AECI 150.
+
+The capture still has no Epoch statement of its own. This remains Anthropic's downstream use of the method.
+
 ## The consumer-GPU lag, cited for local AI
 
 [[Eric Hartford - Local AI Is Going to Be the Daily Driver]] builds its case on an August 2025 Epoch analysis by Venkat Somala and Luke Emberson: the time for
@@ -86,6 +96,30 @@ These are secondhand citations; the Epoch reports themselves have not been inges
 capture's links are wrapped in search redirects. His agent-population thought experiment (**10,000**
 agents per person, **80 trillion** agents) is his own arithmetic, separate from the supply model in
 [[Jason Li - How Many AI Agents Could We Run]].
+
+## Benchmark reviews as a verdict registry
+
+[[Hamel Husain and Antaripa Saha - Lies, Damned Lies, and AI Benchmarks]] cites Epoch AI's benchmark reviews as the place that "audits public AI benchmarks and curates previously discovered issues". Its table of 19 reviewed benchmarks gives:
+
+- **12 "Flawed"**, including OSWorld 2.1, Terminal-Bench 4.0.0, SWE-bench Verified, SWE-Bench Pro and Humanity's Last Exam
+- **7 "Verified"**, including GPQA Diamond, SimpleQA Verified and PostTrainBench v1.1
+
+Reviews are dated between Aug 11 and Nov 16, 2026. The authors' trace-reading heuristics draw partly on Epoch's review methodology.
+
+A footnote also relays Epoch's interview-based market figures, from 18 industry interviews: "typical prices of $200 to $2,000 per task (up to $20,000 for complex software)", quarterly contracts of six to seven figures, and exclusive deals "4x to 5x higher".
+
+The table is a snapshot as relayed by the post. The review documents themselves were not captured, so the vault holds only the verdicts. See [[Benchmark Optimization]] and [[Product Evals]].
+
+## A $4.5 million inference-scaling experiment on open Erdős problems
+
+[[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]] is an Epoch experiment rather than a citation. Tom Adamczewski reports "the largest inference-scaling experiment with disclosed budgets": "about $4.5 million at API prices" on FrontierMath Erdős, Epoch's benchmark of 68 Erdős problems open in August 2026, chosen by Thomas Bloom from 652. Two OpenAI models got 32 times the $300 default per problem. Results:
+
+- Returns showed no plateau for long trajectories or swarms.
+- GPT-6.2 Astra's swarm was at least as effective as a long trajectory (25% against 21%).
+- A single $300 attempt by the 75-days-newer model beat the older one at $9,600.
+- Six problems were solved with no prior published solution, all checked in Lean.
+
+Epoch criticizes developer scaling plots that "do not label the compute axis with units" and reports its budgets in dollars per problem. The code is public (LeanOpenProblems), and swarms ran on Meridian Labs' Inspect Swarm. Each method ran once per problem, so the comparisons rest on thin samples. Epoch reads its swarm results as "mostly contrasting" with [[METR]]'s Q4 2026 swarm experiments.
 
 ## Related pages
 
@@ -107,3 +141,9 @@ agents per person, **80 trillion** agents) is his own arithmetic, separate from 
 - [[Ramez Naam]]
 - [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]]
 - [[Eric Hartford - Local AI Is Going to Be the Daily Driver]]
+- [[Hamel Husain and Antaripa Saha - Lies, Damned Lies, and AI Benchmarks]]
+- [[Anthropic - AI R&D Risk Update December 2026]]
+- [[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]]
+- [[Product Evals]]
+- [[Benchmark Optimization]]
+- [[AI for Mathematical Discovery]]

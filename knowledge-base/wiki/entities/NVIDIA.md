@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-06-03
-updated: 2026-12-11
+updated: 2026-12-18
 entity_kind: organization
 tags:
   - entity
@@ -39,6 +39,7 @@ source_ids:
   - src-2026-11-12-will-depue-checkpoint-forensics
   - src-2026-11-15-lewis-won-triton-to-cute-flashattention
   - src-2026-12-07-zhixin-huo-vllm-sleep-whole-gpu
+  - src-2026-12-15-ian-barber-hardware-co-design
 status: active
 ---
 
@@ -361,6 +362,15 @@ hardware and does "not establish where the chips were located, how access was ob
 export controls were violated". It is a single independent analysis, and no response from the labs
 is reported. See [[Checkpoint Forensics]].
 
+[[Ian Barber - All Models Are Hardware Co-Design]] reads the forensic result as evidence of
+preference. When researchers choose hardware, "even if requires smuggling it in (or, you know,
+renting them offshore), they're still choosing Nvidia." He argues that NVIDIA's advantage compounds
+because models are co-designed with the hardware they are trained on, whatever agents do to kernel
+portability. A footnote adds that you are "out of luck" if you want Fable to write a Trainium kernel.
+This is opinion. The forensic report itself does not establish where chips were or how they were
+obtained. Barber's own claim that DeepSeek trained V4.1-Flash-1214 partly on Huawei Ascend chips (see
+[[DeepSeek]]) cuts against his conclusion, and he does not reconcile the two.
+
 ## NVIDIA's driver and NCCL decide how far vLLM can sleep
 
 [[Zhixin Huo et al - vLLM Sleep Now Gives the Trainer the Whole GPU]] is a first-party vLLM blog post
@@ -438,3 +448,4 @@ release and rebuild peer mappings around a checkpoint. The results come from one
 - [[DeepSeek]]
 - [[Open Model Ecosystems]]
 - [[Lewis Won - Rewriting My Triton FlashAttention Kernel in CuTe DSL, One Optimisation at a Time]]
+- [[Ian Barber - All Models Are Hardware Co-Design]]

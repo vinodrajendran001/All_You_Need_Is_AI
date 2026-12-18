@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-18
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - llm
@@ -49,6 +49,9 @@ source_ids:
   - src-2026-11-13-thinking-machines-end-to-end-4-bit-training
   - src-2026-11-23-alphasignal-e-means-rag
   - src-2026-12-04-lin-ie-commitment-tuning
+  - src-2026-12-12-sid-black-base-model-reversion
+  - src-2026-12-16-cai-roberts-malladi-end-to-end-scaling-laws
+  - src-2026-12-17-meta-anonymizing-unstructured-data
 status: active
 ---
 
@@ -70,6 +73,7 @@ This is one of the most overloaded topic clusters in modern AI discourse. The Po
 - **Pretraining** is the foundation. The `pretrain` tutorial presents it as self-supervised next-token prediction over massive unlabeled corpora. The base model learns grammar, world knowledge, and long-range statistical structure by repeatedly minimizing cross-entropy on tokenized text.
 - The YC Paper Club presentation on **Pretraining Under Infinite Compute** sharpens one frontier question inside this stage: if the dataset is fixed but compute keeps increasing, how much extra generalization can optimization still extract? That is a useful counterpoint to the usual "just scale data and parameters" story.
 - The Reiner Pope flashcards add a deployment-economics perspective to the same stage: once you count **pretraining + RL + inference** together, it can become rational to pretrain far beyond Chinchilla-optimal data scales if heavy downstream RL and long-lived inference dominate lifetime cost.
+- [[Ziyang Jack Cai et al - How to Fit End-to-End Scaling Laws]] gives a training-side reason for the same conclusion. Fitting scaling laws to accuracy *after* SFT and RL, rather than to pretraining loss, moves the compute-optimal model **2–3× smaller, on more tokens**. At 10²¹ FLOPs, pretraining loss picks ~3.4B but post-RL accuracy picks ~1.1B; new 998M and 1.6B models beat every 3.4B seed by 6–8 pass@1 points after identical SFT and RL. The same work calls the common RL budget of 1% of pretraining tokens "strongly under-allocated", with the optimal RL share near 15–23% of total compute. The fits stop at 3×10²⁰ FLOPs and the test is at 10²¹, so frontier-scale transfer is untested. See [[Scaling Laws]].
 - Pretraining creates a capable but misaligned model: the collection repeatedly describes it as a powerful **text-completion engine** or "statistical parrot." It knows language, but it does not inherently know how to behave like an assistant.
 - **Supervised Fine-Tuning (SFT)** is the first post-training correction. The `sft` tutorial shows the crucial engineering trick: convert prompt/response examples into a single chat-formatted sequence, then **mask the loss on user-side tokens** so the model is only penalized on the assistant response.
 - Standard SFT fits reference responses, potentially more than one per prompt, without an explicit chosen-versus-rejected comparison. Curating or weighting demonstrations can still encode preferences; absence of a pairwise term is not an inability to learn trade-offs.
@@ -254,6 +258,20 @@ The item is a secondhand newsletter relay. It names no paper and reports no dedu
 or downstream training result, so any benefit to a training run is unmeasured. See
 [[Approximate Nearest-Neighbor Search]].
 
+**Privacy transformation is another model-mediated stage.**
+[[Paul Rotilie and Sergey Volnov - A Framework for Anonymizing Unstructured Data]] describes
+[[Meta]]'s pre-training anonymization of user posts as a chain of models:
+
+1. a fine-tuned NER detector (PriNER) labels identifier spans;
+2. an LLM judges whether they narrow someone to fewer than 100 people;
+3. synthetic values replace the risky spans;
+4. a calibrated LLM judge estimates residual identifiability against a "RIDR ≤ 1%" bar.
+
+Only certified data passes a compliance platform into training. Meta rates span-level anonymization's
+impact on training-data quality as "Medium": more replacements are harder to keep contextually and
+grammatically consistent, and "typically higher quality regression is seen". It gives no downstream
+training result, so the cost to model quality is unmeasured. See [[Synthetic Data Flywheel]].
+
 ## Persistent behavior is a different intervention
 
 [[ByteByteGo - How to Customize a Model to Learn New Tricks]] separates prompting, retrieval, and
@@ -416,6 +434,13 @@ objective itself is on [[Reinforcement Learning]].
 - Why did Qwen's NVFP4 rollouts collapse while Thinking Machines reports no reward difference? A
   numerics recipe shared by sampler and trainer is one candidate, but no source isolates it from model
   and setup differences.
+- Can post-training be undone? [[Sid Black - Base Model Reversion]] finds that fine-tuning OLMo 3 7B
+  Instruct on plain pretraining text closes ~60–70% of the loss gap to the base within a few million
+  tokens, consistent with work showing alignment is shallow. But it undoes under 0.1% of the weight
+  change after 20M tokens (1.4% after 250M), because the post-training change is high-rank and the
+  reversion update points only weakly back. Black estimates halving the change would take "O(10B)
+  tokens". Is shallow alignment a property of behaviour only, and does it differ by stage (Black
+  suggests RL alone might reverse more easily than DPO)?
 
 ## Related pages
 
@@ -483,3 +508,8 @@ objective itself is on [[Reinforcement Learning]].
 - [[Model Quantization and Efficiency]]
 - [[Alpha Signal - RAG Gets a 70-Year Upgrade with Meta's e-means Algorithm]]
 - [[Chu-Cheng Lin and Eugene Ie - Commitment Tuning]]
+- [[Scaling Laws]]
+- [[Ziyang Jack Cai et al - How to Fit End-to-End Scaling Laws]]
+- [[Sid Black - Base Model Reversion]]
+- [[Paul Rotilie and Sergey Volnov - A Framework for Anonymizing Unstructured Data]]
+- [[Meta]]

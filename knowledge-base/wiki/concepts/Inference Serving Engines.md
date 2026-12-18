@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-24
-updated: 2026-12-11
+updated: 2026-12-18
 tags: [concept, inference, serving, llm-systems]
 source_ids:
   - src-2026-08-24-bytebytego-ollama-vllm-sglang
@@ -37,6 +37,7 @@ source_ids:
   - src-2026-12-06-eric-zhang-inference-routing
   - src-2026-12-07-oguz-yarimtepe-llm-inference-stack-laptop
   - src-2026-12-07-zhixin-huo-vllm-sleep-whole-gpu
+  - src-2026-12-12-wenyao-gao-inference-advantage-half-life
 status: active
 ---
 
@@ -543,6 +544,19 @@ revision SGLang's specialised MXFP4 decode-MoE switch defaults to false and its 
 `None`; vLLM has an opt-in `latency_specialized` backend. The author concludes the code "does not
 establish a TPS ranking". The comparison is between configurations, not engines.
 
+## General engines as the common ancestor of private runtimes
+
+[[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]] gives an economic reason for the
+specialization shown above: "The economic justification for general-purpose software starts to
+weaken as the marginal cost of specialization approaches zero." At **10,000** GPUs, "a 1% throughput
+gain is worth roughly 100 GPUs". Gao concedes that few specialized engines "became what people
+deploy" and that a specialized lead "tends to get absorbed upstream". He still predicts SGLang and
+vLLM become "the common ancestor" of private runtimes that agents tune to each company's traffic. The
+new axis of competition is "how easily a coding agent can understand, modify, verify and keep
+optimizing a framework", and the moat becomes turning "real user traffic into the next round of
+serving-stack improvements." This is a forecast, not an observation. Compare the traffic-replay loop
+in [[Pavi Dhiman and Cyrus Asgari - Building an Inference Stack That Improves Itself]].
+
 ## Sleeping an engine turns its fast paths into compatibility problems
 
 [[Zhixin Huo et al - vLLM Sleep Now Gives the Trainer the Whole GPU]] checkpoints each vLLM worker's
@@ -642,3 +656,4 @@ mechanism is specific to Grace page tables.
 - [[intelligentLearn - Designing LLM Inference Systems, Part 2 - Six Layers to Investigate]]
 - [[intelligentLearn]]
 - [[OpenRouter]]
+- [[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]]

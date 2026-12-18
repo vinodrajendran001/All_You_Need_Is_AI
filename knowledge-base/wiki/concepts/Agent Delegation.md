@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - ai-agents
@@ -35,6 +35,8 @@ source_ids:
   - src-2026-11-23-bas-nijholt-orchestrating-orchestrators
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
   - src-2026-12-08-lance-martin-unhobbling-agent-harnesses
+  - src-2026-12-14-perplexity-collaboration-beats-routing
+  - src-2026-12-15-asirvatham-mokski-judgement-bubble
 status: active
 ---
 
@@ -422,6 +424,26 @@ by model, even within one family. The limits: a vendor research post on one mini
 researchers, not the lead, diagnosed the bottleneck; fixed-size teams ran once; and the cross-model
 results are single runs, where "differences of a few points may be noise".
 
+## A strong lead with a cheap partner, against routers and on its own
+
+[[Perplexity - Collaboration Beats Routing]] supports the bottleneck reading above with a two-model
+harness. The lead hands off subtasks "with a written brief" in a shared directory, and the partner
+returns a report. Across 158 tasks, Gemini 4 Neon leading DeepSeek-V4.1-Flash matched Neon alone
+(**53.1%** against **53.0%**) at about half the cost (**$3.32** against **$6.32**), and beat two
+routers restricted to the same models (**41.4%** and **40.9%**). The savings come from research
+tasks (WANDR), where Neon "delegates every time, averaging about seven hand-offs per task" and cost
+falls from **$13.77** to **$4.38**. On terminal tasks it delegates on "fewer than one in five". Lead
+quality sets the ceiling, as in Cohere's study. Reversed roles score **33.5%** against **53.1%**, and
+a weak lead gives the strong partner "fewer than 3% of turns".
+
+Pushing delegation by prompt is workload-dependent. On TerminalBench 4.1, Neon went from 10 to 55 of
+55 tasks delegated with the same 30 passes at lower cost. On TerminalBench Science the same paragraph
+dropped Neon's pass rate "from 63.5% to 38.1%", while Opus kept most of the work and matched its pass
+rate. Hand-off format should follow the receiver's price. When the cheap lead sent the expensive
+partner a note instead of the full history, cost fell to 43% with the same WANDR score; when Opus led,
+a note saved nothing consistent and lost 7.4 WANDR points. This is vendor research, partly on
+Perplexity's own WANDR benchmark, and all pair runs are single runs.
+
 ## Specialists can own hypotheses while one orchestrator owns scored comparisons
 
 [[Pavi Dhiman and Cyrus Asgari - Building an Inference Stack That Improves Itself]] gives
@@ -559,6 +581,17 @@ delegation itself. It is first-party, on cheap tickets, with no variance reporte
 page's view that delegation pays only on the task's bottleneck. It does not test whether a
 model-chosen split is better than no split.
 
+## The delegation boundary seen from the human receiving instructions
+
+[[Hemanth Asirvatham and Elliott Mokski - The Judgement Bubble]] applies the economics of delegation
+in reverse: a superintelligent advisor delegating *to a human*. "When finer direction costs more than
+it adds, the economical thing is to leave you discretion." This parallels the contract-first stopping
+rule above, which says decompose only as far as each piece can be checked. Here, direct only as
+finely as the instruction is worth its delivery cost. The essay links Aghion and Tirole (1997),
+warning that if people deferred on everything, leadership could be human "in name only". It argues
+the communication cost prevents that: "we *cannot* be mere puppets. It's inefficient, pure and
+simple." This is a conceptual argument with no measurement. See [[Human Deferral to AI]].
+
 ## Open questions
 
 - One key per deployment makes revocation granular, but a chain of subagents needs each cap to divide
@@ -650,3 +683,5 @@ model-chosen split is better than no split.
 - [[Bas Nijholt - I Used to Orchestrate Agents, Now I Orchestrate Orchestrators]]
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
 - [[Lance Martin - Unhobbling Agent Harnesses]]
+- [[Perplexity - Collaboration Beats Routing]]
+- [[Hemanth Asirvatham and Elliott Mokski - The Judgement Bubble]]

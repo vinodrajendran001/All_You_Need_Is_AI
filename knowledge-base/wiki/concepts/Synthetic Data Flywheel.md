@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-11
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - training
@@ -15,6 +15,7 @@ source_ids:
   - src-2026-11-03-astwei-teaching-qwen-why
   - src-2026-10-30-figma-fluent-editing-model
   - src-2026-11-30-commbank-sharp-decisions
+  - src-2026-12-17-meta-anonymizing-unstructured-data
 status: active
 ---
 
@@ -260,6 +261,24 @@ generalization" and was "less sample efficient", so Figma is adding RL with desi
 reward-model shaping, and expert-written criteria. This is a first-party, partly promotional account
 with no eval sizes or judge-agreement figures.
 
+## Synthetic substitution as a privacy dial, priced in fidelity
+
+[[Paul Rotilie and Sergey Volnov - A Framework for Anonymizing Unstructured Data]] uses synthetic
+data for privacy rather than scale. [[Meta]] replaces identifying spans in user text with synthetic
+values and deletes the mapping "so that the replacement can't be reversed". Replacements are
+checked for context preservation ("a Lagos address stays Lagos-shaped"), semantic consistency,
+factuality and coherence. Its three-tier table puts a price on going further:
+
+| Tier | Data quality impact | Compute cost |
+|---|---|---|
+| Direct identifier removal | small | medium |
+| Span-level anonymization | medium | high |
+| Fully synthetic data | high: "large distribution shifts" | very high |
+
+The full-synthetic tier is for the most sensitive data, where "Meta cannot and does not access
+the original content". It names the same distribution-shift risk this page tracks for generated
+corpora. The quality ratings are Meta's qualitative labels, not measurements.
+
 ## Open questions
 
 - The survey documents five automated stages but never establishes that the loop **compounds**. Better
@@ -301,3 +320,5 @@ with no eval sizes or judge-agreement figures.
 - [[Josh Clemm - How We're Training a Figma-Fluent Editing Model]]
 - [[Figma]]
 - [[CommBank - Teaching Small Models to Make Sharp Decisions]]
+- [[Paul Rotilie and Sergey Volnov - A Framework for Anonymizing Unstructured Data]]
+- [[Meta]]

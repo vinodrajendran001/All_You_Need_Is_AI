@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-06
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - human-oversight
@@ -15,6 +15,7 @@ source_ids:
   - src-2026-11-03-addy-osmani-critical-thinking-agents
   - src-2026-12-05-alook-agents-need-a-discord
   - src-2026-12-09-european-commission-ai-manipulation-report
+  - src-2026-12-15-asirvatham-mokski-judgement-bubble
 status: active
 ---
 
@@ -161,6 +162,20 @@ The report also asks for research on "how observed model behaviours affect users
 a longitudinal effect that single-session tests do not capture. The PDF was not captured, so the vault
 has the scenarios but no measured results.
 
+## An economic limit on deferral: the judgement bubble
+
+[[Hemanth Asirvatham and Elliott Mokski - The Judgement Bubble]] argues that deferral has a cost
+ceiling even with a superintelligent advisor, because "advice is never free". There is a
+communication cost from the advisor's head to yours. Around each person is a radius where "the
+frictions of being spoon-fed 'advice' exceed its marginal improvement over what you would have done
+anyway"; inside it, "your judgement wins not because it is better but because it's already there".
+They expect the bubble to shrink for asynchronous, separable work ("memos, codebases, tax filings"),
+hold where the person must be present, and widen where an advisor educates non-experts enough to make
+decisions they used to delegate. This complements the measured deferral above rather than testing
+it. The shrinking zone is exactly where the randomized study found analysts adopting the agent's
+lean. So the bubble limits how far deferral *pays*, not whether it happens. The essay is argument
+without data, written as the authors' "independent views, not those of OpenAI".
+
 ## Current synthesis
 
 - **Verification and judgment need different controls.** Tests, parity checks, and judges catch
@@ -208,3 +223,4 @@ has the scenarios but no measured results.
 - [[Addy Osmani]]
 - [[Alook - Your Agents Need a Discord Not a Terminal]]
 - [[European Commission - Evaluating AI Models for Harmful Manipulation]]
+- [[Hemanth Asirvatham and Elliott Mokski - The Judgement Bubble]]

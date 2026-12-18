@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-07-03
-updated: 2026-12-04
+updated: 2026-12-18
 entity_kind: organization
 tags:
   - entity
@@ -21,6 +21,8 @@ source_ids:
   - src-2026-11-12-nathan-barry-detllm-integer-inference
   - src-2026-12-01-shashank-shekhar-post-training-systems
   - src-2026-12-02-rnikhil-inkling-2-mini
+  - src-2026-12-12-sid-black-base-model-reversion
+  - src-2026-12-15-baselabs-nibbling
 status: active
 ---
 
@@ -98,6 +100,25 @@ from the outside; see the Notes.
   - This is one anecdotal user. The adapter was "about 1.4GB", against the "tens of megabytes"
     Shekhar's post gives for Tinker LoRA adapters; neither source explains the gap. See
     [[Parameter-Efficient Fine-Tuning]].
+- [[Sid Black - Base Model Reversion]] (LessWrong, December 12, 2026) tests a claim from the Inkling
+  2 Small release: that "base-recovered" models, made by fine-tuning a chat model on plain text,
+  "mostly recover base model loss". On OLMo 3 7B, where the real bases are public, Black's reversion
+  closes only **~60–70%** of the loss gap. After 20M tokens every reverted model, including an oracle
+  trained on the base's own predictions, undoes **less than 0.1%** of post-training's weight change,
+  and 10–20% of chat-style replies stay assistant-like (bases: 0.3%). He concludes that
+  "base-recovered" comparisons like Thinking Machines' carry "an error of about a third of the gap –
+  which can be larger than the differences between the models being compared". This is one outside
+  study of one 7B model. Black concedes Thinking Machines' "unpublished recipe may do better", and he
+  could not test Inkling itself.
+- [[Base Labs - Nibbling - Open-source Post-training of Inkling 2 Small]] is the first outside
+  post-training of Inkling 2 Small in the vault. Base Labs reproduced the lab's numerics in its
+  trainer: under quantization-aware training the routed experts were quantized to NVFP4 for layers
+  0–39 and MXFP8 for 40–47, and a MegaMoE sampler "reproduced the quantization and accumulation of
+  the original Thinking Machines implementation". They kept Inkling's DSPARK draft head frozen during
+  RL. Inkling 2 Small is the baseline throughout. At high effort on 15 unseen benchmarks, Nibbling
+  never used more output tokens than Inkling (fewer on 14, one tied at about 3K) but moved scores both
+  ways (for example SWE-bench Pro 60.1 → 59.0, BrokenArXiv 58.8 → 64.1). These are Base Labs'
+  evaluations, not Thinking Machines'. See [[Baseten]].
 
 ## Related pages
 
@@ -121,3 +142,6 @@ from the outside; see the Notes.
 - [[Parameter-Efficient Fine-Tuning]]
 - [[Multi-Teacher On-Policy Distillation]]
 - [[Agentic Reinforcement Learning]]
+- [[Sid Black - Base Model Reversion]]
+- [[Base Labs - Nibbling - Open-source Post-training of Inkling 2 Small]]
+- [[Baseten]]

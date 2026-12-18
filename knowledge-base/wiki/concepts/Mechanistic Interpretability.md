@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-19
-updated: 2026-12-04
+updated: 2026-12-18
 tags:
   - concept
   - interpretability
@@ -22,6 +22,7 @@ source_ids:
   - src-2026-11-22-zhang-li-recursive-self-editing
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
   - src-2026-11-25-cheng-platos-key
+  - src-2026-12-12-sid-black-base-model-reversion
 status: active
 ---
 
@@ -336,6 +337,19 @@ dark-memory label rests on three behavioural checks. The layer-selection result,
 similarity picked layers that transferred about a tenth as well, is on
 [[Interpretability Evaluation]].
 
+## Model diffing needs the real base
+
+Model diffing compares a base model with its chat model to find what post-training changed.
+[[Sid Black - Base Model Reversion]] warns against diffing against a "base-recovered" model when the
+real base is unreleased. A reverted model's weights are "the chat model's weights plus a small update
+that points only weakly back to the base". In OLMo 3 7B the oracle's update has cosine **0.04** with
+the direction that would undo post-training and undoes **0.07%** of the change after 20M tokens; a
+250M-token oracle undoes **1.4%**. A diff against it "would miss most of what post-training
+changed". Black expects the same problem when reverted models are used as starting points for
+training-dynamics or model-organism work, though he did not test that. This makes released base
+checkpoints, such as [[Ai2]]'s, a precondition for this kind of interpretability rather than a
+convenience. The study covers one 7B model.
+
 ## Open questions
 
 - Would native-neuron explanations beat a transcript-only predictor at CHIVE-style counterfactual
@@ -399,3 +413,5 @@ similarity picked layers that transferred about a tenth as well, is on
 - [[AI Consciousness and Moral Patienthood]]
 - [[Vivien Cheng et al - Plato's Key]]
 - [[Latent-Space Reasoning]]
+- [[Sid Black - Base Model Reversion]]
+- [[Ai2]]

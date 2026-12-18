@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-17
-updated: 2026-12-04
+updated: 2026-12-18
 tags:
   - concept
   - post-training
@@ -16,6 +16,7 @@ source_ids:
   - src-2026-10-15-li-gradient-is-covariance
   - src-2026-11-03-bytebytego-nemotron
   - src-2026-12-01-shashank-shekhar-post-training-systems
+  - src-2026-12-15-baselabs-nibbling
 status: active
 ---
 
@@ -129,6 +130,21 @@ through. The sparsity result for on-policy distillation is a secondhand empirica
 full next-token distribution was logged could be treated as a centerable "known sampler" is not
 addressed.
 
+## An open MOPD run: efficiency transferred, accuracy mostly did not
+
+[[Base Labs - Nibbling - Open-source Post-training of Inkling 2 Small]] publishes a complete MOPD
+recipe on Inkling 2 Small. Three RL teachers were merged with β = 0.2, the teacher's log-probability
+of the sampled token only (not top-k), 384 rollouts per update and score centering off. The post's
+explanation of why this helps: "With GRPO every token in a rollout gets the same advantage", whereas
+in MOPD each token the teacher found more likely than the student gets a positive advantage, even in
+a failed attempt. A single student came close to its teachers: at high effort 74.0 against the
+teachers' 74.7 (Inkling: 62.0), with 40% fewer output tokens than Inkling. In the knowledge-work
+teacher's training, "about 50 updates" of on-policy distillation accounted for most of the held-out
+gain. The caution is generalisation. On 15 unseen benchmarks the token savings held but accuracy
+gains were "largely erased", so the run does not show that MOPD merges teachers' *capabilities*
+beyond their training distribution. The post does not separate whether that loss comes from narrow
+tasks, length penalties or MOPD itself. All results are first-party.
+
 ## Related pages
 
 - [[Yingru Li - The Gradient Is a Covariance]]
@@ -152,3 +168,5 @@ addressed.
 - [[Shashank Shekhar - The State of Post-Training Systems]]
 - [[Thinking Machines]]
 - [[Agentic Reinforcement Learning]]
+- [[Base Labs - Nibbling - Open-source Post-training of Inkling 2 Small]]
+- [[Baseten]]

@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-18
 entity_kind: organization
 tags:
   - entity
@@ -9,6 +9,7 @@ tags:
   - open-models
 source_ids:
   - src-2026-11-30-ai2-olmicro
+  - src-2026-12-12-sid-black-base-model-reversion
 status: active
 ---
 
@@ -44,6 +45,14 @@ reasoning training.
 - Ai2's long-context memory figures for Olmicro are estimates, and it concedes that, at 32,768
   tokens, newer hybrid or sliding-window models score higher on aggregate long-context benchmarks
   at similar or lower memory. See [[KV Cache]].
+- [[Sid Black - Base Model Reversion]] uses Olmo 3 7B because Ai2 publishes both its bases: the
+  midtrain base (`OLMo-3-1025-7B`) and the last pretraining checkpoint before mid-training. That made
+  it possible to check, against ground truth, whether fine-tuning `OLMo-3-7B-Instruct` on Dolma 3
+  recovers the base. It mostly does not: ~60–70% of the loss gap closes, and the weights barely move
+  back. The study also shows a quirk of having two bases. Held-out Dolma 3 suggested ~84% recovery
+  against the midtrain base, but Black attributes that to the pretrain base fitting Dolma 3 better;
+  against the pretrain base the figure is ~65%. The two bases differ from each other by about 0.2 KL
+  on post-cutoff text. See [[Mechanistic Interpretability]].
 
 ## Related pages
 
@@ -52,3 +61,5 @@ reasoning training.
 - [[Small Language Models]]
 - [[Linear Attention and Recurrent Memory]]
 - [[KV Cache]]
+- [[Sid Black - Base Model Reversion]]
+- [[Mechanistic Interpretability]]

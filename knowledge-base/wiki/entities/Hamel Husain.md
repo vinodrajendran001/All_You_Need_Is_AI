@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-10-23
-updated: 2026-11-20
+updated: 2026-12-18
 entity_kind: person
 tags:
   - entity
@@ -10,6 +10,7 @@ tags:
 source_ids:
   - src-2026-10-20-husain-decision-model-evals
   - src-2026-11-19-shankar-husain-evals-three-gulfs
+  - src-2026-12-17-hamel-husain-ai-benchmarks
 status: active
 ---
 
@@ -83,6 +84,16 @@ of experience", previously at Airbnb and GitHub, who has helped "more than 35 co
 pair have trained "more than 4,500 engineers and product managers". These are publisher-supplied bio
 claims, unverified here. The excerpt's copyright line reads "© 2027".
 
+### Reading public benchmarks the same way
+
+[[Hamel Husain and Antaripa Saha - Lies, Damned Lies, and AI Benchmarks]] (December 2026) applies Husain's "look at the data" stance to public leaderboards. Co-written with Antaripa Saha, it argues that "if you take benchmarks at face value, they will lie to you". The method:
+
+- read a handful of a benchmark's published traces in a viewer built for that benchmark
+- read the failures first when the pass rate is above 75%
+- spend "an hour reading a handful of traces before trusting a benchmark"
+
+The authors found grader, answer-key and reporting flaws in five benchmarks, and expect readers who do this "will opt to build task-specific product evals instead" (see [[Product Evals]] and [[Benchmark Optimization]]). The post points to the authors' public "evals skills" for building viewers. The byline names both authors, but some passages use "I", so attribution of individual passages within the post is unclear.
+
 ## Related pages
 
 - [[Typed Probabilistic Decision Models]]
@@ -94,3 +105,5 @@ claims, unverified here. The excerpt's copyright line reads "© 2027".
 - [[Hamel Husain - How To Use Decision Models for Evals]]
 - [[Why Decision Models, and Why Now - A Taxonomy of Automated Decision-Making|Why Decision Models, and Why Now]]
 - [[Shreya Shankar and Hamel Husain - Evals for AI Engineers]]
+- [[Product Evals]]
+- [[Hamel Husain and Antaripa Saha - Lies, Damned Lies, and AI Benchmarks]]

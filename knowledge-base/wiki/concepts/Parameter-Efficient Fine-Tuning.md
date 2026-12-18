@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-25
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - fine-tuning
@@ -19,6 +19,7 @@ source_ids:
   - src-2026-12-02-rnikhil-inkling-2-mini
   - src-2026-12-01-shashank-shekhar-post-training-systems
   - src-2026-12-07-huggingface-harness-adapters-for-all
+  - src-2026-12-12-sid-black-base-model-reversion
 status: active
 ---
 
@@ -68,6 +69,17 @@ The post does not test adapters, masked fine-tuning, or Fisher-selected paramete
 empirical figures are secondhand, and they come from full-parameter post-training rather than
 adapter training. A Fisher ranking is therefore a candidate rule for choosing what to tune, not
 a demonstrated PEFT method.
+
+[[Sid Black - Base Model Reversion]] measures the rank of a full post-training change directly. In
+OLMo 3 7B, the difference between Instruct and its base needs rank **1,400–2,700** of 4,096 to
+capture 90% of a typical matrix's squared Frobenius norm. A rank-16 approximation captures only
+**2–6%**. Black says this "contradicts Morris's premise" that post-training is low-rank and so
+reversible with a small LoRA. His rank-16 LoRA reversions undid essentially none of the change
+(slightly negative in his table), while still closing about two thirds of the loss gap. That
+separates two things this page tends to merge: a low-rank adapter can move a model's *predictions* a
+long way without moving its *weights* toward any particular target. The result covers one model and
+one post-training recipe (SFT, DPO and RL). The Li sparsity figures above concern which coordinates
+move, not rank, so the two findings do not conflict.
 
 ## Adapter reuse is a deployment-memory strategy as well as a training strategy
 
@@ -240,3 +252,4 @@ rate matches full fine-tuning, which it says Hugging Face replicated.
 - [[Open Model Ecosystems]]
 - [[Hugging Face - Harness Adapters for All]]
 - [[Reasoning Effort Control]]
+- [[Sid Black - Base Model Reversion]]

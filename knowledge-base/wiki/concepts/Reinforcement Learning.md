@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-08
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - reinforcement-learning
@@ -20,6 +20,7 @@ source_ids:
   - src-2026-11-04-general-reasoning-train-swarm
   - src-2026-11-08-alex-wang-reasoning-pathfinding
   - src-2026-12-04-lin-ie-commitment-tuning
+  - src-2026-12-16-cai-roberts-malladi-end-to-end-scaling-laws
 status: active
 ---
 
@@ -174,6 +175,16 @@ Two limits keep this narrow:
   does not treat baselines, group normalization, KL terms, or PPO-style clipping, and the capture lost
   his equations. See [[Reward Design for RL]] and [[LLM Reasoning]].
 
+[[Ziyang Jack Cai et al - How to Fit End-to-End Scaling Laws]] measures how RL compute splits between
+that search and the learning step. Rollout **search** takes roughly **90%** of RL compute on the
+weakest models, which fail almost every prompt, and falls **below half** at the largest scale tested,
+because stronger bases solve prompts out of the box. Gradient **learning** compute stays a fixed
+fraction of pretraining compute. The practical consequence is that RL budgets set in tokens (the
+authors' main sweep used 1% of pretraining tokens) cost very different FLOPs across model sizes; the
+authors recommend that future sweeps allocate RL budgets directly in FLOPs. Their joint fits put the
+optimal RL share near 15–23% of total compute, though that optimum sits close to the edge of their
+sweep. See [[Scaling Laws]].
+
 ## One dial between RLVR and likelihood: commitment tuning
 
 [[Chu-Cheng Lin and Eugene Ie - Commitment Tuning]] (Google Research blog) puts RLVR and supervised
@@ -241,3 +252,5 @@ Results are first-party, text QA only, mostly single runs. The cold-start compar
 - [[Tyler Romero - Policy Gradient for LLMs, Explained Visually]]
 - [[Inference Serving Engines]]
 - [[Chu-Cheng Lin and Eugene Ie - Commitment Tuning]]
+- [[Ziyang Jack Cai et al - How to Fit End-to-End Scaling Laws]]
+- [[Scaling Laws]]

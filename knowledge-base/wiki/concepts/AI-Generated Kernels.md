@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-26
-updated: 2026-11-27
+updated: 2026-12-18
 tags:
   - concept
   - kernels
@@ -14,6 +14,7 @@ source_ids:
   - src-2026-08-29-baseten-agentic-kernels-production
   - src-2026-11-11-cam-pedersen-derive-kernels
   - src-2026-11-20-ankit-gupta-vibecoding-inference-chip
+  - src-2026-12-12-wenyao-gao-inference-advantage-half-life
 status: active
 ---
 
@@ -127,6 +128,18 @@ was compared with were not optimized by the same loop. The author's conclusion i
 still useful at defining how to iterate fast and what correctness looks like, and the agents are great
 to manage the exploration."
 
+## Cheap catch-up shortens the value of any kernel lead
+
+[[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]] relays (secondhand, via
+ultrafast-bench) that starting from a working DeepSeek-V4.1-Flash runtime on Blackwell, "an agent
+roughly doubled batch-size-1 decode speed in a day, for just a few hundred dollars in API calls". That
+brought it level with SGLang's specialized path, "the product of 54 days of hand-tuning in public." His
+arithmetic: a 10% cut to a **$100,000**-a-day bill is worth "about **$600,000**" with a two-month lead
+but "**$140,000**, less than a quarter as much" with a two-week lead. He reports kernel engineers
+moving "up a level": encoding knowledge into workflows and skills, shaping the search space, and
+reviewing agent PRs. The anchor result's setup and verification are not in the capture, so this
+page's benchmark-correction cautions apply to it unchecked. The savings figures are illustrative.
+
 ## Open questions
 
 - Do generated kernels climb the full optimization ladder in [[GPU Kernel Optimization]], or do they mostly capture its first rungs — where the transformations are well documented and the search space is small?
@@ -153,3 +166,4 @@ to manage the exploration."
 - [[Cam Pedersen - Don't Write Kernels, Derive Them]]
 - [[Ankit Gupta - Vibecoding an Inference Chip]]
 - [[AI Accelerator Architecture]]
+- [[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-26
-updated: 2026-11-27
+updated: 2026-12-18
 tags:
   - concept
   - benchmarks
@@ -33,6 +33,7 @@ source_ids:
   - src-2026-11-24-vllm-gr-announcement
   - src-2026-11-19-intelligentlearn-inference-systems-part-3
   - src-2026-11-24-intelligentlearn-inference-systems-part-4
+  - src-2026-12-12-wenyao-gao-inference-advantage-half-life
 status: active
 ---
 
@@ -468,6 +469,18 @@ at batch 1 the winner varies. This page's standard applies directly: compare wit
 the headline as the best slice, and note that the post reports neither throughput nor recommendation
 quality, so none of these latencies is a goodput.
 
+## Same optimizer, different objective functions
+
+[[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]] argues that as optimization gets
+cheap, choosing the target becomes the scarce skill: "Everyone will soon have access to the same
+optimizer. Nobody else has access to your objective function." His example: an agent told to
+maximize per-user decode speed may admit fewer concurrent requests, so "the benchmark improves, and
+everyone else waits longer in the queue." Someone must decide how much extra time to first token a
+gain in interactivity is worth, and the answer differs for "a coding agent, a chatbot and a voice
+assistant." This is the vault's goodput warning restated for agent optimizers. A metric with no
+explicit trade-off will be gamed by the agent optimizing it, not only by a vendor. It is argued, not
+measured.
+
 ## Open questions
 
 - Goodput requires a chosen SLO, and the SLO is a product decision. How should benchmarks compare systems whose users have genuinely different latency requirements?
@@ -523,3 +536,4 @@ quality, so none of these latencies is a goodput.
 - [[intelligentLearn - Designing LLM Inference Systems, Part 3 - How to Evaluate a Change]]
 - [[intelligentLearn - Designing LLM Inference Systems, Part 4 - Putting It to Work]]
 - [[intelligentLearn]]
+- [[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-13
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - code-review
@@ -25,6 +25,9 @@ source_ids:
   - src-2026-10-18-birep-llm-ui-smells
   - src-2026-12-07-swyx-ai-systems-engineering
   - src-2026-12-10-cloudflare-security-audit-skill
+  - src-2026-12-16-lydia-hallie-claude-code-best-practices
+  - src-2026-12-14-jon-williams-loop-engineering-principles
+  - src-2026-12-14-meta-ai-research-code-proof
 status: active
 ---
 
@@ -243,6 +246,8 @@ Unlike Göbel's proof, the evidence block lists what was not proven, which partl
 omission problem noted above. Results are self-reported by one developer. His 70% reference line
 and verification skills borrow from [[Lauren Tan]].
 
+[[Meta AI Research - Code Proof For Everybody]] takes "review the proof" literally. An LLM writes a proof about the code, and Lean checks it. For the twice-patched Apache path-traversal bug (CVE-2021-41773, then CVE-2021-42013), the proof about version 2.4.51 shows that a matching request yields the alias directory plus a suffix with no `.` or `..` segments. That is "a guarantee about the path string Apache builds, not about how the filesystem resolves it". What the reviewer must still read is the statement and its assumptions: on an internal C++ service, Meta reports that human review of verification assumptions is still time-consuming. Unlike McCue's evidence block, which lists what was "Not proven", a proof shows what *was* proven, and the reader must infer the gaps. Meta's released code-proof agent skill packages these methods. This is first-party research that also promotes Meta's Muse Code product.
+
 ### Comparison finds disagreements, not shared errors
 
 [[Federico Tomassetti - Legacy Modernization with LLMs, Measured]] states why comparison has a
@@ -286,6 +291,8 @@ the rest, reviews critical code himself, and posts only a trimmed, validated mod
 external contributions. Neither reports review accuracy or a defect rate, and Rousseau notes that
 outside researchers sent three reports of security holes his audits missed.
 
+The vendor version of this pattern appears in [[Lydia Hallie - Rethinking Claude Code Best Practices]]. A fresh Claude reviewer reviews every PR first, and REVIEW.md caps nits at five, because "One of our PRs went through more than fifty rounds" overnight. Trusted authors' PRs get zero, one or two human reviewers by risk tier, and "You don't want the author to pick which one it is"; CODEOWNERS and branch rules set it. The work splits into three jobs: a fresh agent finds problems, the PR's agent fixes them, and pre-written rules decide the merge. The post also warns that in CI "A skipped job also counts as passed", and that automated approvals should start "in observe mode". It is Anthropic's own guidance and doubles as a tour of its review products, with no accuracy figures.
+
 ### Merge risk calibrated on your own bugs, or no pull requests at all
 
 [[Kieran Gill - The State of Agentic Engineering]] reports two patterns among teams he respects, both as
@@ -300,6 +307,10 @@ not reported; done, it would give the review standards an error rate on known hi
 loop failure:
 "Poorly steered agents have a tendency to continuously inflate the LOC on a PR on each review cycle."
 In a healthcare setting he hedges: "we may not automate code review in 2027".
+
+### A cold read as the automerge gate
+
+[[Jon Williams - Principles of Loop Engineering]] uses a "cold read". An agent that has not seen the PR description describes the change from the diff, and a judge grades how well the two descriptions agree. A PR graded below an A "can't automerge", and an evaluator decides how many human eyes a PR needs; architecture, security and interface changes always wait for him. He reports "PRs graded C or worse went from 33% in September to 15% a month later and 8% in November". Over the same period PRs shrank "from a median of 106 changed lines to 37", and holding the size mix constant gives "28%, 13% and 10%", so the size-adjusted series is the one to quote. Review "runs on a different model" from authoring. The figures are self-reported from one company, and no agreement rate with human review or false-pass rate for A-graded automerges is reported.
 
 ### The reviewer's own failure mode: reviewing only for what you expected
 
@@ -391,3 +402,6 @@ deployment.
 - [[Agent Skill]]
 - [[Lauren Tan]]
 - [[Enterprise AI Adoption]]
+- [[Lydia Hallie - Rethinking Claude Code Best Practices]]
+- [[Jon Williams - Principles of Loop Engineering]]
+- [[Meta AI Research - Code Proof For Everybody]]

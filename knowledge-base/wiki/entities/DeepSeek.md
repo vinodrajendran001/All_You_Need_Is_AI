@@ -2,7 +2,7 @@
 type: entity
 entity_kind: organization
 created: 2026-09-18
-updated: 2026-11-20
+updated: 2026-12-18
 tags: [entity, organization, models, inference, ai-agents, open-models]
 source_ids:
   - src-2026-09-14-alphasignal-deepseek-v4-1-flash
@@ -12,6 +12,7 @@ source_ids:
   - src-2026-11-05-huggingface-moe-training-handbook
   - src-2026-11-15-anshuman-mishra-baseten-2000tps
   - src-2026-11-12-will-depue-checkpoint-forensics
+  - src-2026-12-15-ian-barber-hardware-co-design
 status: active
 ---
 
@@ -151,6 +152,24 @@ DeepSeek engineer comment, "we don't have SM100 GPUs", which predates V4's relea
 confirms nor refutes the reading. DeepInfer's SM100 support, above, is software support and is not
 evidence of possession. No DeepSeek response is reported. See [[Checkpoint Forensics]].
 
+## A blog's reading of mixed NVIDIA and Huawei training in V4.1-Flash-1214
+
+[[Ian Barber - All Models Are Hardware Co-Design]] describes DeepSeek v4.1-Flash-1214 as "unusually,
+trained on chips from both Nvidia and Huawei (the Ascend 950DT)". His evidence is the number formats.
+The attention indexer uses MXFP4 "vs the Nvidia specific NVFP4", and the KV cache uses "a very
+NVFP4-like format that is dequantized prior to attention", so the chip "can use the storage format
+without needing native matmul support for it." A footnote presumes DeepSeek has been in "this mixed
+training environment since v4, or they have been preparing for it". This bears on the open question
+below about whether Ascend 950 support is a durable multi-vendor strategy. It is one engineer's
+inference from a model release, not a DeepSeek statement.
+
+It also sits awkwardly with the forensic reading above. That report found no signature in V4.1-Flash
+and read V4-Flash and V4-Pro as Blackwell initializations. The two accounts are not strictly
+contradictory: the method sees initialization only and is blind to mixed clusters, in which Huawei
+participation would be invisible. It may also have examined an earlier V4.1-Flash release than the
+-1214 checkpoint Barber calls "brand new". The vault keeps both readings and resolves neither. See
+[[Checkpoint Forensics]].
+
 ## Open questions
 
 - Nothing in the vault verifies that DeepInfer powers DeepSeek's production systems, or that every
@@ -193,3 +212,4 @@ evidence of possession. No DeepSeek response is reported. See [[Checkpoint Foren
 - [[Checkpoint Forensics]]
 - [[NVIDIA]]
 - [[Open Model Ecosystems]]
+- [[Ian Barber - All Models Are Hardware Co-Design]]

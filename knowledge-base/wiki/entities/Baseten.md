@@ -2,7 +2,7 @@
 type: entity
 entity_kind: organization
 created: 2026-09-03
-updated: 2026-11-27
+updated: 2026-12-18
 tags: [entity, inference, serving, kernels, vendor]
 source_ids:
   - src-2026-09-02-baseten-efficient-frontier-inference
@@ -10,6 +10,7 @@ source_ids:
   - src-2026-10-21-baselabs-mammoth-elephant
   - src-2026-11-15-anshuman-mishra-baseten-2000tps
   - src-2026-11-27-modaic-jev-latency-fingerprint
+  - src-2026-12-15-baselabs-nibbling
 status: active
 ---
 
@@ -70,6 +71,18 @@ curve that "flattens sooner on long inputs" than the MoE models'. These are a co
 measurements of Baseten models under its own setups, not Baseten benchmarks. groundhog-1 appears
 nowhere else in the vault.
 
+[[Base Labs - Nibbling - Open-source Post-training of Inkling 2 Small]] is a second Base Labs
+release, this time a full RL and distillation recipe on [[Thinking Machines]]' open Inkling 2 Small.
+Three domain teachers (software engineering, knowledge work, STEM) were merged by
+[[Multi-Teacher On-Policy Distillation]], with each run using up to **400 B200s**. Nibbling at low
+effort scored **69.3** on in-distribution held-out tasks with 8.0K output tokens, against Inkling at
+xhigh's **61.3** with 43.4K. On 15 unseen benchmarks "efficiency generalized quite well" but "the
+accuracy gains were largely erased". The post doubles as a showcase for Baseten products (RL
+Rollouts, Sandboxes, Training Jobs, Delivery Network), and the infrastructure numbers are
+first-party: a ~5 GB compressed XOR weight delta per update for 394 GB of weights (median 23.2 s),
+and ~80% CPU-time savings from pausing idle sandboxes. Weights are research-only under a
+non-commercial license.
+
 ## An open-sourced single-model engine, read by an outsider
 
 [[Anshuman Mishra - I Reverse Engineered Baseten's 2000TPS Inference Engine]] is the vault's first
@@ -105,3 +118,6 @@ the extreme low-latency end, trading concurrency for per-request speed.
 - [[Anshuman Mishra - I Reverse Engineered Baseten's 2000TPS Inference Engine]]
 - [[DeepSeek]]
 - [[Modaic - Latency Doesn't Lie - Jev Is (Probably) Qwen3.5-35B-A3B]]
+- [[Base Labs - Nibbling - Open-source Post-training of Inkling 2 Small]]
+- [[Thinking Machines]]
+- [[Multi-Teacher On-Policy Distillation]]

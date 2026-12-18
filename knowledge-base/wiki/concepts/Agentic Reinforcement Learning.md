@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-23
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - reinforcement-learning
@@ -25,6 +25,7 @@ source_ids:
   - src-2026-11-24-zanichelli-swarms-raise-the-roof
   - src-2026-12-01-shashank-shekhar-post-training-systems
   - src-2026-12-07-zhixin-huo-vllm-sleep-whole-gpu
+  - src-2026-12-15-baselabs-nibbling
 status: active
 ---
 
@@ -355,6 +356,21 @@ teams of 2 to 8 scored below the single agent in **54 of 70** comparisons (per a
 appendix table). The restarted single agent is the control that neither General Reasoning nor OpenAI
 reported, though Zanichelli ran it post-hoc and on one task only. See [[Multi-Agent Coordination]].
 
+## Infrastructure costs of long-horizon agentic RL, measured
+
+[[Base Labs - Nibbling - Open-source Post-training of Inkling 2 Small]] reports what long agentic
+rollouts cost the training system. Estimated rollout lengths on its coding tasks ran from 727 tokens
+to **2.3 million**. Rollout metadata (experts chosen and top-32 log-probabilities) was ~1 KB per
+token, 15 GB a minute with 4,000 rollouts in flight, so it was written to local NVMe as it was
+generated. Two changes, sending each pipeline stage only the data it needed and overlapping data
+loading with training, cut update time from 652 to 254 s in an offline replay. A separate "latency
+lane" deployment served groups expected to run long at 16 concurrent requests per replica instead
+of 128 (benchmarked at 200K-token prefixes). Context was managed by one compaction scheme: compact
+at 200K tokens, then continue for 32K more. Sandboxes were paused whenever they waited more than a
+second for the inference engine, saving about 80% of CPU time. All figures are first-party. The
+authors did not ablate how much policy staleness their asynchronous setup tolerates, and note
+learned behaviour may not transfer to other compaction strategies.
+
 ## Open questions
 
 - Which agentic tasks have rewards that are verifiable enough for scalable RL without overfitting to artificial environments?
@@ -420,3 +436,4 @@ reported, though Zanichelli ran it post-hoc and on one task only. See [[Multi-Ag
 - [[Thinking Machines]]
 - [[Multi-Teacher On-Policy Distillation]]
 - [[Zhixin Huo et al - vLLM Sleep Now Gives the Trainer the Whole GPU]]
+- [[Base Labs - Nibbling - Open-source Post-training of Inkling 2 Small]]

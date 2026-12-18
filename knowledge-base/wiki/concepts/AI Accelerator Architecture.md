@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-02
-updated: 2026-11-27
+updated: 2026-12-18
 tags:
   - concept
   - hardware
@@ -29,6 +29,7 @@ source_ids:
   - src-2026-04-19-karray-neuromorphic-guide
   - src-2026-07-27-waterloo-intern-gpt2-to-kimi-k3
   - src-2026-11-20-ankit-gupta-vibecoding-inference-chip
+  - src-2026-12-15-ian-barber-hardware-co-design
 status: active
 ---
 
@@ -92,6 +93,12 @@ This inverts the usual direction of influence. Head dimension is normally chosen
 a 256x256 MXU it becomes a hardware-utilisation decision, and **bring-up cost becomes uncorrelated with
 model popularity** — a widely-used model with awkward dimensions is expensive to support while an obscure
 one with friendly dimensions is cheap.
+
+[[Ian Barber - All Models Are Hardware Co-Design]] points to the adjustment beginning. Google's
+Ironwood co-design guide reshapes a Qwen3-30B MoE "from 32 heads at 128 to 16 heads at 256" for
+better use of the 256×256 tensor core, and Gemma 4, "which clearly was trained on TPU", has `head_dim`
+256. The Gemma reading is Barber's inference from the config. Neither the guide's utilization gains
+nor the reshaped model's quality are quantified in the post, and the guide itself is not in the vault.
 
 **Ironwood also breaks the MegaCore convention**: two separate compute dies, each an independent logical
 device, joined by a die-to-die link, with **2 TensorCores and 4 third-generation SparseCores** per chip,
@@ -396,3 +403,4 @@ the FPGA bullet in the current synthesis on four points.
 - [[Yasmine Karray - Neuromorphic Computing - A Complete Guide]]
 - [[@waterloo_intern - From GPT-2 to Kimi K3]]
 - [[Ankit Gupta - Vibecoding an Inference Chip]]
+- [[Ian Barber - All Models Are Hardware Co-Design]]

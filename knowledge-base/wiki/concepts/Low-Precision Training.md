@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-18
 tags:
   - concept
   - quantization
@@ -11,6 +11,7 @@ source_ids:
   - src-2026-11-13-thinking-machines-end-to-end-4-bit-training
   - src-2026-11-05-huggingface-moe-training-handbook
   - src-2026-11-02-anil-compute-islands
+  - src-2026-12-15-ian-barber-hardware-co-design
 status: active
 ---
 
@@ -59,6 +60,16 @@ steps, so the useful question is *where* in training low precision is safe.
   as "fully deterministic", and says per-token outer scales give "batch-invariance". See
   [[Inference Determinism]].
 
+- **Short validation runs can give the wrong answer.** [[Ian Barber - All Models Are Hardware Co-Design]]
+  relays Nvidia and Red Hat's Mosaic NVFP4 study. Moving Nemotron-H's ("an 8B param hybrid model")
+  linear layers to FP4 made training diverge "at about 300B tokens", so "If you'd run, say, 100B tokens
+  through the model you'd have got the answer quicker, just, you know, wrong." Barber also reports
+  DeepSeek v4.1-Flash-1214 using MXFP4 for its attention indexer and "a very NVFP4-like format that is
+  dequantized prior to attention" for the KV cache, so a chip can use the storage format without
+  native matmul support. He reads this as a sign of mixed NVIDIA and Huawei training, which the
+  forensic record does not confirm (see [[DeepSeek]]). Both items are secondhand. The study is not in
+  the vault.
+
 All figures are first-party or relayed. No source in the vault gives an independent ablation.
 
 ## Open questions
@@ -83,3 +94,5 @@ All figures are first-party or relayed. No source in the vault gives an independ
 - [[Thinking Machines - End-to-End 4-Bit Training]]
 - [[Nouamane Tazi et al - The Ultimate MoE Training Handbook]]
 - [[Rohan Anil - The Hitchhiker's Guide to Training on Compute Islands]]
+- [[Ian Barber - All Models Are Hardware Co-Design]]
+- [[DeepSeek]]

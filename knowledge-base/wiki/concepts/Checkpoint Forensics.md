@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-20
-updated: 2026-11-27
+updated: 2026-12-18
 tags:
   - concept
   - open-models
@@ -10,6 +10,7 @@ tags:
 source_ids:
   - src-2026-11-12-will-depue-checkpoint-forensics
   - src-2026-11-27-modaic-jev-latency-fingerprint
+  - src-2026-12-15-ian-barber-hardware-co-design
 status: active
 ---
 
@@ -102,6 +103,20 @@ The report's tone runs ahead of these limits. It calls the V4-Flash evidence "co
 the finding "deserves urgent attention". Pages citing it should quote the limits along with the
 headline.
 
+[[Ian Barber - All Models Are Hardware Co-Design]] offers an outside explanation of why the signal
+survives. Labs keep untrained "dead" placeholder tokens so they can add tool-call or modality tokens
+later, and because those rows "aren't trained they preserve their init pattern, which can be mapped
+back to SM count". That fits the never-used vocabulary rows under *What is measured* above. He points
+to a replication by Bojie Li, which the vault has not read. His summary goes beyond the report in two
+ways. He writes "trained" where the method shows initialization only, and he presumes DeepSeek has
+been in "this mixed training environment since v4", describing v4.1-Flash-1214 as trained on both
+NVIDIA chips and Huawei's Ascend 950DT. The report found "No signature" in DeepSeek-V4.1-Flash, and it
+is blind to mixed clusters. Barber's mixed-vendor reading therefore falls exactly in the method's
+blind spot: the forensics can neither confirm nor refute it, and it rests on number formats, not on
+weights. It is not a forensic finding. The two accounts may also not describe the same weights. The
+report was published on November 12 and names V4.1-Flash, while Barber calls the -1214 checkpoint
+"brand new" in mid-December. The vault cannot tell whether they share an initialization.
+
 ## Black-box provenance from API behavior
 
 [[Modaic - Latency Doesn't Lie - Jev Is (Probably) Qwen3.5-35B-A3B]] attempts provenance without
@@ -147,3 +162,4 @@ proposed next step, knowledge-cutoff probes, is untested.
 - [[TypeSafe AI]]
 - [[Qwen]]
 - [[Mixture of Experts]]
+- [[Ian Barber - All Models Are Hardware Co-Design]]

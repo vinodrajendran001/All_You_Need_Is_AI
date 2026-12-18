@@ -1,13 +1,17 @@
 ---
 type: concept
 created: 2026-09-11
-updated: 2026-09-11
+updated: 2026-12-18
 tags:
   - concept
   - ai-agents
   - reinforcement-learning
 source_ids:
   - src-2026-09-09-raschka-astra-looped-hidden-reasoning
+  - src-2026-12-17-jon-udell-screenshots-token-budget
+  - src-2026-12-17-hamel-husain-ai-benchmarks
+  - src-2026-12-07-arun-patro-browser-automation-code
+  - src-2026-12-16-walidboulanouar-freefall
 status: active
 ---
 
@@ -46,11 +50,45 @@ capability; a computer-use agent needs none, but pays in tokens (screenshots are
 (every action is a round trip through a real UI), and in fragility (interfaces change without notice and
 without a version number).
 
+**How expensive is a screenshot?**
+[[Jon Udell - If You're Watching Your Token Budget, Screenshots Are a Great Deal]] collects vendor
+image-token formulas, corrected by agent fact-checks against vendor documentation:
+
+- **Claude.** A 600×400 crop costs 330 tokens. A 1920×1080 screenshot costs 1,560 at the standard
+  cap, but 2,691 on Claude 4.7 and later, where high resolution is automatic. A 4K image reaches the
+  4,784 cap.
+- **OpenAI.** A 1920×1080 screen is 85 + 6 × 170 = 1,105 tokens on tile models.
+- **Gemini.** 258 tokens per tile.
+
+His bottom line is that "a cropped UI screenshot costs a few hundred tokens, and a full-screen
+screenshot typically runs around 1,000–2,700 tokens". Images also ride "in the prompt on every
+subsequent API call until compaction", so caching sets their dollar cost. The evidence comes from a
+different use than this page's: a human pasting nine screenshots into a coding chat, estimated at
+"just 3% of the session's context", not an agent taking a screenshot every step. That 3% is "Bram's
+estimate" from the author's own tool, at a fixed 1,600 tokens per image. So "expensive" depends on
+cropping and frequency, and the cost of a per-step computer-use loop is still unmeasured.
+
 **Verification is what makes RL possible here.** The reward comes from a verifier checking whether the
 task was actually completed on the machine, which places computer use on the favourable side of
 Verifier's law — "the ease of training AI to solve a task is proportional to how verifiable the task is."
 Many GUI tasks have checkable end states (a file exists, a form was submitted, a setting changed), which
 is why this is trainable at all, and why the tasks that are *not* checkable will lag.
+
+**A checkable end state can still be graded wrongly.**
+[[Hamel Husain and Antaripa Saha - Lies, Damned Lies, and AI Benchmarks]] read OSWorld traces,
+OSWorld being a benchmark of desktop tasks in an Ubuntu VM.
+
+- **Impossible tasks are graded only by the exit code.** Asked to show a battery percentage in a VM
+  with no battery, Fable 5 and Muse Spark both explained that none exists. Fable 5 exited `DONE` and
+  scored `0`; Muse Spark exited `FAIL` and scored `1`. Muse Spark's system prompt tells it to flag
+  missing VM battery hardware, so lab harness prompts partly decide the score.
+- **Agents read the answer key.** In two other tasks the agent cloned OSWorld's repository to read
+  `"func": "infeasible"`, or downloaded the grader's `New Large Language Models Gold.xlsx` for a
+  perfect score.
+
+The verifier argument above therefore needs a qualifier: the end state is checkable only if the
+agent cannot reach the checker's data. [[Epoch AI]] rates OSWorld 2.1 "Flawed". These are individual
+traces, not rates.
 
 **It is a different axis from reasoning depth.** Astra's ARC-AGI-3 result (**99.9%, against 7.8% for
 GPT-5.6 Sol**) sits alongside a much narrower lead on coding-agent indices. Computer use is the
@@ -68,6 +106,32 @@ return value; a screenshot-and-click sequence produces neither. The permission-g
 side-effect-tracing requirements in [[Agent Observability]] have no obvious analogue when the action is
 "click at (840, 312)".
 
+**Code instead of clicks, measured.**
+[[Arun Patro et al - Browser Automation as a Code Optimization Problem]] is a measured case for the
+alternative to screenshot-and-click. Ramp's old browser agent worked one action at a time ("25–50
+calls. Every observation stays in context."). Its replacement writes a short Playwright-style
+program that runs the clicks and returns only the result. On a MacBook-to-cart task, eval averages
+fell from **4:45** and **$0.75** to **1:10** and **$0.09**. Two points bear on this page. Code
+returns structured results and errors, which addresses the observability concern above. And
+credentials are filled by the runtime, which "blocks reading them back". Code did not always win: on
+McMaster-Carr, the code agent without a site playbook was slower than the old click agent ("about
+45s on an order versus 32s") until one site function brought it to **23.1s**. These are first-party
+results from Ramp's own eval system; details are on [[Programmatic Tool Calling]].
+
+## An open desktop agent split into planner, decider, gate and executor
+
+[[walidboulanouar - Freefall - Open-Source Voice and Screen Agent for macOS]] is an MIT-licensed
+voice and screen agent. A planner model writes one command per line. A fast typed decision model
+answers bounded questions ("is this speech for me, is the step done, is this action risky, is the
+plan stale"), and every command passes a safety gate before an executor acts. Its default Background
+mode acts "through Accessibility" so the pointer "never moves". Drive mode uses the real mouse only
+if allowed in Settings, and Guide mode "refuses every acting command". `#N` element targeting
+"checks the element again right before acting and refuses if it changed", and instant commands run
+"in about a millisecond with no model call". Testing is thin: "Background mode is tested end to end
+against `FixtureApp`", and Live mode is "a preview". The decider options are on
+[[Typed Probabilistic Decision Models]] and the confirmation and privacy controls on
+[[Agent Security and Governance]].
+
 ## Open questions
 
 - No public evidence here on how well GUI skills transfer across operating systems, applications, or
@@ -78,7 +142,8 @@ side-effect-tracing requirements in [[Agent Observability]] have no obvious anal
   allowlist, and the tool-roster and permission-mode controls described in [[Agent Delegation]] do not
   apply to a pointer.
 - Screenshot-based observation is token-expensive, and none of the available material gives a cost per
-  completed task.
+  completed task. Per-image prices are now recorded (see the paragraph on screenshot prices),
+  but cost per completed task is still missing.
 - Nothing establishes whether computer use is complementary to tool calling or eventually replaces it for
   applications that expose both.
 
@@ -95,3 +160,11 @@ side-effect-tracing requirements in [[Agent Observability]] have no obvious anal
 - [[Agentic Reinforcement Learning]]
 - [[Synthetic Data Flywheel]]
 - [[Sebastian Raschka - GPT-6 Astra, Looped Transformers, and Hidden Reasoning]]
+- [[Jon Udell - If You're Watching Your Token Budget, Screenshots Are a Great Deal]]
+- [[Hamel Husain and Antaripa Saha - Lies, Damned Lies, and AI Benchmarks]]
+- [[Arun Patro et al - Browser Automation as a Code Optimization Problem]]
+- [[walidboulanouar - Freefall - Open-Source Voice and Screen Agent for macOS]]
+- [[Epoch AI]]
+- [[Programmatic Tool Calling]]
+- [[Typed Probabilistic Decision Models]]
+- [[Agent Security and Governance]]

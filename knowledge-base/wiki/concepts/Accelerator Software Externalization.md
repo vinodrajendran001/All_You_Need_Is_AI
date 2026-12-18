@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-11
-updated: 2026-11-27
+updated: 2026-12-18
 tags:
   - concept
   - hardware
@@ -11,6 +11,8 @@ source_ids:
   - src-2026-10-21-simpson-torchtpu
   - src-2026-11-18-pueyo-hardware-is-software
   - src-2026-11-20-ankit-gupta-vibecoding-inference-chip
+  - src-2026-12-15-ian-barber-hardware-co-design
+  - src-2026-12-12-wenyao-gao-inference-advantage-half-life
 status: active
 ---
 
@@ -165,6 +167,34 @@ instance hours and the author's time. The author also credits humans with the pa
 defining "how to iterate fast and what correctness looks like", so the money bought exploration
 inside a contract a person set.
 
+## Portable kernels still leave the architecture fitted to its training hardware
+
+[[Ian Barber - All Models Are Hardware Co-Design]] argues that cheap kernel porting leaves a deeper
+moat intact: being "the hardware researchers train on". Teams track "loss against *tokens*, and loss
+against *time*", and baselines are "pre-optimized": a new attention variant can run at "`1.1N`, but
+definitely not at `4N`". So architectures fit whatever chip made experiments cheap. Meta's HSTU
+"relied on areas where Hopper was strong" and was "somewhat painful" to port until later variants
+were co-designed. Chips heavy on matrix compute favor latent and sparse attention, "wider and
+shallower", as in Xing4.1-Preview, which "was trained on 8k Huawei Ascend 910Cs". This bears on the
+open question below about whether model designers converge on hardware-friendly dimensions. Barber's
+answer is that they already do, at training time. It is an opinion post built from linked papers. He
+ran no experiments.
+
+## A pass criterion for the forecast: time to competitive performance
+
+[[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]] proposes the test the Handmer
+forecast lacks. Give the same coding agent a reference implementation, the hardware, documentation,
+profilers and a fixed budget, then ask how much of the gap between NVIDIA, AMD and a custom ASIC is
+left "after a day? A week? A month?" "A chip that launches at 60% of NVIDIA and reaches 95% in a week
+is a very different business from one that takes eighteen months." Gao expects agents to help most on
+under-tuned accelerators, citing AMD's GEAK agent rewriting SGLang kernels for Instinct. But "an agent
+is only as productive as its compiler, profiler, libraries and reference implementations, and that's
+still where CUDA is strongest." He concludes that agents "could simultaneously erode NVIDIA's software
+moat and strengthen the economic case for programmable hardware." The metric is proposed, not run. No
+chip has a published curve. Barber's point above is the training-side complement: in Gao's own
+ordering of decisions by the cost of reversing them, attention architecture takes "another training
+run" to change, so cheap kernel catch-up does not reach it.
+
 ## Open questions
 
 - The results come from an Official Preview on one model. Google was presumably involved in tuning, and
@@ -212,3 +242,6 @@ inside a contract a person set.
 - [[Tomas Pueyo - Hardware Is Software]]
 - [[NVIDIA]]
 - [[Ankit Gupta - Vibecoding an Inference Chip]]
+- [[Ian Barber - All Models Are Hardware Co-Design]]
+- [[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]]
+- [[AI-Generated Kernels]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-18
-updated: 2026-12-11
+updated: 2026-12-18
 tags: [concept, decision-models, structured-output, inference]
 source_ids:
   - src-2026-09-17-almeida-system-one-jev
@@ -22,6 +22,8 @@ source_ids:
   - src-2026-11-02-alphasignal-timestral
   - src-2026-11-27-modaic-jev-latency-fingerprint
   - src-2026-11-30-commbank-sharp-decisions
+  - src-2026-12-16-walidboulanouar-freefall
+  - src-2026-12-11-cloudflare-clef-2
 status: active
 ---
 
@@ -355,6 +357,16 @@ purchasing rules. That is the boundary this page already draws — a typed answe
 not authorization — expressed as system architecture. The article offers no new evidence about
 decision-model accuracy or calibration. See [[Tabular Foundation Models]] and [[Model Routing]].
 
+[[walidboulanouar - Freefall - Open-Source Voice and Screen Agent for macOS]] puts a typed decider
+inside a computer-use agent, separate from the planner. Its `--decider` options are
+`openai:gpt-6-luna`, `structured:<provider>`, `jev` (TypeSafe, also via OpenRouter as
+`typesafe/jev-1.14`), `nemotron` (NVIDIA Nemotron 3.5 Decision 8B, text only, where "the safety gate
+keeps its offline check as a floor") and offline `local` heuristics. The README reports "five typed
+judgments took 736 ms on the OpenAI Decisions API versus 2,619 ms to first text on the Responses API
+(single run, not a benchmark)". The decider answers bounded questions while a separate safety gate
+checks every command, the prediction-is-not-authorization boundary this page draws, here built into
+an open-source agent. See [[Computer Use Agents]].
+
 ## The base model as the cost lever, and another latency boundary
 
 [[Modaic - Latency Doesn't Lie - Jev Is (Probably) Qwen3.5-35B-A3B]] reframes the cost question for
@@ -375,6 +387,17 @@ differ, so none of the three figures refutes another. Modaic also relays an Arti
 Decision Index on which six configurations score **60** to **76** and Jev 1.14 scores **66**,
 without naming the other five in its text. The author builds competing models, and its claim that
 rivals "quickly surpassed" Jev on accuracy and calibration comes with no evidence.
+
+The base-model inference now has a disclosed counterpart.
+[[Cloudflare - Introducing Clef 2 on Workers AI]] states that Clef 2 is "built on a new
+mixture-of-experts Qwen4 backbone", with open weights under Apache 2.0, at the same **$0.24** per
+million input tokens with free output. Its speedups over Clef grow with input length: **1.1×** on
+MMLU prompts and **2.4 to 2.7×** on BRIGHT, ToolRet and API-Bank. It reports a Decision Score, which
+"penalizes confident mistakes", of **99.5** on When2Call against **95.1** for
+Microsoft-Decision-1.1. The vendor's prose runs ahead of its tables in places. Clef 2 fell against
+Clef on ToolRet (**65.3** vs **69.1**) and on TypeSafe's customer-service workflow (**74.5** vs
+**76.3**), and its "every benchmark" lead over Jev 1.14 is **0.1-0.2** points on ToolRet and BRIGHT.
+Rival scores are reported, not rerun.
 
 ## A bank builds its own fixed-label scorers, and size is not the lever
 
@@ -462,3 +485,6 @@ same post's small groundedness judge is on [[LLM-as-a-Judge]], and its synthetic
 - [[Modaic - Latency Doesn't Lie - Jev Is (Probably) Qwen3.5-35B-A3B]]
 - [[CommBank - Teaching Small Models to Make Sharp Decisions]]
 - [[Synthetic Data Flywheel]]
+- [[walidboulanouar - Freefall - Open-Source Voice and Screen Agent for macOS]]
+- [[Cloudflare - Introducing Clef 2 on Workers AI]]
+- [[Computer Use Agents]]

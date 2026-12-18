@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-04
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - ai-agents
@@ -23,6 +23,7 @@ source_ids:
   - src-2026-11-24-uber-agent-skill-evals
   - src-2026-12-08-zeng-freehand-bitter-lesson
   - src-2026-12-08-lance-martin-unhobbling-agent-harnesses
+  - src-2026-12-16-splunk-token-meter
 status: active
 ---
 
@@ -344,6 +345,15 @@ notification turns were about a third of spend, so pull-request polling moved to
 on a cheaper model. These are before-and-after comparisons on single skills, without quality
 measures for the two cost cuts; the routing side is in [[Model Routing]].
 
+A third resident-roster figure comes from a cost dashboard rather than a vendor benchmark.
+[[Splunk - Token Meter - Local-First Usage and Cost Dashboard for AI Coding Agents]] reports
+"**83,907 tokens of tool definitions** were loaded into prompts and never called". Its Tools page
+lists "Unused tool definitions, skills and MCP servers that never ran, and which tools return the
+most output". That makes the roster-pruning decision a standing report rather than a one-off audit.
+The figure is not comparable to Uber's "50,000 to 70,000 tokens" or OpenRouter's **59,417**. It is a
+cumulative count over an unstated period on "one engineer's laptop, estimated at public list
+prices", with no task or model given.
+
 ## One bash tool or general tools, and where a narrow tool still earns its place
 
 Two sources from this ingest argue against preset narrow tools from different directions, and
@@ -450,3 +460,4 @@ exception is the point of disagreement with Freehand's single-bash roster.
 - [[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]]
 - [[Lance Martin - Unhobbling Agent Harnesses]]
 - [[OpenRouter]]
+- [[Splunk - Token Meter - Local-First Usage and Cost Dashboard for AI Coding Agents]]

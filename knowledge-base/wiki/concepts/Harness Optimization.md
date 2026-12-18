@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - ai-agents
@@ -26,6 +26,7 @@ source_ids:
   - src-2026-12-08-zeng-freehand-bitter-lesson
   - src-2026-12-03-greg-isenberg-dangerously-good-agents
   - src-2026-12-07-swyx-ai-systems-engineering
+  - src-2026-12-07-arun-patro-browser-automation-code
 status: active
 ---
 
@@ -306,6 +307,21 @@ where a single patch is hard to isolate. AHE's frozen harness transferring to SW
 the page's evidence that rung-4 search can encode practice; this is a first-hand report that it can also
 encode the benchmark, from a practitioner who was looking for it.
 
+## An optimizer that throws out its own lucky wins
+
+[[Arun Patro et al - Browser Automation as a Code Optimization Problem]] runs harness optimization
+on per-site browser playbooks, and its guardrails come from failures. "One playbook took 110s on one
+run and 198s on the next, so at two runs a side, an unchanged playbook performs better about one
+time in five." Ramp's harness-opt measures variance with no change, alternates candidate and main
+"up to six times each", and accepts only gains above an RRSI-derived noise threshold that also pass
+held-out sibling cases. The grader and eval case stay locked. Simulated campaigns caught twice as
+fast a promoted playbook whose pass rate had "fallen from 100% to 50%", so "a lower pass rate must
+reject a candidate, however fast it is." Results: **19** of **39** sites passed, with median latency
+**-41%** and cost **-65%**. A Domino's candidate "46% faster never shipped" after one function
+failure, and engineers still merge. This is the attribution rule of the previous section applied
+with a measured noise floor. The results are first-party; the overfitting defences are on
+[[Benchmark Optimization]] and the code-writing agent on [[Programmatic Tool Calling]].
+
 ## A consumer version of the loop, with a weaker keep rule
 
 [[Greg Isenberg - How to Get Dangerously Good with AI Agents]] hands the improvement loop to the agent
@@ -514,3 +530,4 @@ is captured. If they hold, they fit this page's one-patch-per-round and editable
 - [[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]]
 - [[Greg Isenberg - How to Get Dangerously Good with AI Agents]]
 - [[swyx - The Case for AI Systems Engineering]]
+- [[Arun Patro et al - Browser Automation as a Code Optimization Problem]]

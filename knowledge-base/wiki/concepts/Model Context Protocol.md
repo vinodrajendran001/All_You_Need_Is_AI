@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-13
-updated: 2026-12-11
+updated: 2026-12-18
 tags: [concept, mcp, protocol, tool-use, ai-agents, anthropic]
 source_ids:
   - src-2026-05-04-bytebytego-llm-tool-use-mcp
@@ -24,6 +24,7 @@ source_ids:
   - src-2026-11-24-uber-agent-skill-evals
   - src-2026-11-26-philipp-schmid-mcp-2027
   - src-2026-10-14-jeremy-daly-context-assembly
+  - src-2026-12-16-gergely-orosz-angie-jones
 status: active
 ---
 
@@ -79,6 +80,15 @@ That example highlights an important point: a good MCP server is not merely an A
 | 2025 | OpenAI and Google DeepMind announce MCP support |
 | Late 2025 | 10,000+ public MCP servers listed |
 | Late 2025 | Protocol donated to Agentic AI Foundation (Linux Foundation), co-founded by Anthropic, Block, and OpenAI |
+
+[[Gergely Orosz - Building AI Agents with Angie Jones]] adds origin detail from Block's side. Block
+ML engineer Bradley Axen had built an agent with one-off integrations before models had tool
+calling. When Block approached Anthropic, it "was creating a new protocol called MCP – and happened
+to be seeking a design partner". Orosz writes that Block "went on to heavily influence the first
+version" and that Block's Goose "was the first-ever MCP client". He also says the Agentic AI
+Foundation, "Founded by Anthropic, OpenAI, and Block", now "has more than 300 member companies
+today, and owns 10 projects", including MCP, OpenSandbox, AGENTS.md and Goose. This matches the
+table's late-2025 donation row. These are relayed claims from podcast show notes.
 
 ## Security concerns
 
@@ -333,3 +343,4 @@ security evaluation.
 - [[Philipp Schmid - Why I'm Bullish on MCP for 2027]]
 - [[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]]
 - [[OpenRouter]]
+- [[Gergely Orosz - Building AI Agents with Angie Jones]]

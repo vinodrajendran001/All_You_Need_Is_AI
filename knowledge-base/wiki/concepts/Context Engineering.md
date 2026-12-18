@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-05
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - context-engineering
@@ -56,6 +56,7 @@ source_ids:
   - src-2026-12-03-greg-isenberg-dangerously-good-agents
   - src-2026-10-14-jeremy-daly-context-assembly
   - src-2026-12-09-will-vincent-1m-token-ceiling
+  - src-2026-12-17-jon-udell-screenshots-token-budget
 status: active
 ---
 
@@ -720,6 +721,27 @@ summary or pointer, but required canonical facts enter at full size or assembly 
 context window still needs a budget." The example is synthetic, and the source notes that a correct
 answer (0.78) can still ignore the citation instruction.
 
+## Images are dense context, and they stay in the window until compaction
+
+[[Jon Udell - If You're Watching Your Token Budget, Screenshots Are a Great Deal]] treats a
+screenshot as a context-engineering trade. A two-word prompt plus a picture replaced what would have
+been "Twenty-five words instead of two", plus a translation into framework vocabulary. The image
+also carried things nobody typed: the agent fixed a stale label it saw "because it was in the
+frame".
+
+The cost is bounded but recurring. A cropped UI image is "a few hundred tokens", and a full screen
+on current Claude defaults is 2,691. "A pasted screenshot isn't paid for once: it rides in the
+prompt on every subsequent API call until compaction", like earlier text, and prompt caching is
+"what keeps those re-sends cheap in dollars". The practical levers follow from that:
+
+- crop to the widget
+- downsample before sending, since Claude 4.7 and later use high resolution automatically
+
+The session figure ("just 3% of the session's context" for nine images) is an estimate from the
+author's own tool at a fixed 1,600 tokens per image, and it covers Claude sessions only. Per-vendor
+image prices are on [[Computer Use Agents]], and the client-side image pipeline on
+[[Coding Agent Harness]].
+
 ## Open questions
 
 - What is the right abstraction layer for context engineering in multi-agent systems where multiple agents share or read each other's contexts?
@@ -832,3 +854,5 @@ answer (0.78) can still ignore the citation instruction.
 - [[Greg Isenberg - How to Get Dangerously Good with AI Agents]]
 - [[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]]
 - [[Will Vincent - Why Is 1M Tokens the New Ceiling]]
+- [[Jon Udell - If You're Watching Your Token Budget, Screenshots Are a Great Deal]]
+- [[Computer Use Agents]]

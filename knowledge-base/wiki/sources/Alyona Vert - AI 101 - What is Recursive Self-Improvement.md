@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-06-22
-updated: 2026-08-26
+updated: 2026-12-18
 source_id: src-2026-06-18-alyona-vert-recursive-self-improvement
 source_title: "AI 101: What is Recursive Self-Improvement?"
 source_author: Alyona Vert
@@ -54,6 +54,7 @@ This source strengthens [[Automated AI Research]] by naming the recursive-improv
 - [[Automated AI Research]]
 - [[Recursive Architectures]]
 - [[Recursive Self-Improvement]]
+- [[Sakana AI]]
 
 ## Citations
 - Source URL: [https://www.turingpost.com/p/what-is-recursive-self-improvement](https://www.turingpost.com/p/what-is-recursive-self-improvement)

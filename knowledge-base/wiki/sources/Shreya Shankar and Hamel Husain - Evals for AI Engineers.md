@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-18
 source_id: src-2026-11-19-shankar-husain-evals-three-gulfs
 source_title: "Evals for AI Engineers"
 source_author: "Shreya Shankar and Hamel Husain (book excerpt published by ByteByteGo)"
@@ -112,6 +112,7 @@ to [[Agent Observability]], since the Analyze step assumes complete traces are a
 - [[LLM-as-a-Judge]]
 - [[Hamel Husain]]
 - [[Agent Observability]]
+- [[Product Evals]]
 
 ## Raw capture
 

@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-18
 source_id: src-2026-10-06-iusztin-rag-evals
 source_title: "Stop Guessing. Evaluate Your RAG App."
 source_author: Paul Iusztin
@@ -118,6 +118,7 @@ evaluation practice.
 - [[Retrieval-Augmented Generation]]
 - [[Multi-Turn Evaluation]]
 - [[Paul Iusztin]]
+- [[Product Evals]]
 
 ## Raw capture
 

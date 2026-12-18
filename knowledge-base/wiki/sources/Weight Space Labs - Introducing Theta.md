@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-18
 source_id: src-2026-12-08-weightspacelabs-theta
 source_title: "Introducing Theta"
 source_author: "Boris Knyazev, Urban Lutz, Damian Falk, David Jin, Aron Asefaw, Léo Meynent, Moritz Grävinghoff, Tobias Ettling, Konstantinos Tzevelekakis, Rico Städeli, Damian Borth (Weight Space Labs)"
@@ -152,6 +152,7 @@ vault source reports.
 - [[Neural Network Fundamentals]]
 - [[Open Model Ecosystems]]
 - [[Hugging Face]]
+- [[Scaling Laws]]
 
 ## Raw capture
 

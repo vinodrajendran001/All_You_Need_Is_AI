@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-06-26
-updated: 2026-08-26
+updated: 2026-12-18
 source_id: src-2026-06-24-bytebytego-llm-vs-slm
 source_title: Large Language Models vs Small Language Models
 source_author: ByteByteGo
@@ -68,6 +68,7 @@ The most durable idea is that production AI stacks should not choose "small or l
 - [[Model Routing]]
 - [[On-Device Reasoning]]
 - [[Small Language Models]]
+- [[Scaling Laws]]
 
 ## Citations
 - Source URL: [https://blog.bytebytego.com/p/large-language-models-vs-small-language](https://blog.bytebytego.com/p/large-language-models-vs-small-language)

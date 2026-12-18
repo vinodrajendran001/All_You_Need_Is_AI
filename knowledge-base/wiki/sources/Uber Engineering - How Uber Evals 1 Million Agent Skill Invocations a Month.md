@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-18
 source_id: src-2026-11-24-uber-agent-skill-evals
 source_title: How Uber Evals 1 Million Agent Skill Invocations a Month
 source_author: Uber Engineering (@UberEng); byline @Mager, @JasonVarbedian, and @udaykiran
@@ -164,6 +164,7 @@ ByteByteGo gateway account, and it bears on [[Agentic Testing]], [[Agent Securit
 - [[Agent Security and Governance]]
 - [[Coding Agent Harness]]
 - [[Agent Plugin Architecture]]
+- [[Product Evals]]
 
 ## Raw capture
 

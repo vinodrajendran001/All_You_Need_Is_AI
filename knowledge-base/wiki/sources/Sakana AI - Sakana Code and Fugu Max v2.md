@@ -138,6 +138,7 @@ the network was not isolated, is a concrete instance for [[Benchmark Optimizatio
 - [[Model Routing]]
 - [[Coding Agent Harness]]
 - [[Benchmark Optimization]]
+- [[Sakana AI]]
 
 ## Raw capture
 

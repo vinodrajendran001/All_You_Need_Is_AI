@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-06-02
-updated: 2026-10-07
+updated: 2026-12-18
 source_id: src-2026-06-02-dwarkesh-reiner-pope-flashcards
 source_title: Reiner Pope Flashcards
 source_author: Dwarkesh Patel
@@ -52,6 +52,7 @@ This source strengthens the vault's compute-economics and distributed-systems br
 - [[Mixture of Experts]]
 - [[Model Quantization and Efficiency]]
 - [[Reiner Pope]]
+- [[Scaling Laws]]
 
 ## Citations
 

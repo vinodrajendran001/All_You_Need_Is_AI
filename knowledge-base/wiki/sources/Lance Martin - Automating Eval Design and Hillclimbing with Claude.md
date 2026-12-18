@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-09-30
-updated: 2026-09-30
+updated: 2026-12-18
 source_id: src-2026-09-28-martin-automating-eval-design-hillclimbing
 source_title: "Automating eval design and hillclimbing with Claude"
 source_author: Lance Martin
@@ -86,6 +86,7 @@ skills better than open-ended harness rewrites, where a single patch is hard to 
 - [[LLM-as-a-Judge]]
 - [[Multi-Turn Evaluation]]
 - [[Anthropic]]
+- [[Product Evals]]
 
 ## Related pages
 

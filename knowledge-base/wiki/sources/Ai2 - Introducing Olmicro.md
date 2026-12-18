@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-18
 source_id: src-2026-11-30-ai2-olmicro
 source_title: "Introducing Olmicro: Small, efficient hybrid models built in the open"
 source_author: "Ai2"
@@ -116,6 +116,7 @@ testbed; for models up to 1.4B, runs took under seven hours on one node.
 - [[Small Language Models]]
 - [[Open Model Ecosystems]]
 - [[Ai2]] (proposed entity)
+- [[Scaling Laws]]
 
 ## Raw capture
 

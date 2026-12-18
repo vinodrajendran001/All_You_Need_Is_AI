@@ -151,15 +151,20 @@ deployment) are concrete examples for [[Agent Security and Governance]].
 - [[METR]]
 - [[Epoch AI]]
 - [[Benchmark Optimization]]
+- [[Agent Security and Governance]]
 
 ## Raw capture
 
-- `knowledge-base/raw/sources/AI_RD_RiskUpdate_Dec2026.pdf` (PDF; cited by path)
+- [[knowledge-base/raw/sources/2026-12-10 Anthropic - AI R&D Risk Update December 2026]] (companion note for the PDF)
+- Canonical PDF: `knowledge-base/raw/sources/AI_RD_RiskUpdate_Dec2026.pdf`
 
 ## Citations
 
 - Local PDF: `knowledge-base/raw/sources/AI_RD_RiskUpdate_Dec2026.pdf` (49 pages), read in full
   from extracted text during ingest. Published by Anthropic, dated December 10, 2026.
+- The companion raw note `2026-12-10 Anthropic - AI R&D Risk Update December 2026` was created during
+  this ingest to give the PDF a citable raw capture; it records the PDF's hash, size, page count, and
+  first Git appearance (2026-12-14). The PDF itself is unchanged.
 - **No canonical URL.** The document shows only "anthropic.com" and gives no page address, so
   `source_url` is empty.
 

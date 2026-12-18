@@ -2266,8 +2266,9 @@ model, "Model 7", crosses the RSP v3.4 threshold "Automated R&D in key domains".
 report changes its description of catastrophic risk from this threat model from "low" to
 "uncertain", adding that "high" or even "medium" "would be an overstatement". Its main evidence, a
 **2.17×** slope increase in Anthropic's internal capability index (95% CI **1.74×** to **2.67×**),
-moved between **1.57×** and **2.17×** during a data audit, and the report says it is not comparable
-with METR's **1.9×** already in the vault. The mitigations include delaying the next pretraining run
+moved between **1.57×** and **2.17×** during a data audit; the report's own August method gives
+**1.9×**, and it says its scores are not directly comparable with its earlier reports, so the vault keeps
+it apart from METR's separate **1.9×** estimate. The mitigations include delaying the next pretraining run
 by at least six weeks; an experimental 14-day wait before capability-research use "was not in effect
 for the models in this report". [[Romeo Dean - On Dwarkesh's Deployment Lag Proposal]] backs a lag
 that starts at public release but calls 90 days probably "too little, too late", on takeoff-model

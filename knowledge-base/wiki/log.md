@@ -1,7 +1,7 @@
 ---
 type: log
 created: 2026-05-08
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - log
 source_ids:
@@ -533,6 +533,48 @@ source_ids:
   - src-2026-12-09-rene-corail-gh-secure
   - src-2026-12-09-will-vincent-1m-token-ceiling
   - src-2026-12-10-cloudflare-security-audit-skill
+  - src-2026-12-07-arun-patro-browser-automation-code
+  - src-2026-12-15-georgios-konstantopoulos-nanocode
+  - src-2026-12-14-sakana-ai-sakana-code-fugu-max-v2
+  - src-2026-12-13-randal-olson-superpowers-plugin
+  - src-2026-12-16-lydia-hallie-claude-code-best-practices
+  - src-2026-12-14-jon-williams-loop-engineering-principles
+  - src-2026-12-17-jon-udell-screenshots-token-budget
+  - src-2026-12-16-walidboulanouar-freefall
+  - src-2026-12-14-perplexity-collaboration-beats-routing
+  - src-2026-12-16-splunk-token-meter
+  - src-2026-12-17-hamel-husain-ai-benchmarks
+  - src-2026-12-14-lukas-marquardt-postmortems-eval-set
+  - src-2026-12-11-meta-psival
+  - src-2026-12-08-dan-shapiro-search-smuggling
+  - src-2026-12-16-luca-rossi-feature-management
+  - src-2026-12-14-shashank-rust-rewrite-ai
+  - src-2026-12-10-yehuda-cohen-outrun-ai
+  - src-2026-12-14-meta-ai-research-code-proof
+  - src-2026-12-16-gergely-orosz-angie-jones
+  - src-2026-12-14-alphasignal-qwen4-cloud-grade-local
+  - src-2026-12-12-anand-dn-qwen4-gb10
+  - src-2026-12-11-cloudflare-clef-2
+  - src-2026-12-11-fermion-research-phonon-nano
+  - src-2026-12-15-huggingface-diffusersjs
+  - src-2026-12-16-huggingface-tokenizers-v1
+  - src-2026-12-15-baselabs-nibbling
+  - src-2026-12-12-sid-black-base-model-reversion
+  - src-2026-12-16-cai-roberts-malladi-end-to-end-scaling-laws
+  - src-2026-12-15-ian-barber-hardware-co-design
+  - src-2026-12-12-wenyao-gao-inference-advantage-half-life
+  - src-2026-12-15-voyage-ai-ilogs
+  - src-2026-12-17-meta-anonymizing-unstructured-data
+  - src-2026-12-16-epoch-inference-scaling-research-math
+  - src-2026-12-10-google-deepmind-alphafold-kinome
+  - src-2026-12-15-google-lyria-4
+  - src-2026-12-16-xinming-tu-compressing-the-world
+  - src-2026-12-14-stratechery-ai-computers
+  - src-2026-12-15-asirvatham-mokski-judgement-bubble
+  - src-2026-12-11-romeo-dean-deployment-lag
+  - src-2026-12-10-anthropic-ai-rd-risk-update
+  - src-2026-12-15-metr-conceal-detect-off-task-actions
+  - src-2026-12-17-openai-dynamic-weird-machine-programming
 status: active
 ---
 
@@ -3750,3 +3792,67 @@ and **two superseded drafts**.
 Index and overview totals advance to **843 typed wiki pages**; **502 source summaries**, **528
 source IDs**, **151 concepts**, **113 entities**, and **51 lint reports** are unchanged. The new post
 declares no source IDs. Raw captures, evidence pages, templates, and earlier posts were not changed.
+
+## [2026-12-18] ingest | Anthropic's R&D Threshold, Product Evals, Post-Training Scaling Laws, and Compression as Prediction
+
+Ingested 42 new sources as 42 source summaries: 41 Markdown captures under `raw/sources/` and the PDF
+`AI_RD_RiskUpdate_Dec2026.pdf`. Created three concepts, [[Product Evals]], [[Scaling Laws]], and
+[[Language Modeling as Compression]], and one entity, [[Sakana AI]]. Integrated the evidence into 89 existing
+concept and entity pages (67 concepts, 22 entities). Nine earlier summaries gained Affected pages entries for
+new pages that now cite them: [[Shreya Shankar and Hamel Husain - Evals for AI Engineers]],
+[[Paul Iusztin - Stop Guessing - Evaluate Your RAG App]],
+[[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]], and
+[[Lance Martin - Automating Eval Design and Hillclimbing with Claude]] for Product Evals;
+[[Dwarkesh Patel - Reiner Pope Flashcards]], [[Weight Space Labs - Introducing Theta]],
+[[ByteByteGo - Large Language Models vs Small Language Models]], and [[Ai2 - Introducing Olmicro]] for
+Scaling Laws; and [[Alyona Vert - AI 101 - What is Recursive Self-Improvement]] for Sakana AI.
+
+Attribution and capture caveats:
+
+- The Anthropic PDF had no Markdown capture. A companion raw note,
+  [[knowledge-base/raw/sources/2026-12-10 Anthropic - AI R&D Risk Update December 2026]], was created to give it a
+  citable capture, following the earlier PDF-plus-note convention; it records the PDF's hash, size, and page
+  count. The PDF itself is unchanged. The report gives no URL, so `source_url` is empty in
+  [[Anthropic - AI R&D Risk Update December 2026]].
+- [[Alpha Signal - How Qwen4-35B Brings Cloud-Grade Intelligence to Your Device]] had no frontmatter. It is
+  attributed from the newsletter's own redirect and image hosts, has an empty `source_url`, and its ID uses the
+  date the raw file first appeared in git.
+- The capture `Is the new model better for your work - Here is how to check.md` is empty (0 bytes) and is deferred
+  with no summary until it is recaptured.
+- Bylines missing from the captures were recovered from canonical pages or the article body for
+  [[Ziyang Jack Cai et al - How to Fit End-to-End Scaling Laws]],
+  [[Hamel Husain and Antaripa Saha - Lies, Damned Lies, and AI Benchmarks]] (co-author),
+  [[Dan Shapiro - Search Smuggling]] (surname), and [[OpenAI - Dynamic Weird Machine Programming]]. No figures
+  were taken from the web. [[Stratechery - AI Computers]],
+  [[Splunk - Token Meter - Local-First Usage and Cost Dashboard for AI Coding Agents]], and
+  [[walidboulanouar - Freefall - Open-Source Voice and Screen Agent for macOS]] are filed under the publisher or
+  repository owner. [[Arun Patro et al - Browser Automation as a Code Optimization Problem]] is dated by the
+  canonical page's publication date because the capture's field was blank.
+- Partial captures: the Epoch capture lacks its key-findings list, Figure 2, and appendices; Lyria 4 lacks its
+  footnotes; [[Gergely Orosz - Building AI Agents with Angie Jones]] is show notes without the transcript. The
+  METR capture includes a data-download password, which was left out of every page.
+- Internal inconsistencies recorded rather than resolved: PSIVal's prose rounds its own table (9.8 points and
+  62.5% stated as "ten points" and "60%"); Clef 2's and Phonon Nano's headline prose outruns their own tables;
+  ilogs never explains its "26x"; Nibbling's 400-GPU figure against per-part maximums summing to 512; the scaling
+  laws post's RL-share range against one fitted model; and Base Model Reversion's "never" against under 0.5%.
+- Cross-source conflicts kept with attribution: Qwen4-35B-A3B's parameter counts on [[Qwen]]; the date of
+  METR's Anthropic assessment (October in Anthropic's report, November elsewhere in the vault) on [[METR]];
+  Anthropic's revised 2.17× AECI slope kept apart from METR's separate 1.9× estimate (the report's own
+  August method also gives 1.9×, and it calls its scores not directly comparable with earlier reports); where the
+  proposed 14-day deployment lag starts, on [[Recursive Self-Improvement]]; GitHub's Rust port ("twice" versus
+  130K→430K lines); DeepSeek's mixed NVIDIA/Huawei training versus DePue's "No signature" on
+  [[Checkpoint Forensics]]; Epoch's swarm result versus Zanichelli's on [[Test-Time Scaling]]; Cohen's Freehand
+  speed claim versus Freehand's own timing table; and Token Meter's 25-to-1 cache write ratio versus the prices
+  on [[KV Cache]].
+- Vendor, first-party, sponsored, and secondhand labels were kept throughout, including Anthropic's and
+  Meta's self-assessments, Ramp's and Paradigm's own benchmarks, the LaunchDarkly-sponsored feature-flag piece,
+  and Olson's OpenAI affiliation.
+
+The inventory is **889 typed pages**, including **544 source summaries**, **154 concepts**, **114
+entities**, and **51 lint reports**, with **570 source IDs**. The raw collection has **578 top-level
+captures / 649 files**, excluding four Obsidian settings files. The off-domain capture deferred earlier
+remains deferred. No post, local query, synthesis, or lint report was created.
+
+Apart from the new companion note, all raw files are byte-identical to this ingest's baseline. The historical
+log body, templates, posts, queries, syntheses, and lint reports are unchanged. This ingest did not stage,
+commit, or push.

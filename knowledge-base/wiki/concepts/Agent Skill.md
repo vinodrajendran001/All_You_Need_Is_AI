@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-22
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - ai-agents
@@ -41,6 +41,8 @@ source_ids:
   - src-2026-11-26-philipp-schmid-mcp-2027
   - src-2026-12-03-greg-isenberg-dangerously-good-agents
   - src-2026-12-10-cloudflare-security-audit-skill
+  - src-2026-12-13-randal-olson-superpowers-plugin
+  - src-2026-12-10-google-deepmind-alphafold-kinome
 status: active
 ---
 
@@ -266,6 +268,19 @@ do not imply zero discovery or hook cost, and the source records a false report 
 corrected final response. Evaluate the installed bundle first, then ablate components before
 attributing improvements to the skill library.
 
+A counter-result with a clearer protocol comes from
+[[Randal S. Olson - The Superpowers Plugin Is Probably Making Your AI Coding Agent Worse]]. He ran
+42 real issues (30 from Longtail-SWE's hard split, 12 from SWE-bench-Live) in Codex with and without
+the Superpowers process plugin, and "Every patch had to pass all the required checks". Pooled solve
+rates: "Sol went from 65.5% to 54.8%, Terra from 56.0% to 53.6%, and Luna from 27.4% to 34.5%."
+"Median runtime rose with Superpowers for all 3 models", and "With Sol, median estimated token cost
+per issue rose from $0.75 to $2.19." The same kind of bundle helped the weakest model and hurt the
+two stronger ones. Like the positive result above, it is not ablated: "I haven't tested each step on
+its own". The run count per issue is not stated (the vault's summary infers two from the reported
+rates), and the author works at OpenAI and tested OpenAI models only. Read together, the two results
+say a skill bundle's sign can depend on the model it wraps, so a skill evaluation should name the
+model and be rerun on upgrade.
+
 ## A secondary explainer restates the loading sequence
 
 [[ByteByteGo - EP229 Chunking Strategies for RAG-Based Agents]] includes a five-step Agent Skills
@@ -411,6 +426,19 @@ He pairs this with an eval and a locked-grader loop in which the agent may edit 
 (see [[Harness Optimization]]). All thresholds are the author's experience, not measurements; the
 fresh-session test is a cheap check of the portability this page attributes to skills.
 
+## A domain model shipped as a skill
+
+Skills on this page mostly package procedures.
+[[Google DeepMind - AlphaFold Kinome - Mapping the Internal Wiring of the Cell]] ships a scientific
+model's output as one: an "AlphaFold Kinome Science Skill" for Google Antigravity. Google DeepMind's
+reasoning is that the model's 3D predictions say only whether a kinase *can* modify a target. In a
+cell, both proteins "must also meet in the right tissue, compartment, and moment in time". The skill
+lets an agent combine the predictions with expression and localization data and models such as
+AlphaGenome. The single demonstration is a Gemini agent that traced tumor-suppressor mutations
+through kinase signaling to a metabolic regulator. It recovered "a biologically established pathway
+whose kinase link is easily missed by peptide-screen models". That is one unquantified example. The
+skill's contents, loading behavior and any evaluation are not described.
+
 ## Open questions
 
 - Should "skill" mean the text procedure, the executable workflow, or the bundle of both?
@@ -487,3 +515,5 @@ fresh-session test is a cheap check of the portability this page attributes to s
 - [[Cloudflare - Open-Sourcing the New Security-Audit Skill]]
 - [[Cloudflare]]
 - [[AI Code Review]]
+- [[Randal S. Olson - The Superpowers Plugin Is Probably Making Your AI Coding Agent Worse]]
+- [[Google DeepMind - AlphaFold Kinome - Mapping the Internal Wiring of the Cell]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-05
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - ai-agents
@@ -31,6 +31,8 @@ source_ids:
   - src-2026-11-20-ankit-gupta-vibecoding-inference-chip
   - src-2026-12-06-michal-przadka-factory-worker
   - src-2026-12-08-gergely-orosz-software-factory
+  - src-2026-12-16-lydia-hallie-claude-code-best-practices
+  - src-2026-12-14-jon-williams-loop-engineering-principles
 status: active
 ---
 
@@ -272,6 +274,34 @@ reports loops that did not stop: one pull request took 35 review rounds, and an 
 guard it then measured would help "Less than once a week." This is one operator's practice, without
 measurements.
 
+[[Lydia Hallie - Rethinking Claude Code Best Practices]] documents the stop gate in detail. A Stop
+hook decides by exit code: 0 lets Claude stop, 2 sends it back with stderr, and "1 or anything else"
+is treated as a broken hook, so Claude "just finishes". The example gives up after three tries,
+hooks are cancelled after ten minutes, and because hooks run outside the sandbox, the checks run
+only when `CLAUDE_CODE_REMOTE` is true. Deny rules protect the hook, settings, `check.sh` and the
+acceptance tests from edits by the agent being checked. A `verify` skill "is still an instruction,
+so Claude can skip it", and that is why the hook is the backstop. This is vendor guidance without
+measurements; a broken hook failing open is a stop rule to test, not assume.
+
+## A practitioner's nine principles, with backpressure as a formula
+
+[[Jon Williams - Principles of Loop Engineering]] turns stop rules into checkable numbers. Each loop
+pauses at "a limit L of open PRs", and a merge-conflict threshold, a proxy for two loops fighting
+over the same asset, pauses it too; both are "written as a number the loop can check". Throughput is
+T = C/(1 − A), where C is manual review capacity and A the automerge share: "The day I merged 100
+PRs, 23 of them automerged and I merged the other 77 by hand. That's 77 / (1 − 0.23) = 100." He
+reached 200 by improving automerge while "reviewing *less*".
+
+The other principles are single-writer ownership arranged as a DAG; one measurable purpose per loop,
+with no "mega loops"; closing the loop on production signals (an agent watching session recordings
+finds and fixes bugs); loops that subtract ("A hook that was essential last quarter is noise this
+quarter"); fast feedback (CI went "from ten minutes to ninety seconds"); and "The loop cannot
+rewrite its own instructions", although "a supervisor loop can rewrite subordinate instructions". A
+cold read acts as the verifier: an agent that has not seen the PR description describes the diff, a
+judge grades agreement, and a PR graded below an A "can't automerge". An andon cord serves as the
+kill switch. He gives no values for L or the merge-conflict threshold, and all figures are
+self-reported from one company. The repository side of his setup is on [[Coding Agent Harness]].
+
 ## Open questions
 
 - How should loops verify strategic or long-horizon work when feedback arrives late?
@@ -315,3 +345,5 @@ measurements.
 - [[Gergely Orosz - What's a Software Factory Anyway]]
 - [[Michal Przadka - I Am a Factory Worker Now]]
 - [[AI-Native Software Development Lifecycle]]
+- [[Lydia Hallie - Rethinking Claude Code Best Practices]]
+- [[Jon Williams - Principles of Loop Engineering]]

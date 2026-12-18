@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-24
-updated: 2026-12-11
+updated: 2026-12-18
 tags: [concept, ai-agents, plugins, interoperability]
 source_ids:
   - src-2026-08-17-google-cloud-agent-plugins
@@ -13,6 +13,7 @@ source_ids:
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
   - src-2026-11-24-uber-agent-skill-evals
   - src-2026-12-09-alexander-osmonov-harness-plugins
+  - src-2026-12-13-randal-olson-superpowers-plugin
 status: active
 ---
 
@@ -116,6 +117,15 @@ Plugin design therefore needs separate contracts for activation, capability enfo
 persistent state, and evaluation. Loading bodies on demand is useful context management,
 not measured zero overhead or a non-bypassable security boundary.
 
+[[Randal S. Olson - The Superpowers Plugin Is Probably Making Your AI Coding Agent Worse]] shows the
+attribution problem from the negative side. Superpowers bundles skills with a required development
+process (spec-writing, planning, subagent review and test-first rules), and on 42 checked issues in
+Codex it lowered pooled solve rates for Sol (65.5% to 54.8%) and Terra (56.0% to 53.6%) while
+raising Luna's (27.4% to 34.5%). Median cost and runtime rose for all three. Because the package was
+tested as a whole, the author cannot say which part costs accuracy. The effect of a plugin also
+depended on the model it wrapped, so a plugin evaluation needs to name the model. The author works
+at OpenAI and tested OpenAI models only, in Codex.
+
 ## Building features as plugins tests the interface, and plugins move pressure onto the core
 
 Two practitioner accounts describe plugin systems from the host's side. Both concern application
@@ -172,3 +182,4 @@ and plugins. See [[Agent Skill]] and [[Agent Security and Governance]].
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
 - [[Alexander Osmonov - What Every Agent Harness Is Missing]]
+- [[Randal S. Olson - The Superpowers Plugin Is Probably Making Your AI Coding Agent Worse]]

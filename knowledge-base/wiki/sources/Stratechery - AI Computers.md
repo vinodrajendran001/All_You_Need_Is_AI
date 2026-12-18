@@ -81,9 +81,9 @@ enough, but because a new paradigm is here."
 
 He recalls Jobs's 2011 iCloud keynote ("demote the PC and the Mac to just be a device") but notes that
 iCloud "still is premised on the concept of sync". Agents differ: "it's about a continuous process
-that you check in with at any time, from any device. That process does not live locally". He cites
-his "Thin Is In": "you don't need any local compute to accomplish real work. The AI on the server does
-it all." So Apple should "put AI at the center, and demote the iPhone."
+that you check in with at any time, from any device. That process does not live locally". He calls
+this "a thin client taken to the absolute extreme": "you don't need any local compute to accomplish
+real work. The AI on the server does it all." So Apple should "put AI at the center, and demote the iPhone."
 
 ### Siri and more devices
 

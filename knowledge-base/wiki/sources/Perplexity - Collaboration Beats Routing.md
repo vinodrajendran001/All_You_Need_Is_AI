@@ -69,8 +69,7 @@ with seven, it "clearly beats the frontier on just one benchmark, APEX-Agents 1.
 
 The hosted routers land well below the frontier: Auto Router 38.8% at $3.32 and Jev Router 36.7% at
 $3.57. Each scores "more than 15 percentage points below a single run of GPT-6.1 Sol at nearly twice
-the cost" and more than 30 points below seven-run cross-fit, even though both can switch models per
-turn. RouterArena is cited as agreeing: none of 11 routers matched GPT-5's accuracy.
+the cost", even though both can switch models per turn.
 
 ### Lead-and-partner collaboration
 
@@ -95,9 +94,8 @@ A router switch differs from a hand-off: the next model "inherits the entire con
 brief".
 
 On one award-jury research task the pair cost $2.40 (434 turns), against $8.07 for Neon alone (52
-turns, 2 compactions) and $7.30 for Auto Router (128 turns, 1 compaction). Over six hand-offs, Flash
-took 418 turns and Neon 16. Across all 40 WANDR tasks, Neon averaged 23 turns when leading, down from
-76 when working alone.
+turns) and $7.30 for Auto Router (128 turns). Across all 40 WANDR tasks, Neon averaged 23 turns when
+leading, down from 76 alone.
 
 With Claude Opus 5.5 as lead, the pair again beats both routers by about 12 points, "at just over a
 third of the cost". It trails cross-fit by 2 points at about half its cost. On WANDR, Opus delegates
@@ -139,10 +137,9 @@ terminal benchmarks.
 
 ### Conclusion
 
-Perplexity calls for making collaboration a trained skill, through reinforcement learning in
-multi-agent environments with "explicit token, turn, and dollar budgets". It also calls for harness
-and provider support: "shared workspaces, cheap full-context access for low-cost partners, explicit
-turn budgets, and provider-supported KV-cache persistence across delegation waits."
+Perplexity calls for training collaboration with reinforcement learning under "explicit token, turn,
+and dollar budgets", and for harness and provider support such as shared workspaces and "KV-cache
+persistence across delegation waits".
 
 ## Why it matters
 
@@ -173,8 +170,8 @@ replays across delegation waits, with a measured saving.
   whether the delegate is pricier or weaker than the lead.
 - **Cache portability.** The keep-warm saving worked on one provider and failed on two, so it is not
   yet a general technique.
-- **Capture gaps.** The capture's author field is empty; the authors come from its citation block.
-  Several charts survive only as captions and legend text.
+- **Capture gaps.** The author field is empty (names come from the citation block), and several
+  charts survive only as captions.
 
 ## Affected pages
 

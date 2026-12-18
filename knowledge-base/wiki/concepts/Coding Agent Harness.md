@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-03
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - coding-agents
@@ -51,6 +51,14 @@ source_ids:
   - src-2026-12-08-zeng-freehand-bitter-lesson
   - src-2026-12-08-lance-martin-unhobbling-agent-harnesses
   - src-2026-12-07-mikael-klabbet-local-llm-development
+  - src-2026-12-15-georgios-konstantopoulos-nanocode
+  - src-2026-12-16-lydia-hallie-claude-code-best-practices
+  - src-2026-12-13-randal-olson-superpowers-plugin
+  - src-2026-12-14-jon-williams-loop-engineering-principles
+  - src-2026-12-14-sakana-ai-sakana-code-fugu-max-v2
+  - src-2026-12-17-jon-udell-screenshots-token-budget
+  - src-2026-12-10-yehuda-cohen-outrun-ai
+  - src-2026-12-12-anand-dn-qwen4-gb10
 status: active
 ---
 
@@ -253,6 +261,29 @@ Unlike [[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesse
 model-facing structure that is out of date, not structure in general. Cost deltas are on cheap
 tickets with accuracy near ceiling.
 
+Anthropic's product guidance now says the same.
+[[Lydia Hallie - Rethinking Claude Code Best Practices]] says older-model habits "can even work
+against you". Its removal list covers folder-structure descriptions, "Think hard" (use the effort
+level instead), IMPORTANT/MUST in caps ("Claude applies those too widely"), step-by-step procedures
+(a real procedure "fits better in a skill"), fixes for old mistakes, and anything a linter or hook
+can check. `/doctor prompt-audit`, one of the audits Martin lists, checks CLAUDE.md and skills
+"against the model you're running it on", and the post advises rerunning it on every model change.
+Rules that are kept should state their reason. Hard rules move out of prose into deny rules, hooks
+or CI, because "A never or always in your CLAUDE.md **is still up to the model**". This is
+first-party vendor guidance with no new measurement; the enforcement hierarchy it implies is on
+[[Agent Security and Governance]].
+
+[[Randal S. Olson - The Superpowers Plugin Is Probably Making Your AI Coding Agent Worse]] adds an
+outside measurement on real issues. On 42 issues run in Codex, a prescriptive process plugin lowered
+pooled solve rates for the two stronger models ("Sol went from 65.5% to 54.8%, Terra from 56.0% to
+53.6%") and raised the rate only for the weakest ("Luna from 27.4% to 34.5%"), while median runtime
+and estimated cost rose for all three. His hypothesis is that the plugin tells agents "*how to do
+something* rather than *what needs doing*", and his advice restates the half-life rule above: "When
+you upgrade your model, don't assume the instructions and skills you relied on still help. Test them
+again." The result is not ablated by step, the number of runs per issue is not stated, and the
+author works at OpenAI and tested only OpenAI models in Codex. Details are on [[Agent Skill]] and
+[[Agent Plugin Architecture]].
+
 ## The harness as a game engine, and what that exposes
 
 [[Can Bölük - The Harness Playbook]] argues the closest existing analogue to a coding agent harness is not an
@@ -441,6 +472,36 @@ re-sends instructions, tools, and history," so the first request is cut hardest 
 dropped streams, stop after repeated identical calls — live in the harness so that "a new model gets
 them on day 0." See [[Programmatic Tool Calling]], [[Harness Optimization]], and [[Agentic Loop]].
 
+## Co-designed harnesses: native backends, and a harness tuned to its own model
+
+Two vendor releases treat the model-specificity finding above as a design rule rather than a cost.
+[[Georgios Konstantopoulos - Introducing Nanocode 1.0]] argues that because labs tune models to
+their deployed harnesses, "Wrapping every model in one generic prompt leaves real capability on the
+table". Nanocode therefore ships native backends for Codex, Claude, Antigravity and Pi that share
+one durable runtime and tool layer, and lets a user "switch harnesses mid-thread". Execution is
+split: the brain (model loop, session log, API keys) stays in the cloud, and "Hands" execution nodes
+"dial outbound" "with zero open ports". The vendor claims that on Terminal Bench 4.1 "Nanocode
+matches or edges out each lab's official harness at comparable or lower cost per pass", but the
+capability chart is an image and the text gives no scores, task counts or variance. Its durability
+design is on [[Harness State Authority]] and its Code Mode surface on [[Programmatic Tool Calling]].
+
+[[Sakana AI - Sakana Code and Fugu Max v2]] takes the opposite route: one open-source harness
+custom-tuned for one orchestration model. It also reports a rare crossed comparison that holds the
+model fixed and varies the harness. On a five-benchmark average at xhigh effort, Sakana Code + Fugu
+Max v2 scores **75.4** ($0.57 per task) against **72.5** for Codex + Fugu and **73.4** for Pi +
+Fugu. At high effort, though, Codex + Fugu (**72.2**) edges Sakana Code (**72.1**). On GPT-6.2 Sol,
+Sakana Code leads Codex by 0.9 points at xhigh (**65.7** against **64.8**) and 0.7 at high (**66.5**
+against **65.8**). No variance is reported, so these margins may be within noise, and the cost
+column still includes SWE-PolyBench runs that were dropped from the average after some agents
+downloaded the reference fix (see [[Benchmark Optimization]]). The scaffold effect is visible inside
+the same post: Terminal-Bench 4.0 moves from **72.2** with mini-swe-agent to **65.6** inside Sakana
+Code, both at xhigh. See [[Sakana AI]].
+
+Both co-design claims sit awkwardly with the minimal-harness result below, where
+[[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]] finds first-party
+harnesses help lower-tier models and cost frontier ones. All three are benchmarks run by the party
+that built the harness, so no independent comparison yet settles the disagreement.
+
 ## A Code Mode harness needs tools written for code, not for a shell
 
 [[Philipp Schmid - Why Agents Are Soon Only Going to Have 1 Tool]] reports that harnesses including Pi,
@@ -531,6 +592,15 @@ Freehand at **58.9** minutes against Codex's **35.3** on Terminal-Bench Science.
 the question this page asks about permissions: one unrestricted bash tool puts every control outside
 the model's interface.
 
+[[Yehuda Cohen - On Trying to Outrun AI]] is a practitioner trajectory in the same direction. He
+built two harnesses of his own, then dropped them when new model releases "rendered its coordination
+overhead wasteful and token-hungry" and "Vanilla Codex started feeling better". He now runs "Claude
+Code supervising and orchestrating several Codex agents", on the view that "a light guiding touch is
+far more effective than rigorous ceremony." He cites Freehand as outperforming other harnesses "both
+in speed and outcomes". That overstates the source: Freehand's own table has it slower than Codex on
+Terminal-Bench Science (**58.9** against **35.3** minutes), and first-party harnesses lead on
+lower-tier models. The account is one services-firm engineer's anecdote.
+
 ## Subscription limits and repository-shipped commands shape the harness too
 
 [[Frank Rousseau - Agentic Coding on an Open-Source Project]] treats cost as a harness constraint. He
@@ -547,6 +617,16 @@ with an idea; the agent "builds the game, tests it and draws the thumbnail", the
 through a pull request. The style rules and the build and test steps travel with the repository rather
 than with the contributor's setup, so every contributor's agent follows the same path. The page does
 not show the command's contents, give acceptance numbers, or say whether it works outside Claude Code.
+
+[[Jon Williams - Principles of Loop Engineering]] takes the repository point further: "The codebase
+is the harness". His bots' markdown files, databases and MCPs live "in one monorepo with the
+product", because "A bug fix fixes one bug. A change to the instructions applies to every change
+after it." He spends half of each day on the harness. A `PostToolUse` hook lints after every write,
+with "each error message ... written as a prompt". In January, CI at 100 PRs a day "came to more
+than 13 hours of builds", and he brought it "from ten minutes to ninety seconds". Harness tools are
+deleted "as readily as I build them", which is the eval-or-delete discipline above in practice,
+though he reports no eval behind each deletion. All figures are self-reported from one company; the
+loop side is on [[Loop Engineering]].
 
 ## The harness as the unit of post-training, and one install across harnesses
 
@@ -566,6 +646,39 @@ Uber's hosted agents. Skill Workshop recompiles a skill from its spec when a mod
 and compiling per model family is listed as a next step. Neither source measures how much of an
 agent's result belongs to the harness rather than the model. See [[Harness Optimization]] and
 [[Agent Skill]].
+
+## What the client puts in the request: images by path, reasoning in history, and the completion cap
+
+Two sources locate harness effects in how the client assembles each request, a layer that model
+benchmarks do not see.
+
+[[Jon Udell - If You're Watching Your Token Budget, Screenshots Are a Great Deal]] describes how
+Bram, Udell's own front end for Claude Code, Codex, Antigravity and OpenCode, handles pasted
+screenshots. Instead of "provider-specific image APIs or clipboard-image injection into the
+terminal", it uses "a single local-file pipeline from paste to transcript". "Bram hands the agent a
+local file path, not base64 bytes over the terminal", and each agent's own harness reads the file
+through an `@path` attachment or a Read tool call and attaches the image to its multimodal request.
+The front end stays harness-neutral because image handling is delegated to what each harness already
+does, and the user sees the image in the transcript too. The limit is in accounting rather than
+transport: Bram's image token breakdown "currently only counts images in Claude sessions". The
+author built the tool, and no adoption or failure data is given. Image token costs are on
+[[Context Engineering]] and [[Computer Use Agents]].
+
+[[Anand D N - Beyond Tokens per Second - Qwen4-35B-A3B on a GB10]] shows that a client's history
+policy can change the model's behaviour. When the agent client omitted the model's returned
+reasoning from its history, Qwen4-35B-A3B returned no reasoning tokens on most later turns: **65 to
+84%** of turns at low effort and **62 to 74%** at high effort, against **0 to 4%** at high effort
+with reasoning retained. Every report in the test was still correct, so this is a change in
+reasoning behaviour rather than in accuracy, but the worst omitted-reasoning run took **49** turns
+and **1.21 million** input tokens against **24 to 28** turns with reasoning returned. The author's
+explanation is Qwen4's chat template, so "an agent client that preserves only `content` and
+`tool_calls` changes what the model sees on the next turn"; he infers this rather than tracing it in
+code. Hermes Agent keeps reasoning in its history but sends it only if `reasoning_echo: true` is
+set, and "some providers reject `reasoning_content`". The completion budget is another harness
+parameter with hard failures: a redesign job failed until the cap rose "from 12K to 32K" ("The cap
+has to hold the thinking and the whole file"). A planning agent placed in front of the model raised
+one task's pass count and lowered two others. This is a single-operator study with at most three
+runs per setting; see [[Reasoning Effort Control]].
 
 ## Open questions
 
@@ -661,3 +774,13 @@ agent's result belongs to the harness rather than the model. See [[Harness Optim
 - [[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]]
 - [[Lance Martin - Unhobbling Agent Harnesses]]
 - [[Mikael - Local LLM Development Is Here]]
+- [[Georgios Konstantopoulos - Introducing Nanocode 1.0]]
+- [[Lydia Hallie - Rethinking Claude Code Best Practices]]
+- [[Randal S. Olson - The Superpowers Plugin Is Probably Making Your AI Coding Agent Worse]]
+- [[Jon Williams - Principles of Loop Engineering]]
+- [[Sakana AI - Sakana Code and Fugu Max v2]]
+- [[Sakana AI]]
+- [[Jon Udell - If You're Watching Your Token Budget, Screenshots Are a Great Deal]]
+- [[Yehuda Cohen - On Trying to Outrun AI]]
+- [[Anand D N - Beyond Tokens per Second - Qwen4-35B-A3B on a GB10]]
+- [[Reasoning Effort Control]]

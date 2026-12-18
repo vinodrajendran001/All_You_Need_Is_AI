@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-02
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - llm-evaluation
@@ -32,6 +32,8 @@ source_ids:
   - src-2026-11-12-nathan-barry-detllm-integer-inference
   - src-2026-11-24-uber-agent-skill-evals
   - src-2026-12-09-european-commission-ai-manipulation-report
+  - src-2026-12-14-lukas-marquardt-postmortems-eval-set
+  - src-2026-12-11-meta-psival
 status: active
 ---
 
@@ -286,6 +288,13 @@ sponsored by Opik, with no confidence intervals and a runner its owner calls "no
 yet. The proxy labels also inherit reviewer behavior: any edit to a pull request counts as a fail, so
 a cosmetic change and a real error carry the same label, and nothing estimates the resulting noise.
 
+[[Lukas Marquardt - Your Postmortems Are Your Best Eval Set]] widens the set of human judgements that can seed a suite.
+
+- **Postmortems.** A postmortem already records "the exact state before the fix, the symptom as it first appeared, and what a working resolution actually required". Turned into a task, it gets the commit before the fix as the environment, the symptom as first reported (with "the root cause and the 5-Whys diagnosis" stripped out) as the instruction, and grading on observable outcomes.
+- **Supervisor corrections.** For a multi-stage pipeline (transcription, translation, entity resolution, reports), a supervisor's correction can be stored as an eval case: the original input, the flagged failure, the corrected artefact and the commentary. "That supervisor edit is gold."
+
+This is the same move as Grigorev's pull-request labels, applied where operators already review outputs. The essay adds two cautions this page shares: "a five-point gap between two models is often just noise" in a small private suite, and bug-derived tasks leak their fix through git history unless "future commits, tags, and reflogs" are stripped. It is an argument from experience; its only figures are secondhand, from [[Vercel]]. As with Martin and Grigorev, the cases are single tasks, not conversations, and the essay gives no method for turning a corrected translation or report into an automated check. The wider practice of building private suites from such material is collected in [[Product Evals]].
+
 ## Grade most of the suite on trajectory, and keep the pass rate off the ceiling
 
 [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]] gives a production
@@ -320,6 +329,21 @@ to examine individual model responses", and its results were submitted to Evalua
 already argues that position and pressure need multi-turn controls. A regulator-procured study now
 records the short-conversation limit as a gap in its own method. The vault has no results, because
 only the announcement page was captured.
+
+## A months-long simulated world, graded on utility, with Pass@5 and Pass^5 side by side
+
+[[Meta Superintelligence Labs - PSIVal - Measuring Personal Superintelligence Over Long Horizons]] takes this page's unit, the whole trajectory, to its longest form in the vault so far. PSIVal's 37 scenarios simulate weeks or months of a user's life on one event clock, with simulated relatives, providers and off-screen interactions. "Agentic graders observe the whole simulated world and check every message", including events the agent never sees, and fold task completion, domain trade-offs, user-attention and compute costs and "Hard trust boundaries" into "a **single, calibrated utility score**". Context pressure is part of the test: "models average 1 to 4 context compactions per rollout, reaching up to 38 on the longest-horizon scenarios".
+
+The results table (v0.2.5, five rollouts per scenario) reports all three metrics this page asks for. Two rows:
+
+| Model | Average | Pass@5 | Pass^5 |
+| --- | --- | --- | --- |
+| Muse Wonder Full (max) | 27.6% | 51.4% | 5.4% |
+| Muse Wonder (max) | 17.8% | 40.5% | 0.0% |
+
+The gap between Pass@5 and Pass^5 is the reliability point made above. Meta's own summary: "Even **Muse Wonder Full** passes all five attempts on only **5.4%** of scenarios." Reliability also does not track the average: Muse Spark 1.3 at xhigh has the same 5.4% Pass^5 with a 9.7% average.
+
+Limits: all results are first-party, on Meta's own models only. With 37 scenarios, 5.4% is two scenarios, so Pass^5 differences may be noise. The utility calibration, the pass bar and the grader's accuracy are not described, and because the suite is held out, none of it can be checked externally.
 
 ## Open questions
 
@@ -401,3 +425,7 @@ only the announcement page was captured.
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
 - [[Uber]]
 - [[European Commission - Evaluating AI Models for Harmful Manipulation]]
+- [[Product Evals]]
+- [[Lukas Marquardt - Your Postmortems Are Your Best Eval Set]]
+- [[Meta Superintelligence Labs - PSIVal - Measuring Personal Superintelligence Over Long Horizons]]
+- [[Vercel]]

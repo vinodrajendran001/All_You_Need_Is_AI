@@ -68,7 +68,6 @@ The effort advice also echoes a pattern the vault has recorded on [[Reasoning Ef
 - [[Qwen]]
 - [[Alpha Signal]]
 - [[Linear Attention and Recurrent Memory]]
-- [[Reasoning Effort Control]]
 
 ## Raw capture
 

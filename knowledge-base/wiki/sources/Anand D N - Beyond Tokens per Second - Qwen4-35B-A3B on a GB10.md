@@ -105,7 +105,6 @@ The everyday comparison is a rare pre-registered speed-versus-reliability result
 - [[Qwen]]
 - [[Speculative Decoding]]
 - [[Coding Agent Harness]]
-- [[NVIDIA]]
 
 ## Raw capture
 

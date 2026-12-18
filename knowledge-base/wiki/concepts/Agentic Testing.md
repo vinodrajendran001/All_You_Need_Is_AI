@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-03
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - concept
   - evaluation
@@ -37,6 +37,9 @@ source_ids:
   - src-2026-11-03-addy-osmani-critical-thinking-agents
   - src-2026-12-07-avi-chawla-ai-software-factory
   - src-2026-12-08-ryan-mccue-tokens-verification
+  - src-2026-12-14-lukas-marquardt-postmortems-eval-set
+  - src-2026-12-14-meta-ai-research-code-proof
+  - src-2026-12-10-yehuda-cohen-outrun-ai
 status: active
 ---
 
@@ -353,6 +356,23 @@ about **10 s** sooner. A video is
 evidence for a human or agent reviewing a run, not an oracle. The README is unsigned, and its author
 is inferred from the repository owner.
 
+**Validate the task before trusting its score.** [[Lukas Marquardt - Your Postmortems Are Your Best Eval Set]] gives a concrete control set for eval tasks built from real incidents. Each task should be validated "against a reference solution, a second valid solution, and a deliberately broken control" before its scores count. The three checks catch the failures benchmark audits keep reporting:
+
+- **The reference solution** shows the task can be passed at all.
+- **The second valid solution** catches a grader that rewards one implementation, for example one that demands wording the prompt never asked for.
+- **The broken control** catches a grader that passes anything.
+
+Grading should target user-visible outcomes rather than code patterns; the essay cites [[Vercel]] running Playwright tests on running applications. This is the negative-control idea from "Reviewer noise needs a negative control" above, applied to the task rather than the reviewer. The recipe is partly relayed from a Next.js blog post (secondhand) and reports no measured catch rate. See [[Product Evals]] for the wider recipe.
+
+## A proof moves the oracle question to the semantics
+
+[[Meta AI Research - Code Proof For Everybody]] replaces sampled tests with a Lean-checked proof that a property holds "for every input in scope, not that the code does everything it was intended to do." The oracle question then moves to the model of the program and the specification.
+
+- **Flight** has an LLM generate a semantics for one program and checks it against compiler conformance tests. On a **~62k LOC** slice of an internal C++ service (pseudonymous "Project Z"), it found "numerous bugs — some high severity".
+- **Breeze** "vibes" a program and candidate specs straight into a toy proof language. On a project a coding agent was building by hillclimbing against tests ("Project J"), it found "hundreds of bugs in the first iteration", and "We frequently found that the fixes introduced further bugs."
+
+The authors do not claim proof ends testing: "A proof is airtight, but only within its own world", and proof changes "not whether but *where* testing must look", toward the models and specifications. Their released cases where Breeze passes but Flight still finds a bug show that a vibed formal model needs its own checks, like any grader. Breeze also generates candidate specs at the same time as the proof, so a weak spec can be proved as easily as a strong one. The results are first-party, partly internal, promote Meta's Muse Code product, and are reported without counts beyond "numerous" and "hundreds".
+
 ## Properties as oracles, from a vendor of property testers
 
 [[Geoffrey Huntley - The Answer to AI Is Engineering]] proposes property-based testing as one answer
@@ -515,6 +535,10 @@ first-pass proof checks" caught a real problem, but 66 is out of all 148 runs an
 is given. This is one developer's self-audit. His reference point, that about 70% of tokens should go
 to verification, is relayed from [[Lauren Tan]].
 
+## Tests as the boundary, with human approval to change them
+
+[[Yehuda Cohen - On Trying to Outrun AI]] gives a services-firm manager's QA rule for agent-built systems: "define the domain model, interfaces and tests early", and encode existing behaviour at system boundaries "in a very rigorous test suite" to "capture any changes in behavior." After that, "changing test conditions should require a human approval accompanied by a rationale." *Vault reading:* the rule guards against an agent changing the test instead of the code, the same risk as the unchanged-reference rule under "Who checks the oracle" above. Cohen also thinks agentic review "may be sufficient when combined with rigorous testing, and possibly formal software verification", and warns that his recommendations "might age like milk". This is a first-person guideline with no reported catch rate or failure data.
+
 ## Open questions
 
 - If the model is kept out of CI, what maintains the suite as the application drifts? The repair loop is
@@ -602,3 +626,8 @@ to verification, is relayed from [[Lauren Tan]].
 - [[Avi Chawla - Anatomy of an AI Software Factory]]
 - [[Ryan McCue - Most of My Tokens Go to Verification Now]]
 - [[Lauren Tan]]
+- [[Product Evals]]
+- [[Lukas Marquardt - Your Postmortems Are Your Best Eval Set]]
+- [[Meta AI Research - Code Proof For Everybody]]
+- [[Yehuda Cohen - On Trying to Outrun AI]]
+- [[Vercel]]

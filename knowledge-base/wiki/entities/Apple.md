@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-10-30
-updated: 2026-12-11
+updated: 2026-12-18
 entity_kind: organization
 tags:
   - entity
@@ -10,6 +10,7 @@ tags:
 source_ids:
   - src-2026-10-27-bytebytego-apple-on-device
   - src-2026-12-08-apple-simplefold2
+  - src-2026-12-14-stratechery-ai-computers
 status: active
 ---
 
@@ -20,6 +21,9 @@ status: active
 Apple is represented here through a secondary account of its on-device foundation-model stack
 and Private Cloud Compute (PCC), [[ByteByteGo - How Apple Fits an LLM on Your iPhone]], and through a
 first-party research release, SimpleFold2.
+
+An outside strategy essay, [[Stratechery - AI Computers]], adds a critique of Apple's AI product
+direction. It is opinion, not a source of product facts.
 
 ## Why it matters here
 
@@ -45,6 +49,20 @@ PyTorch on the CPU" for a given seed. This is Apple releasing research models th
 hardware, separate from the on-device product stack above. The README reports no accuracy
 benchmarks, and the timing is a single example without MSAs. See [[Transformer Architecture]].
 
+## An outside strategy critique: the iPhone as access point, not hub
+
+[[Stratechery - AI Computers]] disputes CEO John Ternus's September keynote framing of the iPhone as
+an "intelligent personal hub", calling it "deeply, profoundly wrong" and comparing it to how Microsoft
+described Windows CE (1996) and Windows Mobile 6 (a month after the iPhone was announced). Its
+diagnosis: "Siri is designed to work with apps", and Apple's attempt to make Siri work with the app
+ecosystem "is a millstone around its neck". "Apps were Apple's biggest advantage in the deterministic
+software era; they are their biggest obstacle in the probabilistic one." The proposed remedy is to
+make Siri an agent that does not depend on apps, and to "dramatically expand the number of hardware
+devices it makes": glasses, Homeviews, "mics and cameras and everything in between". That is "one AI
+with tons of devices". This is opinion. Its product details (iPhone Duo, Air, Handoff, the CEO
+change) appear only in this essay. Its cloud-agent premise pulls against the on-device and Private
+Cloud Compute stack described above. See [[Generative User Interface]].
+
 ## Evidence boundary
 
 This capture supplies mechanisms, not measured battery, thermal, or sustained-latency outcomes.
@@ -66,3 +84,5 @@ authorized software and encrypted delivery.
 - [[Apple - SimpleFold2 - Efficient Biomolecular Co-folding with Transformers]]
 - [[Flow Matching]]
 - [[Transformer Architecture]]
+- [[Stratechery - AI Computers]]
+- [[Generative User Interface]]

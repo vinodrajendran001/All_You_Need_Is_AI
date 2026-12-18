@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-16
-updated: 2026-12-04
+updated: 2026-12-18
 tags: [concept, software-architecture, extensibility, state]
 source_ids:
   - src-2026-08-20-jeremy-morrell-extensible-software
@@ -10,6 +10,7 @@ source_ids:
   - src-2026-11-23-bas-nijholt-orchestrating-orchestrators
   - src-2026-11-13-william-hu-always-on-agents
   - src-2026-11-26-philipp-schmid-mcp-2027
+  - src-2026-12-14-stratechery-ai-computers
 status: active
 ---
 
@@ -123,6 +124,20 @@ the model, and the host's sandbox is the trust boundary. Schmid lists "embedded 
 the channels that widen prompt-injection risk, and the essay does not cover state persistence or
 accessibility.
 
+## An industry argument that generated UI replaces apps, and leaves the phone
+
+[[Stratechery - AI Computers]] makes the strategic case for this page's subject. The essay argues
+that "AI output is completely disposable, and intended for one person", so "the market for new apps
+(and, my bet is, for old apps) is going away." It revisits its own 2024 forecast as
+"Half-right, half-wrong". The right half: "the future is generative UI". The wrong half: wearables
+would become "general purpose computers in their own right". Instead, "the computer that matters is
+the AI agent"; devices only give it input and "a way to display output". The author's own setup
+shows what that means. One display service renders the agent's conversation summary, to-do items
+and status on a workbench screen, any TV and an iOS app where items "can have images and custom
+responses". That puts the generated surface outside any single app or device. This is one power
+user's custom rig and a strategy argument, not an adoption measurement. The essay does not address
+the state-durability and host-trust problems recorded above.
+
 ## Open questions
 
 - Which state must survive a revision, a failed worker, and a new session?
@@ -145,3 +160,5 @@ accessibility.
 - [[William Hu - Building Always-On Agents]]
 - [[Model Context Protocol]]
 - [[Philipp Schmid - Why I'm Bullish on MCP for 2027]]
+- [[Stratechery - AI Computers]]
+- [[Apple]]

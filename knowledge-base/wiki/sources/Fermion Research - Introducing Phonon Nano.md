@@ -87,7 +87,7 @@ The silence and ESC-50 results answer a known weakness of Whisper-family models,
 
 - **The "nine times its size" headline is bounded by the launch's own table.** The description says "lower average WER than models up to nine times its size". VoxNexus-ASR-en-24M, at **31.1 MB** (about 3.7×), has **8.24%** WER. Moonshine-base and the Whisper-base checkpoints, all larger, also have lower WER. The post's own line ("one more than three times its size") is the accurate one.
 - **Size ratios use fp16 baselines.** Against the quantised builds in Figure 2, the gap narrows: whisper.cpp tiny.en Q5_1 is about 32 MB rather than 75 MB.
-- **Benchmark fitting.** [[Hume AI - Measuring Benchmark Optimization in Speech Recognition]] found leaderboard WER on these public sets can overstate real-world accuracy. A first pretrain tuned against the same seven sets inherits that question (see [[Benchmark Optimization]]).
+- **Benchmark fitting.** [[Hume AI - Measuring Benchmark Optimization in Speech Recognition]] found that open ASR models appear to recognise which benchmark they are being tested on and apply its transcription policy. It probed VoxPopuli and LibriSpeech, and Phonon Nano's evidence uses both: VoxPopuli in the leaderboard average, LibriSpeech test-other in the noise test. The launch gives no training-data disclosure that would rule this out (see [[Benchmark Optimization]]).
 - **Everything is first-party.** Competitor scores are partly reported rather than rerun: Cactus's AMI and SPGISpeech scores, and the leaderboard scores for Phonon-2.5-en and Niagara 19M.
 - **The hallucination comparison is narrow.** The silence test is against Whisper checkpoints only. ESC-50 is reported for Whisper-base.en only.
 

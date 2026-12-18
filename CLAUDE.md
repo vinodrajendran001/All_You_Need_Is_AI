@@ -85,8 +85,9 @@ Type-specific expectations:
 
 ### Post
 
-Weekly LinkedIn and X posts drafted from the most recent ingests. One idea per run, written for both platforms in
-the **same file**. Output is paste-ready; nothing is published automatically. The vault changes often, so every run
+Weekly LinkedIn and X posts drafted from the most recent ingests. One thesis per run, built by combining
+**two to four articles** and read through the owner's professional lens, written for both platforms in the
+**same file**. Output is paste-ready; nothing is published automatically. The vault changes often, so every run
 recomputes its own window and its own anti-repeat state — never assume a fixed cadence or a hardcoded date.
 
 **Editorial source exclusion (user preference, 2026-10-23):** Do not use ByteByteGo for Post
@@ -97,6 +98,37 @@ do not repackage ByteByteGo evidence through a concept page or another roundup. 
 filter to archived candidates too. This restriction is for Post only: preserve existing wiki
 evidence, raw captures, and historical posts.
 
+**Author lens (user, 2026-12-18):** Every post reflects the owner's experience as recorded under
+`## Author lens` in `knowledge-base/wiki/posts/Post Archive.md`: production LLM inference, AI
+workload orchestration (request routing, GPU co-scheduling, Kubernetes model serving), compute
+efficiency, and on-device or automotive systems with tight latency and hardware limits.
+- **Reading through the lens:** each post includes a "from where I sit" passage that interprets
+  the combined articles for someone who has to run models within a latency budget, a GPU budget,
+  or a fixed device. Say what changes in practice for serving, routing, scheduling, evaluation,
+  or deployment.
+- **Real experience only:** the owner's results may be mentioned only as written in the Author
+  lens section, with the same numbers, conditions, and scope, at most once per post and only
+  where it illuminates the articles. Never add new experiences, internal employer details,
+  unpublished results, or claims that a technique was tried at work. Without a relevant fit,
+  use the lens perspective without citing a result.
+- **The lens interprets; it does not distort:** never bend an article's evidence to fit the
+  owner's field. If an article is not about inference or deployment, say plainly what carries
+  over and what does not.
+
+**Multi-article synthesis (user, 2026-12-18):** A post combines two to four articles into one
+interpreted thesis rather than retelling a single article.
+- At least two articles come from the current window. At most one earlier vault source may be
+  added as contrast or history, and it must be eligible under the source exclusion.
+- Each article has an explicit role in the argument (evidence, contrasting result, mechanism,
+  limitation, or practical case) and gets enough setup for a cold reader to follow it. An
+  article that does not change the argument is dropped.
+- The thesis is the owner's interpretation of what the articles mean together: an agreement, a
+  tension, a pattern, or a gap none of them closes. Cross-article claims must be supported by the
+  articles or the vault's recorded cross-source observations; mark interpretation as such.
+- Preserve each article's own caveats. Combining sources must never merge different metrics,
+  hardware, or conditions into one number or imply that one article confirms another unless
+  the vault records that.
+
 **Voice preference (user, 2026-12-04):** Each post is the vault owner's own explanation of what
 they read, not a report of who said what.
 - **Opening hook:** the LinkedIn opening is a scroll-stopping, curiosity-driven hook for all
@@ -105,12 +137,13 @@ they read, not a report of who said what.
 - **First-person explainer:** write the body as "here is how I understand it", in the owner's
   words, for the reader.
 - **No author names:** do not name the author, byline, or publication in the post bodies. The
-  source link carries attribution, and every post body ends with it. Name a product, model, or
+  source links carry attribution, and every post body ends with them. Name a product, model, or
   method only when the reader needs it to follow the idea.
 - **Ending:** end with **My takeaway** for the reader and, when the vault supports one,
   **My opinion**: what could be done further, better, or improved.
-- **Honest first person:** use it only for reading, understanding, takeaway, and opinion. Never
-  invent experiences, experiments, or results. Ground the opinion in the vault's tensions, open
+- **Honest first person:** use it for reading, understanding, takeaway, opinion, and the
+  owner's recorded experience in the Author lens. Never invent experiences, experiments, or
+  results. Ground the opinion in the vault's tensions, open
   questions, limitations, or cross-source observations, and record that basis in the draft. If
   nothing supports an opinion, omit it rather than invent one.
 
@@ -127,30 +160,36 @@ Earlier posts keep their original style.
 3. **Collect what changed.** Take every `## [YYYY-MM-DD] ingest | Title` heading in `wiki/log.md` inside the window,
    then cross-check with `git log --since=<covers_from> --name-only -- knowledge-base/wiki` for pages that changed
    without a log entry. The log entries are the primary signal because they already record why each source mattered.
-4. **Shortlist 3-5 angles and score each 1-5** on **clarity**, **completeness**, **surprise**,
-   **concreteness**, **reach**, and **freshness**. Clarity and completeness are hard gates: reject any angle scoring
-   below 4 on either, even if it has the highest total. Prefer angles the vault derived across sources, but choose
-   one that can be taught through one primary example and at most one supporting example. A dense synthesis that
-   requires three product explanations is not a post; "Company X released model Y" is not one either.
+4. **Shortlist 3-5 multi-article angles and score each 1-5** on **clarity**, **completeness**, **lens fit**,
+   **surprise**, **concreteness**, **reach**, and **freshness**. Each angle names its thesis and the two to four
+   articles it combines, with each article's role. Clarity, completeness, and lens fit are hard gates: reject any
+   angle scoring below 4 on any of them, even if it has the highest total. Lens fit asks whether the combined
+   articles say something useful to someone who serves, routes, schedules, evaluates, or deploys models under
+   real constraints. Prefer angles where the articles agree, collide, or leave the same gap. Reject a pile of
+   loosely related summaries, an angle where only one article does the work, and "Company X released model Y".
 5. **Draft both variants** from `knowledge-base/templates/social-post.md` into `knowledge-base/wiki/posts/`, following
-   the anatomy and voice rules in that template and the voice preference above. Optimize for a cold reader, not for
-   density: open with an honest curiosity hook, establish the real-world situation, explain in the first person
-   one claim through one worked example and its mechanism, state the limitation, then close with **My takeaway**
-   and, where grounded, **My opinion** on what could be improved, followed by the source link. LinkedIn normally runs 300-450 words; never remove context merely to meet
-   a target. The X variant contains a complete standalone post and a connected 5-7 post thread. Plain-language
+   the anatomy and voice rules in that template, the author lens, the multi-article rules, and the voice preference
+   above. Optimize for a cold reader, not for density: open with an honest curiosity hook, establish the real-world
+   situation, walk through each article's contribution in turn, then connect them into the thesis, explain why it
+   holds, state the limitations, read it through the author lens, then close with **My takeaway** and, where
+   grounded, **My opinion** on what could be improved, followed by the source links. LinkedIn normally runs
+   400-600 words; never remove context merely to meet a target. The X variant contains a complete standalone post
+   (linking the primary article) and a connected 6-8 post thread whose closing posts carry every source link. Plain-language
    meaning comes before technical names, every acronym is expanded or removed, and every specialist metric is
    translated. Record the shortlist and scores under `## Why this topic` and the vault evidence behind the
    takeaway and opinion under `## Takeaway and opinion basis`.
 6. **Run the reader check.** Read only the public LinkedIn and X bodies. A reader unfamiliar with the sources must
-   be able to state: the problem, the single claim, the supporting example, why it happened, where it can fail,
-   the writer's takeaway, and (if present) what the writer thinks could be improved. Check that the hook would make
+   be able to state: the problem, the single thesis, what each article contributed, why they belong together,
+   why it happened, where it can fail, what it means for someone running models under real constraints, the
+   writer's takeaway, and (if present) what the writer thinks could be improved. Check that the hook would make
    a non-specialist stop and that the post pays it off, that the post reads as the writer's own explanation, that no
    author or publication is named in the bodies, that every paragraph follows logically, and that no unexplained
    term remains. If any answer is missing, rewrite the post;
    notes do not compensate for unclear public prose.
 7. **Fact-check both variants before marking `ready`.** Trace every factual sentence to a page in `pages_used`, match
-   every number to the vault verbatim, confirm the source link matches the summary's `source_url` and that the
-   bodies name no author or publication, confirm the hook is true and paid off, confirm opinion sentences add no new
+   every number to the vault verbatim, confirm every source link matches its summary's `source_url` and that the
+   bodies name no author or publication, confirm each number stays with its own article's condition, confirm any
+   experience statement matches the Author lens verbatim, confirm the hook is true and paid off, confirm opinion sentences add no new
    facts and match `## Takeaway and opinion basis`, and hedge in the post bodies anything the vault records as uncertain, self-reported, unablated, or contradicted. Run the
    compression and comprehension checks explicitly: confirm the X variant dropped neither a qualifier that changes
    truth nor the setup, mechanism, or conclusion that makes the fact meaningful. Cut unverifiable claims rather
@@ -163,8 +202,8 @@ Earlier posts keep their original style.
 
 Posts are derived output, not evidence: they declare no `source_id`s, they are never cited by concept, entity, or
 synthesis pages, and they do not participate in source-ID parity or traceability checks. Attribution lives in
-`pages_used`, the draft's `## Attribution` section (author and URL, kept for traceability), and the source link
-at the end of each post body. Draw only on tracked pages — `wiki/queries/` is local-only
+`pages_used`, the draft's `## Attribution` section (authors and URLs, kept for traceability), and the source
+links at the end of each post body. Draw only on tracked pages — `wiki/queries/` is local-only
 and must not reach a public post.
 
 ### Lint

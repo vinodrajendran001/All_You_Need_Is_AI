@@ -16,13 +16,13 @@ status: draft
 
 # {{post_title}}
 
-<!-- One idea per file, written for two platforms. Filename convention: `YYYY-MM-DD Post Slug.md`,
+<!-- One thesis per file, built from two to four articles, written for two platforms. Filename convention: `YYYY-MM-DD Post Slug.md`,
      dated by the day the post is drafted.
      `covers_from` / `covers_through` are the ingest window this post was selected from; the next
      run reads `covers_through` from the newest post to find its own window start.
      `pages_used` lists every wiki page the post's claims are traceable to — it is both the
      fact-check basis and the anti-repeat record. The first entry is the spine page, which enters
-     a 6-week cooldown. Posts deliberately declare no `source_ids`: attribution lives in
+     a 6-week cooldown; every combined article's source summary is listed too. Posts deliberately declare no `source_ids`: attribution lives in
      `pages_used` and `## Attribution`, so posts never enter source-ID parity or traceability checks.
      `topics` is 2-4 short lowercase phrases used for dedupe against the archive.
      `platforms` records which variants this file carries; both are drafted in the same run.
@@ -43,13 +43,29 @@ status: draft
 
 <!-- Paste-ready text. Nothing above or below it should need editing before it goes live.
 
-     Voice (user preference, 2026-12-04): this is MY reading of the article, explained to readers in
-     my own words, as "here is what I read and how I understand it". It is not a report of who said
-     what.
-     - Do not name the author, byline, or publication in the body. Say "the article", "the
-       post", "the paper", "the team". Name a product, model, or method only when the reader
+     Voice (user preference, 2026-12-04): this is MY reading of the articles, explained to readers
+     in my own words, as "here is what I read and how I understand it". It is not a report of who
+     said what.
+     - Do not name the author, byline, or publication in the body. Say "one article", "a second
+       write-up", "the paper", "the team". Name a product, model, or method only when the reader
        needs it to follow the idea.
-     - The source link at the end of the body carries attribution.
+     - The source links at the end of the body carry attribution.
+
+     Multi-article synthesis (user preference, 2026-12-18): combine two to four articles into ONE
+     interpreted thesis. At least two come from the window; at most one earlier vault source may
+     add contrast or history. Each article plays a named role (evidence, contrasting result,
+     mechanism, limitation, or practical case) and gets its own setup. Drop any article that does
+     not change the argument. Keep every number with its own article's conditions; never merge
+     metrics across articles or imply one article confirms another unless the vault records it.
+
+     Author lens (user preference, 2026-12-18): read the articles as the owner, whose experience is
+     recorded under `## Author lens` in [[Post Archive]]: production LLM inference, request routing,
+     GPU co-scheduling, Kubernetes model serving, compute efficiency, and on-device or automotive
+     systems under tight latency and hardware limits. Include a "from where I sit" passage on what
+     the combined articles change for someone running models under those constraints. The owner's
+     results may appear only as recorded there (same numbers, conditions, scope), at most once,
+     and only when they illuminate the articles. Never invent new experience or employer detail.
+     Never bend an article to fit the lens; say plainly what does not carry over.
 
      Reader promise: a smart reader outside the topic must understand the post without opening the
      link, reading the source notes, or already knowing the products and acronyms.
@@ -60,28 +76,34 @@ status: draft
                         claim. Clickbait energy is welcome; clickbait dishonesty is not. The hook
                         must be true, traceable to `pages_used`, and fully paid off by the post.
                         It must not promise more than the evidence shows.
-     2. Situation     - what I read about and the real-world problem it tackles, in plain language.
-     3. My understanding - the one core idea, explained the way I would explain it to a friend.
-                        One post, one claim.
-     4. Worked example- one primary example with enough setup to understand what was measured.
-                        A second supporting example is optional; never stack three systems.
-     5. Mechanism     - why it works, or why it happened. Use "because", not just a sequence of facts.
-     6. Limitation    - where the idea can fail or what the evidence does not prove.
-     7. My takeaway   - a labelled line or short paragraph ("My takeaway: ...") telling the reader
+     2. Situation     - the real-world problem the articles circle, in plain language, and why I
+                        read them together.
+     3. The articles  - each article in turn: what it tested or argued, its key number with its
+                        condition, and its role in the argument. One short paragraph each.
+     4. The connection- my thesis: what the articles mean together (agreement, tension, pattern,
+                        or shared gap). Mark interpretation as mine ("my reading is...").
+     5. Mechanism     - why the pattern holds, or why the results differ. Use "because", not just a
+                        sequence of facts.
+     6. Limitations   - where each piece of evidence stops and what the combination does not prove.
+     7. From where I sit - the author lens: what this changes for someone serving, routing,
+                        scheduling, evaluating, or deploying models under latency, GPU, or device
+                        limits. At most one recorded result from the Author lens, when relevant.
+     8. My takeaway   - a labelled line or short paragraph ("My takeaway: ...") telling the reader
                         what to do, measure, or reconsider.
-     8. My opinion    - when the vault supports it ("What I'd like to see next: ..." or "Where I
+     9. My opinion    - when the vault supports it ("What I'd like to see next: ..." or "Where I
                         think this could be better: ..."): one or two concrete suggestions for what
                         could be done further, better, or improved, such as a missing test, an
                         independent replication, a gap between claim and evidence, or a combination
-                        with another approach in the vault. Ground it in
-                        `## Takeaway and opinion basis`; omit it rather than invent one.
-     9. Question      - optional: one genuine question for the comments, after the opinion.
-    10. Source link   - last line: "Source: <source_url>".
+                        of the articles' approaches. Ground it in `## Takeaway and opinion basis`;
+                        omit it rather than invent one.
+    10. Question      - optional: one genuine question for the comments, after the opinion.
+    11. Source links  - last lines: "Sources:" then one URL per article, in the order discussed.
 
-     Honest first person: "I" is for reading, understanding, takeaway, and opinion only. Never
-     invent experiences, experiments, results, jobs, or anecdotes ("I ran this in production",
-     "at my company..."). Opinion sentences add no new facts; any fact inside one must still trace
-     to `pages_used`.
+     Honest first person: "I" is for reading, understanding, takeaway, opinion, and the owner's
+     experience exactly as recorded in the Author lens. Never invent experiences, experiments,
+     results, jobs, or anecdotes ("I ran this in production", "at my company we tried this").
+     Opinion sentences add no new facts; any fact inside one must still trace to `pages_used` or
+     the Author lens.
 
      Clarity rules:
      - Plain-language explanation comes before the technical name.
@@ -89,9 +111,10 @@ status: draft
      - Translate specialist metrics into reader meaning ("delay between generated tokens under
        100 ms"), rather than dropping labels such as ITL or SLO into the prose.
      - Every number travels with what was measured, under which condition, and why it matters.
-     - Use explicit transitions: hook -> problem -> understanding -> example -> reason ->
-       limitation -> takeaway -> opinion.
-     - Prefer one fully explained example over three impressive but disconnected examples.
+     - Use explicit transitions: hook -> problem -> each article -> connection -> reason ->
+       limitations -> from where I sit -> takeaway -> opinion.
+     - Every article gets enough setup to stand on its own; four articles is the ceiling, and
+       two fully explained articles beat four skimmed ones.
      - The hook, title, and first paragraph must be understandable without domain vocabulary.
 
      Voice: hook first, clear always, technical third. Write like a curious practitioner sharing
@@ -99,7 +122,7 @@ status: draft
      from the hook, a precise analogy, or a sharp observation, never from cleverness that replaces
      explanation.
 
-     Length: normally 300-450 words. Shorter is allowed only if the `## Reader check` is fully
+     Length: normally 400-600 words. Shorter is allowed only if the `## Reader check` is fully
      satisfied. Never cut context, mechanism, takeaway, or opinion merely to hit a word target.
 
      Banned: author or publication names in the body; "According to <name>" and "<name> argues"
@@ -120,17 +143,19 @@ status: draft
         the thread. Use one number only when its condition also fits.
         Print the character count next to it. Count it, do not estimate.
 
-        Write it in the same first-person explainer voice: my one-line understanding plus my
-        takeaway, then the source link. No author or publication names.
+        Write it in the same first-person explainer voice: my one-line reading of what the
+        articles show together plus my takeaway, then the primary article's link. No author or
+        publication names.
 
-     B) Thread - 5 to 7 posts, each <= 280 characters, numbered, each with its own count.
+     B) Thread - 6 to 8 posts, each <= 280 characters, numbered, each with its own count.
         Post 1 is the hook and must stand alone, because most readers see only that one. It
         follows the same honest-curiosity rule as the LinkedIn hook.
-        Post 2 supplies the missing context. Middle posts carry my explanation, the worked example,
-        and the mechanism, one idea each. Posts must connect logically rather than read as
-        independent fact cards. A middle post near the end carries the caveat, which never gets
-        cut for length. The last post gives "My takeaway" and, if grounded, "My opinion" on what
-        could be improved, then the source link.
+        Post 2 supplies the missing context. Middle posts take one article each, then one post
+        connects them into the thesis and one carries the "from where I sit" reading. Posts must
+        connect logically rather than read as independent fact cards. A post near the end carries
+        the caveats, which never get cut for length. The closing post gives "My takeaway" and, if
+        grounded, "My opinion" on what could be improved. Put the source links in the closing
+        post(s), splitting across posts if needed to stay within 280 characters.
 
      Voice differences from LinkedIn: shorter sentences and no windup, but not less explanation.
      Put the plain-language meaning before specialist vocabulary. Do not assume acronyms such as
@@ -138,7 +163,7 @@ status: draft
      no "1/n" if the platform already numbers posts, and no engagement bait.
 
      Same hard rules as LinkedIn: no claim outside `pages_used`, numbers verbatim, no author or
-     publication names, source link present, and anything the vault flags as uncertain or
+     publication names, every source link present in the thread, and anything the vault flags as uncertain or
      self-reported stays hedged. -->
 
 **A) Standalone** (n chars):
@@ -149,6 +174,8 @@ status: draft
 2.
 3.
 4.
+5.
+6.
 
 **Ship:**
 
@@ -168,11 +195,12 @@ status: draft
 
 ## Why this topic
 
-<!-- Why this angle beat the other candidates in the window. Record the shortlist and the scores
-     on clarity / completeness / surprise / concreteness / reach / freshness. Clarity and
-     completeness are hard gates: each must score at least 4/5, regardless of total. Prefer angles
-     the vault derived across sources, but publish one primary example and at most one supporting
-     example so the synthesis remains understandable. -->
+<!-- Why this angle beat the other candidates in the window. For each shortlisted angle, record
+     the thesis, the two to four articles it combines with each article's role, and the scores on
+     clarity / completeness / lens fit / surprise / concreteness / reach / freshness. Clarity,
+     completeness, and lens fit are hard gates: each must score at least 4/5, regardless of total.
+     Reject angles where one article does all the work or where the articles merely share a
+     topic. -->
 
 ## Reader check
 
@@ -180,17 +208,20 @@ status: draft
 
      A reader unfamiliar with the topic must be able to answer, in one sentence each:
      1. What problem or situation is this about?
-     2. What is the post's single main claim?
-     3. What example supports it?
-     4. Why did the result happen?
+     2. What is the post's single thesis?
+     3. What did each article contribute, and why do they belong together?
+     4. Why does the pattern or result hold?
      5. What does the evidence not prove, or when can the idea fail?
-     6. What is the writer's takeaway for the reader?
-     7. If the post gives an opinion, what does the writer think could be done further or better?
+     6. What does it mean for someone running models under latency, GPU, or device limits?
+     7. What is the writer's takeaway for the reader?
+     8. If the post gives an opinion, what does the writer think could be done further or better?
 
      Also verify:
      - The hook would make a non-specialist stop scrolling, and the post fully pays it off.
      - The post reads as the writer's own explanation, not a list of who said what.
-     - No author, byline, or publication is named in either body; each body ends with the link.
+     - No author, byline, or publication is named in either body; each body ends with the links.
+     - No article is a passenger: removing any one of them would weaken the thesis.
+     - The "from where I sit" passage interprets the articles; it does not change their findings.
      - No unexplained acronym, product name, benchmark name, or specialist metric remains.
      - Every paragraph connects to the one before it; no fact appears merely because it is striking.
      - The final paragraph completes the argument before the engagement question.
@@ -203,8 +234,12 @@ status: draft
 <!-- Blocking, and it covers BOTH variants. The post is not `ready` until this is complete.
      - Every factual sentence traced to a page in `pages_used`.
      - Every number matches the vault verbatim, including units and conditions.
-     - The source link in each body matches the summary's `source_url`, and neither body names
-       the author or publication.
+     - Every source link in each body matches its summary's `source_url`, and neither body names
+       an author or publication.
+     - Each number stays with its own article's metric, hardware, and conditions; no cross-article
+       merging, and no "confirms" unless the vault records the agreement.
+     - Any experience statement matches the `## Author lens` in [[Post Archive]] verbatim in
+       numbers, conditions, and scope, appears at most once, and adds no new employer detail.
      - The hook is literally true and is paid off by the body; no hook overpromises.
      - Opinion and takeaway sentences add no new facts, contain no invented experience, and match
        `## Takeaway and opinion basis`.
@@ -220,15 +255,16 @@ status: draft
 
 ## Takeaway and opinion basis
 
-<!-- For the record, not for publishing. For "My takeaway" and each "My opinion" suggestion,
-     name the vault evidence it rests on: a Tensions bullet, open question, limitation, missing
+<!-- For the record, not for publishing. For "My takeaway", the "from where I sit" passage, the
+     cross-article thesis, and each "My opinion" suggestion, name the vault evidence it rests on: a Tensions bullet, open question, limitation, missing
      ablation or replication, or cross-source observation, with its [[page]]. If an opinion has no
      basis here, delete it from the post. -->
 
 ## Attribution
 
-<!-- Kept for traceability; NOT named in the post bodies. Original author and link, taken from the
-     source summary's `source_author` / `source_url`. Each post body ends with the same link. -->
+<!-- Kept for traceability; NOT named in the post bodies. One line per combined article: its role,
+     original author, and link, taken from the source summary's `source_author` / `source_url`.
+     Each post body ends with the same links. -->
 
 ## Hashtags
 

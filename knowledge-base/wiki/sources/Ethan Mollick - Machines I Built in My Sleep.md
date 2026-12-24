@@ -53,10 +53,10 @@ experienced colleagues to acquire that judgment.
 
 ## Tensions / open questions
 
-These are selected, steered projects with unmetered early-access tokens and only estimated costs. The
-assignments were fictional, covered about 28% of listed job tasks, and were graded mainly by models with
-human spot checks. The percentages are not employment forecasts, independently verified time savings or
-results for whole occupations.
+Mollick selected and steered these projects. He reports no token charges when testing new models,
+so his project costs are estimates. The assignments were fictional, covered about 28% of listed job
+tasks, and were graded mainly by models with human spot checks. The percentages are not employment
+forecasts, independently verified time savings or results for whole occupations.
 
 ## Affected pages
 

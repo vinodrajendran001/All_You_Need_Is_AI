@@ -30,8 +30,8 @@ on three datasets.
   individual rules. Checking input and output is distinct from authorising an action.
 - Across 120 calls per system, the full policy took 126 ms median and 147 ms p95 versus 909 and 1,105 ms
   for the low-effort, thinking-disabled baseline.
-- On 678 injection examples, Opik reports 0.94 recall against 0.81 but lower precision (0.94 versus
-  0.97). On 400 news examples its topic macro F1 was 0.90 versus 0.86.
+- On a mix of 678 malicious and harmless prompts, Opik reports injection recall of 0.94 versus 0.81
+  and precision of 0.94 versus 0.97. On 400 news examples its topic macro F1 was 0.90 versus 0.86.
 - Personal-data macro F1 reversed the ranking: 0.94 versus 0.97 across 1,238 texts. The quality study
   covered ten types; the timed policy used five.
 

@@ -29,10 +29,11 @@ conclusion against its intended use, from interpreting a coefficient to choosing
 
 ## Key claims
 
-- When all checkpoints from 21 Gemstones runs were treated as independent, a nominal 5% test declared
-  92% of 300 fictitious width-to-depth ratios significant. Two methods accounting for dependence within
-  a run reduced that share to 9% and 3%. Even a clustered test can mistake systematic formula errors
-  shared across model sizes for a real effect.
+- When all checkpoints from 21 Gemstones runs were treated as independent, a nominal 5% test found
+  a significant width-to-depth effect in 92% of 300 random reassignments of the ratios. Two methods
+  accounting for dependence within a run reduced that share to 9% and 3%. On Porian et al.'s data,
+  even a clustered test could mistake size-dependent formula errors for an effect of a placebo assigned
+  per model size.
 - For roughly equal original compute on Delphi AdamH, seven runs near a fixed token-to-parameter ratio
   gave only 0.04% fit error but recommended 38–43% of the reference token count at three held-out
   budgets. Varying the allocation across 39 runs at four lower budgets kept recommendations within 7% of

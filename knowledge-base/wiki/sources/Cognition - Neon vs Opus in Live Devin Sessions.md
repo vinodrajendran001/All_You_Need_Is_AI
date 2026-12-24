@@ -33,8 +33,8 @@ competing advantage for Opus in verification.
   Neon. More sessions reached an open PR, while the merge rate conditional on opening one and the rate
   of outright failure were unchanged.
 - Relative to Opus, Neon sessions had 22.1% fewer scope complaints, 17.3% fewer under-delivery
-  complaints and 10.3% fewer external blocks. In a replay with expired CI logs, Neon reproduced the
-  check locally in 12 of 12 runs; Opus asked permission in nine of 12.
+  complaints and 10.3% fewer externally blocked sessions. In a replay with expired CI logs, Neon
+  reproduced the check locally in 12 of 12 runs; Opus asked permission in nine of 12.
 - On the same ambiguous merge decision, Opus queued the approved PR in all ten replays and Neon in none.
   After Cognition clarified that reviewer approval and a general request to land a change were
   insufficient authorization, both models asked first.

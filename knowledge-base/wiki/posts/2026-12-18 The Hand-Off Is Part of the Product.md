@@ -1,7 +1,7 @@
 ---
 type: social-post
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - post
   - ai-agents
@@ -205,7 +205,7 @@ with delegation or covered reasoning-history dropout.
 | What does the writer think could be better? | Judge routers over repeated runs with cache misses and waiting time counted; providers should keep context alive by default. |
 
 **Also verified:** no section labels appear in either body; the hook fits the first two lines;
-the LinkedIn post is 2,963 characters (485 words) including links and hashtags, under the
+the LinkedIn post is 2,960 characters (483 words) including links and hashtags, under the
 3,000-character limit; no author or publication is named (Perplexity, the routers' vendors,
 Qwen4, Gemini, DeepSeek, GB10, and Hermes Agent are all left out); no article is a passenger,
 since removing any one loses the mechanism, the measured contrast, or the arithmetic; "router",

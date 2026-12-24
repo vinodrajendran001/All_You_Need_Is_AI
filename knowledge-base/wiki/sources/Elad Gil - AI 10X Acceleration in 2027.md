@@ -27,8 +27,8 @@ communication and organisational change.
 
 - A firm can know that a new model works and still lack a process that takes advantage of it. The essay
   compares redesigning work around agents to changing factory layouts after electrification.
-- It expects teams of agents to become easier to use without building a bespoke coordinator, shifting
-  work toward assigning goals and governing access.
+- It expects teams of agents to become available by default without a bespoke coordinator, first in
+  tech companies and more slowly elsewhere.
 - It calls increasing model assistance in building the next generation a weak form of recursive
   improvement, distinct from runaway acceleration.
 

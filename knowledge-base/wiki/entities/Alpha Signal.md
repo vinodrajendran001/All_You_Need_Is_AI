@@ -30,6 +30,7 @@ source_ids:
   - src-2026-12-18-alphasignal-loyalai-6gb
   - src-2026-12-21-alphasignal-engineering-digital-twins
   - src-2026-12-17-alphasignal-unsloth-deepseek-1214-ssd
+  - src-2026-12-20-acharya-nvidia-noca
 status: active
 ---
 
@@ -232,6 +233,12 @@ curriculum coverage, not completed student work or the amount of engineering lab
 The Unsloth report places hardware targets next to DeepSeek's checkpoint results without testing the two
 together. Its table and narrative even use different accounting for the roughly 64 GB figure, so the
 example machine is more informative than a claimed minimum.
+
+[[Akruti Acharya - NVIDIA NOCA and Computer Use Authority]]
+
+Acharya distinguishes the native NOCA runtime from the controllers it uses. The reported single-attempt
+task scores measure whether the agent completed work, not whether the runtime prevented every
+unauthorised action. The account is secondary coverage of NVIDIA's results.
 
 ## Related pages
 

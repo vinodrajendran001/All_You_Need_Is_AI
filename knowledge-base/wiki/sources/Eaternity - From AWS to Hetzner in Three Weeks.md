@@ -26,14 +26,17 @@ obligations it took on.
 
 ## Key claims
 
-- A production replay answered 199,964 requests without errors but only 97% of results matched. A later
-  99.95% match still concealed a request type taking up to twice as long.
+- A replay of production traffic returned no errors across 199,964 requests, but only 97% of the CO2
+  results matched. At 99.95% agreement in a later test, one request type still took up to twice as
+  long as on AWS. The team fixed the slowdown before cutover.
 - The team parallelised the initial database copy, built indexes afterwards and left catch-up to
   PostgreSQL. The test copy fell from 5.9 hours to 46 minutes; the actual service interruption was about
   eleven minutes.
 - The new system supports about 640 concurrent calculations rather than 1,600. The team can schedule its
-  peak batch and accepts restoring from backups instead of having a second location ready.
-- The estimated 84% reduction concerns infrastructure bills. The team also expects one to one and a half
+  peak batch. A second database server at the same site follows asynchronously; losing the whole
+  site would require restoring from backups.
+- The 84% estimate compares $2,540 per month on Hetzner with October’s $15,427 AWS bill, not the
+  roughly $12,700 projected after further AWS tuning. It excludes an estimated one to one and a half
   engineer-days per week of operations.
 
 ## Why it matters

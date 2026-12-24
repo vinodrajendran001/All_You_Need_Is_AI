@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-11-06
-updated: 2026-11-20
+updated: 2026-12-24
 source_id: src-2026-11-04-axjns-post-kubernetes-genai
 source_title: Post-Kubernetes Infrastructure for GenAI Workloads
 source_author: Unattributed in capture
@@ -96,7 +96,7 @@ from transient execution ([[Celln]]) by an explicit seam that lets either side c
   launch-path state can be reconciled later.
 - [[Agent Security and Governance]] gets the point that a sandbox is an isolation control, not an
   authorisation, deduplication or trust control.
-- [[AI Agents in Production]] (proposed) gets a production-architecture argument for decoupling
+- [[AI Agents in Production]] gets a production-architecture argument for decoupling
   coordination from execution.
 - [[Celln]] gets the strategic framing for the system.
 

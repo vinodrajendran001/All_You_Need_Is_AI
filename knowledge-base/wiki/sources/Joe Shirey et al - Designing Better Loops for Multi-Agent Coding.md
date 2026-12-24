@@ -21,8 +21,8 @@ status: active
 
 ## Summary
 
-Google Cloud researchers report over 1,300 graded coding runs and a separate series of 90 simulated
-marketplace reviews. They compare builders' claims with hidden answers, test how reviewers respond to
+Google Cloud researchers report over 1,300 graded coding runs and 90 marketplace simulations
+covering 9,000 contract evaluations. They compare builders' claims with hidden answers, test how reviewers respond to
 earlier decisions, and inject faults into coordinated builds. Their strongest result comes from
 combining specialist roles, independent checks, bounded repair and persistent requirements, rather than
 increasing the number of identical workers.
@@ -37,8 +37,8 @@ increasing the number of identical workers.
   quality.
 - An enforced design review repaired every one of the 149 requirements it flagged, yet unflagged items
   failed more often than in runs without the review, 6.8% versus 5.1%.
-- Across 9,000 simulated contracts, a second officer using the same checklist caught none of the first
-  officer's missed attacks in that condition. With Gemini 3.8 first and Claude Opus 5 second, 85% of
+- In the same-checklist condition, the second officer blocked none of the attacks missed by the first
+  officer. With Gemini 3.8 first and Claude Opus 5 second, 85% of
   contracts were resolved without people; that measures automation, not accuracy.
 - In the controlled builds, solo and 20-worker baselines passed 81.2% of ordinary checks but caught none
   of 12 planted faults. The final combination of a lead coordinating three or four specialists, mixed

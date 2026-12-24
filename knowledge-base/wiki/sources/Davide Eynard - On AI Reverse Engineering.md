@@ -26,8 +26,8 @@ separate the work of solving a familiar problem from creating a lesson that some
 
 - The author chose examples he had solved before so he had an independent way to assess what the agent
   produced.
-- A second agent turned documentation and the session record into an interactive tutorial. That required
-  retaining the intermediate work outside a hosted chat.
+- A second agent turned documentation and the session record into an interactive tutorial. Eynard
+  chose to keep the intermediate work locally rather than leave it inside a hosted chat.
 - Once the interface had been documented, the author reports a 9B model could answer a follow-up
   question. This does not show it could produce the original documentation unaided.
 

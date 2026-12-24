@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-24
 source_id: src-2026-10-29-raindrop-agent-swarm-leadership
 source_title: The surprising leadership dynamics in agent swarms
 source_author: Yun Chi, Ben Hylak, and Ryan D'Onofrio
@@ -124,9 +124,9 @@ described baseline or denominator.
 - [[Agent Delegation]] gets a peer-to-peer counterpart to its zone-of-indifference material. Agents
   act on teammates' orders without any authority to issue them, and often without recording that
   they did.
-- [[Chain-of-Thought Monitoring]] (proposed) gets a measured gap: an agent's own text often omits the
+- [[Chain-of-Thought Monitoring]] gets a measured gap: an agent's own text often omits the
   cause that counterfactual replay shows was operative.
-- [[TypeSafe AI]] (proposed) gets a third-party use of Jev as a measurement instrument, with a small
+- [[TypeSafe AI]] gets a third-party use of Jev as a measurement instrument, with a small
   validation.
 - [[Raindrop]] is the publisher.
 

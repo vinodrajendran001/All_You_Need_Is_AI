@@ -30,7 +30,7 @@ what people value in the work, not a measurement of how much work has disappeare
 - He cites a survey of 268 early-career mathematicians in which 77% said they would be unhappy if AI
   solved a problem they had worked on, and 70% reported a fall in their perceived likelihood of staying
   in academic mathematics.
-- He disputes the idea that cheaper tutoring necessarily offsets fewer opportunities for original
+- He disputes the idea that learning more from AI tutors offsets fewer opportunities for original
   contribution.
 
 ## Why it matters

@@ -21,8 +21,8 @@ status: active
 ## Summary
 
 Yue compares a conventional screenshot-and-reply loop, Skydive and a public-API reconstruction. The
-timings suggest the cost of waiting for the next observation depends on how the action starts. The
-reconstruction is not a disclosure of the service architecture.
+ranking changes with the event that starts the clock. The end-to-end timings do not isolate time
+spent waiting for an observation or establish how the service works internally.
 
 ## Key claims
 
@@ -30,8 +30,8 @@ reconstruction is not a disclosure of the service architecture.
   Skydive and 2.9–3.5 for the conventional loop.
 - For a target appearing on screen the ranking changes: 0.64–0.82 seconds for the reconstruction, 0.54
   for Skydive and 1.3–1.6 for the conventional loop.
-- In 15 of 15 spoken correction trials, the first choice was clicked before the correction could stop
-  it. Responsiveness can shorten the time available for a human to intervene.
+- When Yue asked Skydive to click A and then corrected the instruction to B, it clicked A first in
+  all 15 trials. This tests one spoken correction, not how often the system acts prematurely in general.
 
 ## Why it matters
 

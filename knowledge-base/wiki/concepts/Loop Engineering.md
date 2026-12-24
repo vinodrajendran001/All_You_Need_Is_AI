@@ -309,8 +309,9 @@ self-reported from one company. The repository side of his setup is on [[Coding 
 [[AQ - Build a Software Factory with Claude Code and Codex]]
 
 Event-driven loops have two distinct ways to start duplicate work: redelivery of one event and a new
-event produced by the loop itself. Stable delivery IDs address the first; actor or label filters address
-the second. Finite retries also leave a need to reconcile missed work after downtime.
+event produced by the loop itself. For the first, the receiver deduplicates by stable event ID, storing it
+before acknowledging delivery. Actor or label filters address the second. Finite retries also
+leave a need to reconcile missed work after downtime.
 
 [[Georgios Konstantopoulos - The Dawn of Liquid Software]]
 

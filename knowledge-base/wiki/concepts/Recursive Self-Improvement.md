@@ -647,9 +647,10 @@ itself about the rate of progress per generation or how much of the research loo
 
 [[Henry Shevlin and Dan Williams - What Did You Think the Singularity Would Look Like]]
 
-Williams’s forecast requires both a 30-point rise in the top public Epoch index in a qualifying year and
-a causal contribution from AI. A score series can settle the first condition but cannot supply the
-counterfactual for the second.
+Williams forecasts a 55% chance that the top public Epoch Capabilities Index score will rise at least
+30 points in a twelve-month period ending in 2027 and that AI assistance will make the difference.
+The scores can show how much they rose, but not whether they would have crossed the threshold without
+AI assistance in AI development.
 
 ## Open questions
 

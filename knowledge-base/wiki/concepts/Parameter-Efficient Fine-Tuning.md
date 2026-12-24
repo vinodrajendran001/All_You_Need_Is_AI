@@ -212,7 +212,7 @@ rate matches full fine-tuning, which it says Hugging Face replicated.
 [[Alpha Signal - Singularity V3 for Motion and Dialogue]]
 
 The Singularity V3 recipe separates reusing parameters from learning updates: it transplants selected
-later blocks from a sibling checkpoint and targets particular attention projections for tuning. Copying
+components of blocks 25–49 from a sibling checkpoint and targets particular attention projections for tuning. Copying
 compatible quantized tensors avoids another rounding pass, but the report gives no trainable fraction or
 evidence that the result came from an adapter alone.
 

@@ -549,8 +549,9 @@ another builder. The author still identifies cross-team coordination as a limit 
 [[Siddhant Khare - What Happens After an Agent Pull Request Merges]]
 
 Low revert rates can coexist with substantial follow-up work: both groups reverted 0.2%, yet many
-changes were fixed forward. Comparing similar-sized changes within projects reduced the apparent gap to
-1.1 points with an interval crossing zero, a reason to report the size mix alongside factory throughput.
+changes were fixed forward. Comparing similar-sized changes within projects narrowed the gap in
+reverts or qualifying fixes to 1.1 percentage points with an interval crossing zero, a reason to report
+the size mix alongside factory throughput.
 
 ## Open questions
 

@@ -54,8 +54,8 @@ differences visible.
 ## Tensions / open questions
 
 The playground uses Inkling 2 Small at low effort, not the benchmark backend, and samples video at one
-frame per second. The lab reports missed motion, misread text, late tool starts and difficulty with long
-dependent chains. Playground sessions are recorded and may be reviewed; the clinical demo used synthetic
+frame per second. The lab reports missed motion, misread text, late tool starts and, in standalone mode,
+difficulty with long chains of dependent calls. Playground sessions are recorded and may be reviewed; the clinical demo used synthetic
 data. No publication date appears in the capture.
 
 ## Affected pages

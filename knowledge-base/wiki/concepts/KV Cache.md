@@ -620,7 +620,7 @@ approximation rather than evidence that earlier passes contain identical keys an
 
 Loyal's estimated 0.15 GiB of recurrent state stays small while the attention cache grows from 0.5 GiB
 at 8,192 tokens to 16 GiB at 262,144. The latter alone is nearly three times the 5.74 GiB resident
-weights, even with most layers using linear attention.
+weights, even with 48 layers using linear attention.
 
 [[Meta Superintelligence Labs - Muse Glimmer 1.5 for Local Agents]]
 

@@ -36,9 +36,10 @@ decide whether it replaces the old one.
 - The author predicts that shared conformance tests, properties and proofs could support diverse
   implementations. A missing requirement in a widely reused specification would still produce correlated
   failures across those implementations.
-- The proposed service architecture puts traffic decisions outside the candidate. A proxy compares
-  isolated candidates with a pinned incumbent on outputs, invariants and latency, progresses from
-  shadowing to limited rollout, and sends regression evidence back for repair.
+- The proposed service architecture puts traffic decisions outside the candidate. A diff oracle and
+  property verifier compare outputs, check invariants and measure latency. The proxy shifts traffic
+  in stages only if the isolated candidate beats the pinned incumbent without breaking an invariant.
+  On regression, users stay on the incumbent and the failure trace goes back for repair.
 - Replaceable binaries do not make stored data replaceable. Stable state or an explicit migration
   remains necessary, as do boundaries around privileged operations and external effects.
 

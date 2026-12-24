@@ -25,13 +25,13 @@ judgement about what models can do changed as he used them in his writing.
 
 ## Key claims
 
-- Shevlin argues that reliable tool use and persistence can make a practical agent emerge gradually,
-  without a single decisive benchmark.
+- Shevlin attributes practical agency to incremental improvements in tool calls, subagents and context
+  management rather than a single breakthrough.
 - He expects more interactions with several people and agents. A rule to follow the user becomes
   underspecified when participants have conflicting interests.
-- Williams assigns a 55% chance to a fast year, defined as at least 30 points of growth in the top
-  public Epoch Capabilities Index score over a twelve-month period ending in 2027, conditional on AI
-  assistance making the difference.
+- Williams puts a 55% chance on a fast year: the top public Epoch Capabilities Index score rises at
+  least 30 points within a twelve-month period ending in 2027 and would not have reached that threshold
+  without AI assistance in AI development.
 
 ## Why it matters
 

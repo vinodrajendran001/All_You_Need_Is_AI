@@ -43,8 +43,8 @@ signals at review time were associated with later work.
   −1.8 in the exploratory same-size analysis. A changed test file did not establish that a check had
   run.
 - For flagged agent changes the median first fix arrived after 34 hours versus 53 for the comparison
-  group, revising a median eight versus seven original lines. Another agent-marked pull request supplied
-  79% of agent fixes and the same author supplied 64%.
+  group, revising a median eight versus seven original lines. Of flagged agent changes, 79% were fixed by another
+  agent-marked pull request and 64% by the original author.
 
 ## Why it matters
 

@@ -32,9 +32,9 @@ fitted predictions from loss targets actually reached during training.
 - The 87B-parameter model activates 3.6B parameters per token. Training consumed 5.5 trillion tokens in
   5.5 days on 1,024 H100s. An operator agent monitored training, investigated anomalies and coordinated
   recovery; the team reports 91.6% goodput without human infrastructure intervention.
-- The team searched for overlapping text and excluded documents with a loss drop of at least 5% between
-  checkpoints relative to typical changes in their category. This left 5,525 of 7,500 UncheatableEval
-  documents, including 894 of 2,000 code files, for all 28 models.
+- The team excluded documents with significant training-text overlap or a loss drop of at least 5%
+  between consecutive checkpoints relative to typical changes in their category. This left 5,525 of
+  7,500 UncheatableEval documents, including 894 of 2,000 code files, for all 28 models.
 - On that subset INTELLECT-5-mini reached 0.5540 bits per byte overall and 0.3485 on code. Ten models
   had lower overall loss; nine of those used more than twelve times the training compute by the authors'
   estimates.

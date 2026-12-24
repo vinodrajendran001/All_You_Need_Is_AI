@@ -633,7 +633,7 @@ This wiki is the persistent knowledge layer for the `All_You_Need_Is_AI` vault. 
 
 ## Current picture
 
-As of December 24, 2026, the wiki has **937 typed pages**, including **589 source summaries**
+As of December 24, 2026, the wiki has **938 typed pages**, including **589 source summaries**
 owning **615 source IDs**, **154 concepts**, and **115 entities**; page totals exclude git-ignored
 local query files. The raw collection contains **625 top-level Markdown captures** and **696 files in
 total**, not counting the four Obsidian settings files under `raw/sources/.obsidian/`;
@@ -2464,8 +2464,8 @@ The 48 new clippings add 45 source summaries and one entity, [[Opik]]. The other
 a recapture, a link without an article and a cellular-network guide outside the current scope.
 
 **An agent can respond too early.** [[Alexander Yue - Timing the Skydive Computer Use Loop]]
-reports faster desktop actions with a streaming loop, but the first choice was clicked in all 15
-spoken correction trials. [[Thinking Machines - Introducing Inkling Interaction]]
+reports that the fastest loop depended on the trigger. In 15 spoken trials with Skydive, the user
+corrected A to B, but the system clicked A first every time. [[Thinking Machines - Introducing Inkling Interaction]]
 separates live conversation from work running in the background. Neither solves the question of
 whether the original action is still appropriate. [[Akruti Acharya - NVIDIA NOCA and Computer Use Authority]]
 describes a different control: bind the approval to the screen state the person actually saw.
@@ -2482,8 +2482,8 @@ evaluate the team rather than extrapolate from its strongest individual. Compare
 **The denominator changes the claim.** [[Cognition - Neon vs Opus in Live Devin Sessions]]
 distinguishes sessions that reach a merged pull request from the chance of merging once a pull
 request exists. [[Siddhant Khare - What Happens After an Agent Pull Request Merges]]
-follows later fixes instead. The estimated difference in rework narrows after adjusting for
-project and change size, and the adjusted interval includes zero. For a different kind of evidence,
+tracks reverts and qualifying fixes instead. The gap for that outcome narrows after adjusting
+for project and change size, and the adjusted interval includes zero. For a different kind of evidence,
 [[Joe Shirey et al - Designing Better Loops for Multi-Agent Coding]] tests whether a review loop
 detects planted errors. Passing that test is not an estimate of defects in production.
 See [[AI Code Review]], [[Agentic Testing]] and [[Product Evals]].

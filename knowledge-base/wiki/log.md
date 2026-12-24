@@ -4110,3 +4110,18 @@ batch is also listed under [[index#December 24, 2026 batch]].
 The wiki now has **937 typed pages**, including **589 source summaries** representing **615 source
 IDs**, **154 concepts**, **115 entities** and **52 lint reports**. Raw inventory: **625 top-level
 Markdown captures**, **696 files** excluding Obsidian settings. No raw files or posts were edited.
+
+## [2026-12-24] lint | Corrected Comparison Groups, Storage Estimates and Decoding Counts
+
+[[2026-12-24 Lint Pass]] checks the whole graph and compares the 45 new summaries and 157 original
+downstream passages with their captures. Fixed 33 findings across 28 source chains. In particular,
+the adjusted post-merge comparison covers 140 repositories, the Opik storage saving uses list
+prices, and the eight M5 Max verification positions include one anchor.
+
+Added the missing [[Alpha Signal]] evidence link for NOCA, removed four obsolete proposed-page
+labels and corrected the December 18 reader check. The final LinkedIn text measures 2,960 characters
+and 483 words, superseding the earlier count in the December 18 log. No public post text changed.
+
+All **938 typed pages** are reachable, including **53 lint reports**. The **589 source summaries**
+own **615 source IDs**; the index, overview and log agree. The two local anchors resolve, and three
+raw captures remain deferred. All 696 raw files are unchanged.

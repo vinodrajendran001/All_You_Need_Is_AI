@@ -627,8 +627,8 @@ status: active
 
 Start here. This file is the content-oriented routing layer for the wiki.
 
-As of December 24, 2026: **937 typed wiki pages**, including **589 source summaries**
-representing **615 source IDs**, **154 concepts**, **115 entities**, and **52 lint reports**.
+As of December 24, 2026: **938 typed wiki pages**, including **589 source summaries**
+representing **615 source IDs**, **154 concepts**, **115 entities**, and **53 lint reports**.
 Duplicate captures
 do not create additional evidence sources. Page totals are counted from the working tree and
 exclude git-ignored local query files.
@@ -1573,13 +1573,13 @@ its unchanged article body adds no source ID or independent estimate.
 **Inference, local models and deployment**
 
 - [[Fireworks AI - Flex and Spot for Background Agents]] - Fireworks separates slower generation from best-effort admission for background agents; savings depend on the model, token mix and tolerance for delay.
-- [[Koray Kavukcuoglu - Introducing Gemini Helium]] - Google reports fewer tokens at matched intelligence and fewer reverted edits for Gemini Helium, with coding results sensitive to effort and harness.
+- [[Koray Kavukcuoglu - Introducing Gemini Helium]] - Google reports fewer tokens at matched intelligence and fewer cancellations or reverts in internal Gemini Helium coding trials, with coding results sensitive to effort and harness.
 - [[Alpha Signal - LoyalAI Packs a 27B Agent Model Into 6GB]] - LoyalAI's ternary Qwen derivative takes 6.16 GB on disk but needs a patched runtime and roughly 21.9 GiB before overhead at full context.
 - [[Meta Superintelligence Labs - Muse Glimmer 1.5 for Local Agents]] - Meta bundles a 30B multimodal agent with quantized weights and DFlash-2, with million-token fit conditional on cache precision, buffers and vision placement.
-- [[Alpha Signal - Unsloth Runs DeepSeek Flash 1214 From SSD]] - Unsloth's smallest Flash 1214 package uses about 233 GB on disk by paging conditional memory, with uncertain RAM minima and no matched local speed or quality result.
-- [[Yuri Miroshnikov - Decomposition Is Not Microservices]] - Packing eight services into five programs sped up the two measured paths that lost a remote call, not every path.
-- [[Andres Cruz - Rebuilding Opik Trace Storage]] - A live ClickHouse rewrite tied time pruning to immutable IDs and retained trace completeness across weeks; cost gains reflect a hot recent working set.
-- [[Eaternity - From AWS to Hetzner in Three Weeks]] - Eaternity projects an 84% smaller bill after an agent-assisted migration but gives up peak capacity and a standby site.
+- [[Alpha Signal - Unsloth Runs DeepSeek Flash 1214 From SSD]] - Unsloth's smallest Flash 1214 package occupies about 233 GB on disk and pages conditional memory to reduce RAM use, with uncertain RAM minima and no matched local speed or quality result.
+- [[Yuri Miroshnikov - Decomposition Is Not Microservices]] - Repackaging eight programs as five sped up the two measured paths that lost a remote call, not every path.
+- [[Andres Cruz - Rebuilding Opik Trace Storage]] - A live ClickHouse rewrite tied time pruning to immutable IDs and retained trace completeness across weeks; the storage saving is a list-price estimate for compressed, tiered data.
+- [[Eaternity - From AWS to Hetzner in Three Weeks]] - Eaternity projects an 84% smaller infrastructure bill than October’s AWS bill, with lower peak capacity and same-site database failover.
 
 **Agents, authority and evaluation**
 
@@ -1607,12 +1607,12 @@ its unchanged article body adds no source ID or independent estimate.
 
 - [[AQ - Build a Software Factory with Claude Code and Codex]] - AQ maps human approval, isolated builds and revision-bound review onto hosted and DIY workflows, with demonstrations of selected stages only.
 - [[Joe Shirey et al - Designing Better Loops for Multi-Agent Coding]] - Google Cloud reports fewer held-out test gaps after mutation feedback and full containment of 12 planted faults in a bounded Python experiment.
-- [[@sitong - How to Influence Your Coworker’s Agents]] - A TypeScript cleanup paired typed mocks with a per-file lint baseline to remove 24,000 assertions, without measuring long-term agent behavior.
+- [[@sitong - How to Influence Your Coworker’s Agents]] - A TypeScript cleanup paired typed mocks with a per-file lint baseline to remove 24,000 type assertions from tests, without measuring long-term agent behavior.
 - [[Ethan Mollick - Machines I Built in My Sleep]] - Mollick's creative and research demonstrations include 5,327 synthetic assignments whose apparent readiness varies sharply with difficulty and judge family.
 - [[Luke Hsiao - My Favorite Software in 2026]] - A practitioner’s tool choices separate persistent sessions, line-level review and selective skill loading; not a benchmark.
 - [[Addy Osmani - Testing for Coding Agents]] - Osmani ties delegation to repeatable tests, protected user journeys and complementary properties, without quantifying a productivity gain.
 - [[borischerny.com - We Are Entering the Software Singularity]] - A Claude Code insider argues that implementation can outrun product planning, drawing on internal reports rather than a controlled productivity comparison.
-- [[Siddhant Khare - What Happens After an Agent Pull Request Merges]] - Across 200 public repositories the agent rework gap narrowed from 6.7 to 1.1 points after project and size adjustment, with the adjusted interval including zero.
+- [[Siddhant Khare - What Happens After an Agent Pull Request Merges]] - The gap in reverts or qualifying fixes was 6.7 percentage points across 200 public repositories and 1.1 points within project and size bands in 140 repositories, with the adjusted interval including zero.
 
 **Science, adoption and forecasts**
 
@@ -1620,7 +1620,7 @@ its unchanged article body adds no source ID or independent estimate.
 - [[Mistral - Mistral Discovery and Open Science]] - Mistral Discovery proposes open scientific simulators and affordable reasoning models, with early demonstrations, model-judged contest results and partnerships at different stages.
 - [[Konstantin Kakaes - The AI Avalanche Continues to Sweep Over Math]] - December announcements range from statements alone to released Lean artifacts, with review still in progress.
 - [[Noah Carl - The Strange Death of Intellectual Life]] - An essay asks what is lost when creation becomes review; reported survey responses are intentions, not measured attrition.
-- [[Alpha Signal - LLM-Assisted Digital Twins for Engineers]] - Six UW–Madison engineering twins map to 231 curriculum and 14 integrative problems, but the perspective supplies neither reusable code nor measured teaching gains.
+- [[Alpha Signal - LLM-Assisted Digital Twins for Engineers]] - Six UW–Madison engineering twins map to 231 curriculum and 14 integrative problems, but AlphaSignal reports no reusable code or measured teaching gains.
 - [[Henry Shevlin and Dan Williams - What Did You Think the Singularity Would Look Like]] - Two authors frame incremental adoption and multi-party agency; a numeric acceleration forecast still needs causal attribution.
 
 ## Syntheses
@@ -1691,6 +1691,7 @@ its unchanged article body adds no source ID or independent estimate.
 - [[2026-12-04 Lint Pass]] - Fiftieth pass: fixed 41 claims across the 13 December 4 chains, including seven non-verbatim quotations, Olmicro benchmarks wrongly placed on Ai2's own suite, a Curse of Depth link stated as a cause, a Shekhar "inconsistency" that was not one, and a "body-identical" recapture whose formatting differs; also corrects the previous pass's publisher recount.
 - [[2026-12-11 Lint Pass]] - Fifty-first pass: fixed 65 of 66 confirmed claims across the 46 December 11 chains and four new pages, including non-verbatim DeepInfer and Zhang quotations, Kaplan's metrics read as replacing loss, the lattice papers credited with changing deployed systems, an Oh My Pi result that belonged to the Pi adapter, and Theta-3B's pretraining cost charged to Theta-200M; adds the missing NVIDIA backlink and records one log correction.
 - [[2026-12-18 Lint Pass]] - Fifty-second pass: fixed all 44 confirmed claims across the 42 December 18 chains and four new pages, including non-verbatim Hallie, Lyria, and Husain-Saha quotations, METR's dropped hedges, Product Evals' missing confidence intervals, ilogs' one-way llama-zip and LLMZip times, a misread Clef 2 workflow claim, and Epoch's plateau stripped of its independent-attempts qualifier; graph, parity, and publisher checks unchanged.
+- [[2026-12-24 Lint Pass]] - Fifty-third pass: corrected 33 findings across 28 source chains, including post-merge comparisons, storage estimates and decoding widths. Restored the NOCA publisher link and removed four obsolete proposed-page labels.
 
 ## Control files
 

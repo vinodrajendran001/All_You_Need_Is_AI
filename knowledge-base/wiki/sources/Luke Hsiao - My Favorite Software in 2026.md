@@ -27,8 +27,8 @@ selective review and small reusable instructions. He also identifies tools he st
 - He uses herdr to manage persistent terminal sessions and hunk for line-level iteration with an agent
   on a large diff.
 - He prefers a small collection of focused skills to loading as much procedural context as possible.
-- Syntax-aware merge tooling and a prose linter move routine checks into dedicated tools rather than
-  relying entirely on generated output.
+- Hsiao reports using a syntax-aware merge driver. He also suggests a prose linter could help agents
+  write more consistently, but says his experience with it is limited.
 
 ## Why it matters
 

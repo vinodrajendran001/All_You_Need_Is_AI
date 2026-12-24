@@ -35,8 +35,8 @@ were removed.
 - A baseline recorded the existing violation count per file. A lint diagnostic directed contributors to
   find or add a typed mock, allowing cleanup to proceed without treating every old violation as a new
   regression.
-- The author reports clearing 24,000 test assertions, previously growing by 3,000 per month, during a
-  normal working week while development continued. Removing the old examples also changed what future
+- The author reports clearing 24,000 type assertions from tests, previously growing by 3,000 per
+  month, during a normal working week while development continued. Removing the old examples also changed what future
   agents would see when searching for a precedent.
 
 ## Why it matters

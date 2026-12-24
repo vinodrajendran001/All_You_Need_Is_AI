@@ -23,8 +23,8 @@ status: active
 AlphaSignal summarizes a UW–Madison perspective led by Victor Zavala on using language models to
 assemble interactive engineering simulations. Six public digital twins illustrate how one system can
 connect measurements, governing equations, decisions and visual explanations across several courses. The
-paper argues that code generation reduces integration work; its evidence is a collection of examples and
-curriculum mappings rather than a productivity study.
+paper argues that code generation reduces integration work; AlphaSignal describes examples and curriculum
+mappings rather than a productivity study.
 
 ## Key claims
 
@@ -47,9 +47,9 @@ cannot.
 
 ## Tensions / open questions
 
-The perspective supplies no reusable code or framework, measured staffing savings or student outcome
-study. The examples do not establish readiness for live industrial control under sensor drift, faults,
-missing data or latency constraints.
+AlphaSignal reports no reusable code or framework and gives no measurements of staffing savings or
+student outcomes. The examples do not establish readiness for live industrial control under sensor
+drift, faults, missing data or latency constraints.
 
 ## Affected pages
 

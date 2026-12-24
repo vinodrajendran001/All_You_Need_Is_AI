@@ -50,6 +50,7 @@ screen.
 - [[Agent Security and Governance]]
 - [[LLM Application Resilience]]
 - [[NVIDIA]]
+- [[Alpha Signal]]
 
 ## Raw capture
 
@@ -66,5 +67,6 @@ screen.
 - [[Agent Security and Governance]]
 - [[LLM Application Resilience]]
 - [[NVIDIA]]
+- [[Alpha Signal]]
 - [[BitterSecurity - Decepticon Governance and Scope]]
 - [[Alexander Yue - Timing the Skydive Computer Use Loop]]

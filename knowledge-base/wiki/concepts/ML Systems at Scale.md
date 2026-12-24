@@ -317,8 +317,9 @@ figure is given.
 [[Andres Cruz - Rebuilding Opik Trace Storage]]
 
 Opik located a project’s traces and spans on the same shard while tiering by recency. The two choices
-solve different problems: local joins and SSD cost. Fewer than one in a thousand queries reached object
-storage in this workload; a historical replay workload could invert that trade.
+solve different problems: local joins and SSD cost. About 99% of queries touching older weeks were served
+entirely from SSD cache. Fewer than one in a thousand queries overall fetched data from object storage;
+that is a cache-miss measure, not the fraction of queries that needed older data.
 
 ## Related pages
 

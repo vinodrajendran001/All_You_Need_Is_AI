@@ -126,9 +126,9 @@ output is checked.
 
 [[Eaternity - From AWS to Hetzner in Three Weeks]]
 
-Separate the cost of writing a migration from the cost of owning it. An 84% projected infrastructure
-saving excludes an estimated one to one and a half engineer-days per week, and nothing here isolates the
-contribution of agents.
+Separate the cost of writing a migration from the cost of owning it. The projected 84% saving uses the
+actual October AWS bill, not the lower estimate for a tuned AWS setup. It excludes an estimated one to
+one and a half engineer-days per week, and nothing here isolates the contribution of agents.
 
 ## Open questions
 

@@ -29,12 +29,12 @@ to bound what a query must open and what a migration must reconcile without inte
   needed an explicit week predicate; a separate span-week index covers traces whose spans arrive in
   different weeks.
 - Traces and spans for one project share a shard. The newest 13 weeks stay on SSD; more than half the
-  bytes moved to object storage, touched by fewer than one in a thousand queries in the reported
-  workload.
+  bytes moved to object storage. The SSD cache served about 99% of queries involving older weeks in
+  full, so fewer than one in a thousand queries overall actually fetched data from object storage.
 - Engineers backfilled shadow tables in windows and reconciled late writes after swapping. A
   read-only-by-default operations agent assisted; humans approved production changes.
-- In comparable production windows the team reports 14x faster p99 for trace statistics and about 60%
-  lower storage spend for the same data.
+- In comparable production windows the team reports 14x faster p99 for trace statistics. Separately,
+  it estimates about 60% lower monthly storage cost for the same data at public cloud list prices.
 
 ## Why it matters
 

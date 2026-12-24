@@ -79,8 +79,8 @@ Orosz reports that she says the "software factory" phrase "should be retired" (s
 [[@sitong - How to Influence Your Coworker’s Agents]]
 
 The author credits Tan's talk for putting codebase conventions and static analysis first, then describes
-a separate team's typed-mock migration. The 24,000 removed assertions belong to that implementation, not
-to Tan's reported throughput figures.
+a separate team's typed-mock migration. The 24,000 type assertions removed from tests belong to that
+implementation, not to Tan's reported throughput figures.
 
 ## Related pages
 

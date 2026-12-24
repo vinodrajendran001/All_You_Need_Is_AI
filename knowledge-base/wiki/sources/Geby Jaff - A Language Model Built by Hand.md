@@ -38,7 +38,8 @@ programs work outside the original tests.
   entire stream.
 - The model solved all 400 arithmetic items and 94.3% of the sampled BIG-Bench Hard questions, but only
   about 39% on each hidden code benchmark and 28.4% on GSM8K. Routing by question format and keywords
-  helps explain why the same fresh Python tasks passed 27/40 in one prompt format and 34/40 in another.
+  helps explain why the same Python tasks passed 27/40 in one prompt format and 34/40 in another.
+  One instruction also appeared in the practice set with different tests.
 - After the run, it solved 100/100 larger arithmetic tests and 32/40 new, relatively easy word problems.
   A repeated invented name fell from 39.5 to 6.2 bits on second mention without any weight change, yet
   unconstrained generation often degenerated into repetition.

@@ -431,7 +431,8 @@ An independent measurement on a GB10 complicates the launch figure. [[Anand D N 
 [[Meta Superintelligence Labs - Muse Glimmer 1.5 for Local Agents]]
 
 Glimmer pairs one family of drafters with device-specific verification widths: eight positions on M5 Max
-versus sixteen elsewhere. These are candidate positions, not accepted tokens; batch-one trace averages
+(one anchor and seven drafts) versus sixteen on the other tested devices. These widths do not count
+accepted drafts; batch-one trace averages
 without an otherwise matched non-speculative run cannot isolate the speedup.
 
 ## Open questions

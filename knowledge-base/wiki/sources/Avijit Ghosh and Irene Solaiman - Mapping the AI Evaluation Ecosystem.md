@@ -31,7 +31,7 @@ publication of its technical results.
 
 - Of the 72 organizations, 28 had documented pre-release testing and six had embedded access to
   developer systems or personnel. Three had both, leaving 31 distinct organizations with either kind of
-  access. All six embedded relationships involved OpenAI, Anthropic or both.
+  access. All six embedded evaluators worked with OpenAI, Anthropic or both.
 - US- or UK-headquartered organizations accounted for 25 of the 31 with either form of access. Fifteen
   of 19 organizations specializing in safeguards, red-teaming, control or monitoring had it, compared
   with one of 16 focused on consumer or child safety, societal harms, fairness, language or regional

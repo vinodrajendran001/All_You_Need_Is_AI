@@ -4142,3 +4142,22 @@ Replaced the anime direction in the Post workflow, template and [[Post Archive]]
 black-and-white superhero comics. Prefer Marvel characters where authorized and relevant.
 The new example shows Norse Thor using his hammer to undo a misdirected email. Future drafts
 must pass a comic-only check: the action should convey the closing advice without the post.
+
+## [2026-12-24] post | How Late Can You Say Wait
+
+Prepared [[2026-12-24 How Late Can You Say Wait]] as `ready`, not published, for the inclusive
+December 18-24 window. The December 18 and 24 ingests contributed 42 and 45 summaries.
+[[Alexander Yue - Timing the Skydive Computer Use Loop]] supplies one person's spoken
+correction test. [[Akruti Acharya - NVIDIA NOCA and Computer Use Authority]] supplies the
+rule for expiring an approval when the reviewed state changes. The pizza order is fictional.
+
+The LinkedIn copy is 1,070 characters. The same file holds a 251-character X standalone,
+a seven-post thread, and an original black-and-white comic with alt text. The courier
+stops before paying for a changed order. [[Real-Time Voice AI]] enters cooldown through
+February 4, 2027.
+
+After reader feedback, the workflow, template and [[Post Archive]] now use four unlabelled
+LinkedIn paragraphs: an opening line, the problem, a solution and an engineering takeaway.
+[[2026-12-24 Time to First Present]] remains a superseded draft, excluded from coverage and
+cooldown. Both notes count toward the **940 typed pages**. The **589 source summaries** and
+**615 source IDs** are unchanged.

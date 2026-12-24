@@ -139,9 +139,13 @@ materially different angle, and that post must say what is new.
 | 2026-12-04 | [[2026-12-04 To Predict the Future, Lock the AI in the Past]] | 2026-11-27 → 2026-12-04 | [[RL Environment Design]] | LinkedIn, X | ready |
 | 2026-12-11 | [[2026-12-11 Reading the Bait Was Enough]] | 2026-12-04 → 2026-12-11 | [[Agent Security and Governance]] | LinkedIn, X | ready |
 | 2026-12-18 | [[2026-12-18 The Hand-Off Is Part of the Product]] | 2026-12-11 → 2026-12-18 | [[Model Routing]] | LinkedIn, X | ready |
+| 2026-12-24 | [[2026-12-24 How Late Can You Say Wait]] | 2026-12-18 → 2026-12-24 | [[Real-Time Voice AI]] | LinkedIn, X | ready |
 
 ## Superseded drafts
 
+- [[2026-12-24 Time to First Present]] - replaced before publication by
+  [[2026-12-24 How Late Can You Say Wait]] after the reader check. Retained as `draft`;
+  excluded from coverage, active topics and cooldown.
 - [[2026-10-23 A Safe Query Is Not a Correct Answer]] - rejected editorially and replaced
   on 2026-10-23 by [[2026-10-23 The Skyline Was the Message]]. Retained as `draft` for
   historical log links; not published and excluded from active topics and spine cooldown.
@@ -153,6 +157,7 @@ materially different angle, and that post must say what is new.
 
 <!-- Running list, newest first. Checked during candidate selection to avoid repeating an angle. -->
 
+- 2026-12-24 - voice assistants, spoken corrections, checkout confirmation, time to intervene
 - 2026-12-18 - context hand-offs between model calls, model routing versus delegation, reasoning history retention, cache hit economics
 - 2026-12-11 - honeytokens, agent containment, sandbox escapes, detection versus interruption
 - 2026-12-04 - forecasting agents, time-gated environments, reward leakage, shortcut learning
@@ -175,6 +180,7 @@ materially different angle, and that post must say what is new.
 
 <!-- Strong angles that lost a scoring round. Not a commitment; just don't rediscover them from scratch. -->
 
+- Half-price questions, full-price answers: reprice real usage by category before switching to slower service. Scored 31/35 on December 24. One model's price table and a separate user's estimated spend are different examples, not a shared benchmark - [[Fireworks AI - Flex and Spot for Background Agents]], [[Splunk - Token Meter - Local-First Usage and Cost Dashboard for AI Coding Agents]]
 - Your own traffic is the only benchmark that counts: public benchmark traces hide broken graders and leaked answers within minutes to an hour of reading, while incidents and postmortems make private evals. Scored 29/35 on December 18; Marquardt's evidence is largely secondhand, and benchmark normalization was the September 11 ground - [[Hamel Husain and Antaripa Saha - Lies, Damned Lies, and AI Benchmarks]], [[Lukas Marquardt - Your Postmortems Are Your Best Eval Set]], [[Product Evals]]
 - Cheap optimizers, expensive specifics: agents commoditize general inference speedups while hardware-fitted and traffic-fitted choices keep their value. Scored 27/35 on December 18 and failed the completeness gate: two opinion essays, a secondhand anchor result, and a contested DeepSeek reading - [[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]], [[Ian Barber - All Models Are Hardware Co-Design]]
 - Small enough to live on the device: an 8.4 MB speech model and in-browser diffusion. Scored 27/35 on December 18 and failed the completeness gate on first-party launch claims - [[Fermion Research - Introducing Phonon Nano]], [[Hugging Face - Introducing Diffusers.js]]
@@ -234,6 +240,7 @@ materially different angle, and that post must say what is new.
 - [[RL Environment Design]] - drafted 2026-12-04 - cooldown ends 2027-01-15
 - [[Agent Security and Governance]] - drafted 2026-12-11 - cooldown ends 2027-01-22
 - [[Model Routing]] - drafted 2026-12-18 - cooldown ends 2027-01-29
+- [[Real-Time Voice AI]] - drafted 2026-12-24 - cooldown ends 2027-02-04
 
 ## Related pages
 

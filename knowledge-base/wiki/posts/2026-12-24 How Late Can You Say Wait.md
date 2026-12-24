@@ -25,7 +25,7 @@ topics:
   - time to intervene
 covers_from: 2026-12-18
 covers_through: 2026-12-24
-status: draft
+status: ready
 ---
 
 # How Late Can You Say "Wait"?

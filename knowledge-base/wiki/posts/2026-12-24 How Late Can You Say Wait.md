@@ -34,11 +34,11 @@ status: draft
 
 "Order ten pizzas... wait, make that two." The world's fastest voice assistant: "Done. Twelve pizzas on the way."
 
-One tester tried a much cheaper experiment. They told a voice-controlled desktop assistant, "Click A. No, wait, click B." It clicked A first in all 15 attempts with that phrase. If I only measured time to first click, I'd reward it for getting the order wrong faster.
+In a much cheaper experiment, one person told a voice assistant, "Click A. No, wait, click B." It clicked A first in all 15 tries with that phrase. If I only measured how quickly it clicked, the fastest mistake would get the best score.
 
 I'd let the assistant fill the cart while I'm still talking. For payment, I'd borrow a rule from a different desktop system: your approval applies only to the exact action and screen you reviewed. Change the order and the old "yes" expires. Show me the new total and ask again.
 
-Here's the timing test I'd add: how late can I say "wait" and still stop the order? In a mock checkout, I'd say it a little later each time and check what reached the kitchen. "Cancelled!" sounds convincing right up until the doorbell rings.
+How late can I say "wait" and still stop the order? That's what I'd measure alongside response time. I'd replay a test checkout, moving "wait" a little later each time, and check what actually reached the kitchen. "Cancelled!" sounds convincing right up until the doorbell rings.
 
 Sources:
 https://x.com/Alezander9/status/2133656429634707813
@@ -55,7 +55,7 @@ Counts include line breaks and 23 characters per link. Numbering and fences are 
 
 One tester told a voice assistant, "Click A. No, wait, click B." It clicked A first in all 15 tries.
 
-I'd ask again if the cart changes.
+I'd confirm the new total before paying.
 
 How late can "wait" still stop payment?
 https://x.com/Alezander9/status/2133656429634707813
@@ -63,7 +63,7 @@ https://x.com/Alezander9/status/2133656429634707813
 
 **B) Thread:**
 
-1. (pending count)
+1. (192 chars)
 
 ```text
 "Order ten pizzas... wait, make that two."
@@ -72,37 +72,37 @@ https://x.com/Alezander9/status/2133656429634707813
 I'd give a voice assistant two clocks. One for how quickly it acts. The other for how much time I have to stop it.
 ```
 
-2. (pending count)
+2. (240 chars)
 
 ```text
 One tester tried something cheaper. They told a voice-controlled desktop assistant, "Click A. No, wait, click B." It clicked A first in all 15 tries with that phrase. That tells us what it clicked first, not whether it had heard "wait" yet.
 ```
 
-3. (pending count)
+3. (200 chars)
 
 ```text
 If I only time the first click, the quickest mistake gets the best score. I'd be happy to let an assistant fill a shopping cart while I'm talking. Paying for what's in it is where I'd change the rule.
 ```
 
-4. (pending count)
+4. (248 chars)
 
 ```text
 A separate desktop research system ties your approval to one action, its details and the screen you reviewed. If that screen changes, the old approval expires. That controls when the system may act. It doesn't make it better at hearing corrections.
 ```
 
-5. (pending count)
+5. (213 chars)
 
 ```text
 So at checkout I'd have the assistant show the quantity and total. If I change ten pizzas to two, it needs a fresh yes for the new order. That's my proposed checkout rule. The click test didn't involve a purchase.
 ```
 
-6. (pending count)
+6. (180 chars)
 
 ```text
 I'd run a mock checkout and say "wait" a little later each time. Then I'd check what actually reached the kitchen. "Cancelled!" sounds convincing right up until the doorbell rings.
 ```
 
-7. (pending count)
+7. (155 chars)
 
 ```text
 The question I'd put next to response time: how late can you say "wait" and still stop the order?
@@ -116,6 +116,8 @@ https://alphasignal.ai/news/nvidia-s-open-source-noca-locks-down-ai-agents-hitti
 anyone can picture. The standalone is the single-post alternative.
 
 ## Post image
+
+![Black-and-white superhero comic. A caller says, "Ten pizzas... wait! Just two!" A grinning winged courier races in with a towering stack of boxes: "Twelve! On the way!" In "Take two..." he brakes with a "Skrrt!" just short of a locked Pay button. The screen shows ten crossed out and replaced by two. He asks, "Two pizzas. OK to pay?"](<images/2026-12-24 How Late Can You Say Wait.png>)
 
 ## Hook variants
 

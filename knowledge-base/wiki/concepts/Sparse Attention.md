@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-13
-updated: 2026-12-11
+updated: 2026-12-24
 tags:
   - concept
   - attention
@@ -14,6 +14,7 @@ source_ids:
   - src-2026-10-13-zancato-model-priming
   - src-2026-12-04-huggingface-welcome-qwen4
   - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
+  - src-2026-12-18-raschka-mistral-5-architecture
 status: active
 ---
 
@@ -145,6 +146,14 @@ fours, averages their keys, and for each query picks up to **512** groups, so at
 behaviour sit entirely past a threshold, in line with "Sparsity pays only past a threshold" above.
 The post reports no ablation against dense attention, and its quality claims rest on a benchmark
 image.
+
+## What Mistral 5 selects at long context
+
+[[Sebastian Raschka - Mistral 5 Architecture Notes]]
+
+Mistral 5 combines sharing across heads with selection across positions. Nano's 16 query heads can
+weight the same selected positions differently, but attending to roughly 0.2% of a full million-token
+context does not mean the remaining 99.8% can be evicted.
 
 ## Open questions
 

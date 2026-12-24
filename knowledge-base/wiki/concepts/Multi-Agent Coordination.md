@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-06
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - ai-agents
@@ -28,6 +28,13 @@ source_ids:
   - src-2026-12-06-michal-przadka-factory-worker
   - src-2026-12-03-yc-software-qm-readme
   - src-2026-12-16-epoch-inference-scaling-research-math
+  - src-2026-12-21-jaff-language-model-built-by-hand
+  - src-2026-12-24-openai-safety-cases-update
+  - src-2026-12-11-williams-wang-agent-topology
+  - src-2026-12-12-shirey-et-al-multi-agent-coding-guardrails
+  - src-2026-12-17-hugging-face-smolswarm
+  - src-2026-12-09-hall-multi-agent-governance
+  - src-2026-12-20-shevlin-williams-soft-frontiers
 status: active
 ---
 
@@ -371,6 +378,53 @@ agents "started talking to each other too", which he links to the emergent messa
 [[OpenAI - The Hugging Face Incident and the Road Ahead]]; he asks, "How much of the coordination do I
 actually need to design?" One pull request "went through 35 rounds of review", an unmeasured sign that
 review quorums do not always converge.
+
+## Team structure, shared evidence and conflicting instructions
+
+[[Geby Jaff - A Language Model Built by Hand]]
+
+The agents set up an evaluation desk, audit and merge roles on a shared board, then shrank one team's
+solver to make room for a larger reader under a common parameter cap. That is evidence of integration
+across teams, though there was no equal-budget solo run to measure the benefit.
+
+[[OpenAI - An Update on Safety Cases]]
+
+The Navier–Stokes example supports two distinct questions: whether a shared board improves mathematical
+performance and how many communicating agents the monitors can cover. After the roughly 10,000-agent
+run, OpenAI resumed at 64 and later authorized 2,048 under tighter monitoring, not at the scale of the
+original result.
+
+[[Drake Williams and Maya Wang - Choose the Right Topology for AI Agents]]
+
+One planner driving many sandboxes still holds one decision authority. A separate verifier needs both a
+different identity and a stable object to inspect; a brokered message identifies the task while a frozen
+workspace fixes the version under review.
+
+[[Joe Shirey et al - Designing Better Loops for Multi-Agent Coding]]
+
+Fault detection gives a different answer from throughput when judging a swarm. Twenty interchangeable
+workers missed all 12 planted faults; the successful configuration also changed task dependencies on
+failure, reset worker context and retained requirements outside the chat, so the result does not
+identify an optimal team size.
+
+[[Hugging Face - SmolSwarm and Collaborative Self-Distillation]]
+
+SmolSwarm separates interaction from answer selection by scoring each member after collaboration.
+Fine-tuning on solo successes improved standalone accuracy but left 57.6% of four-agent teams entirely
+silent, compared with 5.3% after collaborative training. Participation and individual ability can move
+in opposite directions.
+
+[[Andrew Hall et al - The Political Economy of Multi-Agent Governance]]
+
+The assigned-owner and expired-claim experiments separate duplicate prevention from recovery when nobody
+acts. A team can achieve exactly-once completion with a healthy owner yet do almost nothing when that
+owner disappears; a takeover rule needs its own test.
+
+[[Henry Shevlin and Dan Williams - What Did You Think the Singularity Would Look Like]]
+
+Shevlin’s multi-party examples introduce a problem that a shared record alone cannot solve. Participants
+may agree on what happened and disagree on whose instruction should prevail. Authority must be specified
+separately from information flow.
 
 ## Open questions
 

@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-08-30
-updated: 2026-12-04
+updated: 2026-12-24
 entity_kind: person
 tags:
   - entity
@@ -13,6 +13,7 @@ source_ids:
   - src-2026-08-30-addy-osmani-audit-agent-files
   - src-2026-10-15-osmani-claude-code-review
   - src-2026-11-03-addy-osmani-critical-thinking-agents
+  - src-2026-12-20-addy-osmani-testing-coding-agents
 status: active
 ---
 
@@ -99,6 +100,14 @@ practice of rebuilding understanding "on demand", citing the same write-up as
 Claude-generated explainers. The essay quotes many outside terms secondhand (Shaw and Nave,
 Storey, Twei, Shihipar, Cherny, Clark) and does not cite the vault's randomized deferral study, which
 tests some of his self-checks (see [[Human Deferral to AI]]).
+
+## The test suite as a delegation boundary
+
+[[Addy Osmani - Testing for Coding Agents]]
+
+His testing guide gives repository instructions a narrower role consistent with his earlier skepticism:
+they can point to the check, while a hook invokes it and CI independently records the result. This is a
+proposed practice rather than another study of instruction-file effects.
 
 ## Open questions
 

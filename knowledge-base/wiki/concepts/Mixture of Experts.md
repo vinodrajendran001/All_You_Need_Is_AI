@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-03
-updated: 2026-12-11
+updated: 2026-12-24
 tags:
   - concept
   - llm
@@ -30,6 +30,8 @@ source_ids:
   - src-2026-11-25-nebius-layerstream
   - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
   - src-2026-12-07-alphasignal-local-llm-efficiency-playbooks
+  - src-2026-12-18-raschka-mistral-5-architecture
+  - src-2026-12-17-alphasignal-unsloth-deepseek-1214-ssd
 status: active
 ---
 
@@ -323,6 +325,20 @@ data with an RL loss" and different batch sizes. A matched-data check over one e
 kept loss within **0.003** from the first update on (**0.005** before it). It does not establish
 downstream quality, and exact global gradient clipping "is not supported". The parallelism side is
 on [[Distributed Training Parallelism]].
+
+## Where conditional computation spends memory
+
+[[Sebastian Raschka - Mistral 5 Architecture Notes]]
+
+Shortcut Latent MoE changes when routing can begin. Flash's ten selected experts consume the
+pre-attention input, leaving only the shared expert dependent on the attention result. That creates an
+opportunity for overlap even if the number of active experts stays the same.
+
+[[Alpha Signal - Unsloth Runs DeepSeek Flash 1214 From SSD]]
+
+The earlier 552B backbone and the 748B headline count different objects. Expert routing limits
+computation per token; sparse access to a separate 196B lookup table permits paging. Neither mechanism
+removes the need to store the full model somewhere.
 
 ## Open questions
 

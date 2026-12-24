@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-11
-updated: 2026-11-27
+updated: 2026-12-24
 tags:
   - concept
   - production
@@ -18,6 +18,9 @@ source_ids:
   - src-2026-11-04-axjns-synthetic-membrane-paper
   - src-2026-11-04-axjns-celln-execution-lease
   - src-2026-11-14-intelligentlearn-inference-systems-part-2
+  - src-2026-12-22-fireworks-flex-spot
+  - src-2025-12-07-avi-chawla-ai-engineering-foundations
+  - src-2026-12-20-acharya-nvidia-noca
 status: active
 ---
 
@@ -296,6 +299,26 @@ batching and a cap on pending tokens. The paper labels one customer's 408 rate f
 0.47% as illustrative and outside the study window. The evidence is thin: the series has only 3
 papers at this layer, and one of them is an offline autotuner with no runtime behaviour for a missed
 SLO.
+
+## Who handles delay, rejection and uncertain outcomes
+
+[[Fireworks AI - Flex and Spot for Background Agents]]
+
+A Spot capacity refusal is an expected admission outcome, unlike an unusable model answer. A bounded
+wait that respects the provider's retry delay, followed by fallback to Flex or Standard when a deadline
+approaches, makes the cost of that distinction visible.
+
+[[Avi Chawla - Foundations of AI Engineering and LLMs]]
+
+Chawla places output evaluation alongside prompt and interface design, separately from infrastructure
+health checks. A serving dashboard can show a successful completion while a task-specific check finds a
+confident factual error; the two signals warrant different responses.
+
+[[Akruti Acharya - NVIDIA NOCA and Computer Use Authority]]
+
+NOCA treats an interrupted action as unresolved, not failed. Observing the target again before deciding
+whether to retry is the UI counterpart of reconciling a write when the caller missed its
+acknowledgement.
 
 ## Open questions
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-25
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - coding-agents
@@ -17,6 +17,7 @@ source_ids:
   - src-2026-11-19-tselovalnikov-10x-engineer
   - src-2026-11-23-tomassetti-legacy-modernization-measured
   - src-2026-12-14-shashank-rust-rewrite-ai
+  - src-2026-12-17-georgios-konstantopoulos-liquid-software
 status: active
 ---
 
@@ -265,6 +266,14 @@ adversarial review by "a separate high-end model", citing "more than 100 weakene
 Anthropic found in migrated tests. The author's own MarkText port: **5,595** lines, "77% less RAM", six
 parallel agents merging six PRs in **39 minutes** after a supervised pilot pane. That is a single run.
 The factory design is described under [[AI-Native Software Development Lifecycle]].
+
+## When the specification can outlive the service
+
+[[Georgios Konstantopoulos - The Dawn of Liquid Software]]
+
+The proposal turns the staged comparison against old servers into a recurring deployment policy. A
+pinned binary supplies a behavioral reference, but a traffic rollback is only meaningful if the
+incumbent can still read the state the candidate leaves behind.
 
 ## Open questions
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-24
-updated: 2026-11-27
+updated: 2026-12-24
 tags: [concept, software-architecture, ai-agents, extensibility]
 source_ids:
   - src-2026-08-20-jeremy-morrell-extensible-software
@@ -13,6 +13,8 @@ source_ids:
   - src-2026-11-19-paul-kinlan-chrome-extensions-prompts
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
   - src-2026-11-25-goofyfish-make-your-own-game
+  - src-2026-12-22-chen-kay-chatgpt-intelligent-ui
+  - src-2026-12-17-georgios-konstantopoulos-liquid-software
 status: active
 ---
 
@@ -130,6 +132,20 @@ through a `/game` command shipped in the site's repository, the agent builds and
 site's style, and the result arrives as a pull request that the maintainers play before publishing.
 Both keep a human gate at intake; neither reports how many extensions were accepted, rejected, or
 later broke.
+
+## What survives a generated implementation
+
+[[Andrew Chen and Ethan Kay - How We Built Intelligent UI in ChatGPT]]
+
+The ChatGPT implementation gives generated code local state and a narrow way to request host actions.
+That is a concrete trusted-host pattern for an answer in progress, but it supplies no migration or
+recovery contract for an extension that outlives the conversation.
+
+[[Georgios Konstantopoulos - The Dawn of Liquid Software]]
+
+The trusted shell can own promotion as well as execution rights. In the proposed service design an
+isolated candidate cannot choose its own comparison baseline or route users to itself, even if the
+generated artifact is a whole service rather than a plugin.
 
 ## Open questions
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-13
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - mathematics
@@ -23,6 +23,9 @@ source_ids:
   - src-2026-12-08-benjamin-todd-verifiable-tasks
   - src-2026-12-16-epoch-inference-scaling-research-math
   - src-2026-12-14-meta-ai-research-code-proof
+  - src-2026-12-22-mistral-discovery
+  - src-2026-12-11-kakaes-ai-math-avalanche
+  - src-2026-12-07-carl-intellectual-life
 status: active
 ---
 
@@ -200,6 +203,26 @@ whether the Lean statements match the original papers' claims is not shown.
 The same essay states, in passing, that "Alpoge and Claude proved the Riemann Hypothesis". The vault
 has no source for that claim and records it only as MacIver's unverified report (see the table above
 and the open questions below).
+
+## What was released and who can check it
+
+[[Mistral - Mistral Discovery and Open Science]]
+
+The reported four laptop-generated Erdős solutions have a cost figure but no documented novelty or
+verification procedure in the capture. The separately described model grading of IMO and Putnam attempts
+cannot supply that missing check or establish discovery.
+
+[[Konstantin Kakaes - The AI Avalanche Continues to Sweep Over Math]]
+
+The December reports add a time dimension to the verification ladder. A formal statement can precede its
+proof, and a separate release may supply code for only some overlapping results. Record which artifact
+was checked and when, rather than promoting a whole batch.
+
+[[Noah Carl - The Strange Death of Intellectual Life]]
+
+A result can pass formal verification while changing incentives for researchers. Carl cites negative
+reactions among 268 early-career mathematicians; the survey concerns anticipated participation, not
+observed departures or proof quality.
 
 ## Open questions
 

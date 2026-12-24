@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-18
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - llm
@@ -52,6 +52,8 @@ source_ids:
   - src-2026-12-12-sid-black-base-model-reversion
   - src-2026-12-16-cai-roberts-malladi-end-to-end-scaling-laws
   - src-2026-12-17-meta-anonymizing-unstructured-data
+  - src-2026-12-18-google-research-model-specializer
+  - src-2026-12-21-meister-et-al-in-scaling-we-trust
 status: active
 ---
 
@@ -422,6 +424,21 @@ swapped, q = 1 lost **29%** relative pass@1 (**21.9 → 15.6**) while q = 0.75 l
 metric (Qwen 3 0.6B). The target is domains without writable traces (robot waypoints, app clicks,
 reaction mechanisms), but all experiments are text QA, and the results are first-party. The
 objective itself is on [[Reinforcement Learning]].
+
+## Choosing a recipe against a real alternative
+
+[[Google Research - Rapid AI Prototyping with Model Specializer]]
+
+Specialization can stop before any weight update. Model Specializer favored prompt optimization for
+free-form review summaries and kept the original model for BillSum when adaptation degraded the output.
+A baseline belongs in the selection procedure, not just in the final table.
+
+[[Clara Meister et al - In Scaling We Trust]]
+
+The target-scale training schedule needs its own stability check. In Delphi's earlier Cautious AdamC
+recipe the prescribed batch size and learning rate rose with scale and the 10²³-FLOP run diverged, with
+the high learning rate a suspected cause. Tighter intervals on the smaller runs would not test that
+assumption.
 
 ## Open questions
 

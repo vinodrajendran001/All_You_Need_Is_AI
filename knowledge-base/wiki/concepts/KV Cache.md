@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-17
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - kv-cache
@@ -50,6 +50,9 @@ source_ids:
   - src-2026-12-16-splunk-token-meter
   - src-2026-12-14-perplexity-collaboration-beats-routing
   - src-2026-12-12-wenyao-gao-inference-advantage-half-life
+  - src-2026-12-24-alpha-signal-looped-transformers-local-ai
+  - src-2026-12-18-alphasignal-loyalai-6gb
+  - src-2026-12-18-meta-muse-glimmer-1-5
 status: active
 ---
 
@@ -604,6 +607,26 @@ The two fit if the 3FS cache layer is unreleased, but neither source confirms th
 keeps both readings.
 
 [[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]] makes the same arithmetic point at the top of the range: "Raising KV cache hit rate from 95% to 96% sounds minor, but it removes 20% of the input tokens you still have to prefill." From this he concludes that whoever decides "how much SSD to provision, how to route conversations and which KV blocks to evict" has as much influence on inference economics as whoever writes the attention kernel. He expects inference engineers to move "out of the kernel and into storage, networking and distributed systems". It is an essay claim with no measurement.
+
+## Why resident weights do not settle the context budget
+
+[[Alpha Signal - How Looped Transformers Are Reshaping Local AI]]
+
+Dory's optional last-pass-only mode qualifies the per-pass cache rule. Keeping just the final state
+bounds cache growth with loop count, but the reported accuracy penalty means this is a model-specific
+approximation rather than evidence that earlier passes contain identical keys and values.
+
+[[Alpha Signal - LoyalAI Packs a 27B Agent Model Into 6GB]]
+
+Loyal's estimated 0.15 GiB of recurrent state stays small while the attention cache grows from 0.5 GiB
+at 8,192 tokens to 16 GiB at 262,144. The latter alone is nearly three times the 5.74 GiB resident
+weights, even with most layers using linear attention.
+
+[[Meta Superintelligence Labs - Muse Glimmer 1.5 for Local Agents]]
+
+Meta's 21.8–22.1 GiB estimate for a million tokens combines four-bit KV state with the weights. It
+cannot be used as a cache-only size, and the additional 2.5–3.5 GiB of runtime buffers explains why
+subtracting that subtotal from 24 GiB overstates usable headroom.
 
 ## Open questions
 

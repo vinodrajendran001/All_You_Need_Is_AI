@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-04
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - llm
@@ -30,6 +30,8 @@ source_ids:
   - src-2026-12-15-huggingface-diffusersjs
   - src-2026-12-16-huggingface-tokenizers-v1
   - src-2026-12-14-stratechery-ai-computers
+  - src-2026-12-24-alpha-signal-looped-transformers-local-ai
+  - src-2026-12-18-meta-muse-glimmer-1-5
 status: active
 ---
 
@@ -159,6 +161,20 @@ argued from cost and privacy, not measured.
 ## The opposite bet: a thin client to a cloud agent
 
 [[Stratechery - AI Computers]] argues the reverse of local-by-default. Agents are not about syncing state; they are "a continuous process that you check in with at any time, from any device. That process does not live locally". It calls this "a thin client taken to the absolute extreme": "you don't need any local compute to accomplish real work. The AI on the server does it all." The author's workbench runs on a Raspberry Pi 5 with a mic, camera, screen and pedals, which he calls "the thickest thin client you've ever seen". Even transcription runs on "my own transcription service ... running on my own server". The essay does not weigh privacy, offline use, latency or cost, which are the reasons the sources above give for keeping work local. Read it as a strategic counter-position, not evidence about which tasks should run where.
+
+## Spending local memory and compute differently
+
+[[Alpha Signal - How Looped Transformers Are Reshaping Local AI]]
+
+FermiSense's private tender workflow illustrates how to test local depth: vary the repeated span and
+pass count against the unmodified model on unseen tasks. Its best reported gain was 2.8 percentage
+points at three passes, without a corresponding latency or energy measurement.
+
+[[Meta Superintelligence Labs - Muse Glimmer 1.5 for Local Agents]]
+
+The claim that Glimmer runs on a 24 GiB card has two operating points: a 512K context or a million
+tokens with the vision encoder on the CPU. A local multimodal benchmark needs to state placement as well
+as context length before its timing can transfer to another machine.
 
 ## Open questions
 

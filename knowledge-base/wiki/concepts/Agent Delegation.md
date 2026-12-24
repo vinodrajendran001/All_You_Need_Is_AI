@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - ai-agents
@@ -37,6 +37,11 @@ source_ids:
   - src-2026-12-08-lance-martin-unhobbling-agent-harnesses
   - src-2026-12-14-perplexity-collaboration-beats-routing
   - src-2026-12-15-asirvatham-mokski-judgement-bubble
+  - src-2026-11-13-aq-software-factory-claude-code-codex
+  - src-2026-12-18-kavukcuoglu-gemini-helium
+  - src-2026-12-20-thinking-machines-inkling-interaction
+  - src-2026-12-22-ethan-mollick-machines-built-in-my-sleep
+  - src-2026-12-20-addy-osmani-testing-coding-agents
 status: active
 ---
 
@@ -591,6 +596,38 @@ finely as the instruction is worth its delivery cost. The essay links Aghion and
 warning that if people deferred on everything, leadership could be human "in name only". It argues
 the communication cost prevents that: "we *cannot* be mere puppets. It's inefficient, pure and
 simple." This is a conceptual argument with no measurement. See [[Human Deferral to AI]].
+
+## What the receiving worker needs
+
+[[AQ - Build a Software Factory with Claude Code and Codex]]
+
+A handoff can be tested by reopening a blocked question the next day. If the reader needs the transcript
+to recover the decision, its rationale, the permitted files or the acceptance check, the contract still
+depends on the coordinator's memory.
+
+[[Koray Kavukcuoglu - Introducing Gemini Helium]]
+
+Google's proposed division assigns planning to Neon and bounded lookups, research or implementation to
+Helium. The reported drop in unrequested actions versus Hydrogen suggests a handoff metric: how often
+the worker exceeds the assigned scope, measured separately from whether the overall task passes.
+
+[[Thinking Machines - Introducing Inkling Interaction]]
+
+A fork need not mean a handoff to a different model. Inkling can use its own branch to write a direct
+call or use that branch to start a longer backend session; only the latter introduces a separate
+reasoning model whose contribution must be isolated in evaluation.
+
+[[Ethan Mollick - Machines I Built in My Sleep]]
+
+The classroom example separates freedom to design a workflow from authority over its data. A project
+companion could organize feedback and discussion while the university's existing system retained
+sensitive records; a successful prototype did not confer a mandate to replace that system.
+
+[[Addy Osmani - Testing for Coding Agents]]
+
+A critical user journey can define the boundary of a large refactor without prescribing its
+implementation. People still select the journeys and expected outcomes; discovering paths from today's
+code alone risks converting an existing bug into tomorrow's acceptance criterion.
 
 ## Open questions
 

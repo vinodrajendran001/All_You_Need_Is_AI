@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-11
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - ai-agents
@@ -12,6 +12,8 @@ source_ids:
   - src-2026-12-17-hamel-husain-ai-benchmarks
   - src-2026-12-07-arun-patro-browser-automation-code
   - src-2026-12-16-walidboulanouar-freefall
+  - src-2026-12-20-acharya-nvidia-noca
+  - src-2026-12-18-yue-skydive-loop
 status: active
 ---
 
@@ -131,6 +133,20 @@ if allowed in Settings, and Guide mode "refuses every acting command". `#N` elem
 against `FixtureApp`", and Live mode is "a preview". The decider options are on
 [[Typed Probabilistic Decision Models]] and the confirmation and privacy controls on
 [[Agent Security and Governance]].
+
+## When a fast click is the wrong click
+
+[[Akruti Acharya - NVIDIA NOCA and Computer Use Authority]]
+
+A faster perception loop narrows the interval in which a screen can change. NOCA addresses the remaining
+race by refusing a proposal based on a superseded observation. Shorter latency and a validity check
+solve different problems.
+
+[[Alexander Yue - Timing the Skydive Computer Use Loop]]
+
+Yue’s reconstruction beat Skydive on typed request to click but trailed it when reacting to a newly
+visible target. Benchmark both triggers: one starts with intent already available, the other must wait
+for perception.
 
 ## Open questions
 

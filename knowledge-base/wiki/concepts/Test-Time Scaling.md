@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-03
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - reasoning
@@ -26,6 +26,7 @@ source_ids:
   - src-2026-01-18-avi-chawla-llmops-decoding
   - src-2026-12-16-epoch-inference-scaling-research-math
   - src-2026-12-16-xinming-tu-compressing-the-world
+  - src-2026-12-17-hugging-face-smolswarm
 status: active
 ---
 
@@ -362,6 +363,14 @@ right answer in fifteen", for **64%→71%**, and restarting the longest solution
 points". The resampling compute is not reported. For Qwen3-8B, a self-written policy gained **7.0**
 points pooled over 63 problems, at **2.8×** the thinking tokens of a single attempt versus **1.8×**
 for a length-only rule (first-party, no error bars).
+
+## Trained collaborators versus more samples
+
+[[Hugging Face - SmolSwarm and Collaborative Self-Distillation]]
+
+Training in groups of four changed the return to adding agents at inference. On hard AoPS problems the
+trained model's advantage over equal-sized base swarms widened from 7.8 points at four agents to 11.2 at
+sixteen. Easy problems approached saturation for both.
 
 ## Open questions
 

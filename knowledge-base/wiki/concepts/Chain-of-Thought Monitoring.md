@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - safety
@@ -26,6 +26,7 @@ source_ids:
   - src-2026-11-22-nikolas-goebel-informal-verification
   - src-2026-12-04-kaplan-pacing-frontier-loss
   - src-2026-12-15-metr-conceal-detect-off-task-actions
+  - src-2026-12-24-openai-safety-cases-update
 status: active
 ---
 
@@ -454,6 +455,14 @@ OpenAI monitorability study he cites was not captured. See [[Recursive Self-Impr
 - the reasoning-visibility conditions differ in their instructions, so they "do not isolate the effect of reasoning visibility".
 
 METR also warns about correlated failures, where a monitor shares the agent's flawed rationalization. The study measures prompted concealment, not propensity, and explicitly does not claim that agents are becoming more likely to deceive.
+
+## A pause is observable; a missed signal is not
+
+[[OpenAI - An Update on Safety Cases]]
+
+IM2 separates using traces for detection from rewarding the model for what its traces say. OpenAI also
+says it did not filter training examples on trace content; this removes a direct incentive to hide
+signals without establishing how much intent remains observable.
 
 ## Open questions
 

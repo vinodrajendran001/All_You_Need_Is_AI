@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-08-30
-updated: 2026-12-18
+updated: 2026-12-24
 entity_kind: organization
 tags:
   - entity
@@ -14,6 +14,7 @@ source_ids:
   - src-2026-10-15-potter-how-to-train-your-robot
   - src-2026-12-10-google-deepmind-alphafold-kinome
   - src-2026-12-15-google-lyria-4
+  - src-2026-12-18-kavukcuoglu-gemini-helium
 status: active
 ---
 
@@ -59,6 +60,14 @@ helps a given robot; see [[Robot Training Data]].
   research blog. The capture attributes it to Google, not to DeepMind, so it is not credited here.
 - 2026-12-18: [[Google DeepMind - AlphaFold Kinome - Mapping the Internal Wiring of the Cell]] announces AlphaFold Kinome, a model "built on AlphaFold 3" that ranks which of a species' kinases phosphorylates a given protein site. It models the kinase, the full-length target and cofactors together in 3D. With EMBL-EBI, the lab released "more than 150 million kinase signaling predictions across six species" in the AlphaFold Database, free for non-commercial research, plus an AlphaFold Kinome Science Skill for Google Antigravity. The lab reports that a known kinase "typically appears in the top 12 predictions" out of 372 human Ser/Thr kinases, against the top 33 for wet-lab peptide screens. A five-tier trust score flags weak predictions for abstention. Trained only on human and mouse data, the model reached "a median rank of 4" across 109 fission-yeast kinases, and a live-cell test with Sir Paul Nurse's lab confirmed new Ark1 targets. All figures are first-party, and the preprint is not in the vault. See [[AI Drug Discovery]] and [[Agent Skill]].
 - 2026-12-18: [[Google DeepMind - Lyria 4 - Evolving Music Generation into Co-Production]] announces Lyria 4, a music model that drafts a timestamped song plan before generating. The plan covers sections, BPM, instrumentation, styling and lyrics, "for tracks from 45 seconds up to five minutes". Users can then edit one section or stem, swap genre, or anchor on an uploaded stem, a hummed melody or a "5-to-20-second style clip". It renders "48kHz audio" and translates lyrics across six named languages while keeping the singer's timbre. "Every generated or edited track carries an imperceptible SynthID audio watermark". Distribution spans Flow Music, the Gemini API and AI Studio, the Gemini app (early preview for Google AI Ultra subscribers) and YouTube Dream Track. It is a launch post with no benchmarks, and its feature footnotes are missing from the capture. See [[Neural Text-to-Speech]].
+
+## Helium under different effort and harness settings
+
+[[Koray Kavukcuoglu - Introducing Gemini Helium]]
+
+Google positions Helium as both a default for the Gemini agent and a worker for scoped tasks under
+Gemini Neon. Its launch distinguishes user-facing reliability from benchmark rank by also tracking how
+often developers cancel or undo edits in internal deployments.
 
 ## Related pages
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-12-11
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - enterprise-ai
@@ -15,6 +15,8 @@ source_ids:
   - src-2026-10-19-bytebytego-uber-genie
   - src-2026-12-10-yehuda-cohen-outrun-ai
   - src-2026-12-16-gergely-orosz-angie-jones
+  - src-2026-12-24-gil-ai-acceleration
+  - src-2026-12-23-eaternity-aws-hetzner
 status: active
 ---
 
@@ -113,6 +115,20 @@ self-run open source. Evaluation was rewritten around satisfaction of three cust
 which "team morale has surprisingly risen". All figures are unquantified anecdotes from the author's
 employer, so this adds a reported direction to the open question on realised returns, not a measured
 return.
+
+## The delay before deployment and the bill afterwards
+
+[[Elad Gil - AI 10X Acceleration in 2027]]
+
+The forecast separates awareness lag from deployment lag. If the team already knows what a model can do,
+an adoption campaign may leave the expensive step untouched: changing who owns the work and how its
+output is checked.
+
+[[Eaternity - From AWS to Hetzner in Three Weeks]]
+
+Separate the cost of writing a migration from the cost of owning it. An 84% projected infrastructure
+saving excludes an estimated one to one and a half engineer-days per week, and nothing here isolates the
+contribution of agents.
 
 ## Open questions
 

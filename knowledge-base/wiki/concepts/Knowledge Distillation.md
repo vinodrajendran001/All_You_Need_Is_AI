@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-12
-updated: 2026-12-11
+updated: 2026-12-24
 tags:
   - concept
   - model-training
@@ -26,6 +26,7 @@ source_ids:
   - src-2026-11-17-bytebytego-instacart-query-understanding
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
   - src-2026-12-02-shipps-workspace-models-robot-memory
+  - src-2026-12-17-hugging-face-smolswarm
 status: active
 ---
 
@@ -313,6 +314,14 @@ more efficient if agents don't actually control robots." An outside researcher s
 amortizes the cost of agentic harnesses "to training time". The article is an MIT News press summary
 and does not say how VLM judgments become training targets; the paper is arXiv 2609.20820. The
 memory side is on [[Agent Memory]].
+
+## Selecting joint trajectories rather than solo answers
+
+[[Hugging Face - SmolSwarm and Collaborative Self-Distillation]]
+
+Here the teacher is the same model acting in a successful group. Each example keeps one agent's view,
+treats messages from peers as observations and supervises only that agent's responses. Requiring answer
+sharing alone removed about a third of otherwise correct trajectories.
 
 ## Open questions
 

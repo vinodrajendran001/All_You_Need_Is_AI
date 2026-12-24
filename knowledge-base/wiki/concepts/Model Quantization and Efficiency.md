@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-18
-updated: 2026-12-11
+updated: 2026-12-24
 tags:
   - concept
   - llm
@@ -57,6 +57,8 @@ source_ids:
   - src-2026-11-26-shiwei-liu-compression-to-looped-transformers
   - src-2026-12-07-alphasignal-local-llm-efficiency-playbooks
   - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
+  - src-2026-12-18-alphasignal-loyalai-6gb
+  - src-2026-12-17-alphasignal-unsloth-deepseek-1214-ssd
 status: active
 ---
 
@@ -504,6 +506,20 @@ twice "moves three quarters as far as the recipe moves from BF16", because of a 
 top-k kernel; with a stable top-k that self-distance fell to zero. His advice: "before you blame
 quantisation for a score change on a long prompt, check whether the server agrees with itself." One
 window per text, and the BF16 runs needed a shorter context. See [[Inference Determinism]].
+
+## The download, the working set and the runtime
+
+[[Alpha Signal - LoyalAI Packs a 27B Agent Model Into 6GB]]
+
+The theoretical 1.58 bits for three states applies to the ternary portion, not the complete GGUF.
+Higher-precision output and embedding tensors and a runtime that understands the rotated basis are part
+of the compression scheme.
+
+[[Alpha Signal - Unsloth Runs DeepSeek Flash 1214 From SSD]]
+
+The smallest nominally one-bit build still devotes 110.60 of 232.98 GB to an IQ4_NL table. Independent
+precision choices for the backbone and conditional memory make a single bit-width label a poor predictor
+of storage, quality or runtime compatibility.
 
 ## Open questions
 

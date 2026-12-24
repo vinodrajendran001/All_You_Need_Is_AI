@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-11-20
-updated: 2026-12-11
+updated: 2026-12-24
 entity_kind: tool
 tags:
   - entity
@@ -20,6 +20,9 @@ source_ids:
   - src-2026-07-03-bytebytego-openai-voice
   - src-2026-11-25-vinod-kv-cache-aware-routing-reproduction
   - src-2026-12-07-oguz-yarimtepe-llm-inference-stack-laptop
+  - src-2026-12-11-williams-wang-agent-topology
+  - src-2026-12-23-miroshnikov-decomposition
+  - src-2026-12-23-eaternity-aws-hetzner
 status: active
 ---
 
@@ -122,6 +125,26 @@ on a single shared node. Both use Kubernetes' default random spreading as the ba
 what workload awareness adds, not how it compares with session affinity or another cache-aware
 router. The explainer is
 definition-level and does not mention accelerators.
+
+## Which boundaries belong in the deployment
+
+[[Drake Williams and Maya Wang - Choose the Right Topology for AI Agents]]
+
+The distinction between disposable execution and durable coordination need not imply abandoning
+Kubernetes. In this design a prepared workspace and a suspended session have different lifecycles: the
+former seeds many runs, while the latter preserves the progress of one.
+
+[[Yuri Miroshnikov - Decomposition Is Not Microservices]]
+
+A module boundary need not be a pod boundary. Co-locating a gateway and its cache saves a round trip in
+Esquire, but scaling the gateway now duplicates the cache and restarting a replica incurs warm-up. This
+was a back-office test, not a model-serving benchmark.
+
+[[Eaternity - From AWS to Hetzner in Three Weeks]]
+
+Eaternity retained Kubernetes but took responsibility for provisioning and recovering dedicated
+machines. The scheduler can replace a pod; it cannot supply a spare site or recreate the managed storage
+guarantees the team gave up.
 
 ## Related pages
 

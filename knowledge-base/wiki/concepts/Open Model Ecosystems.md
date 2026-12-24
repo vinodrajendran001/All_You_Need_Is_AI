@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-24
-updated: 2026-12-11
+updated: 2026-12-24
 tags: [concept, open-models, ecosystems, inference]
 source_ids:
   - src-2026-08-18-hugging-face-state-open-models-summer-2026
@@ -19,6 +19,8 @@ source_ids:
   - src-2026-12-06-eric-hartford-local-ai-daily-driver
   - src-2026-12-09-will-vincent-1m-token-ceiling
   - src-2026-12-08-weightspacelabs-theta
+  - src-2026-12-17-ghosh-solaiman-evaluation-ecosystem
+  - src-2026-12-22-mistral-discovery
 status: active
 ---
 
@@ -246,6 +248,20 @@ and partly machine-readable. Theta's label-free embeddings put a model's nearest
 same family **90.9%** of the time, though raw weights already reach **86.0%** "because fine-tunes of
 the same base model sit next to each other in any space". These are first-party counts from one
 snapshot, and the 2026 figures are projections.
+
+## Access to a release versus access to its evidence
+
+[[Avijit Ghosh and Irene Solaiman - Mapping the AI Evaluation Ecosystem]]
+
+Open weights widen who can rerun evaluations after release, including local institutions without direct
+developer relationships. That is a distinct benefit from keeping a grader reproducible, and it still
+leaves a timing gap for communities seeking changes before deployment.
+
+[[Mistral - Mistral Discovery and Open Science]]
+
+Scientific reuse requires more than local weights: researchers also need the methods and data that
+generated a result. Mistral's proposed collaborative mathematics dataset is a test of that commitment,
+distinct from whether Nano can run on a laptop.
 
 ## Open questions
 

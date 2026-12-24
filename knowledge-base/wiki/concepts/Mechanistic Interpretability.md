@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-19
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - interpretability
@@ -23,6 +23,7 @@ source_ids:
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
   - src-2026-11-25-cheng-platos-key
   - src-2026-12-12-sid-black-base-model-reversion
+  - src-2026-12-21-jaff-language-model-built-by-hand
 status: active
 ---
 
@@ -349,6 +350,14 @@ changed". Black expects the same problem when reverted models are used as starti
 training-dynamics or model-organism work, though he did not test that. This makes released base
 checkpoints, such as [[Ai2]]'s, a precondition for this kind of interpretability rather than a
 convenience. The study covers one 7B model.
+
+## Known construction as a reference point
+
+[[Geby Jaff - A Language Model Built by Hand]]
+
+The programmed solver and reader reused 423 channels. On two Wikipedia passages Jaff could swap every
+channel except number 28 after layer 656 without changing next-byte predictions. Overlapping channel use
+alone would have overstated how much information the reader needed from earlier computation.
 
 ## Open questions
 

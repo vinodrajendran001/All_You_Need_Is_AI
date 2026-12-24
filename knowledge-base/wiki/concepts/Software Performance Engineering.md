@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-07
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - performance
@@ -23,6 +23,8 @@ source_ids:
   - src-2026-11-23-tomassetti-legacy-modernization-measured
   - src-2026-11-15-lewis-won-triton-to-cute-flashattention
   - src-2026-12-16-huggingface-tokenizers-v1
+  - src-2026-12-23-miroshnikov-decomposition
+  - src-2026-12-24-dmtrkovalenko-fframes
 status: active
 ---
 
@@ -210,6 +212,20 @@ acceptable, and examine what they did not, such as several users and jobs workin
 ## A correctness survey as the release gate
 
 [[Hugging Face - tokenizers v1.0.0 Faster Correct Everywhere]] pairs a large speedup with a published parity check. Before calling the rewrite 1.0, the team encoded about 588 million documents and conversations with the most-used Hub tokenizers and compared IDs against 0.23.3. They report "exactly the same ids … in 99.99% of encodes", with differences confined to rare scripts on BERT-style tokenizers. Two caveats keep it honest: the survey ran on a release candidate (1.0.0-rc.6.dev.0), and an aggregate 99.99% can hide per-language regressions. The design choice is still worth recording. For a library whose output is another system's input, a behavioural diff across real usage is the correctness test, and the authors note that "other libraries are still ahead on some benchmarks".
+
+## Work removed from the interactive path
+
+[[Yuri Miroshnikov - Decomposition Is Not Microservices]]
+
+A useful control for a process merge is a path that shares the new package but keeps its original
+network call. Esquire saw little change there while two reads that lost a hop fell from 24.8 to 16.0 ms
+and 5.3 to 2.9 ms under eight synchronous callers.
+
+[[dmtrKovalenko - fframes]]
+
+The fframes preview changes its work queue when the user scrubs: prepare only the requested frame
+instead of filling the normal buffer. This targets interaction latency, a different metric from
+full-video render throughput.
 
 ## Open questions
 

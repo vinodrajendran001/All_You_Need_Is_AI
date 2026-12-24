@@ -1,7 +1,7 @@
 ---
 type: overview
 created: 2026-05-08
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - overview
   - ai
@@ -577,6 +577,51 @@ source_ids:
   - src-2026-12-10-anthropic-ai-rd-risk-update
   - src-2026-12-15-metr-conceal-detect-off-task-actions
   - src-2026-12-17-openai-dynamic-weird-machine-programming
+  - src-2026-12-21-jaff-language-model-built-by-hand
+  - src-2026-12-24-gil-ai-acceleration
+  - src-2026-12-22-alphasignal-singularity-v3
+  - src-2026-12-24-openai-safety-cases-update
+  - src-2026-12-18-google-research-model-specializer
+  - src-2026-12-20-bittersecurity-decepticon-scope
+  - src-2026-11-13-aq-software-factory-claude-code-codex
+  - src-2026-12-11-williams-wang-agent-topology
+  - src-2026-12-22-fireworks-flex-spot
+  - src-2026-12-23-miroshnikov-decomposition
+  - src-2026-12-12-shirey-et-al-multi-agent-coding-guardrails
+  - src-2026-12-17-comet-opik-guardrails
+  - src-2025-12-07-avi-chawla-ai-engineering-foundations
+  - src-2026-12-11-cruz-opik-trace-storage
+  - src-2026-12-24-alpha-signal-looped-transformers-local-ai
+  - src-2026-12-20-sitong-influence-coworkers-agents
+  - src-2026-12-22-chen-kay-chatgpt-intelligent-ui
+  - src-2026-12-23-eaternity-aws-hetzner
+  - src-2026-12-22-prime-intellect-intellect-5-mini
+  - src-2026-12-21-meister-et-al-in-scaling-we-trust
+  - src-2026-12-18-kavukcuoglu-gemini-helium
+  - src-2026-12-20-thinking-machines-inkling-interaction
+  - src-2026-12-18-alphasignal-loyalai-6gb
+  - src-2026-12-22-ethan-mollick-machines-built-in-my-sleep
+  - src-2026-12-17-ghosh-solaiman-evaluation-ecosystem
+  - src-2026-12-18-raschka-mistral-5-architecture
+  - src-2026-12-22-mistral-discovery
+  - src-2026-12-18-meta-muse-glimmer-1-5
+  - src-2026-12-23-hsiao-favorite-software
+  - src-2026-12-20-acharya-nvidia-noca
+  - src-2026-12-17-cognition-neon-vs-opus
+  - src-2026-12-23-eynard-learning-from-traces
+  - src-2026-12-18-yue-skydive-loop
+  - src-2026-12-17-hugging-face-smolswarm
+  - src-2026-12-20-addy-osmani-testing-coding-agents
+  - src-2026-12-11-kakaes-ai-math-avalanche
+  - src-2026-12-17-georgios-konstantopoulos-liquid-software
+  - src-2026-12-09-hall-multi-agent-governance
+  - src-2026-12-07-carl-intellectual-life
+  - src-2026-12-21-alphasignal-engineering-digital-twins
+  - src-2026-12-17-alphasignal-unsloth-deepseek-1214-ssd
+  - src-2026-12-21-borischerny-software-singularity
+  - src-2026-12-20-shevlin-williams-soft-frontiers
+  - src-2026-12-17-siddhant-khare-agent-pr-rework
+  - src-2026-12-24-dmtrkovalenko-fframes
 status: active
 ---
 
@@ -588,13 +633,15 @@ This wiki is the persistent knowledge layer for the `All_You_Need_Is_AI` vault. 
 
 ## Current picture
 
-As of December 18, 2026, the wiki has **891 typed pages**, including **544 source summaries**
-owning **570 source IDs**, **154 concepts**, and **114 entities**; page totals exclude git-ignored
-local query files. The raw collection contains **577 top-level captures** and **648 files in
+As of December 24, 2026, the wiki has **937 typed pages**, including **589 source summaries**
+owning **615 source IDs**, **154 concepts**, and **115 entities**; page totals exclude git-ignored
+local query files. The raw collection contains **625 top-level Markdown captures** and **696 files in
 total**, not counting the four Obsidian settings files under `raw/sources/.obsidian/`;
 recaptures and equivalent clippings remain preserved without being counted as independent
-evidence. One off-domain capture, a smart-TV privacy guide clipped on October 27, is deferred
-and has no summary. An empty (0-byte) capture added before the December 18 ingest was deleted
+evidence. Two off-domain captures remain deferred: the October 27 smart-TV privacy guide and
+the December 20 Carrier Lab cellular-network guide. A Muse Glimmer derivative clipping contains
+only a tracking link, so it supplies no evidence. The separate Meta release is covered.
+An empty (0-byte) capture added before the December 18 ingest was deleted
 at the owner's request on December 18.
 
 The workspace now implements Karpathy's three-layer pattern:
@@ -2410,6 +2457,68 @@ with no evaluation and with its voice-feature footnotes missing from the capture
 that advice always has a communication cost, so a zone of human judgement persists; it has no data
 and is disclaimed as the authors' own view, not OpenAI's. [[Stratechery - AI Computers]] argues that
 Apple should make Siri an agent that does not depend on apps, from one power user's custom rig.
+
+## December 24 additions
+
+The 48 new clippings add 45 source summaries and one entity, [[Opik]]. The other three are
+a recapture, a link without an article and a cellular-network guide outside the current scope.
+
+**An agent can respond too early.** [[Alexander Yue - Timing the Skydive Computer Use Loop]]
+reports faster desktop actions with a streaming loop, but the first choice was clicked in all 15
+spoken correction trials. [[Thinking Machines - Introducing Inkling Interaction]]
+separates live conversation from work running in the background. Neither solves the question of
+whether the original action is still appropriate. [[Akruti Acharya - NVIDIA NOCA and Computer Use Authority]]
+describes a different control: bind the approval to the screen state the person actually saw.
+See [[Computer Use Agents]], [[Real-Time Voice AI]] and [[Agent Security and Governance]].
+
+**What makes a team effective?** [[Hugging Face - SmolSwarm and Collaborative Self-Distillation]]
+reports that training on successful solo solutions improved individual accuracy but hurt the
+four-agent result on AoPS. [[Andrew Hall et al - The Political Economy of Multi-Agent Governance]]
+finds that who owns a task and who sees the evidence can change collective outcomes. The math
+experiments and governance simulations are not directly comparable, but both give a reason to
+evaluate the team rather than extrapolate from its strongest individual. Compare
+[[Multi-Agent Coordination]] with [[Knowledge Distillation]] and [[Agent Delegation]].
+
+**The denominator changes the claim.** [[Cognition - Neon vs Opus in Live Devin Sessions]]
+distinguishes sessions that reach a merged pull request from the chance of merging once a pull
+request exists. [[Siddhant Khare - What Happens After an Agent Pull Request Merges]]
+follows later fixes instead. The estimated difference in rework narrows after adjusting for
+project and change size, and the adjusted interval includes zero. For a different kind of evidence,
+[[Joe Shirey et al - Designing Better Loops for Multi-Agent Coding]] tests whether a review loop
+detects planted errors. Passing that test is not an estimate of defects in production.
+See [[AI Code Review]], [[Agentic Testing]] and [[Product Evals]].
+
+**What has to fit on the device?** [[Alpha Signal - LoyalAI Packs a 27B Agent Model Into 6GB]]
+separates a 6.16 GB download from an estimated full-context footprint around 21.9 GiB before
+additional overhead. [[Meta Superintelligence Labs - Muse Glimmer 1.5 for Local Agents]]
+makes cache precision, buffer allocation and vision placement explicit.
+[[Alpha Signal - Unsloth Runs DeepSeek Flash 1214 From SSD]] shifts some data to disk,
+which changes the capacity question without establishing response speed. For jobs that can wait,
+[[Fireworks AI - Flex and Spot for Background Agents]] separates slower service from
+the risk of not being admitted. See [[KV Cache]], [[Model Quantization and Efficiency]] and
+[[Serving Benchmarks and Goodput]].
+
+**A useful training curve must support a decision.** [[Prime Intellect - INTELLECT-5-mini and Automated Pretraining Research]]
+uses checkpoints to compare prediction efficiency, with competitor compute partly estimated.
+[[Clara Meister et al - In Scaling We Trust]] finds that accurately fitting small
+runs need not identify the better recipe at a larger size. One practical control appears in
+[[Google Research - Rapid AI Prototyping with Model Specializer]]: leave the untuned model
+eligible to win. For a different boundary between programming and fitting, [[Geby Jaff - A Language Model Built by Hand]]
+allows repeated score feedback while forbidding weight fitting. See [[Scaling Laws]],
+[[Automated AI Research]] and [[Language Modeling as Compression]].
+
+**Where is the evidence kept?** [[Aliaksandr Kuzmik and Parthiv Mathur - Opik Guardrails]]
+measures what a policy costs on the critical path. [[Andres Cruz - Rebuilding Opik Trace Storage]]
+explains why a later investigation needs to find spans across week boundaries. The two reports
+describe different parts of [[Opik]]. Outside that platform, [[OpenAI - An Update on Safety Cases]]
+describes actual pauses rather than a measured detection rate, and [[Avijit Ghosh and Irene Solaiman - Mapping the AI Evaluation Ecosystem]]
+distinguishes public disclosure from access to the underlying evaluations.
+
+**A demonstration is not a deployment.** [[Alpha Signal - LLM-Assisted Digital Twins for Engineers]]
+describes educational simulations, not a validation of live control. [[Konstantin Kakaes - The AI Avalanche Continues to Sweep Over Math]]
+distinguishes formal statements from available proof artifacts. The same question of who can
+check the result runs through [[World Models]], [[AI for Mathematical Discovery]] and
+[[Open Model Ecosystems]].
 
 ## Related pages
 

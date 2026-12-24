@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-06
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - inference
@@ -28,6 +28,7 @@ source_ids:
   - src-2026-12-07-alphasignal-local-llm-efficiency-playbooks
   - src-2026-12-12-anand-dn-qwen4-gb10
   - src-2026-12-15-voyage-ai-ilogs
+  - src-2026-12-18-meta-muse-glimmer-1-5
 status: active
 ---
 
@@ -424,6 +425,14 @@ An independent measurement on a GB10 complicates the launch figure. [[Anand D N 
 ## Drafts that cost nothing: repeats in agent logs
 
 [[Voyage AI - ilogs - 26x Faster Lossless Compression with LLMs]] uses speculative decoding inside a lossless decompressor. Unzipping is autoregressive, one token at a time, because the decoder must recompute the model's probabilities to recover each token. Agent logs repeat commands and their output, so when a command repeats, the decoder drafts the tokens that followed it last time (up to 8) and the GPU checks the whole draft in one pass. The drafts "cost almost nothing to make". In the authors' ablation the measured gain is small: removing speculative unzip made unzip 1.09× slower (measured at 4K segments with copies and the n-gram mixture off on both sides), and the authors note that "time changes of a few percent are within run-to-run noise". Turning long repeats (at least 48 tokens) into copies before the model runs mattered more: without copies, zip was 1.25× and unzip 1.16× slower at 8K segments, and the ratio fell by 1.2 points. Repeat-heavy inputs may be better served by removing repeats than by drafting them. All figures are first-party.
+
+## Drafting and shorter trajectories are separate gains
+
+[[Meta Superintelligence Labs - Muse Glimmer 1.5 for Local Agents]]
+
+Glimmer pairs one family of drafters with device-specific verification widths: eight positions on M5 Max
+versus sixteen elsewhere. These are candidate positions, not accepted tokens; batch-one trace averages
+without an otherwise matched non-speculative run cannot isolate the speedup.
 
 ## Open questions
 

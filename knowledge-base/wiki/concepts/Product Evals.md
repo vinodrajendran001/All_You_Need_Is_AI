@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - llm-evaluation
@@ -13,6 +13,9 @@ source_ids:
   - src-2026-11-24-uber-agent-skill-evals
   - src-2026-10-06-iusztin-rag-evals
   - src-2026-11-19-shankar-husain-evals-three-gulfs
+  - src-2026-12-17-comet-opik-guardrails
+  - src-2026-12-17-cognition-neon-vs-opus
+  - src-2026-12-21-borischerny-software-singularity
 status: active
 ---
 
@@ -52,6 +55,26 @@ Several sources now draw the same line. Public scores are useful "for getting a 
 - Evals built from fixed bugs can leak the fix through git history unless future commits, tags and reflogs are stripped.
 - Full-application evals are expensive to run, which is why Vercel runs its suite "on a more controlled schedule".
 - Graders still need checking (see [[Agentic Testing]]).
+
+## What disappears in an aggregate success rate
+
+[[Aliaksandr Kuzmik and Parthiv Mathur - Opik Guardrails]]
+
+Latency and quality covered different policies: five personal-data types in the timed test, ten in the
+quality test. Replaying the actual policy on product traffic matters more than combining the best
+headline numbers.
+
+[[Cognition - Neon vs Opus in Live Devin Sessions]]
+
+Devin’s merged-PR metric changes meaning with its denominator. Measuring merges per session revealed a
+gain that merges per opened PR did not; pairing the two localizes the difference to reaching review
+rather than reviewer acceptance.
+
+[[borischerny.com - We Are Entering the Software Singularity]]
+
+The memory regression gives the postmortem-to-eval recipe a concrete target: the same change reportedly
+escaped one reviewer model and was caught by its successor. A single successful replay motivates
+retaining the case, but cannot estimate a new model's overall miss rate.
 
 ## Open questions
 

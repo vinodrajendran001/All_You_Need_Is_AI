@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-24
 entity_kind: person
 tags:
   - entity
@@ -15,6 +15,7 @@ source_ids:
   - src-2026-08-22-grok-bot-systems-engineering-working-note
   - src-2026-12-09-kieran-gill-state-of-agentic-engineering
   - src-2026-12-06-michal-przadka-factory-worker
+  - src-2026-12-20-sitong-influence-coworkers-agents
 status: active
 ---
 
@@ -72,6 +73,14 @@ Orosz reports that she says the "software factory" phrase "should be retired" (s
   ([[Kieran Gill - The State of Agentic Engineering]]); unconfirmed.
 - [[Michal Przadka - I Am a Factory Worker Now]] links the same YouTube talk (at 280 seconds) without
   naming her.
+
+## Changing the examples that future agents copy
+
+[[@sitong - How to Influence Your Coworker’s Agents]]
+
+The author credits Tan's talk for putting codebase conventions and static analysis first, then describes
+a separate team's typed-mock migration. The 24,000 removed assertions belong to that implementation, not
+to Tan's reported throughput figures.
 
 ## Related pages
 

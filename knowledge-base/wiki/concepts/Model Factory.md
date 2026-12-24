@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-03
-updated: 2026-11-06
+updated: 2026-12-24
 tags: [concept, training, research, reproducibility]
 source_ids:
   - src-2026-07-23-latent-space-eiso-kant-poolside-model-factory
@@ -14,6 +14,8 @@ source_ids:
   - src-2026-08-30-openai-hugging-face-incident
   - src-2026-10-30-figma-fluent-editing-model
   - src-2026-11-02-takehi-weight-space-programming
+  - src-2026-12-22-prime-intellect-intellect-5-mini
+  - src-2026-12-21-meister-et-al-in-scaling-we-trust
 status: active
 ---
 
@@ -141,6 +143,22 @@ claims to released logs, an edited checkpoint and a norm-matched random-directio
 is what makes the edit inspectable. The evidence is preliminary: one model, few attempts, and a
 fix that removed a failure rather than adding a capability. It does not yet show a route that
 can replace training.
+
+## What to measure across training runs
+
+[[Prime Intellect - INTELLECT-5-mini and Automated Pretraining Research]]
+
+Joining training-item provenance to checkpoint histories exposed a contamination signal that a
+publication-date cutoff missed. Loss on a new bibliography fell 15.3% and 11.3% after two exposures to
+an older overlapping article, then drifted back toward its prior trajectory. A final-only evaluation
+could miss these temporary effects.
+
+[[Clara Meister et al - In Scaling We Trust]]
+
+Recipe selection deserves a held-out decision test alongside loss forecasting. On DataDecide, ranking
+the largest available small models directly made fewer C4 selection errors at every tested cutoff than
+either extrapolation formula. Tracking the loss incurred by a wrong choice also distinguishes costly
+reversals from near ties.
 
 ## Open questions
 

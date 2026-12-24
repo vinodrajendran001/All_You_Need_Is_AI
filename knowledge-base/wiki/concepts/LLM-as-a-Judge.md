@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-29
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - llm-evaluation
@@ -40,6 +40,10 @@ source_ids:
   - src-2026-12-06-fidian-benchmarking-the-benchmarks
   - src-2026-12-03-greg-isenberg-dangerously-good-agents
   - src-2026-12-17-meta-anonymizing-unstructured-data
+  - src-2026-12-22-alphasignal-singularity-v3
+  - src-2026-12-18-google-research-model-specializer
+  - src-2026-12-22-ethan-mollick-machines-built-in-my-sleep
+  - src-2026-12-17-siddhant-khare-agent-pr-rework
 status: active
 ---
 
@@ -597,6 +601,32 @@ In [[Paul Rotilie and Sergey Volnov - A Framework for Anonymizing Unstructured D
 - The residual-risk metric (RIDR) takes its real and synthetic identifier rates from "an LLM judge, calibrated to a human-annotated 'golden dataset'".
 
 The release bar, RIDR ≤ 1%, therefore inherits the judge's error. Meta publishes no error rate or calibration result for either model. Compare the golden-dataset release gate above: here the judge's output decides whether user data may enter training, so a systematic undercount of real identifiers would weaken a privacy claim rather than a ranking.
+
+## What each score actually measures
+
+[[Alpha Signal - Singularity V3 for Motion and Dialogue]]
+
+Four wins and two ties conceal a loss on two continuity criteria. If a prop must survive every cut, a
+per-shot continuity check against the references is a better acceptance gate than the judge's aggregate
+preference.
+
+[[Google Research - Rapid AI Prototyping with Model Specializer]]
+
+The prototype distinguishes an auditor inside the workflow from the six model raters used to assess
+runs. The auditor can reject a numerical claim that lacks matching sandbox output, leaving less to a
+judge's assessment of whether the explanation sounds plausible.
+
+[[Ethan Mollick - Machines I Built in My Sleep]]
+
+On the same occupational exercise the ordinary-task readiness estimate fell from 52% with Claude graders
+to 42% with other model families. The hard-task revision result starts at 13% on a subsample, not the
+full hard set's 11%; neither comparison supplies a human-calibrated acceptance rate.
+
+[[Siddhant Khare - What Happens After an Agent Pull Request Merges]]
+
+Two blinded Claude raters agreed on 93.5% of the audit rows, yet neither was checked against a human
+reference. Their agreement can describe consistency, but the estimate that roughly half the automated
+flags were true defects still depends on a shared model family's judgments.
 
 ## Open questions
 

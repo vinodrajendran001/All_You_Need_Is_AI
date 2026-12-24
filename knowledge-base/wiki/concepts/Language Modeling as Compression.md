@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - compression
@@ -9,6 +9,7 @@ tags:
 source_ids:
   - src-2026-12-15-voyage-ai-ilogs
   - src-2026-12-16-xinming-tu-compressing-the-world
+  - src-2026-12-21-jaff-language-model-built-by-hand
 status: active
 ---
 
@@ -32,6 +33,14 @@ The precise version gives a practical tool. In the comparison reported by [[Voya
 - **Prior work, cited but not read.** ilogs cites Delétang et al. (2023) for showing that large language models used this way are general compressors, and Huang et al. (2024) for finding that how well an LLM compresses text tracks its benchmark scores "almost linearly". Neither paper is in the vault.
 
 The two sources approach the idea from opposite ends. ilogs uses a model's predictions to store data and cares only about bits. Tu treats compression into weights as the reason a model understands anything, but the understanding he measures is local: without a related known structure, Fable 5.2 reaches 0.37 lDDT against ESMFold's 0.87.
+
+## A hand-programmed byte predictor with score feedback
+
+[[Geby Jaff - A Language Model Built by Hand]]
+
+A hand-written reader assigned far fewer bits to a repeated fictitious name yet generated poor prose.
+Its 1.54 bits per byte on enwik8 measures the cost implied by predictions with a shared model, unlike an
+actual archive benchmark that also exercises coding and decoding.
 
 ## Open questions
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-05
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - ai-agents
@@ -33,6 +33,8 @@ source_ids:
   - src-2026-12-08-gergely-orosz-software-factory
   - src-2026-12-16-lydia-hallie-claude-code-best-practices
   - src-2026-12-14-jon-williams-loop-engineering-principles
+  - src-2026-11-13-aq-software-factory-claude-code-codex
+  - src-2026-12-17-georgios-konstantopoulos-liquid-software
 status: active
 ---
 
@@ -301,6 +303,20 @@ cold read acts as the verifier: an agent that has not seen the PR description de
 judge grades agreement, and a PR graded below an A "can't automerge". An andon cord serves as the
 kill switch. He gives no values for L or the merge-conflict threshold, and all figures are
 self-reported from one company. The repository side of his setup is on [[Coding Agent Harness]].
+
+## Reviewing a revision before replacing it
+
+[[AQ - Build a Software Factory with Claude Code and Codex]]
+
+Event-driven loops have two distinct ways to start duplicate work: redelivery of one event and a new
+event produced by the loop itself. Stable delivery IDs address the first; actor or label filters address
+the second. Finite retries also leave a need to reconcile missed work after downtime.
+
+[[Georgios Konstantopoulos - The Dawn of Liquid Software]]
+
+A fixed verifier can still encode the wrong objective. A whole family of regenerated implementations may
+satisfy the same incomplete property library, so the loop needs human scrutiny of the shared
+specification as well as an unwritable evaluator.
 
 ## Open questions
 

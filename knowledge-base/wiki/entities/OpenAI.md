@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-07-03
-updated: 2026-12-18
+updated: 2026-12-24
 entity_kind: organization
 tags:
   - entity
@@ -23,6 +23,10 @@ source_ids:
   - src-2026-12-09-charlie-wood-ai-yang-mills
   - src-2026-12-05-zvi-mowshowitz-ai-cryptography
   - src-2026-12-17-openai-dynamic-weird-machine-programming
+  - src-2026-12-24-openai-safety-cases-update
+  - src-2026-12-22-chen-kay-chatgpt-intelligent-ui
+  - src-2026-12-18-yue-skydive-loop
+  - src-2026-12-11-kakaes-ai-math-avalanche
 status: active
 ---
 
@@ -249,6 +253,34 @@ evidence indicates higher exploitability". The work comes from the Aardvark line
 within Daybreak. It sits alongside OpenAI's restriction of cryptography research above: both are
 cases of the lab managing offensive findings from its own models. See
 [[Agent Security and Governance]].
+
+## Research controls, product interfaces and external observations
+
+[[OpenAI - An Update on Safety Cases]]
+
+The post-incident account now has an operational follow-up: OpenAI says Control Room checks research
+inference jobs against approved cases, yet subsequent checks still caught output without required
+monitoring. The 33 control-related pauses across frontier runs are evidence of a continuing enforcement
+problem as well as a response mechanism.
+
+[[Andrew Chen and Ethan Kay - How We Built Intelligent UI in ChatGPT]]
+
+The engineers’ account extends the earlier third-party web evidence to native mobile rendering and
+server-side work such as starting image searches during compilation. It confirms the broad
+compiler/runtime split without making observed web component counts or internal names a public
+specification.
+
+[[Alexander Yue - Timing the Skydive Computer Use Loop]]
+
+The Skydive observations are external timing reports, not OpenAI documentation. The author inferred a
+continuously running server loop from client telemetry; the discussion disputes what those events
+establish.
+
+[[Konstantin Kakaes - The AI Avalanche Continues to Sweep Over Math]]
+
+Quanta distinguishes the reported smooth four-sphere result from the older topological theorem. Its
+December 12 update also says the separate batch of 12 results included Lean code for only some, so
+artifact availability must be tracked result by result.
 
 ## Open questions
 

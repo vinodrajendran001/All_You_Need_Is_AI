@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-07-03
-updated: 2026-10-16
+updated: 2026-12-24
 entity_kind: person
 tags:
   - entity
@@ -15,6 +15,7 @@ source_ids:
   - src-2026-09-02-raschka-astra-looped-transformers
   - src-2026-09-09-raschka-astra-looped-hidden-reasoning
   - src-2026-09-29-raschka-text-classification-jev
+  - src-2026-12-18-raschka-mistral-5-architecture
 status: active
 ---
 
@@ -94,6 +95,14 @@ and policy separate. Choice concentration `confidence` is not the winning probab
 published RLCR method he explains is not Jev's undisclosed RLCD. Both cross-entropy and Brier loss
 are proper scoring rules; a plausible architecture reconstruction remains a hypothesis. This
 continues the author's distinction between observed results and proprietary-recipe speculation.
+
+## Reading an architecture alongside a memory measurement
+
+[[Sebastian Raschka - Mistral 5 Architecture Notes]]
+
+Raschka's local model comparisons separate allocated context from actual input. Replaying a 30,720-token
+prompt at two window settings showed that about half the 20.7 GiB difference came from llama.cpp compute
+buffers, a cost a cache-only estimate would miss.
 
 ## Related pages
 

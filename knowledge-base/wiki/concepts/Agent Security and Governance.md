@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-05
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - ai-agents
@@ -77,6 +77,13 @@ source_ids:
   - src-2026-12-16-walidboulanouar-freefall
   - src-2026-12-16-lydia-hallie-claude-code-best-practices
   - src-2026-12-16-luca-rossi-feature-management
+  - src-2026-12-24-openai-safety-cases-update
+  - src-2026-12-20-bittersecurity-decepticon-scope
+  - src-2026-12-11-williams-wang-agent-topology
+  - src-2026-12-17-comet-opik-guardrails
+  - src-2026-12-22-chen-kay-chatgpt-intelligent-ui
+  - src-2026-12-20-acharya-nvidia-noca
+  - src-2026-12-09-hall-multi-agent-governance
 status: active
 ---
 
@@ -1067,6 +1074,51 @@ it?" The caveat is that a flag service becomes a dependency of every flagged pat
 easily becomes "the system with the highest throughput in your product", where "an outage in it can
 hit everything that depends on it". A runtime control is only as available as the service that holds
 it.
+
+## Where a policy becomes an enforceable decision
+
+[[OpenAI - An Update on Safety Cases]]
+
+A workload approval can expire in practice even if the model never changes. IM2 training authorization
+did not extend to employee use in Codex, and loss of evidence that monitoring was functioning required
+output to stop even without a finding of model misconduct.
+
+[[BitterSecurity - Decepticon Governance and Scope]]
+
+The repository requires written owner permission. That governs the operator; it does not demonstrate
+that an autonomous system can only act within the permitted scope. Keep the authorisation record
+separate from evidence of enforcement.
+
+[[Drake Williams and Maya Wang - Choose the Right Topology for AI Agents]]
+
+The obedient-stub design protects both policy and model credentials by moving the planner outside tool
+execution. Host-side credential injection can protect raw keys even for a co-located CLI, but it does
+not isolate that CLI's reasoning loop from the sandbox.
+
+[[Aliaksandr Kuzmik and Parthiv Mathur - Opik Guardrails]]
+
+Classifying text trades mistakes rather than removing authority. In Comet’s 678-prompt test, higher
+injection recall came with lower precision. Even a correctly classified message needs a separate
+decision about which actions the caller may take.
+
+[[Andrew Chen and Ethan Kay - How We Built Intelligent UI in ChatGPT]]
+
+In Intelligent UI, the host retains network authority even when the model authors interactive
+JavaScript. OpenAI describes testing that boundary with synthetic data and a controlled destination;
+that exercise does not establish equivalent isolation for every path, including the separate inline HTML
+option.
+
+[[Akruti Acharya - NVIDIA NOCA and Computer Use Authority]]
+
+NOCA binds an approval to both the arguments and the observed target state. That is stronger than
+approving a tool name, but a target account can still expose broad authority and the native runtime is
+part of the trust boundary.
+
+[[Andrew Hall et al - The Political Economy of Multi-Agent Governance]]
+
+In the shared-quota simulation, a stated price did little to protect urgent merges, while naming the
+permitted use of scarce calls matched a scripted policy. That result depends on knowing a workable
+alternative for routine reads and on accepting its stale-data cost.
 
 ## Open questions
 

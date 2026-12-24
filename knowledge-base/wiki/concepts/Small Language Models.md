@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-26
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - llm
@@ -25,6 +25,7 @@ source_ids:
   - src-2026-11-30-ai2-olmicro
   - src-2026-12-11-fermion-research-phonon-nano
   - src-2026-12-16-cai-roberts-malladi-end-to-end-scaling-laws
+  - src-2025-12-07-avi-chawla-ai-engineering-foundations
 status: active
 ---
 
@@ -292,6 +293,14 @@ math, not on the multi-turn agentic trajectories that threshold concerns.
 ## Small outside text: an 8.4 MB speech recognizer
 
 [[Fermion Research - Introducing Phonon Nano]] argues the small-model case with an accuracy-per-megabyte metric: word accuracy (100 minus WER) divided by file size. Phonon Nano scores **10.2**, against **5.0** for Cactus Whistle and **0.6** for the Whisper-base checkpoints. The metric rewards the smallest model by construction, and the comparison uses fp16 sizes for Whisper and Moonshine even though quantized builds exist (whisper.cpp tiny.en Q5_1 is about 32 MB). Its plainer statement is more useful: "To get a lower average WER from any model we tested, you need one more than three times its size."
+
+## Separating a cost example from a deployment decision
+
+[[Avi Chawla - Foundations of AI Engineering and LLMs]]
+
+Chawla’s hypothetical 95% versus 97% success rates make the missing input to a size decision explicit:
+what do the extra two failures per hundred cost? Neither the parameter counts nor those illustrative
+averages say whether errors fall on the cases where escalation matters most.
 
 ## Open questions
 

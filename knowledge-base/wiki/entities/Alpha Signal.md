@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-05-18
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - entity
   - newsletter
@@ -25,6 +25,11 @@ source_ids:
   - src-2026-11-23-alphasignal-e-means-rag
   - src-2026-12-07-alphasignal-local-llm-efficiency-playbooks
   - src-2026-12-14-alphasignal-qwen4-cloud-grade-local
+  - src-2026-12-22-alphasignal-singularity-v3
+  - src-2026-12-24-alpha-signal-looped-transformers-local-ai
+  - src-2026-12-18-alphasignal-loyalai-6gb
+  - src-2026-12-21-alphasignal-engineering-digital-twins
+  - src-2026-12-17-alphasignal-unsloth-deepseek-1214-ssd
 status: active
 ---
 
@@ -196,6 +201,37 @@ two) fits the relay format. As with the earlier relays, no primary paper or mode
 ## A Qwen4 explainer, again without metadata
 
 [[Alpha Signal - How Qwen4-35B Brings Cloud-Grade Intelligence to Your Device]] is another clipping without frontmatter, byline or date. It is attributed by its `app.alphasignal.ai` tracking redirects and three `alpha_signal_image` figures hosted on alphasignal.ai. The source ID uses the date Git first tracked the file (2026-12-14). It relays benchmark and community results for Qwen4-35B-A3B and explains four architectural choices against "memory capacity and memory bandwidth". Its parameter counts ("3 billion" active, "around 57 billion" total) differ from the Hugging Face launch post (~3.8B and ~56B), and one sentence on DeepSWE and Terminal-Bench is garbled. As with the earlier relays, no linked source was followed. The model content is on [[Qwen]] and [[Linear Attention and Recurrent Memory]].
+
+## Local model budgets and the limits of reported demonstrations
+
+[[Alpha Signal - Singularity V3 for Motion and Dialogue]]
+
+The newsletter's account of a community MiniMax-H3 derivative includes component scores that qualify its
+win count. The underlying ratings come from the creators' automated comparison rather than an
+independent viewing panel.
+
+[[Alpha Signal - How Looped Transformers Are Reshaping Local AI]]
+
+The newsletter follows its recursion coverage into local deployment by comparing two purpose-built
+architectures with a post-training retrofit. Its tender example supports a modest accuracy gain, but the
+accompanying claim about the fraction of errors remaining needs a separate denominator.
+
+[[Alpha Signal - LoyalAI Packs a 27B Agent Model Into 6GB]]
+
+The LoyalAI report combines a model-card comparison with a separate estimate of live memory. The latter
+qualifies the file-size claim; neither establishes that ternary encoding caused the improved agent
+scores.
+
+[[Alpha Signal - LLM-Assisted Digital Twins for Engineers]]
+
+The digital-twin piece relays a perspective paper and a teaching collection. Its 231 problems measure
+curriculum coverage, not completed student work or the amount of engineering labor saved by an LLM.
+
+[[Alpha Signal - Unsloth Runs DeepSeek Flash 1214 From SSD]]
+
+The Unsloth report places hardware targets next to DeepSeek's checkpoint results without testing the two
+together. Its table and narrative even use different accounting for the roughly 64 GB figure, so the
+example machine is more informative than a claimed minimum.
 
 ## Related pages
 

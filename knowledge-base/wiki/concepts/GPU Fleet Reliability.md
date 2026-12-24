@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-19
-updated: 2026-11-27
+updated: 2026-12-24
 tags: [concept, gpu, reliability, distributed-training, infrastructure, systems]
 source_ids:
   - src-2026-10-15-netflix-reliable-gpu-compute
@@ -12,6 +12,7 @@ source_ids:
   - src-2026-11-05-huggingface-moe-training-handbook
   - src-2026-11-14-intelligentlearn-inference-systems-part-2
   - src-2026-11-24-intelligentlearn-inference-systems-part-4
+  - src-2026-12-22-prime-intellect-intellect-5-mini
 status: active
 ---
 
@@ -218,6 +219,14 @@ corpus holds only **3** L5 papers, which the author calls "first of all an artef
 searched", because L5 had the smallest query budget. L0 holds only **5** papers despite a cap of
 150, which the author reads as query terms that miss the layer's vocabulary. Neither count is a
 finding about the field.
+
+## Operating a pretraining run with agents
+
+[[Prime Intellect - INTELLECT-5-mini and Automated Pretraining Research]]
+
+A 5.5-day run on 1,024 H100s reportedly maintained 91.6% goodput while an agent coordinated monitoring,
+evaluation and failure recovery. The number describes useful work for the whole job; without an operator
+comparison it cannot quantify how much downtime automation prevented.
 
 ## Open questions
 

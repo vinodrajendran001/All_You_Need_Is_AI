@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-03
-updated: 2026-11-27
+updated: 2026-12-24
 tags:
   - concept
   - inference
@@ -31,6 +31,7 @@ source_ids:
   - src-2026-11-05-intelligentlearn-inference-trade-offs-part-1
   - src-2026-11-14-intelligentlearn-inference-systems-part-2
   - src-2026-11-19-intelligentlearn-inference-systems-part-3
+  - src-2026-12-22-fireworks-flex-spot
 status: active
 ---
 
@@ -369,6 +370,14 @@ distribution, SLO) must be held fixed or stated. A faster kernel, a higher cache
 mean throughput is a local metric and does not locate a point on the frontier. This extends the
 hidden-axes warning from the one-L4 example above. All of intelligentLearn's numbers are teaching
 estimates or paper-reported results, not new measurements.
+
+## Discounts for delay and admission risk
+
+[[Fireworks AI - Flex and Spot for Background Agents]]
+
+The Flash 1214 price table distinguishes a speed concession from an availability concession. Free cache
+hits and unchanged output prices on Flex move the customer's cost differently for long shared prefixes
+and long generations; the discount alone establishes no gain in physical throughput.
 
 ## Open questions
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-22
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - recursive-self-improvement
@@ -37,6 +37,8 @@ source_ids:
   - src-2026-12-14-sakana-ai-sakana-code-fugu-max-v2
   - src-2026-12-10-anthropic-ai-rd-risk-update
   - src-2026-12-11-romeo-dean-deployment-lag
+  - src-2026-12-24-gil-ai-acceleration
+  - src-2026-12-20-shevlin-williams-soft-frontiers
 status: active
 ---
 
@@ -635,6 +637,19 @@ essay, that Anthropic "is committing to piloting at 14 days". Anthropic's own re
 capabilities research, and says the policy "was not in effect" for the models it describes. That
 clock starts at the end of training. Dwarkesh's proposal, which Dean endorses, is to start it at
 public release instead.
+
+## A forecast needs a counterfactual
+
+[[Elad Gil - AI 10X Acceleration in 2027]]
+
+Increasing the share of development work a model helps with fits the weak definition. It says little by
+itself about the rate of progress per generation or how much of the research loop is autonomous.
+
+[[Henry Shevlin and Dan Williams - What Did You Think the Singularity Would Look Like]]
+
+Williams’s forecast requires both a 30-point rise in the top public Epoch index in a qualifying year and
+a causal contribution from AI. A score series can settle the first condition but cannot supply the
+counterfactual for the second.
 
 ## Open questions
 

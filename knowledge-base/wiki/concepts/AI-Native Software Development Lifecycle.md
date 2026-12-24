@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-25
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - sdlc
@@ -36,6 +36,13 @@ source_ids:
   - src-2026-12-10-yehuda-cohen-outrun-ai
   - src-2026-12-16-luca-rossi-feature-management
   - src-2026-12-14-shashank-rust-rewrite-ai
+  - src-2026-11-13-aq-software-factory-claude-code-codex
+  - src-2026-12-20-sitong-influence-coworkers-agents
+  - src-2026-12-23-eaternity-aws-hetzner
+  - src-2026-12-07-carl-intellectual-life
+  - src-2026-12-21-alphasignal-engineering-digital-twins
+  - src-2026-12-21-borischerny-software-singularity
+  - src-2026-12-17-siddhant-khare-agent-pr-rework
 status: active
 ---
 
@@ -500,6 +507,50 @@ Human code review is "still" required, though "I'm not sure how much longer that
 He adds that these rules "might age like milk". This is one firm's anecdotal account, with no measured
 outcomes. Cohen also lists six things agents still do badly, from "Distributed systems understanding"
 to "Drifting from specifications".
+
+## What changes before and after a merge
+
+[[AQ - Build a Software Factory with Claude Code and Codex]]
+
+Where the Chawla walkthrough lets an agent approve routine merges, AQ keeps people at both the plan and
+the merge. Its plan gate holds delegated work only: an editable lead thread makes approval of a plan a
+weaker guarantee than a read-only planning stage.
+
+[[@sitong - How to Influence Your Coworker’s Agents]]
+
+The custom-lint approach used in a rebuild also has an incremental form for existing debt. A per-file
+allowance holds the line while teams create a usable replacement and remove old violations, though
+unchanged counts cannot prove that no new instance slipped in.
+
+[[Eaternity - From AWS to Hetzner in Three Weeks]]
+
+Eaternity’s replay gates caught different failures: 199,964 successful responses did not mean matching
+results, and a later 99.95% match did not mean acceptable latency. Agent-written infrastructure needed
+behavioural and timing comparisons before cutover.
+
+[[Noah Carl - The Strange Death of Intellectual Life]]
+
+The shift from writing to accepting changes raises a longer-term question: where do future reviewers
+learn the craft? Carl argues that the activities differ in value to practitioners, without measuring
+skill loss.
+
+[[Alpha Signal - LLM-Assisted Digital Twins for Engineers]]
+
+For generated simulation code, the acceptance artifacts include physical invariants and comparisons
+against measurements. A working scene and passing UI tests cannot detect a wrong boundary condition, and
+a public demo without solver code leaves others unable to repeat that review directly.
+
+[[borischerny.com - We Are Entering the Software Singularity]]
+
+The Claude Code roadmap anecdote puts a possible bottleneck before ticket intake: if implementation
+finishes sooner than the next decision, shorter planning cycles and clearer ownership matter more than
+another builder. The author still identifies cross-team coordination as a limit on larger changes.
+
+[[Siddhant Khare - What Happens After an Agent Pull Request Merges]]
+
+Low revert rates can coexist with substantial follow-up work: both groups reverted 0.2%, yet many
+changes were fixed forward. Comparing similar-sized changes within projects reduced the apparent gap to
+1.1 points with an interval crossing zero, a reason to report the size mix alongside factory throughput.
 
 ## Open questions
 

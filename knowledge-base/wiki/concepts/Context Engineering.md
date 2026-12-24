@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-05
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - context-engineering
@@ -57,6 +57,7 @@ source_ids:
   - src-2026-10-14-jeremy-daly-context-assembly
   - src-2026-12-09-will-vincent-1m-token-ceiling
   - src-2026-12-17-jon-udell-screenshots-token-budget
+  - src-2026-12-20-sitong-influence-coworkers-agents
 status: active
 ---
 
@@ -741,6 +742,14 @@ The session figure ("just 3% of the session's context" for nine images) is an es
 author's own tool at a fixed 1,600 tokens per image, and it covers Claude sessions only. Per-vendor
 image prices are on [[Computer Use Agents]], and the client-side image pipeline on
 [[Coding Agent Harness]].
+
+## Repository examples outlast a chat
+
+[[@sitong - How to Influence Your Coworker’s Agents]]
+
+A repository search retrieves precedents as well as documentation. Removing obsolete examples changes
+what a new session is likely to imitate, while a diagnostic can supply the replacement only when needed
+instead of charging every session for a standing rule.
 
 ## Open questions
 

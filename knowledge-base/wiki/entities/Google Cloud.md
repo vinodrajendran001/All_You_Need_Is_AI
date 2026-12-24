@@ -2,7 +2,7 @@
 type: entity
 entity_kind: organization
 created: 2026-09-13
-updated: 2026-11-06
+updated: 2026-12-24
 tags:
   - entity
   - organization
@@ -22,6 +22,8 @@ source_ids:
   - src-2026-10-04-ben-tovim-ai21-kueue-gpu-fleet
   - src-2026-10-16-west-eval-engineering-lessons
   - src-2026-08-17-google-cloud-agent-plugins
+  - src-2026-12-11-williams-wang-agent-topology
+  - src-2026-12-12-shirey-et-al-multi-agent-coding-guardrails
 status: active
 ---
 
@@ -119,6 +121,21 @@ is diagnostic: on the initial 11-prompt suite, an LLM judge failed three prompts
 tool-call logs showed had passed. As with the GKE figures above, the evidence is first-party: Google
 evaluating a Google plugin on Google's blog, with no pass rates, so it supports the methods recorded in
 [[Multi-Turn Evaluation]] and [[LLM-as-a-Judge]], not the plugin's quality.
+
+## Agent placement and independent review
+
+[[Drake Williams and Maya Wang - Choose the Right Topology for AI Agents]]
+
+AX offers a partial answer to portability across environments: Task and Workspace describe the work and
+its starting files, while Agent Substrate manages execution. Portability of those declarations does not
+yet establish portable spend limits or verification policy.
+
+[[Joe Shirey et al - Designing Better Loops for Multi-Agent Coding]]
+
+The plugin study found false failures by comparing a judge with tool logs; this coding study found
+apparent successes that disappeared under independent checks. Removing label clues from synthetic
+contract IDs alone moved the reported block rate from 100% to 80%, a warning that benchmark construction
+can dominate a platform result.
 
 ## Open questions
 

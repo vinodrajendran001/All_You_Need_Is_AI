@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-10
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - routing
@@ -41,6 +41,9 @@ source_ids:
   - src-2026-12-07-mikael-klabbet-local-llm-development
   - src-2026-12-14-perplexity-collaboration-beats-routing
   - src-2026-12-14-sakana-ai-sakana-code-fugu-max-v2
+  - src-2026-12-22-fireworks-flex-spot
+  - src-2026-12-17-cognition-neon-vs-opus
+  - src-2026-12-23-eynard-learning-from-traces
 status: active
 ---
 
@@ -494,6 +497,26 @@ measured router. Hartford's case is argued from cost and privacy, and Mikael's c
 [[Perplexity - Collaboration Beats Routing]] questions how this page's gains are measured. A single-run look-ahead oracle, which keeps each task's best model on the runs it is graded on, rewards luck. With eight models × 398 tasks × eight runs, it scores **78.2%**, but its choices score **57.9%** on fresh runs, "below the 60.5% that Gemini 4 Neon achieves on its own". A cross-fit oracle (choose on earlier runs, grade on a fresh one) cuts the gain over the best single model from **17.7** to **8.6** points with seven prior runs. Against a "no-choice frontier" of single models, pass@k and random mixes, the hosted [[OpenRouter]] Auto Router (**38.8%** at **$3.32**) and [[TypeSafe AI]]'s Jev Router (**36.7%** at **$3.57**) each score "more than 15 percentage points below a single run of GPT-6.1 Sol at nearly twice the cost". Since Auto classifies with Jev (per [[Eric Zhang - Inference Routing]]), the two router results may not be independent.
 
 The alternative tested is a strong lead delegating subtasks to a cheap partner with a written brief. On 158 tasks, Gemini 4 Neon leading DeepSeek-V4.1-Flash scored **53.1%** at **$3.32**, against **41.4%** (**$7.06**) and **40.9%** (**$6.94**) for the two routers restricted to the same two models, at about twice the cost. This extends "A team can route by role" above with dollar figures. Caveats: it is vendor research, the largest savings come on Perplexity's own WANDR benchmark, the routers were restricted to two models they may not be tuned for, and the pairs and routers ran once per task. See [[Agent Delegation]].
+
+## When the right tier depends on the state of the task
+
+[[Fireworks AI - Flex and Spot for Background Agents]]
+
+The same checkpoint can serve three different steps: an interactive edit on a fast tier, overnight work
+on slower non-preempting Flex and repeatable evaluations on spare Spot capacity. This routing decision
+depends on urgency and retry tolerance even when task difficulty is unchanged.
+
+[[Cognition - Neon vs Opus in Live Devin Sessions]]
+
+Cognition is exploring a user-facing lead chosen for communication and scope discipline rather than the
+highest raw coding score. Opus’s more frequent testing makes verification a plausible separate routing
+target, but the comparison did not test that proposed combination.
+
+[[Davide Eynard - On AI Reverse Engineering]]
+
+The useful routing signal in Eynard’s anecdote is the state of the evidence. A 9B model answered a
+follow-up once documentation existed. That does not imply the initial, under-specified problem belonged
+on the same tier.
 
 ## Open questions
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-23
-updated: 2026-10-23
+updated: 2026-12-24
 tags:
   - concept
   - performance
@@ -11,6 +11,7 @@ source_ids:
   - src-2026-08-15-vynnytskyi-optimizing-delta-tables
   - src-2026-07-11-vynnytskyi-delta-lake-practice
   - src-2026-08-08-vynnytskyi-delta-time-travel
+  - src-2026-12-11-cruz-opik-trace-storage
 status: active
 ---
 
@@ -80,6 +81,14 @@ derived schedule.
 Aggressive vacuuming improves storage cost and conflicts directly with the time-travel window described
 in [[Open Table Formats]]: the retention setting that reclaims space is the same setting that bounds how
 far back the table can be queried or restored.
+
+## When the query cannot see the partition key
+
+[[Andres Cruz - Rebuilding Opik Trace Storage]]
+
+Physical placement only saves reads when the query exposes the pruning key. In ClickHouse, an ID
+equality predicate still opened every weekly partition until the application supplied the week encoded
+in the ID. This is distinct from file compaction.
 
 ## Open questions
 

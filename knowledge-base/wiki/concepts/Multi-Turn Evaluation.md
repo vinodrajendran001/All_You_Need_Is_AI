@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-02
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - llm-evaluation
@@ -34,6 +34,8 @@ source_ids:
   - src-2026-12-09-european-commission-ai-manipulation-report
   - src-2026-12-14-lukas-marquardt-postmortems-eval-set
   - src-2026-12-11-meta-psival
+  - src-2026-12-18-google-research-model-specializer
+  - src-2026-12-17-cognition-neon-vs-opus
 status: active
 ---
 
@@ -344,6 +346,20 @@ The results table (v0.2.5, five rollouts per scenario) reports all three metrics
 The gap between Pass@5 and Pass^5 is the reliability point made above. Meta's own summary: "Even **Muse Wonder Full** passes all five attempts on only **5.4%** of scenarios." Reliability also does not track the average: Muse Spark 1.3 at xhigh has the same 5.4% Pass^5 with a 9.7% average.
 
 Limits: all results are first-party, on Meta's own models only. With 37 scenarios, 5.4% is two scenarios, so Pass^5 differences may be noise. The utility calibration, the pass bar and the grader's accuracy are not described, and because the suite is held out, none of it can be checked externally.
+
+## What a completed session can hide
+
+[[Google Research - Rapid AI Prototyping with Model Specializer]]
+
+User behavior changes what the test exposes. A passive simulated novice leaves omissions unchallenged,
+while a confused expert actively presses for invalid shortcuts. With workflow checks and auditing,
+novice failures fell from 24% to 4%, a difference hidden in the aggregate rate.
+
+[[Cognition - Neon vs Opus in Live Devin Sessions]]
+
+An asynchronous agent can make the correct decision to leave a dependency open yet give its user no
+evidence that it noticed a merge. Ticket updates, repeated instructions and status nudges measure that
+gap between internal progress and visible progress.
 
 ## Open questions
 

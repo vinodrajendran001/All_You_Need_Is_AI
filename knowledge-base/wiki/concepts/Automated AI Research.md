@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-02
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - ai-agents
@@ -34,6 +34,11 @@ source_ids:
   - src-2026-12-01-david-maciver-ai-and-mathematics
   - src-2026-12-08-benjamin-todd-verifiable-tasks
   - src-2026-12-11-romeo-dean-deployment-lag
+  - src-2026-12-18-google-research-model-specializer
+  - src-2026-12-22-prime-intellect-intellect-5-mini
+  - src-2026-12-21-meister-et-al-in-scaling-we-trust
+  - src-2026-12-22-ethan-mollick-machines-built-in-my-sleep
+  - src-2026-12-22-mistral-discovery
 status: active
 ---
 
@@ -406,6 +411,39 @@ algorithm provenance auditing, caps or bans on open-ended AI research tasks in t
 logged training recipe, and auditor interviews with employees. Dean marks several of these as
 uncertain best guesses awaiting "a subsequent post". It is a policy analysis, not an observed case of
 laundering. See [[Recursive Self-Improvement]] for the lag proposal itself.
+
+## Which parts of an experiment can be trusted
+
+[[Google Research - Rapid AI Prototyping with Model Specializer]]
+
+Model Specializer tests an earlier stage of research automation than running a sweep: finding the unit
+that must stay together across splits. Repeated claims, patient records and sentences from one abstract
+call for different groupings even when every input looks like a row of text.
+
+[[Prime Intellect - INTELLECT-5-mini and Automated Pretraining Research]]
+
+Prime Intellect's researchers retained hypothesis and experiment design while agents tuned baselines,
+explored anomalies and optimized most custom kernels. Their claim of no human intervention covers
+infrastructure during one run, not the research program that selected it.
+
+[[Clara Meister et al - In Scaling We Trust]]
+
+A search loop can record hundreds of measurements without gaining independent evidence about an
+architecture choice fixed for an entire run. Assigning placebo ratios after training revealed that more
+checkpoints made a naive significance test look more convincing. Run identifiers and shared conditions
+matter when deciding which apparent discoveries merit follow-up.
+
+[[Ethan Mollick - Machines I Built in My Sleep]]
+
+The founder study illustrates an intermediate form of research autonomy: the human chose the old
+question, while the model chose a data source and a way to compare founders across firms. Another
+model's satisfaction after revision does not independently validate the record linkage or the inference.
+
+[[Mistral - Mistral Discovery and Open Science]]
+
+The hydrodynamics demonstration starts with a chosen problem, a paper and a colleague's CUDA code.
+Turning them into an interactive experiment illustrates assistance with implementation; the team still
+supplies the question and must establish that the new simulation preserves the original dynamics.
 
 ## Open questions
 

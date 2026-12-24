@@ -2,7 +2,7 @@
 type: entity
 entity_kind: organization
 created: 2026-09-18
-updated: 2026-12-18
+updated: 2026-12-24
 tags: [entity, organization, models, inference, ai-agents, open-models]
 source_ids:
   - src-2026-09-14-alphasignal-deepseek-v4-1-flash
@@ -13,6 +13,7 @@ source_ids:
   - src-2026-11-15-anshuman-mishra-baseten-2000tps
   - src-2026-11-12-will-depue-checkpoint-forensics
   - src-2026-12-15-ian-barber-hardware-co-design
+  - src-2026-12-17-alphasignal-unsloth-deepseek-1214-ssd
 status: active
 ---
 
@@ -169,6 +170,14 @@ contradictory: the method sees initialization only and is blind to mixed cluster
 participation would be invisible. It may also have examined an earlier V4.1-Flash release than the
 -1214 checkpoint Barber calls "brand new". The vault keeps both readings and resolves neither. See
 [[Checkpoint Forensics]].
+
+## What a disk-backed package establishes
+
+[[Alpha Signal - Unsloth Runs DeepSeek Flash 1214 From SSD]]
+
+The 1214 package places the 196B Engram lookup table outside the 552B backbone count. Its disk placement
+is an Unsloth deployment choice, distinct from DeepSeek's own serving stack and from the
+checkpoint-level Terminal-Bench gain over 1017.
 
 ## Open questions
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-20
-updated: 2026-12-11
+updated: 2026-12-24
 tags:
   - concept
   - weight-editing
@@ -14,6 +14,7 @@ source_ids:
   - src-2026-11-18-toumbourou-wsp-1990s-researcher
   - src-2026-11-22-zhang-li-recursive-self-editing
   - src-2026-12-08-weightspacelabs-theta
+  - src-2026-12-21-jaff-language-model-built-by-hand
 status: active
 ---
 
@@ -140,6 +141,14 @@ final frame reads **29.1%** ("version 5 of 5") while the setup says "six recorde
 footnote gives a wider FLOP range than the body; the FLOP figures assume a ~1T-active-parameter
 model; and the **248** GPU-hours of pretraining the Theta-200M it used (**1,819** for Theta-3B) are
 not counted. The latent-optimization method is described on [[Neural Network Fundamentals]].
+
+## What programming by hand excludes and permits
+
+[[Geby Jaff - A Language Model Built by Hand]]
+
+The distinction between a weight writer and a compiler blurs in Jaff's experiment. One team could
+compile programs, the other had to type numbers individually, and their contributions were merged. The
+result shows what the combined process can build, not which writing method worked better.
 
 ## Open questions
 

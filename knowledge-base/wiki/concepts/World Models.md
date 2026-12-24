@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-02
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - world-models
@@ -19,6 +19,7 @@ source_ids:
   - src-2026-11-03-nvidia-cosmos-interactive-world-models
   - src-2026-11-11-nvidia-gr00t-2
   - src-2026-12-16-xinming-tu-compressing-the-world
+  - src-2026-12-21-alphasignal-engineering-digital-twins
 status: active
 ---
 
@@ -185,6 +186,14 @@ The third reported metric, MMRV **0.055**, is not defined in the capture.
 ## Geometry learned from text files
 
 [[Xinming Tu - Compressing the World]] gives a case of a general language model learning 3D geometry from text, with no built-in symmetry. Given a partial protein backbone as a PDB file, Claude Fable 5.2 predicts the next residue with a median angle error of **3.8°** (4.4° on proteins released after training), against 9.3° for a baseline that copies similar known fragments. Rotating the structure changes its answers by only **0.3°** (Opus 5: 1.7°; open-weight models: 12° or more). Structure models usually build this rotation-and-shift symmetry (SE(3)) into their architecture; Tu argues Fable found it in the data. Given the same coordinates as a plain table rather than a PDB file, the models lose their edge, so the file format matters. Tu also reports GPT-6.2 Astra putting a displaced protein chain back 89% of the time, about as often as a geometry solver (90%). The learning is local: without a related known structure, Fable reaches **0.37** lDDT against ESMFold's **0.87**. The measurements come from linked posts by Tu and L.T. Chen that the vault has not read, on Anthropic models outsiders cannot easily rerun. The essay's wider thesis, that one model compressing kitchens and proteins learns one shared geometry, is argued rather than shown. See [[Language Modeling as Compression]].
+
+## Engineering twins as interactive simulations
+
+[[Alpha Signal - LLM-Assisted Digital Twins for Engineers]]
+
+The engineering twins separate rendering from simulation: lake-ice growth is judged against
+observations, not the realism of the cutaway. An LLM writing the interface or solver does not make the
+underlying equation-based dynamics a learned world model.
 
 ## Open questions
 

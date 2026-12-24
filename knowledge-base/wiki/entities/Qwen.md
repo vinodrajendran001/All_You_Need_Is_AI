@@ -2,7 +2,7 @@
 type: entity
 entity_kind: model-family
 created: 2026-09-03
-updated: 2026-12-18
+updated: 2026-12-24
 tags: [entity, open-models, china, reasoning, architecture]
 source_ids:
   - src-2026-08-30-adlrocha-base-models-bottleneck
@@ -36,6 +36,7 @@ source_ids:
   - src-2026-12-12-anand-dn-qwen4-gb10
   - src-2026-12-14-alphasignal-qwen4-cloud-grade-local
   - src-2026-12-11-cloudflare-clef-2
+  - src-2026-12-18-alphasignal-loyalai-6gb
 status: active
 ---
 
@@ -396,6 +397,14 @@ Qwen3.8-Flash-Next on both agent benchmarks while trailing slightly on GPQA-Diam
 vendor-run evaluations relayed by a newsletter. Like the other derivatives on this page, their
 results are not measurements of Qwen itself; the techniques are on
 [[Model Quantization and Efficiency]] and [[Mixture of Experts]].
+
+## The runtime behind a ternary derivative
+
+[[Alpha Signal - LoyalAI Packs a 27B Agent Model Into 6GB]]
+
+Loyal 6GB retains Qwen3.8-27B's hybrid attention but changes the weight representation and tool-call
+interface. Its reported Tau3 improvement belongs to this derivative and its evaluation setup; it is not
+a result for the parent at a lower bit width.
 
 ## Related pages
 

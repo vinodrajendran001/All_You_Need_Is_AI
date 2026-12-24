@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-28
-updated: 2026-09-18
+updated: 2026-12-24
 tags:
   - concept
   - transformers
@@ -11,6 +11,7 @@ tags:
 source_ids:
   - src-2026-06-28-mayank-pratap-singh-timesformer
   - src-2026-09-14-rhoda-web-video-pretraining-robots
+  - src-2026-12-22-alphasignal-singularity-v3
 status: active
 ---
 
@@ -64,6 +65,14 @@ for physical manipulation rather than recognition. Across seven checkpoints, low
 distance on held-out web video ranks models in the same order as real-robot completion. DINO distance
 embeds 400,000 predicted and 400,000 true frames but ignores temporal ordering, so the correlation is
 promising checkpoint evidence rather than proof that the metric captures control-relevant dynamics.
+
+## How a motion comparison can hide a fidelity loss
+
+[[Alpha Signal - Singularity V3 for Motion and Dialogue]]
+
+The appearance–motion distinction matters for generation as well as recognition. Singularity V3 scored
+better on movement but worse on keeping objects stable across frames, so energetic action and accurate
+temporal tracking need separate tests. The comparison does not test divided versus joint attention.
 
 ## Open questions
 

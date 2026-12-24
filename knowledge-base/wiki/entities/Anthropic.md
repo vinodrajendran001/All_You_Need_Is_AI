@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-08-25
-updated: 2026-12-18
+updated: 2026-12-24
 entity_kind: organization
 tags:
   - entity
@@ -32,6 +32,9 @@ source_ids:
   - src-2026-12-16-xinming-tu-compressing-the-world
   - src-2026-12-10-anthropic-ai-rd-risk-update
   - src-2026-12-11-romeo-dean-deployment-lag
+  - src-2026-12-11-kakaes-ai-math-avalanche
+  - src-2026-12-09-hall-multi-agent-governance
+  - src-2026-12-21-borischerny-software-singularity
 status: active
 ---
 
@@ -354,6 +357,27 @@ Anthropic is committing to piloting at 14 days." The report's own wording counts
 training", that is, from the end of training. Dwarkesh Patel asks Anthropic to start its 14-day clock
 at public release "from its next model on", and OpenAI to match. Dean supports that change and argues
 90 days is too short. Neither Dario's essay nor Dwarkesh's post is in the vault.
+
+## Evidence from research releases and internal workflows
+
+[[Konstantin Kakaes - The AI Avalanche Continues to Sweep Over Math]]
+
+Quanta attributes the reported invariant-subspace counterexample to Anthropic. Its separate coverage of
+announcements by a mathematician at the lab distinguishes a public statement from an available proof;
+affiliation does not close that gap.
+
+[[Andrew Hall et al - The Political Economy of Multi-Agent Governance]]
+
+The lab’s account contrasts internal incidents with aggregate observations from 50,000 external Claude
+Code sessions. The latter used automated review of main-thread context, so the reported imbalance
+between adding and retiring rules is evidence about visible records, not a complete census of every
+subagent’s actions.
+
+[[borischerny.com - We Are Entering the Software Singularity]]
+
+The essay's claim about output per product engineer has a different denominator from METR's assessment
+of capability improvement in AI R&D. Writing release tooling as well as product code may shorten
+delivery without establishing the same acceleration in model research.
 
 ## Related pages
 

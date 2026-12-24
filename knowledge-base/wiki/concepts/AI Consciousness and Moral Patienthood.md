@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-24
 tags:
   - concept
   - ai-consciousness
@@ -10,6 +10,7 @@ tags:
 source_ids:
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
   - src-2026-10-06-arush-self-modeling-emergent-misalignment
+  - src-2026-12-20-shevlin-williams-soft-frontiers
 status: active
 ---
 
@@ -117,6 +118,14 @@ case". Against the precautionary option he lists prolonged uncertainty, a slide 
 personhood, weaker corrigibility, selection for displays of unhappiness, and escalating demands.
 The vault holds only this critique, not a source that defends precautionary welfare, so the
 balance on this page reflects source coverage, not a settled argument.
+
+## Embodiment changes the observer too
+
+[[Henry Shevlin and Dan Williams - What Did You Think the Singularity Would Look Like]]
+
+Shevlin expects physical presence to increase anthropomorphism while remaining sceptical about near-term
+scientific resolution of consciousness. A stronger social response is evidence about observers, not
+about subjective experience.
 
 ## Open questions
 

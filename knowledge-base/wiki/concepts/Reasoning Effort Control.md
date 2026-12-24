@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - reasoning
@@ -23,6 +23,7 @@ source_ids:
   - src-2026-12-16-splunk-token-meter
   - src-2026-12-08-dan-shapiro-search-smuggling
   - src-2026-12-15-baselabs-nibbling
+  - src-2026-12-18-kavukcuoglu-gemini-helium
 status: active
 ---
 
@@ -274,6 +275,14 @@ Cloudflare's randomized split above found that medium effort "did lose real find
 ## Trained effort levels: low effort after RL beats xhigh before it
 
 [[Base Labs - Nibbling - Open-source Post-training of Inkling 2 Small]] trained across reasoning efforts with per-environment linear length penalties. For software engineering, each attempt got a random effort between low and xhigh. For STEM, budgets started at the 75th percentile of Inkling's rewarded rollout lengths, and only correct answers over budget were penalised. Averaged over 18 candidate environments, going from medium to xhigh cost Inkling 2 Small 24K more tokens per attempt for +0.02 score. After training, on held-out tasks from the training distribution, Nibbling at low effort scored 69.3 with 8.0K tokens against Inkling at xhigh's 61.3 with 43.4K. On four STEM environments, training only at low and high effort for 250 updates also improved the untrained minimal, medium and xhigh levels (+0.21, +0.13, +0.17). The authors tried one penalty per effort level and found it "led to excessively early stopping on hard tasks", so they accepted per-environment penalties despite calling them theoretically sub-optimal. The in-distribution result does not fully transfer: on 15 unseen benchmarks the authors report that "efficiency generalized quite well" but "the accuracy gains were largely erased". All results are first-party, from a company that sells the platforms used, and the held-out sets are small.
+
+## Helium comparisons at different operating points
+
+[[Koray Kavukcuoglu - Introducing Gemini Helium]]
+
+Helium's default-versus-Hydrogen's-best comparison holds the reported intelligence score fixed and
+counts output tokens. The medium-effort cost saving and xhigh speedup answer different questions and
+cannot be combined into a single operating point.
 
 ## Open questions
 

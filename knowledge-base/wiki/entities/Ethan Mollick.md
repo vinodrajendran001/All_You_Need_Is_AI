@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-24
 entity_kind: person
 tags:
   - entity
@@ -11,6 +11,7 @@ tags:
 source_ids:
   - src-2026-10-01-mollick-dot-swarm
   - src-2026-11-10-mollick-fable-5-2-jagged-agi
+  - src-2026-12-22-ethan-mollick-machines-built-in-my-sleep
 status: active
 ---
 
@@ -66,6 +67,15 @@ itself.
   "no human has fully checked", and it was not actually preregistered as Mollick had asked. The
   vault records both as his accounts. See [[AI for Mathematical Discovery]] and
   [[Automated AI Research]].
+
+## How task difficulty changes the delegation claim
+
+[[Ethan Mollick - Machines I Built in My Sleep]]
+
+The December account gives his earlier jagged-frontier argument two moving parts: the same occupation
+can contain routine and deliberately complicated tasks, and evaluators disagree about what counts as
+finished. His classroom redesign also shows a decision he reclaimed even when the generated system
+appeared functional.
 
 ## Related pages
 

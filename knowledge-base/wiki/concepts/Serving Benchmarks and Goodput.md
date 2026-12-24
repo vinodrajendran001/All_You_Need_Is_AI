@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-26
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - benchmarks
@@ -34,6 +34,7 @@ source_ids:
   - src-2026-11-19-intelligentlearn-inference-systems-part-3
   - src-2026-11-24-intelligentlearn-inference-systems-part-4
   - src-2026-12-12-wenyao-gao-inference-advantage-half-life
+  - src-2026-12-22-fireworks-flex-spot
 status: active
 ---
 
@@ -480,6 +481,14 @@ gain in interactivity is worth, and the answer differs for "a coding agent, a ch
 assistant." This is the vault's goodput warning restated for agent optimizers. A metric with no
 explicit trade-off will be gamed by the agent optimizing it, not only by a vendor. It is argued, not
 measured.
+
+## What a background job pays for waiting
+
+[[Fireworks AI - Flex and Spot for Background Agents]]
+
+A background benchmark can count successful jobs delivered by morning per dollar. Measuring only the
+roughly 100 tokens per second quoted for running Flash 1214 Flex requests would miss admission delays,
+abandoned work and the cost of fallback.
 
 ## Open questions
 

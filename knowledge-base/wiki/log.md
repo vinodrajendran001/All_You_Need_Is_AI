@@ -1,7 +1,7 @@
 ---
 type: log
 created: 2026-05-08
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - log
 source_ids:
@@ -575,6 +575,51 @@ source_ids:
   - src-2026-12-10-anthropic-ai-rd-risk-update
   - src-2026-12-15-metr-conceal-detect-off-task-actions
   - src-2026-12-17-openai-dynamic-weird-machine-programming
+  - src-2026-12-21-jaff-language-model-built-by-hand
+  - src-2026-12-24-gil-ai-acceleration
+  - src-2026-12-22-alphasignal-singularity-v3
+  - src-2026-12-24-openai-safety-cases-update
+  - src-2026-12-18-google-research-model-specializer
+  - src-2026-12-20-bittersecurity-decepticon-scope
+  - src-2026-11-13-aq-software-factory-claude-code-codex
+  - src-2026-12-11-williams-wang-agent-topology
+  - src-2026-12-22-fireworks-flex-spot
+  - src-2026-12-23-miroshnikov-decomposition
+  - src-2026-12-12-shirey-et-al-multi-agent-coding-guardrails
+  - src-2026-12-17-comet-opik-guardrails
+  - src-2025-12-07-avi-chawla-ai-engineering-foundations
+  - src-2026-12-11-cruz-opik-trace-storage
+  - src-2026-12-24-alpha-signal-looped-transformers-local-ai
+  - src-2026-12-20-sitong-influence-coworkers-agents
+  - src-2026-12-22-chen-kay-chatgpt-intelligent-ui
+  - src-2026-12-23-eaternity-aws-hetzner
+  - src-2026-12-22-prime-intellect-intellect-5-mini
+  - src-2026-12-21-meister-et-al-in-scaling-we-trust
+  - src-2026-12-18-kavukcuoglu-gemini-helium
+  - src-2026-12-20-thinking-machines-inkling-interaction
+  - src-2026-12-18-alphasignal-loyalai-6gb
+  - src-2026-12-22-ethan-mollick-machines-built-in-my-sleep
+  - src-2026-12-17-ghosh-solaiman-evaluation-ecosystem
+  - src-2026-12-18-raschka-mistral-5-architecture
+  - src-2026-12-22-mistral-discovery
+  - src-2026-12-18-meta-muse-glimmer-1-5
+  - src-2026-12-23-hsiao-favorite-software
+  - src-2026-12-20-acharya-nvidia-noca
+  - src-2026-12-17-cognition-neon-vs-opus
+  - src-2026-12-23-eynard-learning-from-traces
+  - src-2026-12-18-yue-skydive-loop
+  - src-2026-12-17-hugging-face-smolswarm
+  - src-2026-12-20-addy-osmani-testing-coding-agents
+  - src-2026-12-11-kakaes-ai-math-avalanche
+  - src-2026-12-17-georgios-konstantopoulos-liquid-software
+  - src-2026-12-09-hall-multi-agent-governance
+  - src-2026-12-07-carl-intellectual-life
+  - src-2026-12-21-alphasignal-engineering-digital-twins
+  - src-2026-12-17-alphasignal-unsloth-deepseek-1214-ssd
+  - src-2026-12-21-borischerny-software-singularity
+  - src-2026-12-20-shevlin-williams-soft-frontiers
+  - src-2026-12-17-siddhant-khare-agent-pr-rework
+  - src-2026-12-24-dmtrkovalenko-fframes
 status: active
 ---
 
@@ -3971,3 +4016,97 @@ Updated [[Post Archive]] with the new row and topics, and added a [[Model Routin
 Index and overview totals advance to **891 typed wiki pages**. The **544 source summaries**,
 **570 source IDs**, **154 concepts**, **114 entities**, and **52 lint reports** are unchanged. The
 post declares no source IDs. Raw captures, evidence pages, and earlier posts were not changed.
+
+## [2026-12-24] ingest | Agent Coordination, Local Inference Budgets, Training Decisions and Post-Merge Evidence
+
+Reviewed **48 new Markdown captures** under `raw/sources/`. Added **45 source summaries** and
+**45 source IDs**, created [[Opik]], and integrated evidence into **59 existing concepts** and
+**17 existing entities**. The new summaries link directly to their immutable captures.
+
+Three captures did not add evidence IDs:
+
+- [[knowledge-base/raw/sources/Open-sourcing the new security-audit skill Built from the bugs we found and the ones we missed 1]] is the December 20 recapture of
+  [[Cloudflare - Open-Sourcing the New Security-Audit Skill]]. The article is unchanged apart from tracking
+  parameters and capture metadata. Both captures now point into the same evidence record.
+- [[knowledge-base/raw/sources/Carrier Lab]] is a private cellular-network tutorial without a material AI
+  connection. Deferred outside the current scope.
+- [[knowledge-base/raw/sources/Meta's Muse Glimmer 1.5 Gets Uncensored 30B Build With Near-Zero Refusals]] contains only
+  a newsletter tracking redirect. No article text or canonical permalink was captured; no claims
+  were inferred from its filename. It is not the first-party release in [[Meta Superintelligence Labs - Muse Glimmer 1.5 for Local Agents]].
+
+Attribution and completeness: [[Elad Gil - AI 10X Acceleration in 2027]] and [[Alpha Signal - How Looped Transformers Are Reshaping Local AI]]
+lack canonical metadata. Both use the ingest date for their IDs and explain the attribution clues.
+[[Avi Chawla - Foundations of AI Engineering and LLMs]] is partial. Missing publication dates otherwise use capture dates.
+The Aporia byline and both authors of the year-end essays are preserved from the text.
+
+The main comparisons are team behaviour versus individual scores, a model download versus its
+working memory, benchmark fit versus recipe selection, and merged changes versus subsequent
+repairs. [[AI Knowledge Base Overview#December 24 additions]] connects these cases. The complete
+batch is also listed under [[index#December 24, 2026 batch]].
+
+**Training, architecture and research**
+
+- [[Geby Jaff - A Language Model Built by Hand]]
+- [[Google Research - Rapid AI Prototyping with Model Specializer]]
+- [[Alpha Signal - How Looped Transformers Are Reshaping Local AI]]
+- [[Prime Intellect - INTELLECT-5-mini and Automated Pretraining Research]]
+- [[Clara Meister et al - In Scaling We Trust]]
+- [[Sebastian Raschka - Mistral 5 Architecture Notes]]
+- [[Hugging Face - SmolSwarm and Collaborative Self-Distillation]]
+
+**Inference, local models and deployment**
+
+- [[Fireworks AI - Flex and Spot for Background Agents]]
+- [[Koray Kavukcuoglu - Introducing Gemini Helium]]
+- [[Alpha Signal - LoyalAI Packs a 27B Agent Model Into 6GB]]
+- [[Meta Superintelligence Labs - Muse Glimmer 1.5 for Local Agents]]
+- [[Alpha Signal - Unsloth Runs DeepSeek Flash 1214 From SSD]]
+- [[Yuri Miroshnikov - Decomposition Is Not Microservices]]
+- [[Andres Cruz - Rebuilding Opik Trace Storage]]
+- [[Eaternity - From AWS to Hetzner in Three Weeks]]
+
+**Agents, authority and evaluation**
+
+- [[OpenAI - An Update on Safety Cases]]
+- [[BitterSecurity - Decepticon Governance and Scope]]
+- [[Drake Williams and Maya Wang - Choose the Right Topology for AI Agents]]
+- [[Aliaksandr Kuzmik and Parthiv Mathur - Opik Guardrails]]
+- [[Avi Chawla - Foundations of AI Engineering and LLMs]]
+- [[Avijit Ghosh and Irene Solaiman - Mapping the AI Evaluation Ecosystem]]
+- [[Akruti Acharya - NVIDIA NOCA and Computer Use Authority]]
+- [[Cognition - Neon vs Opus in Live Devin Sessions]]
+- [[Andrew Hall et al - The Political Economy of Multi-Agent Governance]]
+
+**Interfaces and interaction**
+
+- [[Alpha Signal - Singularity V3 for Motion and Dialogue]]
+- [[Andrew Chen and Ethan Kay - How We Built Intelligent UI in ChatGPT]]
+- [[Thinking Machines - Introducing Inkling Interaction]]
+- [[Davide Eynard - On AI Reverse Engineering]]
+- [[Alexander Yue - Timing the Skydive Computer Use Loop]]
+- [[Georgios Konstantopoulos - The Dawn of Liquid Software]]
+- [[dmtrKovalenko - fframes]]
+
+**Software delivery and review**
+
+- [[AQ - Build a Software Factory with Claude Code and Codex]]
+- [[Joe Shirey et al - Designing Better Loops for Multi-Agent Coding]]
+- [[@sitong - How to Influence Your Coworker’s Agents]]
+- [[Ethan Mollick - Machines I Built in My Sleep]]
+- [[Luke Hsiao - My Favorite Software in 2026]]
+- [[Addy Osmani - Testing for Coding Agents]]
+- [[borischerny.com - We Are Entering the Software Singularity]]
+- [[Siddhant Khare - What Happens After an Agent Pull Request Merges]]
+
+**Science, adoption and forecasts**
+
+- [[Elad Gil - AI 10X Acceleration in 2027]]
+- [[Mistral - Mistral Discovery and Open Science]]
+- [[Konstantin Kakaes - The AI Avalanche Continues to Sweep Over Math]]
+- [[Noah Carl - The Strange Death of Intellectual Life]]
+- [[Alpha Signal - LLM-Assisted Digital Twins for Engineers]]
+- [[Henry Shevlin and Dan Williams - What Did You Think the Singularity Would Look Like]]
+
+The wiki now has **937 typed pages**, including **589 source summaries** representing **615 source
+IDs**, **154 concepts**, **115 entities** and **52 lint reports**. Raw inventory: **625 top-level
+Markdown captures**, **696 files** excluding Obsidian settings. No raw files or posts were edited.

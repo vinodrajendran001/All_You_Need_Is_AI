@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-24
 entity_kind: organization
 tags:
   - entity
@@ -11,6 +11,8 @@ tags:
 source_ids:
   - src-2026-11-02-alphasignal-timestral
   - src-2026-09-09-mistral-legacy-code-modernization
+  - src-2026-12-18-raschka-mistral-5-architecture
+  - src-2026-12-22-mistral-discovery
 status: active
 ---
 
@@ -48,6 +50,21 @@ steps from **2,048** observations in **17 milliseconds** on eight CPU threads. S
   Mistral is one first-party engineering post and one secondary product report.
 - Timestral's Decoupled Horizon Forecasting method and synthetic-then-mixed pretraining are
   described only at newsletter depth; the vault has no Mistral technical report on it.
+
+## What the preview architecture and science programme establish
+
+[[Sebastian Raschka - Mistral 5 Architecture Notes]]
+
+The Mistral 5 previews extend the company's model work to general-purpose hybrids jointly pretrained
+with NVIDIA's Nemotron team and post-trained by Mistral. The 422B Flash and 95B Nano activate about 24B
+and 7B parameters per token respectively, which describes computation more closely than the memory
+needed to load them.
+
+[[Mistral - Mistral Discovery and Open Science]]
+
+Discovery extends Mistral's specialist-model work beyond forecasting time series to predicting physical
+fields. The ASML pressure and velocity predictor is an existing example; the CERN collision model is a
+stated intention, not another released system.
 
 ## Related pages
 

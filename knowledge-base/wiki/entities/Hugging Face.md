@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-08-25
-updated: 2026-12-18
+updated: 2026-12-24
 entity_kind: organization
 tags:
   - entity
@@ -22,6 +22,8 @@ source_ids:
   - src-2026-12-08-weightspacelabs-theta
   - src-2026-12-15-huggingface-diffusersjs
   - src-2026-12-16-huggingface-tokenizers-v1
+  - src-2026-12-17-ghosh-solaiman-evaluation-ecosystem
+  - src-2026-12-17-hugging-face-smolswarm
 status: active
 ---
 
@@ -144,6 +146,21 @@ on [[Weight-Space Programming]].
 ## December 2026: the browser and the tokenizer as first-class targets
 
 Two December releases push Hugging Face's libraries outside Python. [[Hugging Face - Introducing Diffusers.js]] ports the Diffusers API to JavaScript on the company's own `@huggingface/kernels` WebGPU kernels (257 at release). It follows Transformers.js, which "was downloaded over 24.5 million times on npm" in October 2026. [[Hugging Face - tokenizers v1.0.0 Faster Correct Everywhere]] ships `tokenizers` 1.0.0, "up to 50× faster than 0.23", with WebAssembly bindings under 2 MB and a parity survey of 3,611 Hub tokenizers (99.99% identical IDs). Both use the Hub as their test corpus: curated checkpoints checked against Python in one case, the most-downloaded tokenizers in the other. Both are explicitly early: Diffusers.js is a preview, and transformers still uses tokenizers 0.23. See [[Diffusion Models]], [[SIMD]] and [[Software Performance Engineering]].
+
+## Opening evaluations and training cooperative teams
+
+[[Avijit Ghosh and Irene Solaiman - Mapping the AI Evaluation Ecosystem]]
+
+The evaluator directory extends Hugging Face’s measurement work from leaderboard results to the
+institutions producing them. Its contrast between academic and commercial publication of tools and
+benchmarks shows why a Hub search alone would give a misleading picture of who saw unreleased models.
+
+[[Hugging Face - SmolSwarm and Collaborative Self-Distillation]]
+
+SmolSwarm pairs an open checkpoint with filtered training traces and evaluation code. The evaluation
+reports aggregate generated tokens including messages separately from a replay of the longest chain of
+dependent work, allowing the cost of communication and the benefit of parallelism to be examined
+independently.
 
 ## Related pages
 

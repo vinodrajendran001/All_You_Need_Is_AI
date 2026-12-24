@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-24
 source_id: src-2026-12-10-cloudflare-security-audit-skill
 source_title: "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed"
 source_author: "Cloudflare"
@@ -127,6 +127,8 @@ posture of code they did not touch.
 ## Raw capture
 
 - [[knowledge-base/raw/sources/Open-sourcing the new security-audit skill Built from the bugs we found and the ones we missed]]
+- [[knowledge-base/raw/sources/Open-sourcing the new security-audit skill Built from the bugs we found and the ones we missed 1]]
+  Recaptured December 20 with tracking parameters and a different capture date. Same article, no new evidence ID.
 
 ## Citations
 

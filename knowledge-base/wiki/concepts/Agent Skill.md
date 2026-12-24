@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-22
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - ai-agents
@@ -43,6 +43,7 @@ source_ids:
   - src-2026-12-10-cloudflare-security-audit-skill
   - src-2026-12-13-randal-olson-superpowers-plugin
   - src-2026-12-10-google-deepmind-alphafold-kinome
+  - src-2026-12-23-hsiao-favorite-software
 status: active
 ---
 
@@ -438,6 +439,13 @@ AlphaGenome. The single demonstration is a Gemini agent that traced tumor-suppre
 through kinase signaling to a metabolic regulator. It recovered "a biologically established pathway
 whose kinase link is easily missed by peptide-screen models". That is one unquantified example. The
 skill's contents, loading behavior and any evaluation are not described.
+
+## Selecting procedures under a context budget
+
+[[Luke Hsiao - My Favorite Software in 2026]]
+
+Hsiao describes a practical upper bound on instruction loading: he prefers a focused set to giving the
+agent every procedure at once. This is a selection hypothesis, not evidence for a universal skill count.
 
 ## Open questions
 

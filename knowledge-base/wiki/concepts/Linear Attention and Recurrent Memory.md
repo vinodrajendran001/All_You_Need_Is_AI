@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-03
-updated: 2026-12-18
+updated: 2026-12-24
 tags: [concept, transformers, attention, memory]
 source_ids:
   - src-2026-07-27-neural-avb-looped-transformers
@@ -21,6 +21,7 @@ source_ids:
   - src-2026-12-04-huggingface-welcome-qwen4
   - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
   - src-2026-12-14-alphasignal-qwen4-cloud-grade-local
+  - src-2026-12-18-raschka-mistral-5-architecture
 status: active
 ---
 
@@ -288,6 +289,14 @@ for GDN_ATTN" ([[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GP
 [[Inference Determinism]].
 
 [[Alpha Signal - How Qwen4-35B Brings Cloud-Grade Intelligence to Your Device]] adds one memory figure for this hybrid: "In vLLM, a 1-million-token context takes 8 GiB of memory instead of 80 GiB under full-precision attention." It attributes this to the 10 QSA layers keeping a KV cache across 40 layers, while the Gated DeltaNet layers hold a fixed-size state. The baseline is not defined: neither the dtype nor whether it means all 40 layers as full attention is stated. The figure is relayed without a source, so it is an order-of-magnitude illustration rather than a measurement.
+
+## Recurrent updates in the Mistral 5 previews
+
+[[Sebastian Raschka - Mistral 5 Architecture Notes]]
+
+Nano pairs 32 recurrent blocks with eight sparse softmax blocks. The 4:1 ratio hides a second design
+choice: each Gated DeltaProduct block updates its memory three times before reading, so fixed state size
+need not imply a single write per token.
 
 ## Open questions
 

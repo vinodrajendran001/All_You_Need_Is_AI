@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-16
-updated: 2026-12-18
+updated: 2026-12-24
 tags: [concept, software-architecture, extensibility, state]
 source_ids:
   - src-2026-08-20-jeremy-morrell-extensible-software
@@ -11,6 +11,9 @@ source_ids:
   - src-2026-11-13-william-hu-always-on-agents
   - src-2026-11-26-philipp-schmid-mcp-2027
   - src-2026-12-14-stratechery-ai-computers
+  - src-2026-12-22-chen-kay-chatgpt-intelligent-ui
+  - src-2026-12-17-georgios-konstantopoulos-liquid-software
+  - src-2026-12-21-alphasignal-engineering-digital-twins
 status: active
 ---
 
@@ -137,6 +140,27 @@ and status on a workbench screen, any TV and an iOS app where items "can have im
 responses". That puts the generated surface outside any single app or device. This is one power
 user's custom rig and a strategy argument, not an adoption measurement. The essay does not address
 the state-durability and host-trust problems recorded above.
+
+## What the generated interface must preserve
+
+[[Andrew Chen and Ethan Kay - How We Built Intelligent UI in ChatGPT]]
+
+Chen and Kay supply first-party evidence for a distinction the web observations could only partly
+resolve: the server can close a partial component for display, but the client must preserve its identity
+when the next program arrives. A control that renders promptly yet resets after a user moves it fails
+the second contract.
+
+[[Georgios Konstantopoulos - The Dawn of Liquid Software]]
+
+A design system can limit what varies without forcing every user to become a designer. This qualifies
+the prediction that generated surfaces will replace apps: reusable components make customization
+possible but do not establish demand for it.
+
+[[Alpha Signal - LLM-Assisted Digital Twins for Engineers]]
+
+The distillation twin places observed and inferred quantities in synchronized views and colors estimates
+by uncertainty. The interface must preserve where each value came from, or a convincing rendering can
+make an estimate look like a sensor reading.
 
 ## Open questions
 

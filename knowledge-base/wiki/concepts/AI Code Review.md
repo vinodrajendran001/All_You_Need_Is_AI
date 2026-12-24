@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-13
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - code-review
@@ -28,6 +28,9 @@ source_ids:
   - src-2026-12-16-lydia-hallie-claude-code-best-practices
   - src-2026-12-14-jon-williams-loop-engineering-principles
   - src-2026-12-14-meta-ai-research-code-proof
+  - src-2026-11-13-aq-software-factory-claude-code-codex
+  - src-2026-12-12-shirey-et-al-multi-agent-coding-guardrails
+  - src-2026-12-17-siddhant-khare-agent-pr-rework
 status: active
 ---
 
@@ -348,6 +351,27 @@ critical part of an 8th and missed 2, at "about $19 a repo". Runs agreed on "nea
 bugs they found". The only comparison is an unnamed open-source tool at "roughly 50%", with no
 per-tool data. See [[Agent Skill]] for the skill-versus-harness reading and [[Cloudflare]] for the
 deployment.
+
+## From independent review to post-merge evidence
+
+[[AQ - Build a Software Factory with Claude Code and Codex]]
+
+The evidence block also needs a revision identifier. A clean verdict on an earlier head cannot authorize
+a later commit, and a reviewer unable to run its tools has a different evidentiary basis from one that
+reran the checks.
+
+[[Joe Shirey et al - Designing Better Loops for Multi-Agent Coding]]
+
+Closing 149 of 149 flagged requirements would look perfect in a findings dashboard. The unflagged set
+failed at 6.8% versus 5.1% without the gate, which makes sampling untouched requirements a necessary
+complement to tracking review resolution.
+
+[[Siddhant Khare - What Happens After an Agent Pull Request Merges]]
+
+An approval is a weak proxy for what review prevented. Within repositories the recorded human-review
+association for agent changes was −0.9 percentage points (95% interval −3.8 to +2.1), whereas green CI
+was associated with −2.3 points. Neither comparison accounts for every reason a risky change might
+attract review.
 
 ## Open questions
 

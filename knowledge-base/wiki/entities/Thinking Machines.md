@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-07-03
-updated: 2026-12-18
+updated: 2026-12-24
 entity_kind: organization
 tags:
   - entity
@@ -23,6 +23,7 @@ source_ids:
   - src-2026-12-02-rnikhil-inkling-2-mini
   - src-2026-12-12-sid-black-base-model-reversion
   - src-2026-12-15-baselabs-nibbling
+  - src-2026-12-20-thinking-machines-inkling-interaction
 status: active
 ---
 
@@ -119,6 +120,14 @@ from the outside; see the Notes.
   never used more output tokens than Inkling (fewer on 14, one tied at about 3K) but moved scores both
   ways (for example SWE-bench Pro 60.1 → 59.0, BrokenArXiv 58.8 → 64.1). These are Base Labs'
   evaluations, not Thinking Machines'. See [[Baseten]].
+
+## Inkling Interaction and the limits of the live demo
+
+[[Thinking Machines - Introducing Inkling Interaction]]
+
+The earlier interaction-model preview split fast conversation from slow reasoning. The lab now describes
+Inkling Interaction as the coordinator of several backend sessions and reports standalone scores
+separately, making it possible to ask which capabilities actually require a second model.
 
 ## Related pages
 

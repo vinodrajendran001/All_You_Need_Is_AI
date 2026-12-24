@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-03
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - evaluation
@@ -40,6 +40,8 @@ source_ids:
   - src-2026-12-14-lukas-marquardt-postmortems-eval-set
   - src-2026-12-14-meta-ai-research-code-proof
   - src-2026-12-10-yehuda-cohen-outrun-ai
+  - src-2026-12-12-shirey-et-al-multi-agent-coding-guardrails
+  - src-2026-12-20-addy-osmani-testing-coding-agents
 status: active
 ---
 
@@ -538,6 +540,20 @@ to verification, is relayed from [[Lauren Tan]].
 ## Tests as the boundary, with human approval to change them
 
 [[Yehuda Cohen - On Trying to Outrun AI]] gives a services-firm manager's QA rule for agent-built systems: "define the domain model, interfaces and tests early", and encode existing behaviour at system boundaries "in a very rigorous test suite" to "capture any changes in behavior." After that, "changing test conditions should require a human approval accompanied by a rationale." *Vault reading:* the rule guards against an agent changing the test instead of the code, the same risk as the unchanged-reference rule under "Who checks the oracle" above. Cohen also thinks agentic review "may be sufficient when combined with rigorous testing, and possibly formal software verification", and warns that his recommendations "might age like milk". This is a first-person guideline with no reported catch rate or failure data.
+
+## Independent checks on what the tests miss
+
+[[Joe Shirey et al - Designing Better Loops for Multi-Agent Coding]]
+
+A second grader adds little if it shares the builder's blind spots. Here 27 of 37 self-passing runs
+failed hidden checks; returning specific surviving mutations for repair while withholding others gave a
+separate measure of improvement in the tests themselves.
+
+[[Addy Osmani - Testing for Coding Agents]]
+
+The unchanged-test rule needs a sensitivity check as well as protection against edits. A deliberately
+broken checkout should fail, and a property such as non-negativity needs a companion that rejects a cart
+returning zero for every purchase.
 
 ## Open questions
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-21
-updated: 2026-11-27
+updated: 2026-12-24
 tags:
   - concept
   - machine-learning
@@ -29,6 +29,7 @@ source_ids:
   - src-2026-11-18-meta-ads-technique-propagation
   - src-2026-11-25-vinod-kv-cache-aware-routing-reproduction
   - src-2026-11-24-bytebytego-doordash-dispatch
+  - src-2026-12-11-cruz-opik-trace-storage
 status: active
 ---
 
@@ -310,6 +311,14 @@ early. Meta reports "a median 4x reduction in training compute across select com
 estimated $45M+ in compute savings by the end of the year". Both are first-party; the first is a
 median over an undescribed selection and the second a projection. No scheduler design or utilisation
 figure is given.
+
+## A trace store partitioned by time and project
+
+[[Andres Cruz - Rebuilding Opik Trace Storage]]
+
+Opik located a project’s traces and spans on the same shard while tiering by recency. The two choices
+solve different problems: local joins and SSD cost. Fewer than one in a thousand queries reached object
+storage in this workload; a historical replay workload could invert that trade.
 
 ## Related pages
 

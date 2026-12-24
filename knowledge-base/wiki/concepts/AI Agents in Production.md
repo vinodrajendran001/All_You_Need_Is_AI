@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-21
-updated: 2026-11-27
+updated: 2026-12-24
 tags:
   - concept
   - ai-agents
@@ -57,6 +57,7 @@ source_ids:
   - src-2026-11-08-rastogi-agentcore-enterprise-part-2
   - src-2026-11-10-nizzyabi-instinct-teardown
   - src-2026-11-13-william-hu-always-on-agents
+  - src-2025-12-07-avi-chawla-ai-engineering-foundations
 status: active
 ---
 
@@ -508,6 +509,14 @@ It names the pieces but measures none of them. The prompt-injection check is def
 specified, the message-volume evals are not described, and the guide's only number is a model-cost
 comparison on an unnamed benchmark (see [[Anthropic]]; for the permission design, see
 [[Agent Security and Governance]]).
+
+## What remains with the application team
+
+[[Avi Chawla - Foundations of AI Engineering and LLMs]]
+
+The split between reasoning and tools describes the runtime, while Chawla’s layers identify who can fix
+a failure. A bad answer can reflect missing application context, a model adaptation problem or
+unavailable retrieval infrastructure, even when the same agent presents all three to the user.
 
 ## Related pages
 

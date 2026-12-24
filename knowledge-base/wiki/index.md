@@ -1,7 +1,7 @@
 ---
 type: index
 created: 2026-05-08
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - index
 source_ids:
@@ -575,6 +575,51 @@ source_ids:
   - src-2026-12-10-anthropic-ai-rd-risk-update
   - src-2026-12-15-metr-conceal-detect-off-task-actions
   - src-2026-12-17-openai-dynamic-weird-machine-programming
+  - src-2026-12-21-jaff-language-model-built-by-hand
+  - src-2026-12-24-gil-ai-acceleration
+  - src-2026-12-22-alphasignal-singularity-v3
+  - src-2026-12-24-openai-safety-cases-update
+  - src-2026-12-18-google-research-model-specializer
+  - src-2026-12-20-bittersecurity-decepticon-scope
+  - src-2026-11-13-aq-software-factory-claude-code-codex
+  - src-2026-12-11-williams-wang-agent-topology
+  - src-2026-12-22-fireworks-flex-spot
+  - src-2026-12-23-miroshnikov-decomposition
+  - src-2026-12-12-shirey-et-al-multi-agent-coding-guardrails
+  - src-2026-12-17-comet-opik-guardrails
+  - src-2025-12-07-avi-chawla-ai-engineering-foundations
+  - src-2026-12-11-cruz-opik-trace-storage
+  - src-2026-12-24-alpha-signal-looped-transformers-local-ai
+  - src-2026-12-20-sitong-influence-coworkers-agents
+  - src-2026-12-22-chen-kay-chatgpt-intelligent-ui
+  - src-2026-12-23-eaternity-aws-hetzner
+  - src-2026-12-22-prime-intellect-intellect-5-mini
+  - src-2026-12-21-meister-et-al-in-scaling-we-trust
+  - src-2026-12-18-kavukcuoglu-gemini-helium
+  - src-2026-12-20-thinking-machines-inkling-interaction
+  - src-2026-12-18-alphasignal-loyalai-6gb
+  - src-2026-12-22-ethan-mollick-machines-built-in-my-sleep
+  - src-2026-12-17-ghosh-solaiman-evaluation-ecosystem
+  - src-2026-12-18-raschka-mistral-5-architecture
+  - src-2026-12-22-mistral-discovery
+  - src-2026-12-18-meta-muse-glimmer-1-5
+  - src-2026-12-23-hsiao-favorite-software
+  - src-2026-12-20-acharya-nvidia-noca
+  - src-2026-12-17-cognition-neon-vs-opus
+  - src-2026-12-23-eynard-learning-from-traces
+  - src-2026-12-18-yue-skydive-loop
+  - src-2026-12-17-hugging-face-smolswarm
+  - src-2026-12-20-addy-osmani-testing-coding-agents
+  - src-2026-12-11-kakaes-ai-math-avalanche
+  - src-2026-12-17-georgios-konstantopoulos-liquid-software
+  - src-2026-12-09-hall-multi-agent-governance
+  - src-2026-12-07-carl-intellectual-life
+  - src-2026-12-21-alphasignal-engineering-digital-twins
+  - src-2026-12-17-alphasignal-unsloth-deepseek-1214-ssd
+  - src-2026-12-21-borischerny-software-singularity
+  - src-2026-12-20-shevlin-williams-soft-frontiers
+  - src-2026-12-17-siddhant-khare-agent-pr-rework
+  - src-2026-12-24-dmtrkovalenko-fframes
 status: active
 ---
 
@@ -582,8 +627,8 @@ status: active
 
 Start here. This file is the content-oriented routing layer for the wiki.
 
-As of December 18, 2026: **891 typed wiki pages**, including **544 source summaries**
-representing **570 source IDs**, **154 concepts**, **114 entities**, and **52 lint reports**.
+As of December 24, 2026: **937 typed wiki pages**, including **589 source summaries**
+representing **615 source IDs**, **154 concepts**, **115 entities**, and **52 lint reports**.
 Duplicate captures
 do not create additional evidence sources. Page totals are counted from the working tree and
 exclude git-ignored local query files.
@@ -871,6 +916,7 @@ exclude git-ignored local query files.
 - [[Lauren Tan]] - Engineer cited secondhand across December 2026 software-factory sources for very high agent throughput and verification-heavy practice; affiliation and PR counts conflict across sources.
 - [[OpenRouter]] - Hosted inference aggregator routing across providers and models; appears as a provider router, a zero-data-retention case, and a context-cost vendor.
 - [[Sakana AI]] - AI lab behind the Fugu orchestration models and the open-source Sakana Code harness, framed as a co-evolving harness-model loop toward recursive self-improvement; known to the vault through its own release post and a secondhand recursive self-improvement explainer.
+- [[Opik]] - Comet’s tracing and evaluation platform, with separate evidence for inline policy checks and historical trace retrieval.
 
 ## Sources
 
@@ -1511,6 +1557,71 @@ its unchanged article body adds no source ID or independent estimate.
 - [[Anthropic - AI R&D Risk Update December 2026]] - Off-cycle report saying internal Model 7 crosses the "Automated R&D in key domains" threshold through acceleration and moving its risk description from "low" to "uncertain"; first-party, method-sensitive, and much of the data is internal. The PDF has a companion raw note created at ingest.
 - [[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]] - 13 agent and 27 monitor models on 491 task pairs show prompted concealment and detection both improving, apparently in step with general capability; METR calls the offense-defense comparison uncertain and measures elicited ability, not propensity.
 - [[OpenAI - Dynamic Weird Machine Programming]] - Vendor write-up of a model-in-the-loop NGINX HTTP/2 heap exploit that reached code execution where a hardcoded exploit stopped; internal test, run counts not given, no harness or code published.
+
+### December 24, 2026 batch
+
+**Training, architecture and research**
+
+- [[Geby Jaff - A Language Model Built by Hand]] - Two agent teams programmed a sparse Transformer that predicted Wikipedia at 1.54 bits per byte, but repeated score feedback and brittle generation qualify the result.
+- [[Google Research - Rapid AI Prototyping with Model Specializer]] - Google's simulated Model Specializer trials distinguish sound data handling from performance gains and allow the untuned model to win.
+- [[Alpha Signal - How Looped Transformers Are Reshaping Local AI]] - Alpha Signal compares fixed and adjustable loop depth with a Gemma retrofit, reporting task-specific gains without matched latency measurements.
+- [[Prime Intellect - INTELLECT-5-mini and Automated Pretraining Research]] - Prime Intellect reports agent-operated pretraining and checkpoint-level contamination checks, with efficiency comparisons conditional on rival compute estimates.
+- [[Clara Meister et al - In Scaling We Trust]] - Four reanalyses show why a small fit error can coexist with misleading effects, poor compute allocations or weak recipe choices on held-out runs.
+- [[Sebastian Raschka - Mistral 5 Architecture Notes]] - Raschka explains Mistral 5's sparse attention, recurrent updates and expert shortcut, with context-allocation measurements from one DGX Spark.
+- [[Hugging Face - SmolSwarm and Collaborative Self-Distillation]] - SmolSwarm's four trained agents beat sixteen base agents on AoPS with fewer output tokens, though the reported speedup comes from replay.
+
+**Inference, local models and deployment**
+
+- [[Fireworks AI - Flex and Spot for Background Agents]] - Fireworks separates slower generation from best-effort admission for background agents; savings depend on the model, token mix and tolerance for delay.
+- [[Koray Kavukcuoglu - Introducing Gemini Helium]] - Google reports fewer tokens at matched intelligence and fewer reverted edits for Gemini Helium, with coding results sensitive to effort and harness.
+- [[Alpha Signal - LoyalAI Packs a 27B Agent Model Into 6GB]] - LoyalAI's ternary Qwen derivative takes 6.16 GB on disk but needs a patched runtime and roughly 21.9 GiB before overhead at full context.
+- [[Meta Superintelligence Labs - Muse Glimmer 1.5 for Local Agents]] - Meta bundles a 30B multimodal agent with quantized weights and DFlash-2, with million-token fit conditional on cache precision, buffers and vision placement.
+- [[Alpha Signal - Unsloth Runs DeepSeek Flash 1214 From SSD]] - Unsloth's smallest Flash 1214 package uses about 233 GB on disk by paging conditional memory, with uncertain RAM minima and no matched local speed or quality result.
+- [[Yuri Miroshnikov - Decomposition Is Not Microservices]] - Packing eight services into five programs sped up the two measured paths that lost a remote call, not every path.
+- [[Andres Cruz - Rebuilding Opik Trace Storage]] - A live ClickHouse rewrite tied time pruning to immutable IDs and retained trace completeness across weeks; cost gains reflect a hot recent working set.
+- [[Eaternity - From AWS to Hetzner in Three Weeks]] - Eaternity projects an 84% smaller bill after an agent-assisted migration but gives up peak capacity and a standby site.
+
+**Agents, authority and evaluation**
+
+- [[OpenAI - An Update on Safety Cases]] - OpenAI describes workload approvals, staged fleet restarts and at least 41 output pauses across frontier runs; the redacted IM2 example does not establish detection sensitivity.
+- [[BitterSecurity - Decepticon Governance and Scope]] - Project documentation distinguishes operator permission from claimed isolation; neither is an independent audit.
+- [[Drake Williams and Maya Wang - Choose the Right Topology for AI Agents]] - Google Cloud distinguishes local tools, remote sandboxes and independent handoffs on GKE, with AX budget and verification features still on the roadmap.
+- [[Aliaksandr Kuzmik and Parthiv Mathur - Opik Guardrails]] - Comet reports a much faster policy check than its prompted baseline, but lower precision on injection and lower F1 for personal data.
+- [[Avi Chawla - Foundations of AI Engineering and LLMs]] - Chawla’s introductory LLMOps lesson divides operational responsibility across application, model and infrastructure layers; its model-size trade-off is hypothetical.
+- [[Avijit Ghosh and Irene Solaiman - Mapping the AI Evaluation Ecosystem]] - A public-record review of 72 evaluation organizations finds concentrated early access and uneven publication of tools; missing disclosure does not prove missing work.
+- [[Akruti Acharya - NVIDIA NOCA and Computer Use Authority]] - NOCA ties approval to a specific screen state and checks uncertain outcomes; reported task scores are not containment tests.
+- [[Cognition - Neon vs Opus in Live Devin Sessions]] - Cognition reports more Devin sessions reaching merged PRs on Neon but more verification on Opus; the conditional merge rate was unchanged in this rollout.
+- [[Andrew Hall et al - The Political Economy of Multi-Agent Governance]] - Anthropic reproduces collective failures in Claude teams and tests ownership, evidence-sharing and resource rules; results vary by model and clear internal free riding was not found.
+
+**Interfaces and interaction**
+
+- [[Alpha Signal - Singularity V3 for Motion and Dialogue]] - Singularity V3 trades reference fidelity and temporal stability for motion and audio gains in six automated comparisons reported by its creators.
+- [[Andrew Chen and Ethan Kay - How We Built Intelligent UI in ChatGPT]] - OpenAI engineers describe ChatGPT’s incremental compiler, isolated runtime and native UI rendering; streamed state continuity does not imply durable storage.
+- [[Thinking Machines - Introducing Inkling Interaction]] - Inkling Interaction forks work off a live multimodal stream; the reported gains from a reasoning backend vary by task and use a different setup from the playground.
+- [[Davide Eynard - On AI Reverse Engineering]] - A local experiment turns retained traces into teaching material; success on documented follow-ups does not imply equivalent discovery ability.
+- [[Alexander Yue - Timing the Skydive Computer Use Loop]] - An informal desktop-loop comparison reverses rank between typed commands and visual triggers; the server architecture is inferred.
+- [[Georgios Konstantopoulos - The Dawn of Liquid Software]] - Konstantopoulos proposes replaceable implementations behind fixed specifications and rollout controls, with continuous service replacement still speculative.
+- [[dmtrKovalenko - fframes]] - A native preview ties agent feedback to frames and scene coordinates; local attachments and unexported comments limit portability.
+
+**Software delivery and review**
+
+- [[AQ - Build a Software Factory with Claude Code and Codex]] - AQ maps human approval, isolated builds and revision-bound review onto hosted and DIY workflows, with demonstrations of selected stages only.
+- [[Joe Shirey et al - Designing Better Loops for Multi-Agent Coding]] - Google Cloud reports fewer held-out test gaps after mutation feedback and full containment of 12 planted faults in a bounded Python experiment.
+- [[@sitong - How to Influence Your Coworker’s Agents]] - A TypeScript cleanup paired typed mocks with a per-file lint baseline to remove 24,000 assertions, without measuring long-term agent behavior.
+- [[Ethan Mollick - Machines I Built in My Sleep]] - Mollick's creative and research demonstrations include 5,327 synthetic assignments whose apparent readiness varies sharply with difficulty and judge family.
+- [[Luke Hsiao - My Favorite Software in 2026]] - A practitioner’s tool choices separate persistent sessions, line-level review and selective skill loading; not a benchmark.
+- [[Addy Osmani - Testing for Coding Agents]] - Osmani ties delegation to repeatable tests, protected user journeys and complementary properties, without quantifying a productivity gain.
+- [[borischerny.com - We Are Entering the Software Singularity]] - A Claude Code insider argues that implementation can outrun product planning, drawing on internal reports rather than a controlled productivity comparison.
+- [[Siddhant Khare - What Happens After an Agent Pull Request Merges]] - Across 200 public repositories the agent rework gap narrowed from 6.7 to 1.1 points after project and size adjustment, with the adjusted interval including zero.
+
+**Science, adoption and forecasts**
+
+- [[Elad Gil - AI 10X Acceleration in 2027]] - A forecast separates learning about a capability from reorganising work around it; the headline multiplier is not a measured effect.
+- [[Mistral - Mistral Discovery and Open Science]] - Mistral Discovery proposes open scientific simulators and affordable reasoning models, with early demonstrations, model-judged contest results and partnerships at different stages.
+- [[Konstantin Kakaes - The AI Avalanche Continues to Sweep Over Math]] - December announcements range from statements alone to released Lean artifacts, with review still in progress.
+- [[Noah Carl - The Strange Death of Intellectual Life]] - An essay asks what is lost when creation becomes review; reported survey responses are intentions, not measured attrition.
+- [[Alpha Signal - LLM-Assisted Digital Twins for Engineers]] - Six UW–Madison engineering twins map to 231 curriculum and 14 integrative problems, but the perspective supplies neither reusable code nor measured teaching gains.
+- [[Henry Shevlin and Dan Williams - What Did You Think the Singularity Would Look Like]] - Two authors frame incremental adoption and multi-party agency; a numeric acceleration forecast still needs causal attribution.
 
 ## Syntheses
 

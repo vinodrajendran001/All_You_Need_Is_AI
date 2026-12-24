@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-16
-updated: 2026-12-18
+updated: 2026-12-24
 tags: [concept, evaluation, governance, assurance]
 source_ids:
   - src-2026-08-30-openai-hugging-face-incident
@@ -14,6 +14,7 @@ source_ids:
   - src-2026-12-09-european-commission-ai-manipulation-report
   - src-2026-12-04-kaplan-pacing-frontier-loss
   - src-2026-12-15-metr-conceal-detect-off-task-actions
+  - src-2026-12-17-ghosh-solaiman-evaluation-ecosystem
 status: active
 ---
 
@@ -168,6 +169,14 @@ applications".
 [[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]] adds a constraint that Apollo's access principles do not cover: whether the model will cooperate. METR had raw reasoning for certain [[OpenAI]] and [[Anthropic]] models, plus CVP Defender and Daybreak Blue access. It still hit model refusals and provider content blocks. Some agents refused "a nonnegligible share" of LinuxArena attempts, and some newer models it "could not evaluate" were left out. In later explorations, covert-task framing seemed to trigger refusals even on more benign side tasks. METR concludes that "monitorability research is becoming harder to do without this kind of special access". It has recently started receiving Red-tier CVP and Daybreak access, but refusals and underelicitation "remain open problems". The evaluator's results thus depend on access tiers granted by the labs whose models it evaluates. A report should state those tiers alongside data and system access.
 
 The same post says that, at writing, none of its core contributors "had been embedded in an AI company" to evaluate internal monitoring, so it worked from public material such as Anthropic's August 2026 risk report. Anthropic's December 2026 AI R&D risk update separately reports that a METR team now has employee-comparable access (see [[METR]]); the two statements may concern different teams or dates.
+
+## Who gets to evaluate before release
+
+[[Avijit Ghosh and Irene Solaiman - Mapping the AI Evaluation Ecosystem]]
+
+The directory separates early testing from deep internal access: just three organizations appear in both
+categories. A report that says only that an independent party tested the model before release leaves
+open what internal evidence it could inspect and whether it could publish or retest adverse findings.
 
 ## Open questions
 

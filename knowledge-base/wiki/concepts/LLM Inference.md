@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-29
-updated: 2026-12-11
+updated: 2026-12-24
 tags:
   - concept
   - llm
@@ -45,6 +45,7 @@ source_ids:
   - src-2026-11-19-intelligentlearn-inference-systems-part-3
   - src-2026-11-24-intelligentlearn-inference-systems-part-4
   - src-2026-01-18-avi-chawla-llmops-decoding
+  - src-2026-12-20-thinking-machines-inkling-interaction
 status: active
 ---
 
@@ -377,6 +378,14 @@ the top token's probability: with a **60%** top token and min-p **0.1**, the cut
 **20%**, it is **2%**. The choice of rule affects [[Inference Determinism]] (greedy is temperature 0)
 and the truncation caveats in [[Reinforcement Learning]]. It is a tutorial with no measurements,
 truncated by a paywall.
+
+## Concurrent work on a live stream
+
+[[Thinking Machines - Introducing Inkling Interaction]]
+
+Inkling’s 200 ms streaming workload adds a catch-up constraint to context compaction. The live stream
+keeps accepting input while the replacement processes the summary and intervening frames, so summary
+latency alone cannot tell whether the service can switch sessions without interruption.
 
 ## Open questions
 

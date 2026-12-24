@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-03
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - voice-ai
@@ -20,6 +20,8 @@ source_ids:
   - src-2026-12-11-fermion-research-phonon-nano
   - src-2026-12-16-walidboulanouar-freefall
   - src-2026-12-14-stratechery-ai-computers
+  - src-2026-12-20-thinking-machines-inkling-interaction
+  - src-2026-12-18-yue-skydive-loop
 status: active
 ---
 
@@ -131,6 +133,19 @@ with no latency or reliability figures. See [[Coding Agent Harness]] and
 ## A user-side claim that voice in, text out is the AI workflow
 
 [[Stratechery - AI Computers]] calls "speaking and reading" "the ideal AI workflow": you talk to the device and read the large display. On its workbench, "the mic is live when I press the middle pedal, and it's how I talk to the agent". It also reports that platform dictation is the weak link: "Apple's transcription is so poor" that the author routes dictation through a self-hosted transcription service. This is one user's preference and setup, not a latency or accuracy measurement. It supports voice as an *input* channel while keeping output on screen, which differs from the full-duplex, voice-out systems this page mostly covers.
+
+## Keeping the conversation open while actions are pending
+
+[[Thinking Machines - Introducing Inkling Interaction]]
+
+A low time to first audio on clear questions tests the ability to answer promptly, not the judgment to
+interrupt, wait or remain silent. Inkling separates timing from content in training and acknowledges
+that it often delays useful tool calls until the speaker finishes.
+
+[[Alexander Yue - Timing the Skydive Computer Use Loop]]
+
+In Yue’s 15 spoken correction trials the initial choice was clicked every time. A speech interface that
+can act mid-sentence needs a measure of premature commitment alongside time to first action.
 
 ## Open questions
 

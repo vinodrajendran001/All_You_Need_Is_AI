@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-09-04
-updated: 2026-12-18
+updated: 2026-12-24
 entity_kind: organization
 tags:
   - entity
@@ -21,6 +21,7 @@ source_ids:
   - src-2026-12-14-meta-ai-research-code-proof
   - src-2026-12-11-meta-psival
   - src-2026-12-17-meta-anonymizing-unstructured-data
+  - src-2026-12-18-meta-muse-glimmer-1-5
 status: active
 ---
 
@@ -228,6 +229,14 @@ measure. With Meta's chosen parameters, passing needs 92.52% to 98.36% recall, d
 common identifiers are. Meta presents the framework as one of three tiers, between direct
 identifier removal and full synthetic generation. The intruder parameters are Meta's assumptions,
 and nothing is externally audited. See [[LLM-as-a-Judge]] and [[Synthetic Data Flywheel]].
+
+## Muse Glimmer 1.5 and the local memory budget
+
+[[Meta Superintelligence Labs - Muse Glimmer 1.5 for Local Agents]]
+
+The Glimmer release adds a first-party model distribution to Meta's internal deployment reports.
+Shipping a local engine and drafters alongside the weights makes the serving setup inspectable, while
+the jump in Chartography with Python shows why the model alone cannot stand in for the complete agent.
 
 ## Open questions
 

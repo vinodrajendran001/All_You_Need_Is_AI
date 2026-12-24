@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-03
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - coding-agents
@@ -59,6 +59,11 @@ source_ids:
   - src-2026-12-17-jon-udell-screenshots-token-budget
   - src-2026-12-10-yehuda-cohen-outrun-ai
   - src-2026-12-12-anand-dn-qwen4-gb10
+  - src-2026-12-18-kavukcuoglu-gemini-helium
+  - src-2026-12-23-hsiao-favorite-software
+  - src-2026-12-17-cognition-neon-vs-opus
+  - src-2026-12-20-addy-osmani-testing-coding-agents
+  - src-2026-12-24-dmtrkovalenko-fframes
 status: active
 ---
 
@@ -680,6 +685,37 @@ parameter with hard failures: a redesign job failed until the cap rose "from 12K
 has to hold the thinking and the whole file"). A planning agent placed in front of the model raised
 one task's pass count and lowered two others. This is a single-operator study with at most three
 runs per setting; see [[Reasoning Effort Control]].
+
+## How the surrounding tools change the comparison
+
+[[Koray Kavukcuoglu - Introducing Gemini Helium]]
+
+For Helium at xhigh, the SWE-sweep gap between mini-SWE and Antigravity CLI with parallel workers is 9.8
+percentage points, larger than the model upgrade within either harness. A controlled delegation test
+would keep the harness fixed and vary only worker access.
+
+[[Luke Hsiao - My Favorite Software in 2026]]
+
+Hsiao separates keeping remote sessions alive from inspecting particular lines in a large change.
+Session continuity and review granularity are independent properties of the surrounding tools.
+
+[[Cognition - Neon vs Opus in Live Devin Sessions]]
+
+The merge replay turned a model comparison into a tool-contract test. Explicit wording removed the
+observed difference in asking for approval, but that behavioral result is weaker than a harness that
+rejects an unauthorized merge.
+
+[[Addy Osmani - Testing for Coding Agents]]
+
+A completion hook can run a fast subset of high-value journeys while CI handles the longer suite.
+Protecting tests only at the editor interface cannot establish that the acceptance contract stayed
+unchanged, so changes to that contract need separate review at the repository boundary.
+
+[[dmtrKovalenko - fframes]]
+
+In fframes, feedback is an event with a scene, frame and optional annotated image. Receiving the event,
+accessing the image and initiating another model turn are three distinct responsibilities of the
+harness.
 
 ## Open questions
 

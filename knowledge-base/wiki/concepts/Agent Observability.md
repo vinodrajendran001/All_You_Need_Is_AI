@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-11
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - ai-agents
@@ -27,6 +27,8 @@ source_ids:
   - src-2026-10-14-jeremy-daly-context-assembly
   - src-2026-12-16-splunk-token-meter
   - src-2026-12-15-voyage-ai-ilogs
+  - src-2026-12-11-cruz-opik-trace-storage
+  - src-2026-12-17-siddhant-khare-agent-pr-rework
 status: active
 ---
 
@@ -361,6 +363,20 @@ The dashboard reports:
 The product is explicit about its limits. Its Compare view "measures effort, not answer quality". Its Git view is "A mechanical signal, not a productivity score".
 
 Its headline findings, for example "6% of tokens were 55% of the dollars", come from "one engineer's laptop, estimated at public list prices". Codex costs use API rates that "can differ from subscription billing". This is a vendor README, and its optional work labels come from a small local model ("Labels are estimates"). Its claim that a cache write costs 25 times a read does not match the ratios recorded on [[KV Cache]] (12.5 or 20 times); the source summary records the gap without resolving it.
+
+## Following a trace beyond a single window
+
+[[Andres Cruz - Rebuilding Opik Trace Storage]]
+
+A trace may outlive the week in which it began. Opik records which weeks contain its spans rather than
+inferring them all from the parent timestamp. Otherwise a fast trace lookup could silently omit part of
+the causal chain.
+
+[[Siddhant Khare - What Happens After an Agent Pull Request Merges]]
+
+A coding trace needs a join key beyond the agent session: the merged revision, its check results at that
+moment and any later fix naming it. Retrospective lookup risks confusing an expired check with an absent
+one or a post-merge rerun with evidence available to the approver.
 
 ## Open questions
 

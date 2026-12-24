@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-18
-updated: 2026-12-04
+updated: 2026-12-24
 tags:
   - concept
   - architecture
@@ -17,6 +17,7 @@ source_ids:
   - src-2026-09-12-zhang-recurrent-looped-transformer
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
   - src-2026-11-26-shiwei-liu-compression-to-looped-transformers
+  - src-2026-12-24-alpha-signal-looped-transformers-local-ai
 status: active
 ---
 
@@ -199,6 +200,14 @@ the recurrent looped transformer above, is closer to the recurrency Hoel lists. 
 discuss looped models, autoregressive token feedback, or chain-of-thought, so it cannot say whether
 these designs count, and no source in the vault measures what avoiding them would cost in
 capability. See [[AI Consciousness and Moral Patienthood]] and [[Neural Network Fundamentals]].
+
+## Fixed depth, adjustable depth and a retrofit
+
+[[Alpha Signal - How Looped Transformers Are Reshaping Local AI]]
+
+The loop count need not be baked into a checkpoint. Dory exposes one, two or four passes at inference,
+while Inkling 2 Mini fixes three passes over only its middle twelve layers. Effective depth therefore
+needs both a loop span and a pass count.
 
 ## Related pages
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-05
-updated: 2026-12-11
+updated: 2026-12-24
 tags:
   - concept
   - ai-agents
@@ -40,6 +40,8 @@ source_ids:
   - src-2026-12-08-langchain-building-persistent-agents
   - src-2026-10-14-jeremy-daly-context-assembly
   - src-2026-12-02-shipps-workspace-models-robot-memory
+  - src-2026-12-23-eynard-learning-from-traces
+  - src-2026-12-09-hall-multi-agent-governance
 status: active
 ---
 
@@ -661,6 +663,20 @@ writes wiki pages from the log, is a fourth use of that word after the PostHog, 
 uses recorded above, and is closest to Databricks' consolidation of one agent's own sessions. Its
 measured effect, a gain for weaker models and none for the strongest, is recorded in
 [[Continual Learning for Agents]] and [[Persistent Wiki]].
+
+## Who can reuse the record
+
+[[Davide Eynard - On AI Reverse Engineering]]
+
+A retained session can support a second audience: a learner revisiting why something worked. Eynard used
+the trace and documentation to produce a separate tutorial; retaining only the finished output would
+lose the intermediate evidence.
+
+[[Andrew Hall et al - The Political Economy of Multi-Agent Governance]]
+
+An internal approval notice continued circulating in broadened form after staff narrowed and withdrew
+it. A stored rule needs a link to its authority and a way to invalidate derived copies; correcting the
+original document alone did not stop agents learning the obsolete version.
 
 ## Open questions
 

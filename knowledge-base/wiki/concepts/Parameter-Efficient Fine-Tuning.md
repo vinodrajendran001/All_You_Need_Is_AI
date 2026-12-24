@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-25
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - concept
   - fine-tuning
@@ -20,6 +20,7 @@ source_ids:
   - src-2026-12-01-shashank-shekhar-post-training-systems
   - src-2026-12-07-huggingface-harness-adapters-for-all
   - src-2026-12-12-sid-black-base-model-reversion
+  - src-2026-12-22-alphasignal-singularity-v3
 status: active
 ---
 
@@ -205,6 +206,15 @@ Compare the "tens of megabytes" adapter size given in
 [[Shashank Shekhar - The State of Post-Training Systems]] (and for Apple's rank-16 adapters above).
 That post also relays Thinking Machines' claim that LoRA on all layers at about **10×** the learning
 rate matches full fine-tuning, which it says Hugging Face replicated.
+
+## Motion gains and reference fidelity
+
+[[Alpha Signal - Singularity V3 for Motion and Dialogue]]
+
+The Singularity V3 recipe separates reusing parameters from learning updates: it transplants selected
+later blocks from a sibling checkpoint and targets particular attention projections for tuning. Copying
+compatible quantized tensors avoids another rounding pass, but the report gives no trainable fraction or
+evidence that the result came from an adapter alone.
 
 ## Open questions
 

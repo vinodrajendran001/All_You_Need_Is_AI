@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-06-03
-updated: 2026-12-18
+updated: 2026-12-24
 entity_kind: organization
 tags:
   - entity
@@ -40,6 +40,7 @@ source_ids:
   - src-2026-11-15-lewis-won-triton-to-cute-flashattention
   - src-2026-12-07-zhixin-huo-vllm-sleep-whole-gpu
   - src-2026-12-15-ian-barber-hardware-co-design
+  - src-2026-12-20-acharya-nvidia-noca
 status: active
 ---
 
@@ -384,6 +385,14 @@ unofficial `LD_PRELOAD` shim. NCCL's dev branch adds `ncclCommSuspend(comm, NCCL
 release and rebuild peer mappings around a checkpoint. The results come from one hardware family
 (GB300/Grace) and two driver branches. See [[Inference Serving Engines]] and
 [[Agentic Reinforcement Learning]].
+
+## NOCA separates desktop proposals from execution
+
+[[Akruti Acharya - NVIDIA NOCA and Computer Use Authority]]
+
+The NOCA research harness extends runtime control to a changing desktop. Its reported 88.1% OSWorld 1.0
+full success with Claude Opus 5.5 is a single-attempt capability result, not a measure of whether
+containment holds.
 
 ## Related pages
 

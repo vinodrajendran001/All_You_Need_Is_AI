@@ -40,9 +40,16 @@ Posts drafted before this date keep their original style.
 **Reach and format (2026-12-18 onward).** Earlier posts averaged about 100 LinkedIn impressions,
 so posts are now written for reach: no section labels in the public copy ("My takeaway:",
 "My opinion:", "From where I sit:", "Article 1:"), no "I read this week" framing, a hook that fits the two lines shown before
-"see more", one short idea per paragraph, a closing question drawn from readers' experience, and
+"see more", one short idea per paragraph, a question in the closing paragraph, and
 a hard 3,000-character limit for the whole LinkedIn post (LinkedIn's own limit), links and
 hashtags included. Honesty rules are unchanged.
+
+**Four paragraphs (2026-12-24 onward).** Give LinkedIn one opening line, one paragraph
+showing the problem with a surprising fact, one explaining a solution, and one closing with
+the engineering trade-off or test I'd use. No labels. Use the same familiar scene throughout;
+let the joke be exaggerated and the evidence precise. Readers should leave with something
+they can explain and something they can try. Keep source links outside the four paragraphs.
+Use the same flow for X within its own limits.
 
 **Multi-article synthesis (2026-12-18 onward).** Each post combines two to four articles, at
 least two from the window, into one interpreted thesis. Each article has a stated role

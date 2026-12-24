@@ -31,6 +31,9 @@ status: draft
 
 # Time to First Present
 
+> **Superseded draft.** Replaced before publication by [[2026-12-24 How Late Can You Say Wait]].
+> This version does not advance coverage or start a cooldown.
+
 ## LinkedIn post
 
 Santa just broke the world record for Time to First Present.
@@ -75,7 +78,7 @@ https://eaternity.org/blog/aws-to-hetzner-in-three-weeks/
 
 Each link counts as 23 characters on X. Counts include line breaks, not the numbering or fences.
 
-**A) Standalone** (pending count):
+**A) Standalone** (252 chars):
 
 ```text
 Santa set a record for Time to First Present. One kid got a bike. Everyone else got a tracking number.
@@ -86,7 +89,7 @@ https://fireworks.ai/blog/flex-spot-generally-available
 
 **B) Thread:**
 
-1. (pending count)
+1. (257 chars)
 
 ```text
 Santa broke the record for Time to First Present. One kid got a bike. Everyone else got a tracking number.
@@ -94,43 +97,43 @@ Santa broke the record for Time to First Present. One kid got a bike. Everyone e
 That's the danger of judging an overnight coding assistant by how fast it starts typing. I'd check how much of the queue is still there at breakfast.
 ```
 
-2. (pending count)
+2. (195 chars)
 
 ```text
 If I'm debugging with the assistant, a quick reply matters. If I'm asleep, I'd happily trade speed for a lower bill on code reviews. The awkward bit is that there are two different kinds of slow.
 ```
 
-3. (pending count)
+3. (269 chars)
 
 ```text
 On December 22, a language model provider announced two discounts. With one, the model writes more slowly but the provider says it won't interrupt a running request. With the other, you use spare capacity. If it's busy, you may have to wait and try again just to start.
 ```
 
-4. (pending count)
+4. (247 chars)
 
 ```text
 A team that calculates the climate impact of food described a server move the next day. They could choose when to start their biggest job, a nightly recalculation. In their December 2 test, it took about 12 hours on the new servers instead of 8.5.
 ```
 
-5. (pending count)
+5. (241 chars)
 
 ```text
 Those timings tell me nothing about how fast a language model runs. What I'd borrow is the question of who picks the start time. If I control it, I can start a longer job earlier. If I need spare capacity, I might just start waiting earlier.
 ```
 
-6. (pending count)
+6. (258 chars)
 
 ```text
 For the reviews, I'd give the cheap queue its own deadline. Time how long the regular service needs to clear what's left on a busy day. Work back from the meeting, leave a margin and move any jobs still waiting. Switching at the deadline is already too late.
 ```
 
-7. (pending count)
+7. (252 chars)
 
 ```text
 I wouldn't promise savings. The new server bill was an estimate, with disk and database work now on the team. The provider gave prices but no breakdown of waits or measured cost of retries and switching. I'd want those figures over several busy nights.
 ```
 
-8. (pending count)
+8. (182 chars)
 
 ```text
 At dawn, count what's still in the sleigh. I'd compare the full cost of getting the same set of usable reviews done on time.
@@ -140,10 +143,11 @@ https://fireworks.ai/blog/flex-spot-generally-available
 https://eaternity.org/blog/aws-to-hetzner-in-three-weeks/
 ```
 
-**Ship:** the thread with the comic on post 1. It gives the reader enough room to see why
-submitting earlier and starting earlier can be different. Use the standalone for a single post.
+**Ship:** neither. Superseded before release.
 
 ## Post image
+
+Withdrawn before the illustration was completed. The replacement has its own comic.
 
 ## Hook variants
 
@@ -198,7 +202,12 @@ calls. Here the decision is when to stop waiting for spare capacity on the same 
 
 ## Reader check
 
+Did not pass. The shift from Christmas deliveries to code reviews and food calculations
+made it hard to see what the reader could use. The replacement follows one example.
+
 ## Fact check
+
+Stopped before sign-off. This draft is retained for history only.
 
 ## Takeaway and opinion basis
 

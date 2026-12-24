@@ -156,12 +156,15 @@ impressions. Optimize for reach without promising a result.
 - **The first two lines decide reach:** LinkedIn shows only about two lines before "see more".
   The hook must fit there (about 200 characters), stand alone, and create curiosity in plain
   words a non-specialist understands.
-- **Skimmable layout:** one idea per paragraph, one to three short lines each, blank lines
-  between, no walls of text. Plain words; specific numbers with their conditions.
+- **Four short LinkedIn paragraphs (2026-12-24):** open with one funny or curious line a
+  stranger can picture. Show the problem with a surprising, concrete finding and its scope.
+  Explain a solution and why it would help. Close with a decision or test I'd make as an
+  engineer. Keep the same everyday example throughout. No labels. Links and hashtags are
+  outside the four paragraphs. Carry the same flow into X within its own limits.
 - **Hard length limit:** the whole LinkedIn post, including links and hashtags, must be at most
-  **3,000 characters** (LinkedIn's limit); aim for 2,000-2,900. Count it, do not estimate.
-- **Invite comments honestly:** end the prose with one specific, easy-to-answer question that
-  draws on readers' own experience. No engagement bait ("comment YES", "agree?"), no tagging
+  **3,000 characters** (LinkedIn's limit). Count it; don't pad a short post to reach a target.
+- **Invite comments honestly:** weave one specific, easy-to-answer question into the closing
+  paragraph. No engagement bait ("comment YES", "agree?"), no tagging
   strangers, 3 hashtags at most.
 
 Earlier posts keep their original style.
@@ -219,7 +222,8 @@ Earlier posts keep their original style.
    why it happened, where it can fail, what it means for someone running models under real constraints, the
    writer's takeaway, and (if present) what the writer thinks could be improved. Check that the hook would make
    a non-specialist stop and that the post pays it off, that the post reads as the writer's own explanation, that no
-   author or publication is named in the bodies, that every paragraph follows logically, and that no unexplained
+   author or publication is named in the bodies, that LinkedIn has four unlabelled paragraphs,
+   that a reader can repeat one new fact and one practical action, and that no unexplained
    term remains. If any answer is missing, rewrite the post;
    notes do not compensate for unclear public prose.
 8. **Fact-check both variants and the comic before marking `ready`.** Trace every factual sentence to

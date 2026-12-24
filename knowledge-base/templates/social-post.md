@@ -65,30 +65,19 @@ status: draft
      Reader promise: a smart reader outside the topic must understand the post without opening the
      link, reading the source notes, or already knowing the products and acronyms.
 
-     Anatomy:
-     1. Hook          - 1-2 lines. Make the surprise funny in plain language. An obviously
-                        exaggerated metaphor or imagined scene is fine. Never inflate a result,
-                        fabricate an incident, or rely on a later disclaimer to make it honest.
-     2. Situation     - ground the joke immediately. What actually happened, and why now?
-     3. Evidence      - weave in what each article tested or argued, with conditions intact.
-                        Follow the story, not the order of the reading list.
-     4. The connection- what I think the articles mean together (agreement, tension or gap).
-     5. Mechanism     - why the pattern holds, or why the results differ. Use "because", not just a
-                        sequence of facts.
-     6. Limitations   - where each piece of evidence stops and what the combination does not prove.
-     7. Lens          - what fails under a latency, memory or compute limit? What would I
-                        measure before making the trade-off? Give the reader a reason to care.
-     8. Takeaway      - bring back the opening joke with a realistic action. For instance,
-                        if a fast assistant beats its user to the word "wait", I'd time how
-                        long the user still has to cancel, not just how fast the app responds.
-     9. Opinion       - when the vault supports it, unlabelled ("And I'd like to see..."): one or
-                        two concrete suggestions for what
-                        could be done further, better, or improved, such as a missing test, an
-                        independent replication, a gap between claim and evidence, or a combination
-                        of the articles' approaches. Ground it in `## Takeaway and opinion basis`;
-                        omit it rather than invent one.
-    10. Question      - one specific, easy-to-answer question after the payoff.
-    11. Source links  - last lines: "Sources:" then one URL per article, in the order discussed.
+     Four short paragraphs, without labels (user preference, 2026-12-24):
+     1. One opening line a stranger can picture. Be funny, curious or obviously exaggerated.
+        Never inflate a finding, invent a real incident, or depend on a later disclaimer.
+     2. The problem. Give one surprising fact or concrete observation, its scope and the reason
+        it matters. Let the reader learn something by the end of this paragraph.
+     3. The solution. Bring in the other evidence to show what could be done and why. Keep the
+        same everyday example. Distinguish a tested result from a proposal and keep the limitations.
+     4. My takeaway. Return to the opening with a real engineering choice, trade-off or test I'd
+        make. Include one natural question here, not in a fifth paragraph. Any opinion needs
+        support in `## Takeaway and opinion basis`.
+
+     Outside the four paragraphs: optional hashtags, then "Sources:" and one URL per article
+     in the order discussed. Neither the attachment nor the private notes are public copy.
 
      Honest first person: "I" is for interpretation, opinion and what I'd do next. Never imply
      I ran the experiments. Any fact inside an opinion must still trace to `pages_used`.
@@ -99,8 +88,7 @@ status: draft
      - Translate specialist metrics into reader meaning ("delay between generated tokens under
        100 ms"), rather than dropping labels such as ITL or SLO into the prose.
      - Every number travels with what was measured, under which condition, and why it matters.
-     - Use explicit transitions: hook -> problem -> each article -> connection -> reason ->
-       limitations -> lens passage -> takeaway -> opinion.
+     - Make the connection between articles clear without switching stories or reciting a reading list.
 
      Reach and format (user preference, 2026-12-18; earlier posts averaged ~100 impressions):
      - NO section labels anywhere in the public copy: never "My takeaway:", "My opinion:",
@@ -109,8 +97,8 @@ status: draft
      - No reading-log framing: never "I read this week", "three things I read"; present the
        ideas directly.
      - The hook fits in the first two lines (about 200 characters) shown before "see more".
-     - One idea per paragraph, one to three short lines each, blank lines between.
-     - End the prose with one specific, easy-to-answer question drawn from readers' experience.
+     - Separate the four paragraphs with blank lines. Ask one specific, easy-to-answer question
+       drawn from readers' experience in the closing paragraph.
        No engagement bait, no tagging strangers.
      - Every article gets enough setup to stand on its own; four articles is the ceiling, and
        two fully explained articles beat four skimmed ones.
@@ -121,7 +109,7 @@ status: draft
      still be funny and useful without the picture. Don't explain the punchline.
 
      Length: HARD LIMIT 3,000 characters for the whole LinkedIn post, including links and
-     hashtags (LinkedIn's limit); aim for 2,000-2,900. Count it, do not estimate. Cut weaker
+     hashtags (LinkedIn's limit). Count it; never pad to a minimum length. Cut weaker
      detail before cutting context, mechanism, caveats, takeaway, or opinion.
 
      Banned: author or publication names in the body; "According to <name>" and "<name> argues"
@@ -135,7 +123,8 @@ status: draft
 
 ## X post
 
-<!-- Same idea, different room. Give BOTH forms below and mark which one to ship.
+<!-- Same idea, different room. Keep the opening, problem, solution and practical takeaway
+     in that order. Give BOTH forms below and mark which one to ship.
 
      A) Standalone post - one self-contained post, <= 280 characters including the primary
         article's link.
@@ -254,8 +243,10 @@ status: draft
        no "I read this week" framing; the hook fits in the first two lines; the LinkedIn post is
        at most 3,000 characters.
      - No unexplained acronym, product name, benchmark name, or specialist metric remains.
-     - Every paragraph connects to the one before it; no fact appears merely because it is striking.
-     - The final paragraph completes the argument before the engagement question.
+     - LinkedIn has four unlabelled prose paragraphs, not counting links or hashtags. The opener
+       is one line; the problem, solution and engineering takeaway each get one paragraph.
+     - A reader can repeat one new fact and one practical action in plain words. If either is
+       missing or the reader has to switch examples to follow the argument, rewrite.
      - A cold reader can retell the post accurately without opening a source.
 
      If any answer is missing, rewrite the public post. Do not merely document the gap here. -->

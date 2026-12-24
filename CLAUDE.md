@@ -88,9 +88,8 @@ Type-specific expectations:
 
 Weekly LinkedIn and X posts drafted from the most recent ingests. One thesis per run, built by combining
 **two to four articles** and read through the owner's professional lens, written for both platforms in the
-**same file**, with one original anime-style comic for both platforms. Output is paste-ready; nothing is
-published automatically. The vault changes often, so every run
-recomputes its own window and its own anti-repeat state — never assume a fixed cadence or a hardcoded date.
+**same file**, with one original anime-style comic for both platforms. Nothing is published automatically.
+Recompute the window and check for repeat topics on every run; never assume a fixed cadence or date.
 
 **Editorial source exclusion (user preference, 2026-10-23):** Do not use ByteByteGo for Post
 topic selection, examples, factual support, or attribution. Check source authors, publishers,
@@ -206,7 +205,8 @@ Earlier posts keep their original style.
 6. **Draw the punchline.** Create one new, original **1200 x 1200 PNG** per draft in `wiki/posts/images/`
    with the Markdown file's exact stem. Use a single anime-style panel or two simple beats: expressive
    characters, a visual reversal specific to the technical trade-off, and minimal, phone-legible dialogue.
-   Use local image generation or draw an original SVG and render it locally to PNG. A prompt, stock
+   Use local image generation or draw an original SVG and render it to PNG locally (e.g. with
+   librsvg and Cairo). A prompt, stock
    mascot or reused example is not a finished comic. Embed the PNG with descriptive alt text under
    `## Post image` after the X copy. Attach it to LinkedIn and the chosen X standalone or first thread
    post when sharing; the image markup and alt text are outside both copy counts.
@@ -218,14 +218,13 @@ Earlier posts keep their original style.
    author or publication is named in the bodies, that every paragraph follows logically, and that no unexplained
    term remains. If any answer is missing, rewrite the post;
    notes do not compensate for unclear public prose.
-8. **Fact-check both variants and the comic before marking `ready`.** Trace every factual sentence to a page in `pages_used`, match
-   every number to the vault verbatim, confirm every source link matches its summary's `source_url` and that the
-   bodies name no author or publication, confirm each number stays with its own article's condition, and check
-   that the joke cannot be mistaken for a finding, the payoff is supported, and opinion sentences add no new
-   facts and match `## Takeaway and opinion basis`, and hedge in the post bodies anything the vault records as uncertain, self-reported, unablated, or contradicted. Run the
-   compression and comprehension checks explicitly: confirm the X variant dropped neither a qualifier that changes
-   truth nor the setup, mechanism, or conclusion that makes the fact meaningful. Cut unverifiable claims rather
-   than softening them, and record what was cut.
+8. **Fact-check both variants and the comic before marking `ready`.** Trace every factual sentence to
+   `pages_used`. Match each number verbatim with its own conditions and each link to its summary's
+   `source_url`. Check that the public copy names no author or publication and includes no career details.
+   The joke must be unmistakable, the payoff supported and the opinion grounded in `## Takeaway and
+   opinion basis` without adding new facts. Preserve uncertainty, self-reporting, missing controls and
+   contradictions in the copy. Check that X compression keeps the setup, mechanism, conclusion and every
+   qualifier needed for accuracy. Cut unverifiable claims rather than softening them; record what was cut.
    Open the embedded PNG at phone width. Check legibility, the joke, the alt text and any implied claims.
    If the image cannot be produced or verified, keep `draft`, explain the blocker and do not advance
    the archive window or cooldown.

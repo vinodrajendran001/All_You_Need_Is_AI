@@ -188,7 +188,9 @@ status: draft
      Use a familiar scene, an expressive reaction and a visual punchline that depends on this
      exact trade-off. Keep dialogue short, high contrast and legible at phone width. No generic
      AI wallpaper, logos, recognizable franchise characters, real people or fake screenshots.
-     See templates/social-post-comic-example.png for tone only; never reuse it as the attachment.
+     Tone example only (templates/social-post-comic-example.png): a user cries "Wait, wrong Alex!"
+     as a delighted robot flies off on a paper plane yelling "Sent!" The joke is fictional.
+     The real question is whether a user can still stop an action. Never reuse this attachment.
 
      Save a real 1200 x 1200 PNG in wiki/posts/images/ with the draft's date and title as its stem.
      If needed, draw a bespoke SVG locally and render it to PNG. The alt text below describes

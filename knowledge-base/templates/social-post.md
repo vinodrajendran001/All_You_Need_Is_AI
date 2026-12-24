@@ -19,14 +19,15 @@ status: draft
 <!-- One thesis per file, built from two to four articles, written for two platforms. Filename convention: `YYYY-MM-DD Post Slug.md`,
      dated by the day the post is drafted.
      `covers_from` / `covers_through` are the ingest window this post was selected from; the next
-     run reads `covers_through` from the newest post to find its own window start.
+     run reads `covers_through` from the newest non-superseded ready or published post.
      `pages_used` lists every wiki page the post's claims are traceable to — it is both the
      fact-check basis and the anti-repeat record. The first entry is the spine page, which enters
      a 6-week cooldown; every combined article's source summary is listed too. Posts deliberately declare no `source_ids`: attribution lives in
      `pages_used` and `## Attribution`, so posts never enter source-ID parity or traceability checks.
      `topics` is 2-4 short lowercase phrases used for dedupe against the archive.
      `platforms` records which variants this file carries; both are drafted in the same run.
-     `status`: draft -> ready -> published.
+     `status`: draft -> ready -> published. A draft needs both text variants and a verified
+     original PNG under `## Post image` before it can be ready. Remove all drafting comments.
 
      Source exclusion: do not select or support a post with ByteByteGo material, including
      evidence inherited through mixed-source wiki pages or roundups. Read and cite eligible
@@ -43,12 +44,10 @@ status: draft
 
 <!-- Paste-ready text. Nothing above or below it should need editing before it goes live.
 
-     Voice (user preference, 2026-12-04): this is MY reading of the articles, explained to readers
-     in my own words, as "here is what I read and how I understand it". It is not a report of who
-     said what.
-     - Do not name the author, byline, or publication in the body. Say "one article", "a second
-       write-up", "the paper", "the team". Name a product, model, or method only when the reader
-       needs it to follow the idea.
+     Voice: tell one funny, timely story in my own words. Start with a situation a stranger
+     recognizes, then show the surprising engineering decision hiding inside it.
+     - Do not name the author, byline, or publication in the body. Name a product, model, or
+       method only when the reader needs it to follow the idea.
      - The source links at the end of the body carry attribution.
 
      Multi-article synthesis (user preference, 2026-12-18): combine two to four articles into ONE
@@ -58,52 +57,41 @@ status: draft
      not change the argument. Keep every number with its own article's conditions; never merge
      metrics across articles or imply one article confirms another unless the vault records it.
 
-     Author lens (user preference, 2026-12-18): read the articles as the owner, whose experience is
-     recorded under `## Author lens` in [[Post Archive]]: production LLM inference, request routing,
-     GPU co-scheduling, Kubernetes model serving, compute efficiency, and on-device or automotive
-     systems under tight latency and hardware limits. Include an unlabelled lens passage on what
-     the combined articles change for someone running models under those constraints. The owner's
-     results may appear only as recorded there (same numbers, conditions, scope), at most once,
-     and only when they illuminate the articles. Never invent new experience or employer detail.
-     Never bend an article to fit the lens; say plainly what does not carry over.
+     Author lens (2026-12-24): use `## Author lens` in [[Post Archive]] as background, never as
+     public copy. Show expertise through a concrete choice about inference, routing, scheduling,
+     evaluation or deployment under a real constraint. No employers, career anecdotes or personal
+     benchmark results. Never bend evidence to fit the lens; say what does not carry over.
 
      Reader promise: a smart reader outside the topic must understand the post without opening the
      link, reading the source notes, or already knowing the products and acronyms.
 
      Anatomy:
-     1. Hook          - 1-2 lines written to stop ANY scroller, technical or not: a curiosity gap,
-                        a surprising contrast, a counterintuitive result, or a bold, plain-language
-                        claim. Clickbait energy is welcome; clickbait dishonesty is not. The hook
-                        must be true, traceable to `pages_used`, and fully paid off by the post.
-                        It must not promise more than the evidence shows.
-     2. Situation     - the real-world problem the articles circle, in plain language, and why I
-                        read them together.
-     3. The articles  - each article in turn: what it tested or argued, its key number with its
-                        condition, and its role in the argument. One short paragraph each.
-     4. The connection- my thesis: what the articles mean together (agreement, tension, pattern,
-                        or shared gap). Mark interpretation as mine ("my reading is...").
+     1. Hook          - 1-2 lines. Make the surprise funny in plain language. An obviously
+                        exaggerated metaphor or imagined scene is fine. Never inflate a result,
+                        fabricate an incident, or rely on a later disclaimer to make it honest.
+     2. Situation     - ground the joke immediately. What actually happened, and why now?
+     3. Evidence      - weave in what each article tested or argued, with conditions intact.
+                        Follow the story, not the order of the reading list.
+     4. The connection- what I think the articles mean together (agreement, tension or gap).
      5. Mechanism     - why the pattern holds, or why the results differ. Use "because", not just a
                         sequence of facts.
      6. Limitations   - where each piece of evidence stops and what the combination does not prove.
-     7. Lens passage  - the author lens: what this changes for someone serving, routing,
-                        scheduling, evaluating, or deploying models under latency, GPU, or device
-                        limits. At most one recorded result from the Author lens, when relevant.
-     8. Takeaway      - a short unlabelled paragraph ("Before swapping models, I'd check...")
-                        telling the reader what to do, measure, or reconsider.
+     7. Lens          - what fails under a latency, memory or compute limit? What would I
+                        measure before making the trade-off? Give the reader a reason to care.
+     8. Takeaway      - bring back the opening joke with a realistic action. For instance,
+                        if a fast assistant beats its user to the word "wait", I'd time how
+                        long the user still has to cancel, not just how fast the app responds.
      9. Opinion       - when the vault supports it, unlabelled ("And I'd like to see..."): one or
                         two concrete suggestions for what
                         could be done further, better, or improved, such as a missing test, an
                         independent replication, a gap between claim and evidence, or a combination
                         of the articles' approaches. Ground it in `## Takeaway and opinion basis`;
                         omit it rather than invent one.
-    10. Question      - optional: one genuine question for the comments, after the opinion.
+    10. Question      - one specific, easy-to-answer question after the payoff.
     11. Source links  - last lines: "Sources:" then one URL per article, in the order discussed.
 
-     Honest first person: "I" is for reading, understanding, takeaway, opinion, and the owner's
-     experience exactly as recorded in the Author lens. Never invent experiences, experiments,
-     results, jobs, or anecdotes ("I ran this in production", "at my company we tried this").
-     Opinion sentences add no new facts; any fact inside one must still trace to `pages_used` or
-     the Author lens.
+     Honest first person: "I" is for interpretation, opinion and what I'd do next. Never imply
+     I ran the experiments. Any fact inside an opinion must still trace to `pages_used`.
 
      Clarity rules:
      - Plain-language explanation comes before the technical name.
@@ -128,10 +116,9 @@ status: draft
        two fully explained articles beat four skimmed ones.
      - The hook, title, and first paragraph must be understandable without domain vocabulary.
 
-     Voice: hook first, clear always, technical third. Write like a curious practitioner sharing
-     what they just understood with an intelligent colleague from another field. Fun should come
-     from the hook, a precise analogy, or a sharp observation, never from cleverness that replaces
-     explanation.
+     Humour: let the same absurd situation carry the hook, the insight and the comic. Aim the
+     joke at the mismatch between what a system optimizes and what a person wants. The copy must
+     still be funny and useful without the picture. Don't explain the punchline.
 
      Length: HARD LIMIT 3,000 characters for the whole LinkedIn post, including links and
      hashtags (LinkedIn's limit); aim for 2,000-2,900. Count it, do not estimate. Cut weaker
@@ -156,17 +143,16 @@ status: draft
         the thread. Use one number only when its condition also fits.
         Print the character count next to it. Count it, do not estimate.
 
-        Write it in the same first-person explainer voice: my one-line reading of what the
-        articles show together plus what to do about it, then the primary article's link. No author or
-        publication names.
+        Give the joke a short turn that also conveys my practical judgment, then the primary
+        article's link. No author or publication names, personal credentials or results.
 
      B) Thread - 6 to 8 posts, each <= 280 characters, numbered, each with its own count.
         Post 1 is the hook and must stand alone, because most readers see only that one. It
-        follows the same honest-curiosity rule as the LinkedIn hook.
+        can exaggerate the same obvious joke, never a fact. It must make sense without the image.
         Post 2 supplies the missing context. Middle posts take one article each, then one post
         connects them into the thesis and one carries the author-lens reading. Posts must
         connect logically rather than read as independent fact cards. A post near the end carries
-        the caveats, which never get cut for length. The closing post gives the takeaway and, if
+        the caveats, which never get cut for length. Bring the joke back to a realistic takeaway and, if
         grounded, the opinion on what could be improved, without labels. Put the source links in the closing
         post(s), splitting across posts if needed to stay within 280 characters.
 
@@ -193,11 +179,29 @@ status: draft
 
 **Ship:**
 
+## Post image
+
+<!-- Media attachment for LinkedIn and the X standalone or first thread post. Do not paste this
+     section into either body or count it as post text. Replace both placeholders below.
+
+     Draw an ORIGINAL anime-style comic for this story. One square panel or two clear beats.
+     Use a familiar scene, an expressive reaction and a visual punchline that depends on this
+     exact trade-off. Keep dialogue short, high contrast and legible at phone width. No generic
+     AI wallpaper, logos, recognizable franchise characters, real people or fake screenshots.
+     See templates/social-post-comic-example.png for tone only; never reuse it as the attachment.
+
+     Save a real 1200 x 1200 PNG in wiki/posts/images/ with the draft's date and title as its stem.
+     If needed, draw a bespoke SVG locally and render it to PNG. The alt text below describes
+     the action and includes any dialogue. Supply it as the platform alt text. A prompt alone
+     is not a deliverable. If the image is missing or unreadable, leave status: draft. -->
+
+![{{comic_alt_text}}](<images/{{post_stem}}.png>)
+
 ## Hook variants
 
 <!-- Three scroll-stopping openings aimed at ALL LinkedIn readers, not just specialists, in
-     different registers, e.g. the curiosity gap, the surprising contrast or number, the
-     myth-correction, or the plain-language bold claim. Each must be true and paid off by the post.
+     different registers: a comic exaggeration, a dry observation and a surprising factual
+     contrast. All need an honest payoff. Note the real point behind the winning joke.
      Mark the recommended one and say in one line why a non-specialist would stop for it. Note if
      the X variant should lead with a different one; the platforms reward different hooks. -->
 
@@ -214,7 +218,9 @@ status: draft
      clarity / completeness / lens fit / surprise / concreteness / reach / freshness. Clarity,
      completeness, and lens fit are hard gates: each must score at least 4/5, regardless of total.
      Reject angles where one article does all the work or where the articles merely share a
-     topic. -->
+     topic. For each, record the lead's verified publication/release date (or unknown), why it
+     matters now, and the visual joke. Prefer qualifying developments from the last seven days,
+     not recent recaptures. Otherwise choose the freshest supported angle without news framing. -->
 
 ## Reader check
 
@@ -231,11 +237,11 @@ status: draft
      8. If the post gives an opinion, what does the writer think could be done further or better?
 
      Also verify:
-     - The hook would make a non-specialist stop scrolling, and the post fully pays it off.
+     - A non-specialist gets the joke. The ending turns it into a grounded decision, not hype.
      - The post reads as the writer's own explanation, not a list of who said what.
      - No author, byline, or publication is named in either body; each body ends with the links.
      - No article is a passenger: removing any one of them would weaken the thesis.
-     - The lens passage interprets the articles; it does not change their findings.
+     - A reader can name the constraint, trade-off and next check without seeing my resume.
      - No section labels ("My takeaway:", "My opinion:", "From where I sit:", "Article 1:") appear;
        no "I read this week" framing; the hook fits in the first two lines; the LinkedIn post is
        at most 3,000 characters.
@@ -255,9 +261,11 @@ status: draft
        an author or publication.
      - Each number stays with its own article's metric, hardware, and conditions; no cross-article
        merging, and no "confirms" unless the vault records the agreement.
-     - Any experience statement matches the `## Author lens` in [[Post Archive]] verbatim in
-       numbers, conditions, and scope, appears at most once, and adds no new employer detail.
-     - The hook is literally true and is paid off by the body; no hook overpromises.
+     - No career details or personal benchmark claims in either variant, the artwork or its alt text.
+     - Verify any freshness claim against the actual event date. Any exaggeration clearly belongs
+       to the joke, never to a fact. The body pays off the hook without having to retract it.
+     - Open the embedded PNG at phone width and confirm the visual joke matches the argument,
+       all dialogue is legible, alt text is accurate and no visual implies an unsupported result.
      - Opinion and takeaway sentences add no new facts, contain no invented experience, and match
        `## Takeaway and opinion basis`.
      - Source exclusion check: no ByteByteGo topic, example, attribution, or inherited
@@ -285,7 +293,7 @@ status: draft
 
 ## Hashtags
 
-<!-- LinkedIn: 3-5, specific over generic. Prefer #ContextEngineering or #SpeculativeDecoding
+<!-- LinkedIn: at most 3, specific over generic. Prefer #ContextEngineering or #SpeculativeDecoding
      over #AI / #Innovation / #Tech.
      X: 0-1, usually none. -->
 

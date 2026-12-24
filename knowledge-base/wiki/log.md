@@ -4125,3 +4125,13 @@ and 483 words, superseding the earlier count in the December 18 log. No public p
 All **938 typed pages** are reachable, including **53 lint reports**. The **589 source summaries**
 own **615 source IDs**; the index, overview and log agree. The two local anchors resolve, and three
 raw captures remain deferred. All 696 raw files are unchanged.
+
+## [2026-12-24] post | Timely Stories and Anime Comics
+
+Updated the Post workflow, `templates/social-post.md` and [[Post Archive]] for future runs.
+Prioritize the latest verified developments, not the newest clipping date. Let an obviously
+exaggerated opening set up a joke, then explain the real trade-off and end with a practical
+decision. The author's experience now guides that decision without quoting career results.
+
+Each draft now requires a new anime-style comic with alt text, shared by LinkedIn and X.
+This is a workflow update only. No draft, coverage window, cooldown or page count changed.

@@ -28,6 +28,7 @@ Treat it as an LLM-maintained wiki for AI, LLMs, agents, and adjacent topics.
 - `knowledge-base/wiki/syntheses/` - multi-source theses, comparisons, and durable analyses
 - `knowledge-base/wiki/queries/` - filed answers worth keeping beyond chat
 - `knowledge-base/wiki/posts/` - LinkedIn and X post drafts derived from the vault, plus the post archive
+- `knowledge-base/wiki/posts/images/` - original comics attached to the drafts, not source evidence
 - `knowledge-base/wiki/lint/` - wiki health-check reports
 - `knowledge-base/templates/` - templates for all recurring page types
 
@@ -87,7 +88,8 @@ Type-specific expectations:
 
 Weekly LinkedIn and X posts drafted from the most recent ingests. One thesis per run, built by combining
 **two to four articles** and read through the owner's professional lens, written for both platforms in the
-**same file**. Output is paste-ready; nothing is published automatically. The vault changes often, so every run
+**same file**, with one original anime-style comic for both platforms. Output is paste-ready; nothing is
+published automatically. The vault changes often, so every run
 recomputes its own window and its own anti-repeat state — never assume a fixed cadence or a hardcoded date.
 
 **Editorial source exclusion (user preference, 2026-10-23):** Do not use ByteByteGo for Post
@@ -98,19 +100,15 @@ do not repackage ByteByteGo evidence through a concept page or another roundup. 
 filter to archived candidates too. This restriction is for Post only: preserve existing wiki
 evidence, raw captures, and historical posts.
 
-**Author lens (user, 2026-12-18):** Every post reflects the owner's experience as recorded under
+**Author lens (user, 2026-12-24):** Use the owner's experience as background only. Read
 `## Author lens` in `knowledge-base/wiki/posts/Post Archive.md`: production LLM inference, AI
 workload orchestration (request routing, GPU co-scheduling, Kubernetes model serving), compute
 efficiency, and on-device or automotive systems with tight latency and hardware limits.
-- **Reading through the lens:** each post includes an unlabelled passage that interprets
-  the combined articles for someone who has to run models within a latency budget, a GPU budget,
-  or a fixed device. Say what changes in practice for serving, routing, scheduling, evaluation,
-  or deployment.
-- **Real experience only:** the owner's results may be mentioned only as written in the Author
-  lens section, with the same numbers, conditions, and scope, at most once per post and only
-  where it illuminates the articles. Never add new experiences, internal employer details,
-  unpublished results, or claims that a technique was tried at work. Without a relevant fit,
-  use the lens perspective without citing a result.
+- **Show the judgment:** pick one real constraint, explain what breaks or who pays for the
+  trade-off, then say what I'd measure or change before deploying. For example, if an assistant
+  acts faster, how much time does a person still have to cancel? Weave this into the argument.
+- **Keep the profile out of the copy and artwork:** no career history, employers, personal
+  benchmarks, or claims of having tried the technique. Use "I'd test..." rather than "I tested...".
 - **The lens interprets; it does not distort:** never bend an article's evidence to fit the
   owner's field. If an article is not about inference or deployment, say plainly what carries
   over and what does not.
@@ -129,11 +127,12 @@ interpreted thesis rather than retelling a single article.
   hardware, or conditions into one number or imply that one article confirms another unless
   the vault records that.
 
-**Voice preference (user, 2026-12-04):** Each post is the vault owner's own explanation of what
-they read, not a report of who said what.
-- **Opening hook:** the LinkedIn opening is a scroll-stopping, curiosity-driven hook for all
-  kinds of readers, technical or not. Clickbait energy is welcome; clickbait dishonesty is not.
-  The hook must be true, traceable, and answered by the post.
+**Voice preference (user, 2026-12-24):** Make the reader laugh at a familiar situation, then
+explain the engineering behind it in the owner's voice.
+- **Hook and payoff:** a playful exaggeration, absurd analogy or imagined scene is welcome if
+  obviously a joke even in isolation. Never exaggerate a number, finding or real event. Ground
+  the joke promptly in what actually happened. Return to it near the end with a realistic
+  takeaway. Each X opening must also work on its own, without a later correction.
 - **First-person explainer:** write the body as "here is how I understand it", in the owner's
   words, for the reader.
 - **No author names:** do not name the author, byline, or publication in the post bodies. The
@@ -142,14 +141,13 @@ they read, not a report of who said what.
 - **Ending:** end with the owner's takeaway for the reader and, when the vault supports one,
   the owner's opinion on what could be done further, better, or improved, written as natural
   prose (see the reach and format preference below).
-- **Honest first person:** use it for reading, understanding, takeaway, opinion, and the
-  owner's recorded experience in the Author lens. Never invent experiences, experiments, or
-  results. Ground the opinion in the vault's tensions, open
+- **Honest first person:** use it for interpretation, decisions and opinion, never invented
+  experiences, experiments or results. Ground the opinion in the vault's tensions, open
   questions, limitations, or cross-source observations, and record that basis in the draft. If
   nothing supports an opinion, omit it rather than invent one.
 
 **Reach and format preference (user, 2026-12-18):** Earlier posts averaged about 100 LinkedIn
-impressions; every post is now written to earn far more reach without giving up honesty.
+impressions. Optimize for reach without promising a result.
 - **No section labels in public copy:** the bodies read as one continuous post from the owner.
   Never print "My takeaway:", "My opinion:", "From where I sit:", "Article 1:", or similar
   headings. The takeaway, opinion, and lens passage are woven into first-person prose ("Before
@@ -180,6 +178,8 @@ Earlier posts keep their original style.
 3. **Collect what changed.** Take every `## [YYYY-MM-DD] ingest | Title` heading in `wiki/log.md` inside the window,
    then cross-check with `git log --since=<covers_from> --name-only -- knowledge-base/wiki` for pages that changed
    without a log entry. The log entries are the primary signal because they already record why each source mattered.
+   For each potential lead, verify the publication or substantive release date in the capture.
+   A recent clip, edit, repost or ingest does not make an old story new. Record unknown dates as unknown.
 4. **Shortlist 3-5 multi-article angles and score each 1-5** on **clarity**, **completeness**, **lens fit**,
    **surprise**, **concreteness**, **reach**, and **freshness**. Each angle names its thesis and the two to four
    articles it combines, with each article's role. Clarity, completeness, and lens fit are hard gates: reject any
@@ -187,19 +187,30 @@ Earlier posts keep their original style.
    articles say something useful to someone who serves, routes, schedules, evaluates, or deploys models under
    real constraints. Prefer angles where the articles agree, collide, or leave the same gap. Reject a pile of
    loosely related summaries, an angle where only one article does the work, and "Company X released model Y".
+   Sketch the joke and visual punchline for each contender. If the same cartoon could accompany any AI
+   post, rethink it. Among qualifying angles, prioritize a verified development from the last seven days,
+   then the strongest combination of practical insight and humour. If none is that recent, use the
+   freshest supported angle without implying it just happened. Never relax the two-in-window minimum;
+   if it cannot be met, report the gap without advancing the window.
 5. **Draft both variants** from `knowledge-base/templates/social-post.md` into `knowledge-base/wiki/posts/`, following
    the anatomy and voice rules in that template, the author lens, the multi-article rules, and the voice preference
-   above. Optimize for a cold reader, not for density: open with an honest curiosity hook, establish the real-world
-   situation, walk through each article's contribution in turn, then connect them into the thesis, explain why it
-   holds, state the limitations, read it through the author lens, then close with the takeaway and, where
-   grounded, the opinion on what could be improved, as unlabelled prose, followed by the source links. The
+   above. Open with the funny situation. Use the articles to explain the surprise, the mechanism and its
+   limits as one story, not a procession of article summaries. Pay off the opening with the practical
+   decision and, where grounded, an improvement, as unlabelled prose followed by the source links. The
    LinkedIn post must stay within 3,000 characters including links and hashtags; cut weaker detail rather than
    context, mechanism, or caveats. The X variant contains a complete standalone post
    (linking the primary article) and a connected 6-8 post thread whose closing posts carry every source link. Plain-language
    meaning comes before technical names, every acronym is expanded or removed, and every specialist metric is
    translated. Record the shortlist and scores under `## Why this topic` and the vault evidence behind the
    takeaway and opinion under `## Takeaway and opinion basis`.
-6. **Run the reader check.** Read only the public LinkedIn and X bodies. A reader unfamiliar with the sources must
+6. **Draw the punchline.** Create one new, original **1200 x 1200 PNG** per draft in `wiki/posts/images/`
+   with the Markdown file's exact stem. Use a single anime-style panel or two simple beats: expressive
+   characters, a visual reversal specific to the technical trade-off, and minimal, phone-legible dialogue.
+   Use local image generation or draw an original SVG and render it locally to PNG. A prompt, stock
+   mascot or reused example is not a finished comic. Embed the PNG with descriptive alt text under
+   `## Post image` after the X copy. Attach it to LinkedIn and the chosen X standalone or first thread
+   post when sharing; the image markup and alt text are outside both copy counts.
+7. **Run the reader check.** Read only the public LinkedIn and X bodies. A reader unfamiliar with the sources must
    be able to state: the problem, the single thesis, what each article contributed, why they belong together,
    why it happened, where it can fail, what it means for someone running models under real constraints, the
    writer's takeaway, and (if present) what the writer thinks could be improved. Check that the hook would make
@@ -207,19 +218,22 @@ Earlier posts keep their original style.
    author or publication is named in the bodies, that every paragraph follows logically, and that no unexplained
    term remains. If any answer is missing, rewrite the post;
    notes do not compensate for unclear public prose.
-7. **Fact-check both variants before marking `ready`.** Trace every factual sentence to a page in `pages_used`, match
+8. **Fact-check both variants and the comic before marking `ready`.** Trace every factual sentence to a page in `pages_used`, match
    every number to the vault verbatim, confirm every source link matches its summary's `source_url` and that the
-   bodies name no author or publication, confirm each number stays with its own article's condition, confirm any
-   experience statement matches the Author lens verbatim, confirm the hook is true and paid off, confirm opinion sentences add no new
+   bodies name no author or publication, confirm each number stays with its own article's condition, and check
+   that the joke cannot be mistaken for a finding, the payoff is supported, and opinion sentences add no new
    facts and match `## Takeaway and opinion basis`, and hedge in the post bodies anything the vault records as uncertain, self-reported, unablated, or contradicted. Run the
    compression and comprehension checks explicitly: confirm the X variant dropped neither a qualifier that changes
    truth nor the setup, mechanism, or conclusion that makes the fact meaningful. Cut unverifiable claims rather
    than softening them, and record what was cut.
-8. **File.** Update the archive's posts table, topics covered, and cooldown list, then append a log entry using the
+   Open the embedded PNG at phone width. Check legibility, the joke, the alt text and any implied claims.
+   If the image cannot be produced or verified, keep `draft`, explain the blocker and do not advance
+   the archive window or cooldown.
+9. **File.** Update the archive's posts table, topics covered, and cooldown list, then append a log entry using the
    heading format `## [YYYY-MM-DD] post | Title`. When replacing an unpublished draft, retain the old file
    as `draft` with a visible superseded notice and replacement link, move it to the archive's superseded
    list, and remove its active topic/cooldown entry. Preserve historical log entries. Refresh index and
-   overview page totals when adding a file.
+   overview page totals for new Markdown pages only. Return links to the draft and the uploadable PNG.
 
 Posts are derived output, not evidence: they declare no `source_id`s, they are never cited by concept, entity, or
 synthesis pages, and they do not participate in source-ID parity or traceability checks. Attribution lives in

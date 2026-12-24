@@ -1,7 +1,7 @@
 ---
 type: post-archive
 created: 2026-08-29
-updated: 2026-12-18
+updated: 2026-12-24
 tags:
   - post
 status: active
@@ -28,8 +28,7 @@ Recheck old candidates against this preference before scoring. This does not rem
 from ingestion, wiki evidence, or historical posts.
 
 **Voice (2026-12-04 onward).**
-- Open LinkedIn with an honest curiosity hook that would stop any reader, technical or not. It
-  must be true and answered by the post.
+- Open LinkedIn with a hook that would stop any reader, technical or not. The post must answer it.
 - Write the body in the first person, as the owner's own understanding explained to readers.
 - Leave author and publication names out of the post bodies; end each body with the source links.
 - Close with a takeaway and, when the vault supports it, an opinion on what could be done
@@ -51,13 +50,23 @@ least two from the window, into one interpreted thesis. Each article has a state
 and caveats, and is linked at the end of the body. Posts drafted before this date are
 single-article and keep that form.
 
+**Timely stories and comics (2026-12-24 onward).** Prefer a development verified as published
+or released in the last seven days over an older story clipped recently. If there is none, use
+the freshest supported angle without claiming it is news. Start with a relatable joke. Obvious
+comic exaggeration is fine; facts, numbers and personal experience are never the exaggeration.
+Explain the real constraint and bring the joke back to a practical decision by the end.
+
+Each new draft needs an original anime-style comic that delivers the same joke visually.
+Embed the matching `images/<draft stem>.png` with alt text after the X copy. Use it on both
+platforms. A missing image keeps the post in `draft`; it does not start a cooldown or move the
+window. Earlier posts and their status are unchanged.
+
 ## Author lens
 
-Every post from 2026-12-18 onward is read through this lens. It is the owner's own professional
-summary, supplied on 2026-12-18. It is the **only** permitted source of first-person experience
-in a post. Quote results with the same numbers, conditions, and scope; use at most one per post,
-and only where it illuminates the articles. Do not add employer-internal detail or imply
-that a technique from an article was tried at work.
+Use this profile as editorial background only. Show the owner's expertise through the trade-off,
+failure mode or measurement the reader might otherwise miss. Keep employers, past projects,
+personal results and career anecdotes out of both posts and the comic. Do not imply the owner
+ran the experiments.
 
 **Focus.** Building and optimizing production AI systems, with a focus on LLM inference, AI
 workload orchestration, and compute efficiency. Current work at AUMOVIO (formerly Continental
@@ -68,7 +77,7 @@ and conversational assistants that monitor vehicle signals and execute actions. 
 model development, evaluation, and deployment, with attention to latency and the constraints of
 the target hardware.
 
-**Recorded results (quote exactly).**
+**Recorded results (background only; do not quote).**
 - KV-cache-aware routing benchmarks for a vLLM/Kubernetes engineering assistant: **93.6%** lower
   shared-prefix median time to first token (TTFT) and **4.1x** peak SLO-compliant multi-turn chat
   goodput.

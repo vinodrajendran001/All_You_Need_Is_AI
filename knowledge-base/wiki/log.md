@@ -4161,3 +4161,11 @@ LinkedIn paragraphs: an opening line, the problem, a solution and an engineering
 [[2026-12-24 Time to First Present]] remains a superseded draft, excluded from coverage and
 cooldown. Both notes count toward the **940 typed pages**. The **589 source summaries** and
 **615 source IDs** are unchanged.
+
+## [2026-12-24] post | Include Hashtags in the Published Copy
+
+Added `#VoiceAI #AIAgents #HumanInTheLoop` to the LinkedIn draft and `#VoiceAI` to the X
+standalone and thread opener in [[2026-12-24 How Late Can You Say Wait]]. With the hashtags,
+the current counts are **1,106** characters on LinkedIn and **250** for the X standalone.
+The Post workflow, template and [[Post Archive]] now include hashtags by default. No change
+to the coverage window, cooldown or publication status.

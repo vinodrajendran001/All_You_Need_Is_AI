@@ -76,7 +76,7 @@ status: draft
         make. Include one natural question here, not in a fifth paragraph. Any opinion needs
         support in `## Takeaway and opinion basis`.
 
-     Outside the four paragraphs: optional hashtags, then "Sources:" and one URL per article
+     Outside the four paragraphs: 2-3 specific hashtags, then "Sources:" and one URL per article
      in the order discussed. Neither the attachment nor the private notes are public copy.
 
      Honest first person: "I" is for interpretation, opinion and what I'd do next. Never imply
@@ -147,7 +147,8 @@ status: draft
 
      Voice differences from LinkedIn: shorter sentences and no windup, but not less explanation.
      Put the plain-language meaning before specialist vocabulary. Do not assume acronyms such as
-     GRPO, EPD, ITL, SLO, or TTFT are known. Hashtags: 0-1, or none at all. No "a thread" preamble,
+     GRPO, EPD, ITL, SLO, or TTFT are known. Include one relevant hashtag in the standalone
+     before its link and once in the thread opener. Count it. No "a thread" preamble,
      no "1/n" if the platform already numbers posts, and no engagement bait.
 
      Same hard rules as LinkedIn: no claim outside `pages_used`, numbers verbatim, no author or
@@ -293,8 +294,8 @@ status: draft
 
 ## Hashtags
 
-<!-- LinkedIn: at most 3, specific over generic. Prefer #ContextEngineering or #SpeculativeDecoding
+<!-- Include these in the public copy too. LinkedIn: 2-3, specific over generic. Prefer #ContextEngineering or #SpeculativeDecoding
      over #AI / #Innovation / #Tech.
-     X: 0-1, usually none. -->
+     X: one relevant hashtag in the standalone and the same one on post 1 of the thread. -->
 
 ## Related pages

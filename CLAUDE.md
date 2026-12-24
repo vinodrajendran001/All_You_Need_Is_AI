@@ -164,8 +164,10 @@ impressions. Optimize for reach without promising a result.
 - **Hard length limit:** the whole LinkedIn post, including links and hashtags, must be at most
   **3,000 characters** (LinkedIn's limit). Count it; don't pad a short post to reach a target.
 - **Invite comments honestly:** weave one specific, easy-to-answer question into the closing
-  paragraph. No engagement bait ("comment YES", "agree?"), no tagging
-  strangers, 3 hashtags at most.
+  paragraph. No engagement bait ("comment YES", "agree?"), no tagging strangers.
+- **Hashtags:** include 2-3 specific hashtags after the four LinkedIn paragraphs and before
+  the source links. Include one relevant hashtag in the X standalone and once in the thread
+  opener. Count them as part of the copy.
 
 Earlier posts keep their original style.
 

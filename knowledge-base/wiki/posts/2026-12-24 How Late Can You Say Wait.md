@@ -40,6 +40,8 @@ I'd let the assistant fill the cart while I'm still talking. For payment, I'd bo
 
 How late can I say "wait" and still stop the order? That's what I'd measure alongside response time. I'd replay a test checkout, moving "wait" a little later each time, and check what actually reached the kitchen. "Cancelled!" sounds convincing right up until the doorbell rings.
 
+#VoiceAI #AIAgents #HumanInTheLoop
+
 Sources:
 https://x.com/Alezander9/status/2133656429634707813
 https://alphasignal.ai/news/nvidia-s-open-source-noca-locks-down-ai-agents-hitting-88-on-osworld
@@ -48,28 +50,29 @@ https://alphasignal.ai/news/nvidia-s-open-source-noca-locks-down-ai-agents-hitti
 
 Counts include line breaks and 23 characters per link. Numbering and fences are outside the copy.
 
-**A) Standalone** (251 chars):
+**A) Standalone** (250 chars):
 
 ```text
 "Ten pizzas... wait, two." "Twelve it is!"
 
 One tester told a voice assistant, "Click A. No, wait, click B." It clicked A first in all 15 tries.
 
-I'd confirm the new total before paying.
+I'd confirm the revised order.
 
 How late can "wait" still stop payment?
+#VoiceAI
 https://x.com/Alezander9/status/2133656429634707813
 ```
 
 **B) Thread:**
 
-1. (192 chars)
+1. (201 chars)
 
 ```text
 "Order ten pizzas... wait, make that two."
 "Done. Twelve pizzas on the way."
 
-I'd give a voice assistant two clocks. One for how quickly it acts. The other for how much time I have to stop it.
+I'd give a voice assistant two clocks. One for how quickly it acts. The other for how much time I have to stop it. #VoiceAI
 ```
 
 2. (240 chars)
@@ -172,7 +175,7 @@ system does. The new scene requires confirmation before payment, not undo after 
 
 Read the public copy without the notes. The four LinkedIn paragraphs give the imagined
 order, the observed click, a way to avoid committing to an outdated order, and a test.
-The first line is 113 characters. The full LinkedIn copy is 1,070 characters including links.
+The first line is 113 characters. The full LinkedIn copy is 1,106 characters including links and hashtags.
 
 - **Problem and reason:** timing only the first action can reward acting before a correction.
 - **What the two articles add:** one supplies the click result; the other shows how to refuse
@@ -220,7 +223,9 @@ the concept pages support the claims; no ByteByteGo examples or inherited eviden
 
 ## Hashtags
 
-None in either version. Both end with the sources.
+LinkedIn: `#VoiceAI #AIAgents #HumanInTheLoop`
+
+X standalone and thread opener: `#VoiceAI`
 
 ## Related pages
 

@@ -48,8 +48,9 @@ hashtags included. Honesty rules are unchanged.
 showing the problem with a surprising fact, one explaining a solution, and one closing with
 the engineering trade-off or test I'd use. No labels. Use the same familiar scene throughout;
 let the joke be exaggerated and the evidence precise. Readers should leave with something
-they can explain and something they can try. Keep source links outside the four paragraphs.
-Use the same flow for X within its own limits.
+they can explain and something they can try. Include 2-3 specific hashtags after the four
+paragraphs, then the source links. Use the same flow for X within its own limits, with
+one relevant hashtag in the standalone and once in the thread opener.
 
 **Multi-article synthesis (2026-12-18 onward).** Each post combines two to four articles, at
 least two from the window, into one interpreted thesis. Each article has a stated role

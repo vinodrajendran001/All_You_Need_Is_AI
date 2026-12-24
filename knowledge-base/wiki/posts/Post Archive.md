@@ -56,7 +56,10 @@ the freshest supported angle without claiming it is news. Start with a relatable
 comic exaggeration is fine; facts, numbers and personal experience are never the exaggeration.
 Explain the real constraint and bring the joke back to a practical decision by the end.
 
-Each new draft needs an original anime-style comic that delivers the same joke visually.
+Each new draft needs an original **black-and-white vintage superhero comic**. Use bold inks,
+halftones and short speech balloons. Prefer Marvel characters when authorized and relevant,
+otherwise use an original hero or a fresh interpretation of a mythological one. The action
+must make the practical takeaway clear even to someone who sees only the image.
 Embed the matching `images/<draft stem>.png` with alt text after the X copy. Use it on both
 platforms. A missing image keeps the post in `draft`; it does not start a cooldown or move the
 window. Earlier posts and their status are unchanged.

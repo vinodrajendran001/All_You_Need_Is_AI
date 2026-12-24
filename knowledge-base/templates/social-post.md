@@ -184,13 +184,19 @@ status: draft
 <!-- Media attachment for LinkedIn and the X standalone or first thread post. Do not paste this
      section into either body or count it as post text. Replace both placeholders below.
 
-     Draw an ORIGINAL anime-style comic for this story. One square panel or two clear beats.
-     Use a familiar scene, an expressive reaction and a visual punchline that depends on this
-     exact trade-off. Keep dialogue short, high contrast and legible at phone width. No generic
-     AI wallpaper, logos, recognizable franchise characters, real people or fake screenshots.
-     Tone example only (templates/social-post-comic-example.png): a user cries "Wait, wrong Alex!"
-     as a delighted robot flies off on a paper plane yelling "Sent!" The joke is fictional.
-     The real question is whether a user can still stop an action. Never reuse this attachment.
+     Start with the practical takeaway in one sentence. Turn it into an action and consequence
+     a reader can understand without the prose. Use one panel or a two-panel setup and payoff.
+     Make the hero's power part of the joke, not a decorative pose or a caption reciting the lesson.
+
+     Original black-and-white vintage superhero comic, like early Spider-Man inking: bold black
+     shapes, white highlights, halftone dots, cross-hatching, foreshortening and expressive faces.
+     Short hand-lettered balloons, readable on a phone. No colour, logos or copied panels.
+     Prefer Marvel characters when authorized and relevant; otherwise use an original design
+     based on a public-domain hero or a new character.
+
+     Style reference only (templates/social-post-comic-example.png): a message races toward
+     the wrong Alex. Norse Thor hits UNDO with his hammer. The visual payoff shows why fast
+     actions need a chance to cancel. Draw a fresh scene for every post.
 
      Save a real 1200 x 1200 PNG in wiki/posts/images/ with the draft's date and title as its stem.
      If needed, draw a bespoke SVG locally and render it to PNG. The alt text below describes
@@ -221,7 +227,7 @@ status: draft
      completeness, and lens fit are hard gates: each must score at least 4/5, regardless of total.
      Reject angles where one article does all the work or where the articles merely share a
      topic. For each, record the lead's verified publication/release date (or unknown), why it
-     matters now, and the visual joke. Prefer qualifying developments from the last seven days,
+     matters now, and how the visual joke demonstrates the takeaway. Prefer qualifying developments from the last seven days,
      not recent recaptures. Otherwise choose the freshest supported angle without news framing. -->
 
 ## Reader check
@@ -266,8 +272,9 @@ status: draft
      - No career details or personal benchmark claims in either variant, the artwork or its alt text.
      - Verify any freshness claim against the actual event date. Any exaggeration clearly belongs
        to the joke, never to a fact. The body pays off the hook without having to retract it.
-     - Open the embedded PNG at phone width and confirm the visual joke matches the argument,
-       all dialogue is legible, alt text is accurate and no visual implies an unsupported result.
+     - Comic-only check: hide the prose and view the PNG at phone width. Record the lesson the
+       action conveys. If it differs from the closing advice or only conveys the topic, redraw.
+       Check black-and-white contrast, legible dialogue, accurate alt text and implied claims.
      - Opinion and takeaway sentences add no new facts, contain no invented experience, and match
        `## Takeaway and opinion basis`.
      - Source exclusion check: no ByteByteGo topic, example, attribution, or inherited

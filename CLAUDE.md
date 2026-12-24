@@ -88,7 +88,7 @@ Type-specific expectations:
 
 Weekly LinkedIn and X posts drafted from the most recent ingests. One thesis per run, built by combining
 **two to four articles** and read through the owner's professional lens, written for both platforms in the
-**same file**, with one original anime-style comic for both platforms. Nothing is published automatically.
+**same file**, with one original black-and-white superhero comic for both platforms. Nothing is published automatically.
 Recompute the window and check for repeat topics on every run; never assume a fixed cadence or date.
 
 **Editorial source exclusion (user preference, 2026-10-23):** Do not use ByteByteGo for Post
@@ -186,8 +186,9 @@ Earlier posts keep their original style.
    articles say something useful to someone who serves, routes, schedules, evaluates, or deploys models under
    real constraints. Prefer angles where the articles agree, collide, or leave the same gap. Reject a pile of
    loosely related summaries, an angle where only one article does the work, and "Company X released model Y".
-   Sketch the joke and visual punchline for each contender. If the same cartoon could accompany any AI
-   post, rethink it. Among qualifying angles, prioritize a verified development from the last seven days,
+   For each contender, name the practical takeaway and sketch how a visual joke could demonstrate it.
+   If the same cartoon could accompany any AI post, rethink it. Among qualifying angles, prioritize
+   a verified development from the last seven days,
    then the strongest combination of practical insight and humour. If none is that recent, use the
    freshest supported angle without implying it just happened. Never relax the two-in-window minimum;
    if it cannot be met, report the gap without advancing the window.
@@ -202,12 +203,15 @@ Earlier posts keep their original style.
    meaning comes before technical names, every acronym is expanded or removed, and every specialist metric is
    translated. Record the shortlist and scores under `## Why this topic` and the vault evidence behind the
    takeaway and opinion under `## Takeaway and opinion basis`.
-6. **Draw the punchline.** Create one new, original **1200 x 1200 PNG** per draft in `wiki/posts/images/`
-   with the Markdown file's exact stem. Use a single anime-style panel or two simple beats: expressive
-   characters, a visual reversal specific to the technical trade-off, and minimal, phone-legible dialogue.
-   Use local image generation or draw an original SVG and render it to PNG locally (e.g. with
-   librsvg and Cairo). A prompt, stock
-   mascot or reused example is not a finished comic. Embed the PNG with descriptive alt text under
+6. **Draw the takeaway.** Start from the closing advice, not just the hook. In one or two panels,
+   show the choice and its consequence. Make the hero's power or limitation deliver the joke.
+   Use the look of a vintage American superhero comic: black ink on white, bold shadows, halftone
+   dots, cross-hatching, dramatic action and short, hand-lettered speech balloons. No colour.
+   Prefer Marvel heroes where authorized and relevant. Otherwise draw an original interpretation
+   of a mythic hero such as Norse Thor, or invent a hero. Do not copy published panels or costumes.
+   Create a new **1200 x 1200 PNG** in `wiki/posts/images/` with the Markdown file's exact stem.
+   Generate locally or draw an original SVG and render it to PNG (e.g. with librsvg and Cairo).
+   A prompt or reused example is not a finished comic. Embed the PNG with descriptive alt text under
    `## Post image` after the X copy. Attach it to LinkedIn and the chosen X standalone or first thread
    post when sharing; the image markup and alt text are outside both copy counts.
 7. **Run the reader check.** Read only the public LinkedIn and X bodies. A reader unfamiliar with the sources must
@@ -221,11 +225,13 @@ Earlier posts keep their original style.
 8. **Fact-check both variants and the comic before marking `ready`.** Trace every factual sentence to
    `pages_used`. Match each number verbatim with its own conditions and each link to its summary's
    `source_url`. Check that the public copy names no author or publication and includes no career details.
-   The joke must be unmistakable, the payoff supported and the opinion grounded in `## Takeaway and
-   opinion basis` without adding new facts. Preserve uncertainty, self-reporting, missing controls and
+   The joke must be unmistakable and the payoff supported. Ground the opinion in
+   `## Takeaway and opinion basis` without adding new facts. Preserve uncertainty, self-reporting, missing controls and
    contradictions in the copy. Check that X compression keeps the setup, mechanism, conclusion and every
    qualifier needed for accuracy. Cut unverifiable claims rather than softening them; record what was cut.
-   Open the embedded PNG at phone width. Check legibility, the joke, the alt text and any implied claims.
+   View the PNG alone at phone width. State the lesson visible in the action and compare it with the
+   post's takeaway. If only the topic, character or opening joke comes across, redraw it. Check
+   legibility, alt text and any implied claims.
    If the image cannot be produced or verified, keep `draft`, explain the blocker and do not advance
    the archive window or cooldown.
 9. **File.** Update the archive's posts table, topics covered, and cooldown list, then append a log entry using the

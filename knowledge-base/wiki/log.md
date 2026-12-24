@@ -4135,3 +4135,10 @@ decision. The author's experience now guides that decision without quoting caree
 
 Each draft now requires a new anime-style comic with alt text, shared by LinkedIn and X.
 This is a workflow update only. No draft, coverage window, cooldown or page count changed.
+
+## [2026-12-24] post | Show the Takeaway in Black and White
+
+Replaced the anime direction in the Post workflow, template and [[Post Archive]] with vintage
+black-and-white superhero comics. Prefer Marvel characters where authorized and relevant.
+The new example shows Norse Thor using his hammer to undo a misdirected email. Future drafts
+must pass a comic-only check: the action should convey the closing advice without the post.

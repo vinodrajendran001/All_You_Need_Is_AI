@@ -48,7 +48,7 @@ https://alphasignal.ai/news/nvidia-s-open-source-noca-locks-down-ai-agents-hitti
 
 Counts include line breaks and 23 characters per link. Numbering and fences are outside the copy.
 
-**A) Standalone** (pending count):
+**A) Standalone** (251 chars):
 
 ```text
 "Ten pizzas... wait, two." "Twelve it is!"
@@ -170,7 +170,35 @@ system does. The new scene requires confirmation before payment, not undo after 
 
 ## Reader check
 
+Read the public copy without the notes. The four LinkedIn paragraphs give the imagined
+order, the observed click, a way to avoid committing to an outdated order, and a test.
+The first line is 113 characters. The full LinkedIn copy is 1,070 characters including links.
+
+- **Problem and reason:** timing only the first action can reward acting before a correction.
+- **What the two articles add:** one supplies the click result; the other shows how to refuse
+  an outdated approval. Neither describes an actual pizza order.
+- **Engineering choice:** prepare the cart immediately but confirm the current order before
+  spending money. This adds a pause only where it matters.
+- **Test and limit:** repeat the correction at different times and check the order received.
+  One person's trials cannot establish a general failure rate or a safe delay.
+
+The X standalone keeps the test, the purchase decision and the question. The thread explains
+why the checkout rule and the observed clicks belong together. No reading log, author labels,
+technical shorthand or personal results appear in the copy.
+
 ## Fact check
+
+| Claim or scene | Check |
+|---|---|
+| "Click A. No, wait, click B." | [[Alexander Yue - Timing the Skydive Computer Use Loop]] and its December 18 capture report A first 15 times out of 15. One person's repeated phrase, not a claim that the system heard and ignored the correction or that it clicked both buttons. |
+| Approval for a specific action and screen expires on change | [[Akruti Acharya - NVIDIA NOCA and Computer Use Authority]] and its December 20 capture describe exact-call approval in the research runtime. No claim that all modes have it, or that it fixes spoken corrections. |
+| Ten, two and twelve pizzas; the fastest assistant; the doorbell | Fictional setup and payoff, not user experience or measured transactions. The test checkout and new confirmation are proposals. |
+| Comic alone | At 400 pixels wide, the courier delivers too many boxes, then brakes before a locked Pay button and checks the revised quantity. The original 1200 x 1200 one-bit PNG and its alt text carry both exchanges. The lesson is to pause for a fresh yes when the order changes. |
+
+Both URLs match the summaries' `source_url` fields. The thread retains the single-tester
+scope and distinguishes the two systems. No third-party performance ranking, unverified cause,
+universal delay, or general success percentage is used. Only the directly cited passages in
+the concept pages support the claims; no ByteByteGo examples or inherited evidence are used.
 
 ## Takeaway and opinion basis
 

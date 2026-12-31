@@ -58,7 +58,7 @@ Several of its factual claims are unsourced or secondhand. The Erdős-problem co
 
 ### 3. Organisations
 
-- From Jack Scannell, citing David Shaywitz: early factories bolted electric motors onto layouts built for steam and "saw almost no improvement" until they redesigned the floor. Her application: "We’ve invented the AI equivalent of the electric motor, but we’re still bolting it onto layouts built for steam."
+- In Pablo Lubroth's interview of Jack Scannell, Scannell cites an analogy from David Shaywitz: decades after electric power arrived, many factories kept layouts built for steam, "simply bolted on the electric motor, and saw almost no improvement" until they redesigned the whole floor. Her application: "We’ve invented the AI equivalent of the electric motor, but we’re still bolting it onto layouts built for steam."
 - Praveen Rao (Google Cloud) describes a progression toward "systems of action". He calls the arrangement "a contract between the AI tool and the systems of record that’s providing this input", and says "You empower your people to have the kill switch".
 - Shiv Trisal (Databricks) calls the people who bridge disparate systems "human middleware". He warns: "Your productivity actually drops before it goes back up", and asks "The question is how many places in the organization can you afford that to happen?"
 - John Hart (MIT) says good-enough tools exist for many workflow steps, "but I don’t know if we’re fully absorbing that potential yet". He now thinks of workflows "decomposed into the different operations represented by tailored models and agents, and orchestrated at scale".
@@ -99,10 +99,10 @@ The essay collects, in one place, practitioners' accounts of where AI's gains st
 - The Erdős claims are unattributed. "More than a dozen" problems solved or disproved is a year-level claim with no list. The caption's benchmark is unnamed. The vault's Epoch material describes FrontierMath Erdős (68 problems) and an experiment that solved six problems with no prior published solution. Whether the caption's benchmark is FrontierMath Erdős is not established, so the figures should not be combined.
 - The survey percentages come from an image caption. The report itself is not captured, so sample size and question wording are unknown.
 - GPT-Ada appears nowhere else in the vault; the only claim about it is relayed from unnamed researchers.
-- Tim Shi's claim that rubrics are "the key component of RSI" comes from a founder whose company is building toward it. It is a view, not a result. It bears on the [[Recursive Self-Improvement]] question of what evaluation signal is strong enough for automated research loops.
+- Tim Shi's claim that a grading rubric is "going to be the key component of RSI" is a founder's view, reported from an interview, not a result. It bears on the [[Recursive Self-Improvement]] question of what evaluation signal is strong enough for automated research loops.
 - The CVE caption counts published flaws, not breaches. The breach forecast is her opinion.
 - Hart's decomposition into tailored models and agents, and Trisal's productivity dip, are interview remarks, not measured outcomes.
-- The interview quotes come from her own linked posts, none captured in the vault, so their wider context cannot be checked here.
+- The interviews and essays she draws on are linked rather than captured, so the wider context of each quote cannot be checked here.
 
 ## Affected pages
 

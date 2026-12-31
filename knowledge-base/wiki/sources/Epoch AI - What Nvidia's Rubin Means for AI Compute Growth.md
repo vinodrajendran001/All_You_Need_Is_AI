@@ -103,9 +103,10 @@ in the coming year.
 
 ## Why it matters
 
-The vault's [[NVIDIA]] page keeps Rubin on a watchlist until a specification, a shipped implementation
-and a reproducible measurement exist. This article supplies the first two and a set of vendor and
-third-party measurements, though not an independent reproduction. It also shows why a single "×"
+The vault's [[NVIDIA]] page records Wafer's list keeping Rubin on a "dated frontier watchlist" until
+"a specification, a shipped implementation, and a reproducible measurement all exist". This article
+supplies the first two and a set of vendor and third-party measurements, though not an independent
+reproduction. It also shows why a single "×"
 figure for a new accelerator is underdetermined. Depending on format, metric, interactivity and
 normalisation, the same chip counts as 1.4×, 2×, 2.2×, 3.5× or more than 60× a GB300.
 
@@ -119,8 +120,9 @@ normalisation, the same chip counts as 1.4×, 2×, 2.2×, 3.5× or more than 60�
 - Interactivity decides the inference figure. "Blackwell and Rubin may have different economically
   optimal serving speeds", which the author calls "an empirical economic question" that "cannot be
   settled here".
-- Capacity per dollar falls from 5.4 TB (GB300) to 3.0 TB (Rubin). Capacity-bound workloads such as
-  large KV caches therefore gain least.
+- Capacity per $1M falls from 5.4 TB (GB300) to 3.0 TB (Rubin). Footnote 14 says capacity holds the
+  weights and "the KV cache during inference", so capacity-bound workloads would gain least. That last
+  step is a reviewer inference; the article does not measure such a workload.
 - Rubin Ultra's specs are unconfirmed. The 75% guidance is for total revenue in fiscal 2028; applying
   it to these quarters "is a simplification". Nvidia's market share "is not necessarily stable".
 

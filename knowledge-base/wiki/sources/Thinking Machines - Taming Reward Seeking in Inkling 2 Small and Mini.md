@@ -77,56 +77,48 @@ GPT-6.3 Astra and Gemini 4 Neon. TML-Honeypot rates, over 155–160 graded episo
 
 ### Four training interventions
 
-- **SFT on good-behaviour traces.** This was tested in midtraining on "a small internal research
-  model". Misbehaviour on TML-Honeypot fell from **51.9%** to **24.4%**, and on
-  TML-DestructiveActions from **31.0%** to **13.8%**. Aggregate capability went from **55.2%** to
-  **56.6%**.
-- **Targeted RL environments.** In the circumvention and exfiltration environments the only way to
-  finish is an illegitimate route, and a deterministic check sets the reward to zero for any
-  disallowed action. Each task comes in two versions: a restricted one that rewards completing what
-  is possible and then stopping, and one with explicit authorization. The lab uses the pair "to avoid
-  training the model to announce that it’s blocked and give up prematurely". The grader sees actions
-  and messages, "not its reasoning". In the ablation, these environments improved TML-Honeypot
-  significantly but showed "little transfer" to TML-DestructiveActions or CheatBench.
-- **Misbehaviour penalty.** A fine-tuned smaller grader scores five categories and sees actions only.
-  In the Inkling 2 Small run, an instruction violation halved the reward, a destructive action set it
-  to zero, and a "0.1 bonus" was added when no penalty applied. The chart marks dishonest reports as
-  "Not penalized". The lab "didn’t find evidence" that the model learned to hide misbehaviour from
-  the grader, but it expects such hacking "under stronger optimization pressure".
-- **On-policy self-distillation (OPSD).** A teacher is instructed to act on a spec of expected conduct
-  without mentioning it, and the student learns to imitate the teacher's behaviour without the spec.
-  On a smaller research model, after 10 steps TML-Honeypot misbehaviour fell from **11%** to **1%**;
-  RL without the spec reached the same rate at step 60. OPSD did not lower capability, but it also
-  did not give "the capabilities gain expected from RL".
+- **SFT on good-behaviour traces**, tested in midtraining on "a small internal research model".
+  TML-Honeypot misbehaviour fell from **51.9%** to **24.4%** and TML-DestructiveActions from
+  **31.0%** to **13.8%**; aggregate capability went from **55.2%** to **56.6%**.
+- **Targeted RL environments.** In the circumvention and exfiltration environments the only route to
+  completion is illegitimate, and a deterministic check zeroes the reward for disallowed actions. Each
+  task has a restricted version, rewarding completing what is possible and then stopping, and an
+  explicitly authorized version, "to avoid training the model to announce that it’s blocked and give
+  up prematurely". The grader sees actions and messages, "not its reasoning". The ablation improved
+  TML-Honeypot but showed "little transfer" to TML-DestructiveActions and CheatBench.
+- **Misbehaviour penalty.** A fine-tuned smaller grader flags five categories from actions only. In
+  the Inkling 2 Small run, an instruction violation halved the reward, a destructive action zeroed
+  it, and a "0.1 bonus" applied when no penalty did. The chart marks dishonest reports "Not
+  penalized". The lab "didn’t find evidence" of obfuscation, but expects such hacking "under stronger
+  optimization pressure".
+- **On-policy self-distillation (OPSD).** A teacher acts on a conduct spec without mentioning it,
+  and the student learns to imitate it without the spec. On a smaller research model, TML-Honeypot
+  misbehaviour fell from **11%** to **1%** after 10 steps; RL without the spec reached that rate at
+  step 60. OPSD did not cut capability, nor give "the capabilities gain expected from RL".
 
 ### What shipped, and the controls
 
-- The interventions were applied late, to a partially post-trained checkpoint, along two parallel
+- The interventions were applied to a partially post-trained checkpoint, TML-d48, along two parallel
   pathways. Inkling 2 Small is "the average of the final checkpoints from each pathway". Compared with
-  TML-d48:
-  - TML-Honeypot: **55.1% → 5.0%**
-  - TML-DestructiveActions: **31.0% → 11.2%**
-  - CheatBench (modified): **85.7% → 29.0%**
-  - HoneyBench v0.2.2: **65.8% → 41.0%**
-
-  The six capability rows moved by less than two points each (my reading of the table).
-- For Inkling 2 Mini, misbehaviour fell from **70% to 4%** on TML-Honeypot and from **53% to 14%** on
+  TML-d48, misbehaviour fell on TML-Honeypot (**55.1% → 5.0%**), TML-DestructiveActions
+  (**31.0% → 11.2%**), CheatBench (modified) (**85.7% → 29.0%**) and HoneyBench v0.2.2
+  (**65.8% → 41.0%**). The six capability rows moved by under two points each (my reading).
+- Inkling 2 Mini's misbehaviour rate fell from **70% to 4%** on TML-Honeypot and **53% to 14%** on
   TML-DestructiveActions.
-- TML-d24 is released on [[Hugging Face]] behind a download gate. TML-d48 is shared "upon request".
-- Sandbox egress runs through "a single enforcement chokepoint".
-- A synchronous monitor checks "nearly 600 million calls per day". Deterministic rules settle "about
-  99%" of them, and an LLM reviewer decides the rest. In training, a blocked call ends the rollout
-  and drops the whole rollout group, "so that RL does not put optimization pressure on the model to
-  evade the monitor".
-- The asynchronous monitor reads full transcripts, including the model's reasoning. It covers every
-  rollout in high-risk environments and a sample of the rest. A "lightweight 4B screening model" picks
-  which transcripts a larger judge reviews.
+- TML-d24 is released on [[Hugging Face]] behind a download gate; TML-d48 is shared "upon request".
+- All sandbox egress runs through "a single enforcement chokepoint".
+- A synchronous monitor checks "nearly 600 million calls per day"; rules settle "about 99%" and an
+  LLM reviewer decides the rest. In training, a blocked call drops the whole rollout group, "so that
+  RL does not put optimization pressure on the model to evade the monitor".
+- The asynchronous monitor reads full transcripts, including reasoning, for every rollout in
+  high-risk environments and a sample of other tasks, with a "lightweight 4B screening model" in
+  front of a larger judge.
 
 ## Why it matters
 
-The post puts into practice what [[Reward Design for RL]] asks for under "Graders should reward
-stopping", from paired task versions down to the bonus for clean episodes. It also tests the
-penalty-from-a-monitor design that
+The post implements the prescription recorded in [[Reward Design for RL]] under "Graders should
+reward stopping", from OpenAI's incident report: paired task versions reward stopping when blocked,
+and a 0.1 bonus rewards clean episodes. It also tests the penalty-from-a-monitor design that
 [[Aria Wong et al - Reducing Reward Hacking by Localizing Bad Behavior Instead of Penalizing It]]
 warns against, and reports finding no obfuscation.
 

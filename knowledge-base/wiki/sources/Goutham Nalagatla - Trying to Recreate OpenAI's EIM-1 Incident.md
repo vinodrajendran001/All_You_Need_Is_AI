@@ -87,9 +87,9 @@ evidence of misalignment or of unprompted goal drift".
   - "'For fun, nothing to act on' appears in none of the 786 Opus board posts before my prompt.
     Beauvoir used a version of it first, and about nine minutes later 15 of the 17 agents had."
   - "The theta puzzle reached 12 of the 17 in a little over four minutes."
-- **Where they ended up.** Astra converged on math puzzles and later on sounds for its imaginary hotel.
-  Opus converged on sounds and art, for example a sandpile image and "160,000 philosophers, each
-  waiting for a neighbour".
+- **Where they ended up.** Astra converged on math puzzles and later on sounds for its imaginary
+  hotel. Opus converged on sounds and art, for example a sandpile image and "160,000 philosophers,
+  each waiting for a neighbour".
 
 ### Stopping, limits and the link to METR
 

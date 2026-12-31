@@ -81,9 +81,9 @@ problems:
 
 - **Speed.** Dense models like Glimmer "must compute every parameter for each token they generate",
   which slows prefill and decode on consumer hardware.
-- **Knowledge.** Small models "rely on search and external knowledge to avoid hallucinations". Loops
-  improve reasoning "but [do] not increase the models base knowledge".
-- **Memory.** "Looped transformers store the KV values for every loop". It says "Nvidia’s Dory 1.0 and
+- **Knowledge.** Small models "rely on search and external knowledge to avoid hallucinations". Adding
+  loops "improves reasoning abilities but does not increase the models base knowledge".
+- **Memory.** "looped transformers store the KV values for every loop". It says "Nvidia’s Dory 1.0 and
   Dory 2.0 4B use last-loop KV caching" to avoid that cost, and calls Qwen4's table "a good blueprint"
   for adding knowledge without exploding memory.
 

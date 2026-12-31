@@ -117,7 +117,7 @@ What the skill says, and how agents use it, is not in the capture.
 
 [[Loop Engineering]] holds that the verifier is the scarce component. That page's Yoko Li material adds
 that turning an opaque output into structured code, SVG paths or a scene graph can move a task into a
-regime where repair is possible. Bloodshot is a tool built on that premise for film:
+regime where repair is possible. Bloodshot applies that premise to film:
 
 - the film is source code with typed parameters;
 - frames are deterministic and can be rendered independently;

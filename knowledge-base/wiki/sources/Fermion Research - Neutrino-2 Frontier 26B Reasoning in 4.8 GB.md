@@ -158,9 +158,9 @@ model, not your fallback" on a base laptop, the question [[On-Device Reasoning]]
   used 30,000. The H100 figure is batch throughput with no per-request latency, and the "up to 90%"
   saving has no stated basis.
 - **AtomicChat figures measure different things.** [[Alpha Signal - AtomicChat Atomic Engine Local Inference]]
-  relays AtomicChat's claim of 122 tok/s for Inkling 2 Mini on an M5 Max with its own engine, against
-  40 tok/s on stock llama.cpp. Fermion ran "AtomicChat 26B" in llama.cpp 1.2.0 on a 16 GB M5 Air (26.3
-  tok/s), not in AtomicChat's engine, and does not say it is the same model.
+  relays AtomicChat's claim of 122 tok/s for "its Inkling 2 Mini model" on an M5 Max with Atomic
+  Engine, against 40 tok/s on stock llama.cpp. Fermion ran "AtomicChat 26B" in `llama.cpp` 1.2.0
+  build `13368` on a 16 GB M5 Air (26.3 tok/s) and does not name that build's base model.
 
 ## Affected pages
 

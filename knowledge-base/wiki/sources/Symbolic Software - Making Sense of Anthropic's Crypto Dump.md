@@ -42,7 +42,7 @@ post finds several ways this happens:
 - proofs about an idealized processor or an abstract cost model;
 - shipped code that Lean never checks;
 - formalized specifications with known gaps;
-- an empirical study whose data came from models recalling known answers.
+- an empirical study whose AI graders, the post says, recognized the schemes they graded.
 
 Much of the evidence is taken from the notes' own soundness files, READMEs and tests. The firm calls
 the pattern "Verification Facade" and "verification theatre", terms from its own earlier papers.
@@ -52,18 +52,20 @@ the pattern "Verification Facade" and "verification theatre", terms from its own
 ### Bounds that are empty at real sizes
 
 - **Note 000007 (ML-DSA, NIST's main post-quantum signature standard).** No Lean theorem bounds the
-  reductions' running time. The note's own `SOUNDNESS.md` estimates make its quantum reductions
-  slower than breaking the scheme directly. The polynomial-oracle reduction takes up to 2^165 field
-  multiplications (2^167 for ML-DSA-87). Breaking MLWE takes 2^112 at ML-DSA-44 and 2^165 at
-  ML-DSA-65.
+  reductions' running time. By the note's own cost estimates in `SOUNDNESS.md`, its quantum
+  reductions are slower than cracking ML-DSA directly.
+  - The polynomial-oracle quantum reduction takes up to 2^165 field multiplications (2^167 for
+    ML-DSA-87). That is slower than breaking MLWE at ML-DSA-44 (2^112), equal to breaking it at
+    ML-DSA-65 (2^165), and slower than breaking MSIS at both levels (2^107.6 and 2^159.8).
   - The firm's verdict: "thousands of lines of real, passing formal proofs that fail to establish
     the concrete security property the title advertises."
-  - Strong unforgeability also "quietly relaxes the MSIS norm bound by 17 percent (from 380,930 to
-    445,441)".
+  - Strong unforgeability at ML-DSA-44 "quietly relaxes the MSIS norm bound by 17 percent (from
+    380,930 to 445,441)".
 - **Note 000005 (Sylvanite, a Rust post-quantum OPRF).** Deployers are told to retire a key after
   2^55 to 2^63 requests. Yet against an attacker doing 2^128 operations, the Lean-proved quantum
-  bound for password hardening goes vacuous after 2^16.3 sessions "(about 80,700 logins)". The README
-  concedes that "the proved bounds alone do not establish it" (the targeted security category).
+  bound for password hardening goes vacuous after 2^16.3 sessions "(about 80,700 logins)". Its
+  target is NIST Category 3, and the README admits that only two narrow attacks reach it and that
+  "the proved bounds alone do not establish it."
 - **Note 000006 (FAEST′, a modified NIST signature finalist).** Its `SOUNDNESS.md` states: "FAEST′
   is assumed to be unforgeable with seven fixed hashes. No theorem discharges that assumption or
   gives it a value." The README also says the variant is "more vulnerable to faults than FAEST". The
@@ -77,24 +79,26 @@ the pattern "Verification Facade" and "verification theatre", terms from its own
 - **Notes 000040 and 000041.** These follow-ups reuse the same construction. In the toy cipher of
   000041, "four rounds are already broken by linear algebra, chosen-plaintext attacks reach seven
   rounds".
-- **Note 000088.** Its headline is "unconditional key agreement at a concrete size".
-  - The scheme spends 2^43 gates and sends a 253-gigabyte string to make an eavesdropper need 7
-    percent more gates (4.65 gates per bit versus 4.34). The README itself says "Seven percent is
-    worthless as protection."
-  - An attacker with ordinary RAM reads back 185 megabytes and finishes in 2^34 bit operations, "512
-    times fewer operations than Alice and Bob spent".
+- **Note 000088.** It promises "unconditional key agreement at a concrete size".
+  - Alice and Bob spend 2^43 logic gates and random bits and transmit a 253-gigabyte random string
+    to prove that an eavesdropper needs 7 percent more logic gates (4.65 gates per bit versus 4.34).
+    The README itself says "Seven percent is worthless as protection."
+  - Per the note's own `tex/attacks.tex`, a normal computer with RAM reads back 185 megabytes and
+    recovers the key in 2^34 bit operations, "512 times fewer operations than Alice and Bob spent".
 
 ### Proofs about an idealized machine, or about a different program
 
-- **Notes 000003 and 000015.** These prove constant-time behaviour against a processor model that
-  assumes away speculative execution, data-dependent prefetchers and frequency throttling.
+- **Notes 000003 and 000015.** Note 000003's C and assembly implementations of ML-KEM, ML-DSA and
+  SHA-3 are proved in Lean against Note 000015's processor model. That model is an idealized CPU
+  that assumes away speculative execution, data-dependent prefetchers, store-bypass leakage and
+  frequency throttling.
   - Note 000003's own hardware tests found that on Apple M2 the GoFetch prefetcher pulled the
-    attacker's chosen cache line "25 to 26 percent of the time (versus 0.2 to 0.9 percent for the
-    control)", even with Data-Independent Timing enabled. The README's mitigation column reads "none
-    in this code".
+    attacker's chosen cache line into cache "25 to 26 percent of the time (versus 0.2 to 0.9 percent
+    for the control)", even with Data-Independent Timing enabled. The README's mitigation column
+    reads "none in this code".
   - On AMD Zen 5, ML-DSA signing ran "up to 4 cycles faster" on constant or sparse secret keys.
-  - The compiled machine code is "only tested, never proved in Lean". The firm's line: "A
-    constant-time proof for an imaginary CPU does not protect keys on a real one."
+  - The machine code compiled from the C layer is "only tested, never proved in Lean". The firm's
+    line: "A constant-time proof for an imaginary CPU does not protect keys on a real one."
 - **Notes 000025 and 000028.** The repository's index lists both under "Schemes that have been
   run", but their Lean proofs change the cost model.
   - Note 000028's README says: "Theorem 4.2 has the exponents given in the paper, but a different
@@ -103,7 +107,7 @@ the pattern "Verification Facade" and "verification theatre", terms from its own
 
 ### A specification library with measured gaps
 
-- **Note 000014.** It opens: "A proof about cryptographic code is worth no more than the
+- **Note 000014.** It begins: "A proof about cryptographic code is worth no more than the
   specification it is stated against."
   - It transcribes 88 standards (31 NIST publications, 55 RFCs, SEC 1 and X.690), and 13 other notes
     import it.
@@ -121,10 +125,12 @@ the pattern "Verification Facade" and "verification theatre", terms from its own
   been broken", and two other AIs graded them.
   - "Both AI judges named all 125 of 125 competition submissions correctly, named 419 of 478
     academic proposals, and recalled the fate of 70 of the 82 broken proposals."
-  - For 2026 breaks after the training cutoff, an AI judge still claimed to "recall" 5 of the 7.
-  - The 1,664-line Lean proof "just verifies that 37 divided by 65 is 57 percent and 4 divided by 60
-    is 7 percent". The firm's verdict: "Putting circular LLM polling through a proof assistant does
-    not make it science."
+  - For 2026 breaks after the judges' training cutoff, an AI judge still claimed to "recall" the
+    outcome of 5 of the 7 broken proposals.
+  - The note's own `lean/README.md` admits that Lean never checks whether a scheme was broken or
+    fairly graded. The 1,664-line Lean proof "just verifies that 37 divided by 65 is 57 percent and 4
+    divided by 60 is 7 percent". The firm's verdict: "Putting circular LLM polling through a proof
+    assistant does not make it science."
 
 ### The takeaway, in the firm's words
 
@@ -138,9 +144,9 @@ the pattern "Verification Facade" and "verification theatre", terms from its own
 
 ## Why it matters
 
-This is outside scrutiny of an AI lab's formal-verification release, which the vault rarely has. It
-takes the statement gap recorded for mathematics and makes it concrete for security. A Lean proof can
-be valid and still fail to protect anything:
+This is outside scrutiny of an AI lab's formal-verification release. It takes the statement gap
+recorded for mathematics and makes it concrete for security. A Lean proof can be valid and still fail
+to protect anything:
 
 - its bounds may be vacuous at deployed sizes;
 - its machine model may omit the side channel that leaks;
@@ -149,9 +155,9 @@ be valid and still fail to protect anything:
 
 The post's point about bounds parallels the "galactic" argument recorded for AI attacks: asymptotic
 security proofs can be as impractical as asymptotic attacks. Note 000090 shows a benchmark-style
-failure: the graders recognized the items they were meant to judge blind, so the dataset measured
-recall. The release volume is part of the argument, because 222 notes arrived faster than readers
-could check them.
+failure. The graders were meant to judge anonymized descriptions, but they recognized the schemes,
+and the post argues that reputation "steamrolled the rubric". The release volume is part of the
+argument, because 222 notes arrived faster than readers could check them.
 
 ## Tensions / open questions
 
@@ -163,14 +169,16 @@ could check them.
   dispute is over titles and badges versus fine print. No Anthropic response is captured.
 - **Not checkable from the vault.** The repository is not linked, so the vault cannot inspect the
   notes.
-- **A different release from the lattice papers.** This release is not the four lattice papers of
-  November 30 in [[Zvi Mowshowitz - AI Makes Breakthroughs in Cryptography]], and the post does not
-  connect them.
+- **Not the November lattice papers, as far as the vault can tell.** The vault's earlier Anthropic
+  cryptography item is the four lattice papers of November 30 in
+  [[Zvi Mowshowitz - AI Makes Breakthroughs in Cryptography]]. This post describes a December release
+  of 222 notes and does not mention those papers. Whether any of them are among the 222 is unknown.
 - **Same theme, same week.** [[David Jordan - Tools for Building a Golden Library for All of Mathematics]]
   was also published by Anthropic on December 23 and raises the same definitions problem for
   mathematics. Neither post mentions the other.
-- **Not an attack.** None of the ten cases reports a new attack found by AI. The issues are
-  overstated proofs, plus attacks or weaknesses the notes themselves document.
+- **Weak proofs, not new attacks on deployed systems.** The ten cases concern the notes' own
+  constructions, implementations and proofs. Most of the attacks and leaks the post cites come from
+  the notes' own soundness files, tests and attack write-ups.
 
 ## Affected pages
 

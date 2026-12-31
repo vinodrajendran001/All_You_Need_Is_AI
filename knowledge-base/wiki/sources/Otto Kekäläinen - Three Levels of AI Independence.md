@@ -145,8 +145,8 @@ public". SpacemiT does publish a user manual, a hardware design guide and refere
   - It also names the lock-ins a weights licence does not touch: habits, harnesses and chips.
 - **A low-power local operating point.** For [[On-Device Reasoning]], it adds a first-hand case: a
   30W-class RISC-V board running a 35B-A3B model at about 10 tokens a second, judged fine for
-  background tasks and too slow for chat. That sits below the 20 to 30 tokens a second that another
-  source calls "a real tool".
+  background tasks and too slow for chat. That sits below the 20 to 30 tokens a second that
+  [[Ali Zahid Raja - Your Model Doesn't Have to Fit in Your GPU Anymore]] calls "a real tool".
 - **A quantized accuracy point for Qwen4.** For [[Qwen]], it gives an accuracy figure under
   quantization: Q4_0 at xhigh scored "above 80%" on GPQA Diamond. The vault's launch-card figure for
   the unquantized model is 86.9%.
@@ -155,7 +155,7 @@ public". SpacemiT does publish a user manual, a hardware design guide and refere
 
 - **The measurements are informal.**
   - There is one device and, as described, one GPQA run, with no exact score.
-  - He does not name the GPQA harness or the run count.
+  - He does not name the GPQA harness.
   - His GPQA comparison with Claude Opus 4.1 gives no figure for Opus 4.1.
   - The 10 tokens a second has no prompt length, context or workload. The screenshot shows 11.2.
 - **The cause of the GPQA gap is unknown.** His "above 80%" sits below the 86.9% on Qwen's card and

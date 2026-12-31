@@ -137,8 +137,9 @@ untested in the vault.
 - **"At the time of release".** The claim is explicitly time-bound.
 - **Unclear speed basis.** The "around 40x" speed-up is unqualified. It might compare models at their
   different default quality settings, but the README does not say.
-- **Residual stems.** The `other` and `reverb` stems are residuals, so errors in the dedicated stems
-  plausibly end up in them. The README does not quantify this.
+- **Residual stems.** The `other` stem of `v1-Large` and the `reverb` stem of `dereverb-v1-Large` are
+  residuals, so errors in the dedicated stems plausibly end up in them. The README does not quantify
+  this.
 - **Downstream use.** Clean, dereverberated vocals are the kind of reference audio voice cloning needs.
   The README has no use policy or provenance discussion. It does not discuss misuse either way.
 - **Attribution.** Meta is not named in the README. The organization and Hugging Face names are strong

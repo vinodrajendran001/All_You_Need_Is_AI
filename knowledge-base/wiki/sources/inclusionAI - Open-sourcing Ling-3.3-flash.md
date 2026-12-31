@@ -43,8 +43,9 @@ It credits three changes:
 - "Large-scale reinforcement learning", which it says "helped the model complete tasks with fewer
   output tokens".
 
-The rest of the post is nine demos of 3D scenes, design-to-app work, code-generated video and
-multi-tool office tasks, followed by plans and download links.
+Most of the rest is "Nine demos across development, design, and office work": 3D scenes built in
+code, applications made from a visual reference, Code2Video animations, and work across "editorial,
+design, and legal tools". The post ends with plans, API access and download links.
 
 ## Key claims
 
@@ -55,11 +56,14 @@ multi-tool office tasks, followed by plans and download links.
   34.7% to 20.8%**, a relative reduction of 40%".
 - On AutomationBench-AA v1.5, which "tests enterprise workflows", average goal completion rose "from
   **54.5% to 78.7%**, a gain of 24.2 percentage points".
-- HLE-Diamond rose from 18.5% to 37.1%, and Terminal-Bench-Science 0.1 from 19.5% to 39%.
+- Accuracy on HLE-Diamond rose from 18.5% to 37.1%. On Terminal-Bench-Science 0.1 the model
+  "completed 39% of scientific workflows, up from 19.5%".
 - For coding agents:
   - Terminal-Bench 4.1 task completion rose from 35.4% to 61.1%.
   - FrontierCode-AA, which "tests open-source repository maintenance", rose "from **17.4% to
     23.9%**".
+- The post also reports "gains on cybersecurity and repository-wide development tasks", without
+  figures.
 - A table comparing the model with other models "across coding, agent tasks, scientific reasoning,
   and vision-language benchmarks" is captured only as an image.
 
@@ -95,10 +99,12 @@ multi-tool office tasks, followed by plans and download links.
   ModelScope.
 - It "also supports T-Head’s Zhenwu AI chips, which serve production traffic for Ant Group
   applications including Ant Afu and LingGuang".
-- The Ling-Harness agent harness "is open source".
-- Next steps:
-  - verifying code changes across files;
-  - linking conclusions to specific passages or table cells;
+- Ling-Harness "is open source and integrates with existing code repositories and test workflows".
+- The model can also be tried in Ling Studio or through an API, with a pricing page "for token rates".
+- Next steps are listed under three headings:
+  - "Verifying code changes", tracing "calls and data dependencies across files";
+  - "Checking evidence across documents", including "linking conclusions to specific passages or
+    table cells";
   - "Calibrating confidence", so the model can "distinguish verified facts from tentative conclusions
     when sources conflict".
 

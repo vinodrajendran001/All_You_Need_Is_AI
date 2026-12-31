@@ -21,7 +21,7 @@ status: active
 
 ## Summary
 
-This is a secondhand report: [[Alpha Signal]]'s newsroom relays a paper about Acumen, an open-source framework for optimizing package-specific agent skills. The paper's authors are the claimants. The article credits "Researchers from Stanford, Helmholtz Munich, and the scverse project"; the headline says only "Stanford". Acumen measures two things separately: whether coding agents load a `SKILL.md` file, and whether the instructions help them finish tasks. It then runs a loop in which a meta-agent rewrites the skill from test transcripts. On decoupler, a single scientific Python package, the reported result is large: skills optimized by Claude Fable 5.1 raised mean held-out success "from 54% to 93% across seven Anthropic and OpenAI models". Skills written in one shot gave no significant gain. A wiki-style memory added cost without a significant improvement. The paper was not read for this summary.
+This is a secondhand report: [[Alpha Signal]]'s newsroom relays a paper about Acumen, an open-source framework for optimizing package-specific agent skills. The paper's authors are the claimants. The article credits "Researchers from Stanford, Helmholtz Munich, and the scverse project"; the headline says only "Stanford". Acumen measures two things separately: whether coding agents load a `SKILL.md` file, and whether the instructions help them finish tasks. It then runs a loop in which a meta-agent rewrites the skill from the transcripts of agent runs. On decoupler, a single scientific Python package, the reported result is large: skills optimized by Claude Fable 5.1 raised mean held-out success "from 54% to 93% across seven Anthropic and OpenAI models". Skills written in one shot gave no significant gain. A wiki-style memory added cost without a significant improvement. The paper was not read for this summary.
 
 ## Key claims
 
@@ -58,11 +58,11 @@ This is a secondhand report: [[Alpha Signal]]'s newsroom relays a paper about Ac
 | Fable 5.1 | 93% | 91% | About $32 per optimization run |
 | GPT-6 Astra | 62% | 58% | About $11 per optimization run |
 
-- The researchers suggest persistent notes "may become useful with larger task collections or weaker meta-agents". For this package, "the original execution transcripts supplied enough evidence for revision".
+- The researchers suggest persistent notes "may become useful with larger task collections or weaker meta-agents". The article adds that for this package and benchmark, "the original execution transcripts supplied enough evidence for revision".
 
 ### Cost and distribution
 
-- A complete optimization run cost "approximately $200 to $440". Agent evaluations were "86% to 98%" of that, while the meta-agent averaged "$3 to $18". The package maintainer pays most of the cost, mostly for testing candidates across the model panel.
+- A complete optimization run cost "approximately $200 to $440". Agent evaluations were "86% to 98%" of that, while the meta-agent averaged "$3 to $18". The article says package maintainers therefore "incur most of the expense", because candidate skills are tested repeatedly across the model panel.
 - `acumen ship` adds a `<package>-install-skills` console script that installs the skill for users. It also opens a pull request with the packaging changes. The code is MIT-licensed, and the authors plan to test other scverse packages.
 
 ### Stated limits
@@ -73,15 +73,16 @@ This is a secondhand report: [[Alpha Signal]]'s newsroom relays a paper about Ac
 
 ## Why it matters
 
-The study splits a skill's value into two measurable steps: being loaded, and being right once loaded. The one-shot results show both steps failing. Some models rarely opened the files, and loaded drafts still missed a required step order. That moves a skill's description from documentation to retrieval: if the description does not match the task, the procedure is never read. Two further results bear on [[Harness Optimization]]. The writing model mattered a great deal: 93% against 62% on the same loop. And the reported memory layer gave the first isolated WikiSkill-style result in the vault, a null one. The cost split also says where the money goes: evaluating candidates, not writing them. That matters for anyone budgeting a skill loop for [[Agent Skill]] libraries.
+The study splits a skill's value into two measurable steps: being loaded, and being right once loaded. The one-shot results show both steps failing. Some models rarely opened the files, and loaded drafts still missed a required step order. The description acts as a retrieval key: if it does not match the task, the procedure is never read, however good it is. That is a measured version of the progressive-disclosure step described on [[Agent Skill]]. For [[Harness Optimization]], the writing model mattered a great deal: 93% against 62% on the same loop. The cost also sits in evaluating candidates, not in writing them. For [[Persistent Wiki]], the memory comparison is the first isolated result in the vault for a WikiSkill-style layer, and it is a null: lower point estimates at a higher cost, on one package.
 
 ## Tensions / open questions
 
 - **Secondhand and unverified.** These are the paper's claims relayed by AlphaSignal. The arXiv paper and repository links were not followed, so the figures are as reported.
 - **An unlabelled baseline.** The 54% starting point is not identified. The 45% starting load rate equals the figure given for one-shot Fable drafts, but the article does not say the comparison is against those drafts.
-- **The best author is also on the panel.** Editorial observation: Fable 5.1 writes the best skills and is one of the seven evaluated models. The article gives no per-model breakdown, so it cannot show whether skills written by Fable help Fable most.
+- **The best author is also on the panel.** Editorial observation: Fable 5.1 writes the best skills and is one of the seven evaluated models. The article gives no per-model success figures, so it cannot show whether skills written by Fable help Fable most.
 - **Correlation offered as cause.** The 8.3 against 2.7 code executions is the authors' explanation for the gap between writing models, not an ablation.
 - **Small, narrow evidence.** One package, three runs per condition, and shared workflows across splits. The memory result is a null at that sample size, with point estimates lower and costs higher, not proof that memory never helps.
+- **The "weaker meta-agents" suggestion is untested here.** Editorial observation: Astra, the weaker of the two meta-agents in this study, did not benefit from the wiki either (62% without, 58% with). The researchers' suggestion is a hypothesis that these runs do not support.
 - **Grading can understate success.** Exact matching counts semantically similar answers as failures.
 
 ## Affected pages
@@ -89,6 +90,7 @@ The study splits a skill's value into two measurable steps: being loaded, and be
 - [[Alpha Signal]]
 - [[Agent Skill]]
 - [[Harness Optimization]]
+- [[Persistent Wiki]]
 
 ## Raw capture
 
@@ -98,13 +100,8 @@ The study splits a skill's value into two measurable steps: being loaded, and be
 
 - Source URL: <https://alphasignal.ai/paper/stanford-builds-acumen-to-turn-coding-agents-into-self-improving-instruction>
 - Attribution: AlphaSignal newsroom (capture author field), reporting a paper by researchers from Stanford, Helmholtz Munich and the scverse project. The article links the paper as arXiv 2612.27552v1 and the code as the scverse/acumen GitHub repository. Neither was read here.
-- Dates: published 2026-12-22 per the capture; captured 2026-12-25. The source ID uses the publication date.
-- The canonical URL had no tracking parameters. The paper and repository links inside the article carry `utm_source=alphasignal`.
-- Page quirks:
-  - a "2 of 3 free Pro articles left" paywall banner;
-  - an "NVIDIA AI" company link that has nothing to do with the story;
-  - interface text ("Set AI source", "Copy page").
-- The body text is complete.
+- Dates: published 2026-12-22 per the capture; captured 2026-12-25. The source ID uses the publication date. The source URL had no tracking parameters; the paper and repository links inside the article carry `utm_source=alphasignal`.
+- Excluded: the "2 of 3 free Pro articles left" paywall banner, an "NVIDIA AI" company link that the article body never mentions, and page-interface text ("Set AI source", "Copy page"). The article body itself appears complete.
 
 ## Related pages
 
@@ -112,6 +109,7 @@ The study splits a skill's value into two measurable steps: being loaded, and be
 - [[Agent Skill]]
 - [[Harness Optimization]]
 - [[Persistent Wiki]]
+- [[Arjun Kumar - The Bitter Lesson for Agent Memory]]
 - [[Ben Dickson - How AI Agents Are Learning to Optimize Their Own Stack]]
 - [[Alpha Signal - How your agents can write and optimize their own skills]]
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]

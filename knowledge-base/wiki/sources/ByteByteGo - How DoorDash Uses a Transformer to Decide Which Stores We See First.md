@@ -163,7 +163,8 @@ is still given by direction only.
   no latency or serving-cost numbers.
 - **Which change caused which gain.** The 1.15% figure follows the store-embedding optimization. The
   article does not say whether the SwiGLU, RMSNorm, pre-norm and bucketing changes are included in
-  either AUC figure, or how much each contributed. "Collectively improved" is not an ablation.
+  either AUC figure, or how much each contributed. Saying the changes "collectively improved" quality
+  is not an ablation.
 - **What was compressed.** The 160 million to 10 million reduction is described as reducing "the model".
   The article does not say whether it counts only embedding parameters or the whole ranker.
 - **Two different limits.** The pointwise-ranking paragraph mixes two separate limits. Scoring

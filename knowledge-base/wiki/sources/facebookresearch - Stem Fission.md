@@ -131,8 +131,8 @@ untested in the vault.
 
 ## Tensions / open questions
 
-- **Quality claims without figures.** "State-of-the-art" and parity with ground-truth stems "(on
-  average)" come with no metric, listener count, test set or comparison models in the capture. The
+- **Quality claims without figures.** The "state-of-the-art" claim and parity with ground-truth stems
+  "(on average)" come with no metric, listener count, test set or comparison models in the capture. The
   arXiv paper would need to be read to check them.
 - **"At the time of release".** The claim is explicitly time-bound.
 - **Unclear speed basis.** The "around 40x" speed-up is unqualified. It might compare models at their

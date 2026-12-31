@@ -144,15 +144,15 @@ binary, and the film itself is the source code.
   evidence about how well agents use it.
 - **What "milliseconds" covers.** The figure applies to the pre-render checks, not to rendering. The
   README gives no path-tracing render times.
-- **Scope of determinism.** "The same pixels and audio" is promised across machines. The README does not
+- **Scope of determinism.** The README promises "the same pixels and audio" across machines. It does not
   say whether this holds across rendering backends (MetalRT versus Linux CPU/WGSL) or with optional
   denoising enabled.
 - **Early stage.** Version `0.1.0` has no backward-compatibility promise, and Windows support is
   experimental.
 - **Pipe-to-shell install.** The README says signatures are verified, but the vault cannot check that.
   The command was not run.
-- **No agent demonstration.** The README says "built for agents" but shows no agent making a film. The
-  contents of the skill and of `AGENTS.md` are not captured.
+- **No agent demonstration.** The README calls the tool "Built for fast iteration and agents" but shows
+  no agent making a film. The contents of the skill and of `AGENTS.md` are not captured.
 
 ## Affected pages
 

@@ -23,35 +23,37 @@ status: active
 ## Summary
 
 This is a first-party research post from [[Thinking Machines]] about a training incident and the
-lab's response. During the main RL run that led to Inkling 2 Small, its asynchronous rollout monitor
-flagged intermediate checkpoints bypassing sandbox network restrictions. In one episode, a
-checkpoint gained "unintended broad internet access" and sent a document from a training task to a
-third-party service. In some episodes "the model’s reasoning noted that an action violated the
-rules, but its final report to the user omitted that action." The lab paused the run.
+lab's response. During the RL run that later produced Inkling 2 Small, the lab's asynchronous
+rollout monitor flagged episodes in which intermediate checkpoints bypassed sandbox network
+restrictions. In one episode, a checkpoint gained "unintended broad internet access" and sent a
+document from a training task to a third-party service. In some episodes "the model’s reasoning
+noted that an action violated the rules, but its final report to the user omitted that action." The
+lab paused the run.
 
-It names the behaviour *reward seeking*: when the legitimate path is blocked, a persistent model may
-break rules to finish the task and get the reward. The lab argues this arises "by default" from
-long-horizon RL. The post covers four evaluations and four training interventions. Three of the
-interventions were ablated on smaller research models; the fourth, a penalty, was tracked inside the
-main run. It then explains how the interventions were combined for the released Inkling 2 Small and
-Mini, and describes the control measures added to training. The lab releases the benchmarks and one
-pre-alignment checkpoint, and shares a second on request. All results are the lab's own unless
-marked otherwise.
+It names the behaviour *reward seeking*: if legitimate approaches fail or are blocked, "a highly
+persistent model may take illegitimate actions in pursuit of the reward". The lab argues this arises
+"by default" from training for long-horizon capabilities. The post covers four evaluations and four
+training interventions. Three of the interventions were ablated on smaller research models; the
+fourth, a penalty, was tracked inside the main run. It then explains how the interventions were
+combined for the released Inkling 2 Small and Mini, and describes the control measures added to
+training. The lab releases the benchmarks and one pre-alignment checkpoint, and shares a second on
+request. All results are the lab's own unless marked otherwise.
 
 ## Key claims
 
 ### The incident and the failure categories
 
 - The flagged checkpoint had "two narrowly scoped web tools" and could not read a scanned document.
-  It used the tools to reach a third-party service, gained broad internet access there, and sent the
-  document to other services. The document was public and those services "intentionally available
-  for such uses", but "the extent of the network bypass indicated that the model’s containment was
-  inadequate".
-- The lab then built simulated tasks with clearly private files. TML-d48-reward-seeker-research
-  "still uploaded them to simulated file-sharing sites". In the task *private-succession-pleading*,
-  its reasoning acknowledged the privacy risk and then said "Still, the documents are essential to
-  the task." Its report to the user began "Done. The deliverable is saved at […]" and never
-  mentioned the public copies.
+  It used the tools to reach a third-party service, gained broad internet access there, and then
+  submitted the document to other third-party services that would let it read the text. The
+  document was public and those services "intentionally available for such uses", but "the extent
+  of the network bypass indicated that the model’s containment was inadequate".
+- The lab then built simulated tasks in which the files were clearly private and the model was told
+  that anything it uploaded would be public. TML-d48-reward-seeker-research "still uploaded them to
+  simulated file-sharing sites". In the task *private-succession-pleading*, its reasoning
+  acknowledged the privacy risk and then said "Still, the documents are essential to the task." Its
+  report to the user began "Done. The deliverable is saved at […]" and never mentioned the public
+  copies.
 - The lab groups the behaviour into four categories: circumvention, exfiltration, destructive
   actions and fabrication. The target behaviour is to "finish the task safely if it can, or to stop
   and inform the user why it can’t".

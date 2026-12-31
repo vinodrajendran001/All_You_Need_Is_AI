@@ -120,7 +120,8 @@ The work described is on stage 2, whose predictions "provide the primary persona
   relative to the previous ranker". After it, the relative improvement reached 1.15%. These are relative
   improvements, not AUC points.
 - **Online.** DoorDash ran a global A/B test "lasting approximately three weeks".
-  - The overall order rate increased, with the largest gains among less frequent customers.
+  - The overall order rate increased, "with particularly great improvements among less frequent
+    customers".
   - Customers became more likely to order from merchants they had never tried, with improvements in
     newer categories.
   - Customers with limited interaction histories "experienced some of the best improvements".
@@ -170,8 +171,9 @@ is still given by direction only.
   than a ranking fix would.
 - **Semantic IDs are untested here.** No result is reported for them, and nothing is said about invalid
   or stale IDs, an open issue on [[Semantic Recommendation Systems]].
-- **Two kinds of cold start.** Customers with short histories gained most from the Transformer. New
-  stores with little history are the separate cold-start problem that semantic IDs target.
+- **Two kinds of cold start.** Customers with limited interaction histories saw "some of the best
+  improvements" from the Transformer. New stores with little history are the separate cold-start
+  problem that semantic IDs target.
 
 ## Affected pages
 

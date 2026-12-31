@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-03
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - evaluation
@@ -42,6 +42,10 @@ source_ids:
   - src-2026-12-10-yehuda-cohen-outrun-ai
   - src-2026-12-12-shirey-et-al-multi-agent-coding-guardrails
   - src-2026-12-20-addy-osmani-testing-coding-agents
+  - src-2026-12-31-lukas-schwab-pass-at-k-frontier
+  - src-2026-12-30-zeyliger-lazycue-browser-tests
+  - src-2026-12-23-david-jordan-golden-library-mathematics
+  - src-2026-12-31-sutherland-lean-langlands-gln-verification
 status: active
 ---
 
@@ -555,6 +559,22 @@ The unchanged-test rule needs a sensitivity check as well as protection against 
 broken checkout should fail, and a property such as non-negativity needs a companion that rejects a cart
 returning zero for every purchase.
 
+## When the agent can also edit its test
+
+In [[Philip Zeyliger - Let Your Browser Tests Heal Themselves]], CI can ask an agent to repair cached browser steps and then commit them. A green rerun
+could mean that a selector moved or that the repair stopped checking the important behaviour. One
+way to tell is to replay the edited test against a known failing case. The post gives no estimate of
+how often repairs mask defects.
+
+[[David Jordan - Tools for Building a Golden Library for All of Mathematics]] provides a contrasting design: an independent role derives tests from the literature, some
+checks stay hidden, and the author cannot change the statement once the proof starts. [[Andrew V. Sutherland - Verification Files for Lean Proofs of Langlands Reciprocity for GLn]] shows the
+remaining boundary. Even an independent check against a fixed challenge cannot decide whether the
+challenge says what its title suggests.
+
+This matters for repeated attempts too. In [[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]], pass@k counts a correct attempt anywhere in a set. A
+production test must identify it. That differs both from an oracle that already knows the answer and
+from pass^k, where every run must succeed.
+
 ## Open questions
 
 - If the model is kept out of CI, what maintains the suite as the application drifts? The repair loop is
@@ -647,3 +667,7 @@ returning zero for every purchase.
 - [[Meta AI Research - Code Proof For Everybody]]
 - [[Yehuda Cohen - On Trying to Outrun AI]]
 - [[Vercel]]
+- [[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]]
+- [[Philip Zeyliger - Let Your Browser Tests Heal Themselves]]
+- [[David Jordan - Tools for Building a Golden Library for All of Mathematics]]
+- [[Andrew V. Sutherland - Verification Files for Lean Proofs of Langlands Reciprocity for GLn]]

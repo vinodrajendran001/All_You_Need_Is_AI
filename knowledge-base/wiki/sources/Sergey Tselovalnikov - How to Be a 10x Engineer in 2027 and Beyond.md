@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-31
 source_id: src-2026-11-19-tselovalnikov-10x-engineer
 source_title: "How to Be a 10x Engineer in 2027 and Beyond"
 source_author: "Sergey Tselovalnikov"
@@ -102,6 +102,7 @@ the team's own legacy code.
 
 - [[AI-Native Software Development Lifecycle]]
 - [[Legacy Code Modernization with AI Agents]]
+- [[Sergey Tselovalnikov]]
 
 ## Raw capture
 
@@ -124,3 +125,4 @@ the team's own legacy code.
 - [[Gabe Orlanski - Slop Is Moving Up the Stack]]
 - [[Agentic Testing]]
 - [[Agent Workflow Maturity]]
+- [[Sergey Tselovalnikov]]

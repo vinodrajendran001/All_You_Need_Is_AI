@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-12-18
+updated: 2026-12-31
 tags:
   - concept
   - speech
@@ -12,6 +12,7 @@ source_ids:
   - src-2026-08-31-docmilanfar-lagrangian-flow-matching
   - src-2026-11-12-liquid-ai-liquidcodec
   - src-2026-12-15-google-lyria-4
+  - src-2026-12-31-facebookresearch-stem-fission
 status: active
 ---
 
@@ -117,6 +118,13 @@ parallel. Unlike Sopro V2, it keeps a discrete generation target rather than mov
 mel head. This is a vendor comparison with three seeds. It does report naturalness alongside WER,
 which partly answers this page's first open question. See [[Neural Audio Codec]].
 
+## An open separation model makes one watermark question testable
+
+[[facebookresearch - Stem Fission]] describes a music separator that produces vocals, bass, drums and other stems. It is not a
+speech synthesizer. It matters here because a provenance claim about a mixed track and a claim about
+a separated vocal are different. The README gives no watermark evaluation, so it supplies no
+evidence either way about the survival of the marks discussed above.
+
 ## Open questions
 
 - What metric should replace WER for TTS quality? Naturalness and speaker fidelity are the properties
@@ -149,3 +157,4 @@ which partly answers this page's first open question. See [[Neural Audio Codec]]
 - [[Liquid AI]]
 - [[Google DeepMind - Lyria 4 - Evolving Music Generation into Co-Production]]
 - [[Google DeepMind]]
+- [[facebookresearch - Stem Fission]]

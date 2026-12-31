@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-18
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - llm
@@ -59,6 +59,9 @@ source_ids:
   - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
   - src-2026-12-18-alphasignal-loyalai-6gb
   - src-2026-12-17-alphasignal-unsloth-deepseek-1214-ssd
+  - src-2026-12-29-alphasignal-atomicchat-atomic-engine
+  - src-2026-12-28-alphasignal-hashgrid-kvbits
+  - src-2026-12-23-fermion-research-neutrino-2
 status: active
 ---
 
@@ -521,6 +524,17 @@ The smallest nominally one-bit build still devotes 110.60 of 232.98 GB to an IQ4
 precision choices for the backbone and conditional memory make a single bit-width label a poor predictor
 of storage, quality or runtime compatibility.
 
+## Charge the codec and the runtime to the right budget
+
+[[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]] compares a 4.80 GB Neutrino-2 checkpoint with 19.53 GB for the official release and 52.14 GB
+for 16-bit weights. The two compression ratios use different starting points. Its reported 6.3 GB
+total at full context is a runtime figure, not a fourth file size.
+
+[[Alpha Signal - Hashgrid KVBits Long-Context Streams]] gives the converse example: a cache codec adds model-specific weights before it saves memory on
+longer sequences. [[Alpha Signal - AtomicChat Atomic Engine Local Inference]] combines weight and cache formats with drafting and optional SSD placement. A
+useful comparison fixes the model, context and batch, then reports resident memory and decode rate
+separately. None of these results can be added to another runtime's advertised speedup.
+
 ## Open questions
 
 - Which efficiency methods remain stable as context windows and model sizes continue to grow?
@@ -605,3 +619,6 @@ of storage, quality or runtime compatibility.
 - [[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]]
 - [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]]
 - [[Qwen]]
+- [[Alpha Signal - AtomicChat Atomic Engine Local Inference]]
+- [[Alpha Signal - Hashgrid KVBits Long-Context Streams]]
+- [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]]

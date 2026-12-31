@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-24
-updated: 2026-12-24
+updated: 2026-12-31
 tags: [concept, software-architecture, ai-agents, extensibility]
 source_ids:
   - src-2026-08-20-jeremy-morrell-extensible-software
@@ -15,6 +15,7 @@ source_ids:
   - src-2026-11-25-goofyfish-make-your-own-game
   - src-2026-12-22-chen-kay-chatgpt-intelligent-ui
   - src-2026-12-17-georgios-konstantopoulos-liquid-software
+  - src-2026-12-28-krouse-fabric-malleable-software
 status: active
 ---
 
@@ -147,6 +148,14 @@ The trusted shell can own promotion as well as execution rights. In the proposed
 isolated candidate cannot choose its own comparison baseline or route users to itself, even if the
 generated artifact is a whole service rather than a plugin.
 
+## Whose machine runs the proposed change
+
+[[Steve Krouse - A Protocol for Malleable Software]] describes contributors forking a complete application, running it on their own infrastructure
+and returning proposed changes in ordinary language. That avoids asking the shared host to run an
+unfamiliar extension before review. It also changes the review object: an agent can agree with the
+prose while implementing a different behaviour. The prototype does not report how often a merged
+result matched the contributor's running fork.
+
 ## Open questions
 
 - How can generated extensions be upgraded without breaking user state?
@@ -173,3 +182,4 @@ generated artifact is a whole service rather than a plugin.
 - [[Programmatic Tool Calling]]
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
 - [[Goofy Fish - Make Your Own Game]]
+- [[Steve Krouse - A Protocol for Malleable Software]]

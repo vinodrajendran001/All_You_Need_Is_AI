@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-17
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - kv-cache
@@ -53,6 +53,11 @@ source_ids:
   - src-2026-12-24-alpha-signal-looped-transformers-local-ai
   - src-2026-12-18-alphasignal-loyalai-6gb
   - src-2026-12-18-meta-muse-glimmer-1-5
+  - src-2026-12-29-alphasignal-atomicchat-atomic-engine
+  - src-2026-12-28-vllm-router-agent-aware-scheduling
+  - src-2026-12-28-alphasignal-hashgrid-kvbits
+  - src-2026-12-23-fermion-research-neutrino-2
+  - src-2026-12-25-deepseek-3fs
 status: active
 ---
 
@@ -603,8 +608,10 @@ relayed figures, not his own measurements.
 The DeepInfer claim sits uneasily with an earlier source. Zhang's description concerns DeepSeek's
 production engine ("is known to"), while [[Mehul Gupta - What is DeepSeek DeepInfer]] reports that
 the README lists a KV cache system among the pieces missing from the released DeepInfer repository.
-The two fit if the 3FS cache layer is unreleased, but neither source confirms that, so the vault
-keeps both readings.
+An unreleased cache layer was one possible explanation. [[DeepSeek - Fire-Flyer File System 3FS]]
+now documents a public storage client on `vnext` that talks directly to the chunk API. The README
+confirms production KV storage on 3FS. It neither names the serving engine nor says 3FS is the
+only tier, so it leaves the status of DeepInfer's own cache management open.
 
 [[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]] makes the same arithmetic point at the top of the range: "Raising KV cache hit rate from 95% to 96% sounds minor, but it removes 20% of the input tokens you still have to prefill." From this he concludes that whoever decides "how much SSD to provision, how to route conversations and which KV blocks to evict" has as much influence on inference economics as whoever writes the attention kernel. He expects inference engineers to move "out of the kernel and into storage, networking and distributed systems". It is an essay claim with no measurement.
 
@@ -627,6 +634,21 @@ weights, even with 48 layers using linear attention.
 Meta's 21.8–22.1 GiB estimate for a million tokens combines four-bit KV state with the weights. It
 cannot be used as a cache-only size, and the additional 2.5–3.5 GiB of runtime buffers explains why
 subtracting that subtotal from 24 GiB overstates usable headroom.
+
+## Which part of the cache budget changed?
+
+**Bytes per token.** [[Alpha Signal - AtomicChat Atomic Engine Local Inference]] describes low-bit cache formats in a local runtime. [[Alpha Signal - Hashgrid KVBits Long-Context Streams]] reports a learned
+2 KB code shared across layers, with some tokens retained in bf16. For Qwen3-4B, the codec itself
+adds 453.8 MB. The reported memory break-even is around 3,100 cached tokens.
+
+**Bytes per session.** [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]] reports 0.85 GB for the cache and 6.3 GB total RAM at 131,072 tokens.
+Substituting the 4.80 GB weight file for the whole process would leave out both cache and other
+runtime allocations.
+
+**Time until reuse.** [[vLLM-Router Team - Agent-Aware Scheduling in vLLM-Router]] releases logical capacity after a predicted inter-turn gap. Expiry does
+not itself evict physical blocks. [[DeepSeek - Fire-Flyer File System 3FS]] reports a different arrangement: a dedicated shared storage
+tier with observed TTL lower bounds of 2.7 days for API traffic and 7.7 days for chatbot traffic.
+Those bounds describe retained state, not the length of a reservation on a GPU.
 
 ## Open questions
 
@@ -719,3 +741,8 @@ subtracting that subtotal from 24 GiB overstates usable headroom.
 - [[Splunk - Token Meter - Local-First Usage and Cost Dashboard for AI Coding Agents]]
 - [[Perplexity - Collaboration Beats Routing]]
 - [[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]]
+- [[Alpha Signal - AtomicChat Atomic Engine Local Inference]]
+- [[vLLM-Router Team - Agent-Aware Scheduling in vLLM-Router]]
+- [[Alpha Signal - Hashgrid KVBits Long-Context Streams]]
+- [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]]
+- [[DeepSeek - Fire-Flyer File System 3FS]]

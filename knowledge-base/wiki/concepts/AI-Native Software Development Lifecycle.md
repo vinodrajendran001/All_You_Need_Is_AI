@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-25
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - sdlc
@@ -43,6 +43,9 @@ source_ids:
   - src-2026-12-21-alphasignal-engineering-digital-twins
   - src-2026-12-21-borischerny-software-singularity
   - src-2026-12-17-siddhant-khare-agent-pr-rework
+  - src-2026-12-24-troughton-smith-end-of-an-era
+  - src-2026-12-30-zeyliger-lazycue-browser-tests
+  - src-2026-12-30-naivefoal-excited-to-be-unemployed
 status: active
 ---
 
@@ -553,6 +556,20 @@ changes were fixed forward. Comparing similar-sized changes within projects narr
 reverts or qualifying fixes to 1.1 percentage points with an interval crossing zero, a reason to report
 the size mix alongside factory throughput.
 
+## Who owns a change after the agent makes it
+
+[[Steve Troughton-Smith - End of an Era]] describes a developer who treats generated side projects as cheap to rewrite but still
+maintains production applications by hand. The same person draws different review boundaries
+depending on what must survive.
+
+[[Philip Zeyliger - Let Your Browser Tests Heal Themselves]] moves one such boundary into CI. A browser test normally replays recorded steps. When replay
+fails, an agent may repair the steps and CI commits the change. That saves maintenance only if the
+edited test still detects the defect it was meant to catch. The post gives no false-pass rate.
+
+[[naivefoal - Why Is Everyone Excited to Be Unemployed]] describes a mandated shift across QA, CI and deployment at one unnamed employer. The author's
+concern is control over the work, not generated code quality. Faster iteration, reliable releases
+and employee consent need separate evidence.
+
 ## Open questions
 
 - Which parts survive translation off Claude Code? The artifact loop and act-time enforcement look portable; the specific `CLAUDE.md`/hooks/subagent surface does not.
@@ -615,3 +632,6 @@ the size mix alongside factory throughput.
 - [[Yehuda Cohen - On Trying to Outrun AI]]
 - [[Luca Rossi - Feature Management in the Age of AI]]
 - [[Shashank - How Long Does a Rust Rewrite Take with AI]]
+- [[Steve Troughton-Smith - End of an Era]]
+- [[Philip Zeyliger - Let Your Browser Tests Heal Themselves]]
+- [[naivefoal - Why Is Everyone Excited to Be Unemployed]]

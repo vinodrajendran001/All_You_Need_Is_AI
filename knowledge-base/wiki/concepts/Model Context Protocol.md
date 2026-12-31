@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-13
-updated: 2026-12-18
+updated: 2026-12-31
 tags: [concept, mcp, protocol, tool-use, ai-agents, anthropic]
 source_ids:
   - src-2026-05-04-bytebytego-llm-tool-use-mcp
@@ -25,6 +25,8 @@ source_ids:
   - src-2026-11-26-philipp-schmid-mcp-2027
   - src-2026-10-14-jeremy-daly-context-assembly
   - src-2026-12-16-gergely-orosz-angie-jones
+  - src-2026-12-24-maan-trustworthy-agent-primitives
+  - src-2026-12-25-newton-mcp-server-fetch
 status: active
 ---
 
@@ -306,6 +308,16 @@ and scope checks. Tool results share a loop reserve, capped by `max_rounds` 3 an
 `max_tool_result_tokens` 1000. The companion uses FastMCP 4.0.10; this is a vendor design, not a
 security evaluation.
 
+## Calling a tool and trusting its description are separate decisions
+
+[[Ben Newton - How to Call an MCP Server From Your Backend With fetch]] shows a backend calling a stateless, JSON-returning MCP server directly. No model has to choose
+the action when the application already knows what to do. Servers using sessions or event streams
+need more handling, and success at the HTTP layer does not settle tool success.
+
+In the opposite direction, [[Douwe Maan - Bitter Lesson-proof Primitives for Trustworthy Agents]] asks how a tool description enters a model's context. Pydantic lets
+the harness assign its authority according to its source. Being callable over a supported protocol
+does not give an external description the authority of an operator instruction.
+
 ## Related pages
 
 - [[Philipp Schmid - Why Agents Are Soon Only Going to Have 1 Tool]]
@@ -344,3 +356,5 @@ security evaluation.
 - [[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]]
 - [[OpenRouter]]
 - [[Gergely Orosz - Building AI Agents with Angie Jones]]
+- [[Douwe Maan - Bitter Lesson-proof Primitives for Trustworthy Agents]]
+- [[Ben Newton - How to Call an MCP Server From Your Backend With fetch]]

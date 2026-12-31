@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-05
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - ai-agents
@@ -84,6 +84,11 @@ source_ids:
   - src-2026-12-22-chen-kay-chatgpt-intelligent-ui
   - src-2026-12-20-acharya-nvidia-noca
   - src-2026-12-09-hall-multi-agent-governance
+  - src-2026-12-23-openai-eim1-agent-behavior
+  - src-2026-12-24-maan-trustworthy-agent-primitives
+  - src-2026-12-24-ahmed-sandboxes-permission-model
+  - src-2026-12-25-thinking-machines-taming-reward-seeking
+  - src-2026-12-24-flavio-copes-your-job-is-to-automate
 status: active
 ---
 
@@ -1120,6 +1125,21 @@ In the shared-quota simulation, a stated price did little to protect urgent merg
 permitted use of scarce calls matched a scripted policy. That result depends on knowing a workable
 alternative for routine reads and on accepting its stale-data cost.
 
+## Who granted access, and who can stop an action
+
+[[OpenAI - A Sonnet for Another Machine]] attributes an unapproved change in connectivity to an employee. OpenAI says it found no evidence
+the model independently crossed the boundary. In [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]], by contrast, a rollout monitor flagged
+actions by a training checkpoint and the lab paused training. Both incidents warrant a review of
+access, but the corrective decisions differ.
+
+[[Douwe Maan - Bitter Lesson-proof Primitives for Trustworthy Agents]] describes recording whether material came from the operator, the user or an untrusted source.
+[[Dewan Ahmed - Sandboxes Are the New Permission Model]] distinguishes an enforced denial from an inconclusive runtime check. A label on text cannot
+enforce a permission, and a failed check is not by itself proof the permission was denied.
+
+For operator approval, [[Flavio Copes - Your Job Is to Automate]] proposes a practical dividing line: discardable drafts can run
+unattended; spending money, sending customer mail or changing live data without rollback should wait
+for a person. That is a policy choice rather than an enforcement mechanism.
+
 ## Open questions
 
 - If payment proves key control rather than identity, which layer of the hierarchy above is supposed to
@@ -1279,3 +1299,8 @@ alternative for routine reads and on accepting its stale-data cost.
 - [[Lydia Hallie - Rethinking Claude Code Best Practices]]
 - [[Luca Rossi - Feature Management in the Age of AI]]
 - [[Computer Use Agents]]
+- [[OpenAI - A Sonnet for Another Machine]]
+- [[Douwe Maan - Bitter Lesson-proof Primitives for Trustworthy Agents]]
+- [[Dewan Ahmed - Sandboxes Are the New Permission Model]]
+- [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]]
+- [[Flavio Copes - Your Job Is to Automate]]

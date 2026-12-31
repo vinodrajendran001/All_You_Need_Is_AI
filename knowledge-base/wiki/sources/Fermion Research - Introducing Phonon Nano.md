@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-31
 source_id: src-2026-12-11-fermion-research-phonon-nano
 source_title: "Introducing Phonon Nano"
 source_author: "Fermion Research"
@@ -97,6 +97,7 @@ The silence and ESC-50 results answer a known weakness of Whisper-family models,
 - [[On-Device Reasoning]]
 - [[Benchmark Optimization]]
 - [[Small Language Models]]
+- [[Fermion Research]]
 
 ## Raw capture
 
@@ -119,3 +120,4 @@ The silence and ESC-50 results answer a known weakness of Whisper-family models,
 - [[Open Model Ecosystems]]
 - [[Neural Text-to-Speech]]
 - [[Apple]]
+- [[Fermion Research]]

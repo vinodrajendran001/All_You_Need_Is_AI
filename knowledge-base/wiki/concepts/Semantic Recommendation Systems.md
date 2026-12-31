@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-12
-updated: 2026-11-27
+updated: 2026-12-31
 tags:
   - concept
   - recommendation-systems
@@ -14,6 +14,7 @@ source_ids:
   - src-2026-10-08-bytebytego-netflix-genrec
   - src-2026-11-17-bytebytego-instacart-query-understanding
   - src-2026-11-24-vllm-gr-announcement
+  - src-2026-12-31-bytebytego-doordash-store-ranking-transformer
 status: active
 ---
 
@@ -134,6 +135,17 @@ scoring a known candidate set, while vLLM-GR keeps generation and filters it. Th
 first-party P99 latency only, with no throughput, recall or recommendation-quality result, and the
 production deployments named in its acknowledgements are not quantified.
 
+## What ordered history adds before ranking
+
+[[ByteByteGo - How DoorDash Uses a Transformer to Decide Which Stores We See First]] describes a homepage system that still retrieves eligible stores and scores them with existing
+multi-task layers. The new Transformer reads ordered interactions, each with store, action and time
+information, then passes a pooled representation to the ranker. Two customers with the same recent
+counts can therefore present different histories.
+
+The model does not generate the list. Other stages blend business objectives and order carousels.
+The reported 1.15% improvement is relative offline AUC after embedding optimization, not a
+1.15-point lift in order rate.
+
 ## Open questions
 
 - How should semantic relevance be balanced against quality, novelty, diversity, integrity, and creator fairness?
@@ -162,3 +174,4 @@ production deployments named in its acknowledgements are not quantified.
 - [[vLLM-GR Team - Announcing vLLM-GR]]
 - [[Inference Serving Engines]]
 - [[KV Cache]]
+- [[ByteByteGo - How DoorDash Uses a Transformer to Decide Which Stores We See First]]

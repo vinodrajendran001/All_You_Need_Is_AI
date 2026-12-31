@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-30
-updated: 2026-12-18
+updated: 2026-12-31
 tags:
   - concept
   - ai-agents
@@ -11,6 +11,7 @@ tags:
 source_ids:
   - src-2026-09-28-bytebytego-agents-can-pay
   - src-2026-12-15-georgios-konstantopoulos-nanocode
+  - src-2026-12-17-kanjun-qiu-who-does-your-ai-serve
 status: active
 ---
 
@@ -85,6 +86,14 @@ is an interested-party account: Tempo co-authored MPP, and Nanocode runs in Temp
 platform. The post gives no usage figures, no permission model for paid tools beyond spend caps, and
 no failure-injection test of the fencing.
 
+## A valid payment can follow a biased shortlist
+
+[[Kanjun Qiu - Who Does Your AI Serve]] separates what a user authorizes from what a provider has an incentive to recommend. A hotel
+may fit the spending limit and still appear because the assistant earns a commission. Qiu cites a
+merchant-funded plan for [[Instinct]], not evidence that it actually biased a ranking. The example
+suggests two records for review: the authorization for the selected purchase and the alternatives
+and commercial relationships behind the recommendation.
+
 ## Open questions
 
 - Without customer identity, what supplies the reputation and abuse signals that card networks
@@ -123,3 +132,4 @@ no failure-injection test of the fencing.
 - [[Agentic Loop]]
 - [[Georgios Konstantopoulos - Introducing Nanocode 1.0]]
 - [[Harness State Authority]]
+- [[Kanjun Qiu - Who Does Your AI Serve]]

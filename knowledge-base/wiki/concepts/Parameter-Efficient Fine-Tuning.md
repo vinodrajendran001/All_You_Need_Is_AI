@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-25
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - fine-tuning
@@ -21,6 +21,7 @@ source_ids:
   - src-2026-12-07-huggingface-harness-adapters-for-all
   - src-2026-12-12-sid-black-base-model-reversion
   - src-2026-12-22-alphasignal-singularity-v3
+  - src-2026-12-23-alphasignal-graft-graph-tsfm
 status: active
 ---
 
@@ -216,6 +217,17 @@ components of blocks 25–49 from a sibling checkpoint and targets particular at
 compatible quantized tensors avoids another rounding pass, but the report gives no trainable fraction or
 evidence that the result came from an adapter alone.
 
+## Train the missing graph rather than the temporal backbone
+
+[[Alpha Signal - Graft Adds Graph Awareness to Frozen Time-Series Models]] reports that Graft keeps the time-series encoder and prediction head frozen. A trainable path
+projects information from connected nodes into the forecast representation, and a gate controls the
+correction. The fit can therefore learn relationships between stations without updating the entire
+forecaster.
+
+The frozen path still runs. The article reports lower GPU memory use than full fine-tuning but gives
+no memory figures. Its 27.6% error reduction is a single PEMS-BAY comparison with no clear baseline
+or horizon, not a typical saving across datasets.
+
 ## Open questions
 
 - How should adapter rank and target modules be selected under a fixed data and compute budget?
@@ -263,3 +275,4 @@ evidence that the result came from an adapter alone.
 - [[Hugging Face - Harness Adapters for All]]
 - [[Reasoning Effort Control]]
 - [[Sid Black - Base Model Reversion]]
+- [[Alpha Signal - Graft Adds Graph Awareness to Frozen Time-Series Models]]

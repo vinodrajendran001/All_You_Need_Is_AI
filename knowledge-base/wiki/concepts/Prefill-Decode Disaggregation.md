@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-26
-updated: 2026-12-11
+updated: 2026-12-31
 tags:
   - concept
   - inference
@@ -24,6 +24,7 @@ source_ids:
   - src-2026-11-19-intelligentlearn-inference-systems-part-3
   - src-2026-11-24-intelligentlearn-inference-systems-part-4
   - src-2026-12-06-eric-zhang-inference-routing
+  - src-2026-12-28-vllm-router-agent-aware-scheduling
 status: active
 ---
 
@@ -313,6 +314,17 @@ colocation is "actually competitive" on decode-heavy traffic with loose targets.
 about mean interactivity under ideal assumptions, and that reading is about simulated SLO
 attainment.
 
+## A split deployment can keep a short prefill on the decode worker
+
+[[vLLM-Router Team - Agent-Aware Scheduling in vLLM-Router]] keeps a session's decode replica while choosing the prefill replica anew each turn. With a warm
+prefix, an idle decode worker may process a short uncached suffix itself. That avoids paying for a
+transfer when little prefill work remains.
+
+In the H20-3e disaggregated replay at 128 sessions, engine queues shrank but estimated gateway wait
+averaged 16.87 seconds, 14.90 of them waiting for the target decode worker. At lower concurrency,
+the new router's tail end-to-end latency was worse than the three baselines'. Measuring only the
+prefill queue would miss both costs.
+
 ## Open questions
 
 - What is the crossover point at which KV transfer cost exceeds the interference cost it avoids, and how does it move with model size, context length, and attention variant?
@@ -357,3 +369,4 @@ attainment.
 - [[intelligentLearn - Designing LLM Inference Systems, Part 3 - How to Evaluate a Change]]
 - [[intelligentLearn - Designing LLM Inference Systems, Part 4 - Putting It to Work]]
 - [[intelligentLearn]]
+- [[vLLM-Router Team - Agent-Aware Scheduling in vLLM-Router]]

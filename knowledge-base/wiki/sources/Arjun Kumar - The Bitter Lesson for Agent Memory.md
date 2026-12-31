@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-31
 source_id: src-2026-12-02-arjun-kumar-bitter-lesson-agent-memory
 source_title: "The bitter lesson for agent memory"
 source_author: "Arjun Kumar"
@@ -146,6 +146,7 @@ an event table, and is a direct challenge to the premise of [[Persistent Wiki]].
 - [[Continual Learning for Agents]]
 - [[Direct Corpus Interaction]]
 - [[Persistent Wiki]]
+- [[Supermemory]]
 
 ## Raw capture
 
@@ -173,3 +174,4 @@ an event table, and is a direct challenge to the premise of [[Persistent Wiki]].
 - [[Linear Attention and Recurrent Memory]]
 - [[Test-Time Scaling]]
 - [[Retrieval-Augmented Generation]]
+- [[Supermemory]]

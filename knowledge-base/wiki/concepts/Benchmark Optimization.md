@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-25
-updated: 2026-12-18
+updated: 2026-12-31
 tags:
   - concept
   - evaluation
@@ -44,6 +44,11 @@ source_ids:
   - src-2026-12-11-fermion-research-phonon-nano
   - src-2026-12-10-anthropic-ai-rd-risk-update
   - src-2026-12-07-arun-patro-browser-automation-code
+  - src-2026-12-31-lukas-schwab-pass-at-k-frontier
+  - src-2026-12-23-symbolic-software-anthropic-crypto-dump
+  - src-2026-12-23-david-jordan-golden-library-mathematics
+  - src-2026-12-23-tavassol-first-nmr-structure-elucidation
+  - src-2026-12-29-assaf-gerner-ai21-adr-reward-hacks
 status: active
 ---
 
@@ -593,6 +598,22 @@ These are worked examples from benchmarks the authors "knew would be good sports
 
 Saturation is the other reason a public number stops helping. [[Lukas Marquardt - Your Postmortems Are Your Best Eval Set]] relays, secondhand from a Next.js blog post, that on [[Vercel]]'s public `AGENTS.md` evals models "once passed 53 percent of the time without documentation, yet frontier models now hit 100 percent even without it". Both posts end in the same place: public scores can narrow a shortlist, but choosing a model for a product needs a private suite. Husain and Saha expect that readers who read traces will "opt to build task-specific product evals instead". How such suites are built is collected in [[Product Evals]].
 
+## What a passing score leaves out
+
+**Selection of answers.** [[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]] scores a task as solved if any of several attempts passes. A deployed
+system has to choose one. **Selection of problems** matters too: in [[Hadi Tavassol and Eric First - Transforming Raw NMR Spectra into Precise Molecular Structures]], half of twenty NMR
+problems came from cases difficult for the single-agent baseline. The team's 19 top-ranked matches
+describe that set, not its expected advantage on a random draw.
+
+**What the test asks.** In [[David Jordan - Tools for Building a Golden Library for All of Mathematics]], an incentive to complete proofs could reward changing definitions.
+[[Symbolic Software - Making Sense of Anthropic's Crypto Dump]] makes a related point about reading the actual statements behind a headline, but its examples
+were chosen for criticism, not to estimate prevalence.
+
+**Whether the repair preserves valid answers.** In [[Assaf Gerner - Zero-Training Reward Hack Detection with ADR]], a document grader revised to require real
+content rejected 86 previously accepted shortcuts and kept 56 honest answers. Testing both sets is
+stronger evidence than reporting a lower pass rate alone. It does not guarantee performance on new
+submissions.
+
 ## Open questions
 
 - The probes measure behaviour, not cause. None of them separates deliberate benchmark training from incidental inclusion from honest domain adaptation — and the distinction matters for how the field should respond.
@@ -688,3 +709,8 @@ Saturation is the other reason a public number stops helping. [[Lukas Marquardt 
 - [[Computer Use Agents]]
 - [[Vercel]]
 - [[Hamel Husain]]
+- [[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]]
+- [[Symbolic Software - Making Sense of Anthropic's Crypto Dump]]
+- [[David Jordan - Tools for Building a Golden Library for All of Mathematics]]
+- [[Hadi Tavassol and Eric First - Transforming Raw NMR Spectra into Precise Molecular Structures]]
+- [[Assaf Gerner - Zero-Training Reward Hack Detection with ADR]]

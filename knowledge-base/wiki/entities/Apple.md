@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-10-30
-updated: 2026-12-18
+updated: 2026-12-31
 entity_kind: organization
 tags:
   - entity
@@ -11,6 +11,7 @@ source_ids:
   - src-2026-10-27-bytebytego-apple-on-device
   - src-2026-12-08-apple-simplefold2
   - src-2026-12-14-stratechery-ai-computers
+  - src-2026-12-24-troughton-smith-end-of-an-era
 status: active
 ---
 
@@ -63,9 +64,16 @@ with tons of devices". This is opinion. Its product details (iPhone Duo, Air, Ha
 change) appear only in this essay. Its cloud-agent premise pulls against the on-device and Private
 Cloud Compute stack described above. See [[Generative User Interface]].
 
+## An app developer separates experiments from shipping work
+
+[[Steve Troughton-Smith - End of an Era]] describes moving new side projects out of a hand-written Xcode workflow and using coding agents
+for Swift applications and emulation. The developer still works by hand on his production apps. His
+call for an agent-driven Xcode is a prediction about tooling, not an Apple announcement or evidence
+that the experiments could ship unchanged.
+
 ## Evidence boundary
 
-This capture supplies mechanisms, not measured battery, thermal, or sustained-latency outcomes.
+The ByteByteGo account supplies mechanisms, not measured battery, thermal, or sustained-latency outcomes.
 Its closing AFM 3 specifications and PCC placement on NVIDIA/Google Cloud lack claim-specific
 supporting references and are not treated here as verified product facts. PCC also changes the
 trust boundary rather than making cloud processing on-device: the account relies on verified
@@ -86,3 +94,4 @@ authorized software and encrypted delivery.
 - [[Transformer Architecture]]
 - [[Stratechery - AI Computers]]
 - [[Generative User Interface]]
+- [[Steve Troughton-Smith - End of an Era]]

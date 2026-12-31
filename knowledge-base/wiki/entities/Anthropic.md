@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-08-25
-updated: 2026-12-24
+updated: 2026-12-31
 entity_kind: organization
 tags:
   - entity
@@ -35,6 +35,13 @@ source_ids:
   - src-2026-12-11-kakaes-ai-math-avalanche
   - src-2026-12-09-hall-multi-agent-governance
   - src-2026-12-21-borischerny-software-singularity
+  - src-2026-12-30-breunig-master-opaque-tool
+  - src-2026-12-24-pfau-africa-business-as-usual
+  - src-2026-12-23-symbolic-software-anthropic-crypto-dump
+  - src-2026-12-24-sophie-kim-rsi-graph
+  - src-2026-12-23-david-jordan-golden-library-mathematics
+  - src-2026-12-26-nalagatla-eim1-recreation
+  - src-2026-12-28-elliot-hershberg-what-if-everything-goes-right
 status: active
 ---
 
@@ -379,6 +386,22 @@ The essay's claim about output per product engineer has a different denominator 
 of capability improvement in AI R&D. Writing release tooling as well as product code may shorten
 delivery without establishing the same acceleration in model research.
 
+## How much of a research claim can a reader check
+
+[[David Jordan - Tools for Building a Golden Library for All of Mathematics]] is a guest account by a paid consultant. Jordan describes separating the agent that extracts
+examples from the literature from the one writing definitions in Lean. [[Symbolic Software - Making Sense of Anthropic's Crypto Dump]] asks a related question
+of another release: what did the formal statement actually establish? Its ten examples were selected
+for criticism and cannot give an error rate.
+
+For internal work, [[Jacob Pfau and David Africa - Business as Usual]] relays automation estimates as part of an argument for slowing down. [[Sophie Kim - This Is The RSI Graph]]
+interprets a pre-training efficiency chart whose logarithm base is not labelled. Neither establishes
+how much of a change in research speed was caused by autonomous decisions.
+
+Outside observations have narrower scope. [[Drew Breunig - Can You Master a Tool You Can't Understand]] follows a change in Claude Code compaction in one
+user's traces. [[Goutham Nalagatla - Trying to Recreate OpenAI's EIM-1 Incident]] observes one Opus team after an explicit change of task. [[Elliot Hershberg - What If Everything Goes Right]] discusses the
+company's biology investments from the perspective of an investor in one of its partners; it offers
+scenarios, not clinical outcomes.
+
 ## Related pages
 
 - [[Zvi Mowshowitz - AI R&D Is Accelerating Towards Potential RSI in 2027]]
@@ -437,3 +460,10 @@ delivery without establishing the same acceleration in model research.
 - [[Anthropic - AI R&D Risk Update December 2026]]
 - [[Romeo Dean - On Dwarkesh's Deployment Lag Proposal]]
 - [[Xinming Tu - Compressing the World]]
+- [[Drew Breunig - Can You Master a Tool You Can't Understand]]
+- [[Jacob Pfau and David Africa - Business as Usual]]
+- [[Symbolic Software - Making Sense of Anthropic's Crypto Dump]]
+- [[Sophie Kim - This Is The RSI Graph]]
+- [[David Jordan - Tools for Building a Golden Library for All of Mathematics]]
+- [[Goutham Nalagatla - Trying to Recreate OpenAI's EIM-1 Incident]]
+- [[Elliot Hershberg - What If Everything Goes Right]]

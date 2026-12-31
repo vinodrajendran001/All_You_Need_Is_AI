@@ -2,7 +2,7 @@
 type: entity
 entity_kind: organization
 created: 2026-09-18
-updated: 2026-12-24
+updated: 2026-12-31
 tags: [entity, organization, models, inference, ai-agents, open-models]
 source_ids:
   - src-2026-09-14-alphasignal-deepseek-v4-1-flash
@@ -14,6 +14,7 @@ source_ids:
   - src-2026-11-12-will-depue-checkpoint-forensics
   - src-2026-12-15-ian-barber-hardware-co-design
   - src-2026-12-17-alphasignal-unsloth-deepseek-1214-ssd
+  - src-2026-12-25-deepseek-3fs
 status: active
 ---
 
@@ -179,6 +180,17 @@ The 1214 package places the 196B Engram lookup table outside the 552B backbone c
 is an Unsloth deployment choice, distinct from DeepSeek's own serving stack and from the
 checkpoint-level Terminal-Bench gain over 1017.
 
+## First-party storage figures for training and serving
+
+[[DeepSeek - Fire-Flyer File System 3FS]] describes two different installations. A 240-node cluster served post-training and evaluation
+jobs. A dedicated 300-node instance held about 100 PiB of inference KV state and averaged 6.3 TiB/s
+of aggregate reads over a day. These are DeepSeek's production measurements, not results for one
+client.
+
+On `vnext`, the KV client accesses chunks directly rather than storing entries as regular files. The
+README establishes a production use for 3FS but does not identify DeepInfer as the engine, exclude
+other cache tiers or tie the measurements to the V4.1-Flash checkpoint above.
+
 ## Open questions
 
 - Nothing in the vault verifies that DeepInfer powers DeepSeek's production systems, or that every
@@ -186,12 +198,11 @@ checkpoint-level Terminal-Bench gain over 1017.
   repository-adjacent.
 - There is no measured link between V4.1-Flash's reported cache compression and any serving result on
   any engine, DeepInfer included.
-- Both DeepSeek sources on this page are secondary — a newsletter and a Medium walkthrough. The vault
-  holds no first-party DeepSeek technical document, so every figure attributed to DeepSeek here has
-  passed through an interpreter. Mishra's write-up cites DeepSeek's paper (Section 3.2.2), but only
-  secondhand; the paper itself is not in the vault.
-- What does DeepSeek run internally that DeepInfer does not contain? The omissions are named but their
-  in-house replacements are not described anywhere the vault can see.
+- The 3FS README supplies first-party storage data. The accounts of the model's cache compression
+  and of the released DeepInfer engine remain secondary. Mishra cites Section 3.2.2 of DeepSeek's
+  paper, but the paper itself is not in the vault.
+- Which pieces missing from the released DeepInfer repository does DeepSeek run internally?
+  The 3FS client describes one storage interface, not how a serving engine manages it.
 - Does the Ascend 950 support reflect a durable multi-vendor strategy or a procurement constraint?
   Nothing in the source distinguishes them.
 - Does the V4-generation Blackwell initialization reading hold under independent replication? Did
@@ -222,3 +233,4 @@ checkpoint-level Terminal-Bench gain over 1017.
 - [[NVIDIA]]
 - [[Open Model Ecosystems]]
 - [[Ian Barber - All Models Are Hardware Co-Design]]
+- [[DeepSeek - Fire-Flyer File System 3FS]]

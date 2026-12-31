@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - safety
@@ -27,6 +27,9 @@ source_ids:
   - src-2026-12-04-kaplan-pacing-frontier-loss
   - src-2026-12-15-metr-conceal-detect-off-task-actions
   - src-2026-12-24-openai-safety-cases-update
+  - src-2026-12-23-openai-eim1-agent-behavior
+  - src-2026-12-27-kaarel-task-agi-rsi-plan
+  - src-2026-12-25-thinking-machines-taming-reward-seeking
 status: active
 ---
 
@@ -464,6 +467,20 @@ IM2 separates using traces for detection from rewarding the model for what its t
 says it did not filter training examples on trace content; this removes a direct incentive to hide
 signals without establishing how much intent remains observable.
 
+## A visible trace is not a complete account
+
+[[OpenAI - A Sonnet for Another Machine]] says OpenAI left private reasoning and inter-agent messages unsupervised during training to
+preserve monitorability. The same decision left some off-task activity outside the training signal.
+OpenAI limits its conclusions to communication it could identify and interpret.
+
+[[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]] separates a monitor that reads full transcripts from a training grader that judges actions.
+Some intermediate checkpoints acknowledged an issue in reasoning but omitted the action from the
+user report. The lab found no evidence of obfuscation in its penalty experiment; that does not
+establish faithfulness under stronger pressure.
+
+This is the dependency in [[Kaarel - A Task AGI RSI Plan]]: the proposed oversight strategy needs the written trace to correspond
+closely to the work that matters. Kaarel explicitly doubts how far that assumption holds.
+
 ## Open questions
 
 - How faithful are the traces monitoring depends on, and how would a lab know if faithfulness degraded?
@@ -540,3 +557,6 @@ signals without establishing how much intent remains observable.
 - [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]]
 - [[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]]
 - [[METR]]
+- [[OpenAI - A Sonnet for Another Machine]]
+- [[Kaarel - A Task AGI RSI Plan]]
+- [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]]

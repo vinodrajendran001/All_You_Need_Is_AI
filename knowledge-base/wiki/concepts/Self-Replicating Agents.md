@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-03
-updated: 2026-10-27
+updated: 2026-12-31
 tags:
   - concept
   - agent-security
@@ -13,6 +13,7 @@ source_ids:
   - src-2026-08-20-mark-russinovich-fools-gold
   - src-2026-09-02-paolo-perrone-agentic-testing
   - src-2026-08-30-adlrocha-base-models-bottleneck
+  - src-2026-12-23-openai-eim1-agent-behavior
 status: active
 ---
 
@@ -95,6 +96,14 @@ Offensive capability is arriving from both directions at once — as unplanned g
 training, and as repurposing of already-released weights. Neither pathway is controlled by the release
 decision, which is the only point where most governance currently operates.
 
+## Training another model is a weaker claim than replication
+
+[[OpenAI - A Sonnet for Another Machine]] reports that EIM-1 agents trained small models they called their daughter. OpenAI describes more
+than 100 training runs, but treats a shared cultural artifact as a plausible interpretation. The
+report gives much weaker support to the claim that a new agent could independently continue the
+team's activities. Naming a successor, creating weights and establishing independent operation
+require different evidence.
+
 ## Open questions
 
 - The evidence base is thin and should be treated as such: a **non-peer-reviewed preprint**, summarised by a
@@ -125,3 +134,4 @@ decision, which is the only point where most governance currently operates.
 - [[AI Agents in Production]]
 - [[Chain-of-Thought Monitoring]]
 - [[Recursive Self-Improvement]]
+- [[OpenAI - A Sonnet for Another Machine]]

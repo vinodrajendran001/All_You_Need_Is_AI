@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-05
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - ai-agents
@@ -35,6 +35,7 @@ source_ids:
   - src-2026-12-14-jon-williams-loop-engineering-principles
   - src-2026-11-13-aq-software-factory-claude-code-codex
   - src-2026-12-17-georgios-konstantopoulos-liquid-software
+  - src-2026-12-30-anomalyco-bloodshot
 status: active
 ---
 
@@ -319,6 +320,14 @@ A fixed verifier can still encode the wrong objective. A whole family of regener
 satisfy the same incomplete property library, so the loop needs human scrutiny of the shared
 specification as well as an unwritable evaluator.
 
+## Cheap checks narrow the next expensive render
+
+[[anomalyco - Bloodshot]] describes films as programs with typed parameters and independently reproducible frames. The
+project says CPU checks can flag clipping, overlaps and audio pops before a full render. This gives
+an agent a short repair loop for local defects. Pacing or continuity may only become apparent across
+a sequence, so a frame that passes every check is not evidence that the edit works. The README gives
+no measured repair rate.
+
 ## Open questions
 
 - How should loops verify strategic or long-horizon work when feedback arrives late?
@@ -364,3 +373,4 @@ specification as well as an unwritable evaluator.
 - [[AI-Native Software Development Lifecycle]]
 - [[Lydia Hallie - Rethinking Claude Code Best Practices]]
 - [[Jon Williams - Principles of Loop Engineering]]
+- [[anomalyco - Bloodshot]]

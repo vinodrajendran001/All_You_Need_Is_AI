@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-11
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - production
@@ -21,6 +21,7 @@ source_ids:
   - src-2026-12-22-fireworks-flex-spot
   - src-2025-12-07-avi-chawla-ai-engineering-foundations
   - src-2026-12-20-acharya-nvidia-noca
+  - src-2026-12-25-newton-mcp-server-fetch
 status: active
 ---
 
@@ -320,6 +321,17 @@ NOCA treats an interrupted action as unresolved, not failed. Observing the targe
 whether to retry is the UI counterpart of reconciling a write when the caller missed its
 acknowledgement.
 
+## A lost reply and an explicit failure need different handling
+
+[[Ben Newton - How to Call an MCP Server From Your Backend With fetch]] describes an MCP call with three error surfaces: HTTP status, a JSON-RPC error and a tool-level
+`isError` result. An HTTP 200 can therefore still report failure. A missing reply is different: the
+side effect may already have happened.
+
+The JSON-RPC request ID pairs a response with a request. It does not deduplicate a repeated action.
+For a write, rely on an idempotency contract the tool actually honors or reconcile the outcome
+before retrying. Turning retries off prevents a second attempt but does not settle the first one's
+outcome.
+
 ## Open questions
 
 - No established detection mechanism exists for semantic failure beyond schema validation, trusted-source
@@ -384,3 +396,4 @@ acknowledgement.
 - [[Chain-of-Thought Monitoring]]
 - [[intelligentLearn - Designing LLM Inference Systems, Part 2 - Six Layers to Investigate]]
 - [[intelligentLearn]]
+- [[Ben Newton - How to Call an MCP Server From Your Backend With fetch]]

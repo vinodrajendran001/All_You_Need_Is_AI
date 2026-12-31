@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-11-13
-updated: 2026-12-18
+updated: 2026-12-31
 entity_kind: organization
 tags:
   - entity
@@ -17,6 +17,9 @@ source_ids:
   - src-2026-12-15-metr-conceal-detect-off-task-actions
   - src-2026-12-10-anthropic-ai-rd-risk-update
   - src-2026-12-16-epoch-inference-scaling-research-math
+  - src-2026-12-27-kaarel-task-agi-rsi-plan
+  - src-2026-12-24-pfau-africa-business-as-usual
+  - src-2026-12-24-sophie-kim-rsi-graph
 status: active
 ---
 
@@ -103,6 +106,16 @@ Staff commentary is not the report:
 Zvi also notes that METR's team "did not expect substantial acceleration". Greenblatt had expected
 only **1.15x-1.3x** for 2026.
 
+## Three distinct uses of METR evidence
+
+[[Kaarel - A Task AGI RSI Plan]] cites time horizons without an explicit reasoning trace as a reason to doubt that all important
+work will remain visible to a monitor. [[Jacob Pfau and David Africa - Business as Usual]] relays a simulation of oversight at Anthropic, not a
+count of actual undetected incidents. Both are secondhand.
+
+[[Sophie Kim - This Is The RSI Graph]] quotes the same R&D acceleration report linked in the earlier commentary above. It is not
+another measurement, does not resolve the October versus November dating and does not supply the
+missing log base for the pre-training chart Kim interprets.
+
 ## Boundaries
 
 Apart from [[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]], every METR appearance here is secondhand, including the dated Anthropic and Epoch readings above. Zvi's capture quotes the Anthropic report selectively and
@@ -134,3 +147,6 @@ all-developer figure, and staff estimates into one number.
 - [[Anthropic - AI R&D Risk Update December 2026]]
 - [[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]]
 - [[Chain-of-Thought Monitoring]]
+- [[Kaarel - A Task AGI RSI Plan]]
+- [[Jacob Pfau and David Africa - Business as Usual]]
+- [[Sophie Kim - This Is The RSI Graph]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-11
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - ai-agents
@@ -29,6 +29,7 @@ source_ids:
   - src-2026-12-15-voyage-ai-ilogs
   - src-2026-12-11-cruz-opik-trace-storage
   - src-2026-12-17-siddhant-khare-agent-pr-rework
+  - src-2026-12-30-breunig-master-opaque-tool
 status: active
 ---
 
@@ -378,6 +379,16 @@ A coding trace needs a join key beyond the agent session: the merged revision, i
 moment and any later fix naming it. Retrospective lookup risks confusing an expired check with an absent
 one or a post-merge rerun with evidence available to the approver.
 
+## Trace the first turn after compaction
+
+In [[Drew Breunig - Can You Master a Tool You Can't Understand]], the average Opus 5.6 summary contributed 14,900 characters to the first turn after
+compaction. File reads contributed another 39,150. The corresponding Opus 5.5 figures were 15,603
+and 11,366. Measuring the summary alone would miss the largest change in what the model saw.
+
+To investigate a similar shift, connect the prompt version, the summary, the files reopened and the
+next action in the same trace. These personal sessions confound a prompt edit with a model change;
+they do not establish which caused the rereads or whether the work suffered.
+
 ## Open questions
 
 - Tail-based sampling at 5–20% of routine successes discards most of the population in which a *slow*
@@ -443,3 +454,4 @@ one or a post-merge rerun with evidence available to the approver.
 - [[Splunk - Token Meter - Local-First Usage and Cost Dashboard for AI Coding Agents]]
 - [[Voyage AI - ilogs - 26x Faster Lossless Compression with LLMs]]
 - [[Product Evals]]
+- [[Drew Breunig - Can You Master a Tool You Can't Understand]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-02
-updated: 2026-12-18
+updated: 2026-12-31
 tags:
   - concept
   - hardware
@@ -30,6 +30,7 @@ source_ids:
   - src-2026-07-27-waterloo-intern-gpt2-to-kimi-k3
   - src-2026-11-20-ankit-gupta-vibecoding-inference-chip
   - src-2026-12-15-ian-barber-hardware-co-design
+  - src-2026-12-23-epoch-josh-you-nvidia-rubin
 status: active
 ---
 
@@ -343,6 +344,17 @@ the FPGA bullet in the current synthesis on four points.
   he did not run the same optimization loop on the alternatives. Decode slowed to 76 tok/s at 6-8k
   context, and a full 8,192-token run took about as long as the previous image's.
 
+## Which resource does a new accelerator multiply?
+
+[[Epoch AI - What Nvidia's Rubin Means for AI Compute Growth]] compares Rubin with GB300 per GPU. Peak FP8 rises by a factor of 3.5, HBM bandwidth by 2.4, and
+HBM capacity stays at 288 GB. A workload constrained by how many sequences fit on a device therefore
+gets no extra capacity from the change alone.
+
+Epoch's rack comparison also depends on assumed purchase prices and counts rack power only. It shows
+better FP8 per dollar but less memory capacity per dollar. For a serving decision, first identify
+whether computation, moving the weights or keeping the live state resident sets the limit. See
+[[Serving Benchmarks and Goodput]] for the dependence on response speed.
+
 ## Open questions
 
 - Which future model architectures will favor larger TPU-like units versus more GPU-like flexible tiles?
@@ -404,3 +416,4 @@ the FPGA bullet in the current synthesis on four points.
 - [[@waterloo_intern - From GPT-2 to Kimi K3]]
 - [[Ankit Gupta - Vibecoding an Inference Chip]]
 - [[Ian Barber - All Models Are Hardware Co-Design]]
+- [[Epoch AI - What Nvidia's Rubin Means for AI Compute Growth]]

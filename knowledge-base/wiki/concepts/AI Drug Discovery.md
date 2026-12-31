@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-13
-updated: 2026-12-18
+updated: 2026-12-31
 tags:
   - concept
   - drug-discovery
@@ -12,6 +12,8 @@ source_ids:
   - src-2026-07-30-teaching-open-model-science
   - src-2026-12-10-google-deepmind-alphafold-kinome
   - src-2026-12-16-xinming-tu-compressing-the-world
+  - src-2026-12-23-tavassol-first-nmr-structure-elucidation
+  - src-2026-12-28-elliot-hershberg-what-if-everything-goes-right
 status: active
 ---
 
@@ -101,6 +103,18 @@ reported inter-expert baseline.
 
 The two layers above are manufacturing new measurements and training agents to gather existing evidence. [[Google DeepMind - AlphaFold Kinome - Mapping the Internal Wiring of the Cell]] adds a third: a structure predictor that turns an unmapped biological space into ranked, testable hypotheses. For "more than 95% of known protein phosphate sites across species", the responsible kinase is unknown. AlphaFold Kinome, "built on AlphaFold 3", models the kinase, the full-length target and cofactors together and ranks every candidate kinase for a site. By the developer's account it would cut "the typical shortlist" a biologist must test "by nearly two-thirds" (a known kinase typically in the top 12 of 372 human Ser/Thr kinases, against the top 33 for wet-lab peptide screens). Each site gets a five-tier trust score. The top four tiers "contain roughly 80% of catalogued human protein sites", and the Very Low tier "flags predictions for abstention". One live-cell check, on the yeast kinase Ark1 with Sir Paul Nurse's lab, saw newly predicted targets lose their phosphate tags "within minutes". Like the sources above, it stops short of the clinic. The post mentions cancer mechanisms but reports no drug-discovery outcome, every figure is first-party, and the preprint is not in the vault.
 
+## Identifying a compound and showing that it helps patients
+
+[[Hadi Tavassol and Eric First - Transforming Raw NMR Spectra into Precise Molecular Structures]] reports matching the molecular structure on the first choice for 19 of 20 curated NMR problems.
+Half were chosen from cases difficult for the single-agent baseline. The result concerns
+identification from existing measurements. It neither establishes the same advantage on a
+representative sample nor measures therapeutic effect.
+
+[[Elliot Hershberg - What If Everything Goes Right]] asks what would happen if upstream discovery became much cheaper. Even in the investor's
+optimistic scenario, clinical development could become a larger bottleneck. The essay discloses
+interests in companies it discusses. It supplies a reason to distinguish more candidates from more
+validated treatments, not evidence of shorter trials.
+
 ## Open questions
 
 - How do a lab's data-quality metrics, such as barcode efficiency or agreement with expert QC,
@@ -128,3 +142,5 @@ The two layers above are manufacturing new measurements and training agents to g
 - [[Google DeepMind]]
 - [[Agent Skill]]
 - [[Language Modeling as Compression]]
+- [[Hadi Tavassol and Eric First - Transforming Raw NMR Spectra into Precise Molecular Structures]]
+- [[Elliot Hershberg - What If Everything Goes Right]]

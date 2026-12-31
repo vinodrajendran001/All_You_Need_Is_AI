@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-03
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - inference
@@ -32,6 +32,8 @@ source_ids:
   - src-2026-11-14-intelligentlearn-inference-systems-part-2
   - src-2026-11-19-intelligentlearn-inference-systems-part-3
   - src-2026-12-22-fireworks-flex-spot
+  - src-2026-12-31-lukas-schwab-pass-at-k-frontier
+  - src-2026-12-28-alphasignal-hashgrid-kvbits
 status: active
 ---
 
@@ -379,6 +381,17 @@ The Flash 1214 price table distinguishes a speed concession from an availability
 hits and unchanged output prices on Flex move the customer's cost differently for long shared prefixes
 and long generations; the discount alone establishes no gain in physical throughput.
 
+## A wider batch and a better answer have different costs
+
+[[Alpha Signal - Hashgrid KVBits Long-Context Streams]] reports that KVBits allowed 64 concurrent 32k Qwen3-4B sequences on a 24 GB L4, versus three
+with bf16. At maximum batch the reported throughput ratio was 2.01. With the same one to three
+streams, decode improved by only 1.09 to 1.13 times.
+
+Extra capacity could serve more users or buy more attempts for one user. In [[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]], three Kimi attempts
+fit a $10 budget on Terminal-Bench 4.1, but the statistic counts any successful attempt. A cost per
+accepted answer also needs the expense and error rate of selecting one. Neither study measures the
+combined system.
+
 ## Open questions
 
 - Depth-pruning gains are reported at aggressive ratios without retraining. Where does the gap between
@@ -448,3 +461,5 @@ and long generations; the discount alone establishes no gain in physical through
 - [[intelligentLearn - Designing LLM Inference Systems, Part 2 - Six Layers to Investigate]]
 - [[intelligentLearn - Designing LLM Inference Systems, Part 3 - How to Evaluate a Change]]
 - [[intelligentLearn]]
+- [[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]]
+- [[Alpha Signal - Hashgrid KVBits Long-Context Streams]]

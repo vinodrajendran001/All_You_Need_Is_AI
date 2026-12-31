@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-13
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - code-review
@@ -31,6 +31,7 @@ source_ids:
   - src-2026-11-13-aq-software-factory-claude-code-codex
   - src-2026-12-12-shirey-et-al-multi-agent-coding-guardrails
   - src-2026-12-17-siddhant-khare-agent-pr-rework
+  - src-2026-12-24-matsakis-rust-runtime-safety
 status: active
 ---
 
@@ -373,6 +374,13 @@ association for agent changes was −0.9 percentage points (95% interval −3.8 
 was associated with −2.3 points. Neither comparison accounts for every reason a risky change might
 attract review.
 
+## A proof changes what the reviewer must read
+
+[[Niko Matsakis - Rust in 2027 Runtime Safety as the New Normal]] proposes shipping Rust proofs that CI rechecks on each change. Two review questions survive
+even a successful run: did the contract cover the assumptions of the unsafe code, and did it rule
+out panics in the safe callers? A program can be memory-safe and still panic on an unexpected input.
+Matsakis gives a Verus example, not a measured reduction in review time or production incidents.
+
 ## Open questions
 
 - How correlated are "independent" reviewers' errors when they share base models, rules, or
@@ -429,3 +437,4 @@ attract review.
 - [[Lydia Hallie - Rethinking Claude Code Best Practices]]
 - [[Jon Williams - Principles of Loop Engineering]]
 - [[Meta AI Research - Code Proof For Everybody]]
+- [[Niko Matsakis - Rust in 2027 Runtime Safety as the New Normal]]

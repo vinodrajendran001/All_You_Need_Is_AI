@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-25
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - coding-agents
@@ -18,6 +18,8 @@ source_ids:
   - src-2026-11-23-tomassetti-legacy-modernization-measured
   - src-2026-12-14-shashank-rust-rewrite-ai
   - src-2026-12-17-georgios-konstantopoulos-liquid-software
+  - src-2026-12-24-troughton-smith-end-of-an-era
+  - src-2026-12-29-tselovalnikov-removing-layers
 status: active
 ---
 
@@ -275,6 +277,17 @@ The proposal turns the staged comparison against old servers into a recurring de
 pinned binary supplies a behavioral reference, but a traffic rollback is only meaningful if the
 incumbent can still read the state the candidate leaves behind.
 
+## When the reason to migrate is a missing capability
+
+[[Sergey Tselovalnikov - Software Innovation from Removing Layers]] argues that a generic framework can hide a useful database or operating-system feature. Cheaper
+implementation could make a narrower replacement worthwhile, though he later says most applications
+probably should stay as they are.
+
+[[Steve Troughton-Smith - End of an Era]] describes building old application environments and ports as side projects. A demonstration
+that boots or displays a familiar screen establishes one milestone. It does not price behaviour
+parity, migration of user data, distribution rights or ongoing support. Those costs can still
+outweigh the value of removing the layer.
+
 ## Open questions
 
 - How should parity tolerances account for floating-point and algorithmic differences?
@@ -323,3 +336,5 @@ incumbent can still read the state the candidate leaves behind.
 - [[Sergey Tselovalnikov - How to Be a 10x Engineer in 2027 and Beyond]]
 - [[Federico Tomassetti - Legacy Modernization with LLMs, Measured]]
 - [[Shashank - How Long Does a Rust Rewrite Take with AI]]
+- [[Steve Troughton-Smith - End of an Era]]
+- [[Sergey Tselovalnikov - Software Innovation from Removing Layers]]

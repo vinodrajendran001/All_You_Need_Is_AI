@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-07
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - performance
@@ -25,6 +25,8 @@ source_ids:
   - src-2026-12-16-huggingface-tokenizers-v1
   - src-2026-12-23-miroshnikov-decomposition
   - src-2026-12-24-dmtrkovalenko-fframes
+  - src-2026-12-24-matsakis-rust-runtime-safety
+  - src-2026-12-29-tselovalnikov-removing-layers
 status: active
 ---
 
@@ -227,6 +229,17 @@ The fframes preview changes its work queue when the user scrubs: prepare only th
 instead of filling the normal buffer. This targets interaction latency, a different metric from
 full-video render throughput.
 
+## What would justify deleting a layer or a check
+
+[[Sergey Tselovalnikov - Software Innovation from Removing Layers]] argues that cheaper implementation can make a narrower abstraction economical, especially when
+the generic one hides a useful capability. [[Niko Matsakis - Rust in 2027 Runtime Safety as the New Normal]] suggests a different exchange: prove an invariant
+during development and remove a check from the execution path where the proof permits it.
+
+Neither essay measures a speedup. The relevant comparison includes maintenance or proof work after
+later changes, the frequency of the saved operation and whether the replacement preserves the same
+contract. A change that moves cost to CI can still pay off on a hot path, but only if the path is
+actually hot.
+
 ## Open questions
 
 - How should this CPU-oriented framework be extended to GPU kernels and distributed ML systems?
@@ -262,3 +275,5 @@ full-video render throughput.
 - [[Lewis Won - Rewriting My Triton FlashAttention Kernel in CuTe DSL, One Optimisation at a Time]]
 - [[Hugging Face - tokenizers v1.0.0 Faster Correct Everywhere]]
 - [[Hugging Face]]
+- [[Niko Matsakis - Rust in 2027 Runtime Safety as the New Normal]]
+- [[Sergey Tselovalnikov - Software Innovation from Removing Layers]]

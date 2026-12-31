@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-12-11
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - enterprise-ai
@@ -17,6 +17,9 @@ source_ids:
   - src-2026-12-16-gergely-orosz-angie-jones
   - src-2026-12-24-gil-ai-acceleration
   - src-2026-12-23-eaternity-aws-hetzner
+  - src-2026-12-30-annelies-gamble-what-ai-needs-next
+  - src-2026-12-28-watkins-robot-billion-tokens
+  - src-2026-12-30-naivefoal-excited-to-be-unemployed
 status: active
 ---
 
@@ -130,6 +133,17 @@ Separate the cost of writing a migration from the cost of owning it. The project
 actual October AWS bill, not the lower estimate for a tuned AWS setup. It excludes an estimated one to
 one and a half engineer-days per week, and nothing here isolates the contribution of agents.
 
+## A changed workflow, a willing user and a paid workload
+
+[[Annelies Gamble - What AI Needs Next]] relays managers' arguments for reorganizing work around AI rather than adding a tool to an
+unchanged process. [[naivefoal - Why Is Everyone Excited to Be Unemployed]] describes the same kind of reorganization from inside an unnamed software
+team, where some welcomed the change and others feared it. A mandate can move adoption counts
+without resolving whether the work improved.
+
+In [[David Watkins - What a Robot Does with a Billion Tokens a Day]], rising raw token volume on OpenRouter reportedly coexisted with roughly flat paid spend
+through the fall. Neither activity metric answers the outcome question. A useful comparison would
+follow a workflow through acceptance, rework and cost per completed job.
+
 ## Open questions
 
 - **Attribution has no method.** Every source asks for value measured against a baseline; none says
@@ -157,3 +171,6 @@ one and a half engineer-days per week, and nothing here isolates the contributio
 - [[ByteByteGo - How Uber Built a Genie to Answer Questions Correctly]]
 - [[Yehuda Cohen - On Trying to Outrun AI]]
 - [[Gergely Orosz - Building AI Agents with Angie Jones]]
+- [[Annelies Gamble - What AI Needs Next]]
+- [[David Watkins - What a Robot Does with a Billion Tokens a Day]]
+- [[naivefoal - Why Is Everyone Excited to Be Unemployed]]

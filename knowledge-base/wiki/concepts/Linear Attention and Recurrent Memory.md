@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-03
-updated: 2026-12-24
+updated: 2026-12-31
 tags: [concept, transformers, attention, memory]
 source_ids:
   - src-2026-07-27-neural-avb-looped-transformers
@@ -22,6 +22,7 @@ source_ids:
   - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
   - src-2026-12-14-alphasignal-qwen4-cloud-grade-local
   - src-2026-12-18-raschka-mistral-5-architecture
+  - src-2026-12-26-inclusionai-ling-3-3-flash
 status: active
 ---
 
@@ -298,6 +299,16 @@ Nano pairs 32 recurrent blocks with eight sparse softmax blocks. The 4:1 ratio h
 choice: each Gated DeltaProduct block updates its memory three times before reading, so fixed state size
 need not imply a single write per token.
 
+## Seven recurrent layers between sparse attention layers
+
+[[inclusionAI - Open-sourcing Ling-3.3-flash]] describes 63 KDA layers and nine compressed sparse attention layers, arranged seven to one in
+each block. The post does not expand KDA. Reading it as Kimi Delta Attention, as elsewhere on this
+page, gives a higher recurrent share than the earlier three-to-one and four-to-one examples.
+
+The remaining attention layers also change their selection scheme, and the developer reports new
+engine kernels. The release therefore cannot tell us how much a change in the layer ratio alone
+would save.
+
 ## Open questions
 
 - What determines the right full-attention ratio in a hybrid, and does it depend on task, sequence length, or
@@ -351,3 +362,4 @@ need not imply a single write per token.
 - [[Siddhant Khare - Nine Strange Things Qwen4 Did on One Rented GPU]]
 - [[Inference Determinism]]
 - [[Alpha Signal - How Qwen4-35B Brings Cloud-Grade Intelligence to Your Device]]
+- [[inclusionAI - Open-sourcing Ling-3.3-flash]]

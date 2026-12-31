@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-06-03
-updated: 2026-12-24
+updated: 2026-12-31
 entity_kind: organization
 tags:
   - entity
@@ -41,6 +41,7 @@ source_ids:
   - src-2026-12-07-zhixin-huo-vllm-sleep-whole-gpu
   - src-2026-12-15-ian-barber-hardware-co-design
   - src-2026-12-20-acharya-nvidia-noca
+  - src-2026-12-23-epoch-josh-you-nvidia-rubin
 status: active
 ---
 
@@ -394,6 +395,16 @@ The NOCA research harness extends runtime control to a changing desktop. Its rep
 full success with Claude Opus 5.5 is a single-attempt capability result, not a measure of whether
 containment holds.
 
+## Rubin shipments and delivered inference
+
+[[Epoch AI - What Nvidia's Rubin Means for AI Compute Growth]] moves Rubin beyond a specification on a watchlist. Epoch estimates roughly 200,000 GPUs sold in
+the quarter ending October 25, 2026 from system revenue and assumed prices. That is neither a
+disclosed unit count nor the number installed at end users.
+
+Against GB300, the per-GPU FP8 ratio is 3.5, the HBM bandwidth ratio 2.4 and capacity the same at
+288 GB. Epoch cites NVIDIA's own MLPerf runs and third-party inference benchmarks, not an
+independent rerun by Epoch. See [[AI Accelerator Architecture]].
+
 ## Related pages
 
 - [[Sunita Nadampalli and Nicolò Lucchesi - Push-Based KV Transfer in vLLM]]
@@ -458,3 +469,4 @@ containment holds.
 - [[Open Model Ecosystems]]
 - [[Lewis Won - Rewriting My Triton FlashAttention Kernel in CuTe DSL, One Optimisation at a Time]]
 - [[Ian Barber - All Models Are Hardware Co-Design]]
+- [[Epoch AI - What Nvidia's Rubin Means for AI Compute Growth]]

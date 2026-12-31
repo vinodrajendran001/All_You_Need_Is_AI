@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-10
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - routing
@@ -44,6 +44,8 @@ source_ids:
   - src-2026-12-22-fireworks-flex-spot
   - src-2026-12-17-cognition-neon-vs-opus
   - src-2026-12-23-eynard-learning-from-traces
+  - src-2026-12-31-lukas-schwab-pass-at-k-frontier
+  - src-2026-12-30-alphasignal-local-ai-breakout-2027
 status: active
 ---
 
@@ -518,6 +520,17 @@ The useful routing signal in Eynard’s anecdote is the state of the evidence. A
 follow-up once documentation existed. That does not imply the initial, under-specified problem belonged
 on the same tier.
 
+## Route a budget as well as a request
+
+[[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]] proposes three destinations: the user's device, an organization's servers and a frontier API.
+Its estimate that only 1% to 2% of tasks need the last tier is a forecast, not a measured routing
+rate.
+
+[[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]] illustrates a second decision. For the same budget, should the router buy one expensive attempt
+or several cheaper ones? The answer depends on which failures overlap and whether the service can
+identify a good result. An allocation fitted to public task outcomes is an optimistic comparison
+until tested on new traffic with the actual selector.
+
 ## Open questions
 
 - A typed router's latency advantage assumes one shot at a bounded option set. What happens to the
@@ -616,3 +629,5 @@ on the same tier.
 - [[Perplexity]]
 - [[Sakana AI - Sakana Code and Fugu Max v2]]
 - [[Sakana AI]]
+- [[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]]
+- [[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]]

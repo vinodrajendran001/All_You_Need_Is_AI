@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-13
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - mathematics
@@ -26,6 +26,10 @@ source_ids:
   - src-2026-12-22-mistral-discovery
   - src-2026-12-11-kakaes-ai-math-avalanche
   - src-2026-12-07-carl-intellectual-life
+  - src-2026-12-23-symbolic-software-anthropic-crypto-dump
+  - src-2026-12-23-david-jordan-golden-library-mathematics
+  - src-2026-12-31-sutherland-lean-langlands-gln-verification
+  - src-2026-12-30-annelies-gamble-what-ai-needs-next
 status: active
 ---
 
@@ -224,14 +228,30 @@ A result can pass formal verification while changing incentives for researchers.
 reactions among 268 early-career mathematicians; the survey concerns anticipated participation, not
 observed departures or proof quality.
 
+## Three questions behind a checked theorem
+
+**Does the proof check, and against which statement?** [[Andrew V. Sutherland - Verification Files for Lean Proofs of Langlands Reciprocity for GLn]] reports six passes and two checks
+without a verdict. None rejected the library. The comparison is with the author's challenge file.
+The record names Claude Code as a tool used to run checks, not as the author of the library.
+
+**Does the statement match the mathematics?** [[David Jordan - Tools for Building a Golden Library for All of Mathematics]] describes an independent role extracting examples
+from the literature before seeing the authored definitions. Held-back tests and deliberately planted
+errors check whether a plausible formalization has drifted from its source. The kernel alone cannot
+decide that.
+
+**How typical is the result?** [[Symbolic Software - Making Sense of Anthropic's Crypto Dump]] selected ten cases for criticism after reviewing a release. That
+is not a prevalence estimate. [[Annelies Gamble - What AI Needs Next]] repeats a year-end tally of Erdős problems without a problem list
+or a specific benchmark. A count of announcements cannot substitute for an inventory of statements,
+artifacts and independent reviews.
+
 ## Open questions
 
 - How much of the PSI result came from the model, how much from the system design, and how much from
   human scoping? The capture does not say. It names neither the model nor the number of earlier
   attempts.
 - When will a result in this vault be accepted through the normal mathematical process, such as an
-  expert exposition, a replication, or a publication? Every case here is either first-party or
-  relayed.
+  expert exposition, a replication, or a publication? The independent check of the Langlands challenge above covers the formal statements,
+  not their correspondence with the literature.
 - Do mathematical results feed back into AI R&D? AlphaEvolve also sped up a Gemini training kernel
   (see [[Automated AI Research]]), but the vault has no comparable case for proofs.
 - Tillman asks what the first sign would be that test-time scaling beyond training budgets reaches
@@ -277,3 +297,7 @@ observed departures or proof quality.
 - [[Epoch AI]]
 - [[Meta AI Research - Code Proof For Everybody]]
 - [[Meta]]
+- [[Symbolic Software - Making Sense of Anthropic's Crypto Dump]]
+- [[David Jordan - Tools for Building a Golden Library for All of Mathematics]]
+- [[Andrew V. Sutherland - Verification Files for Lean Proofs of Langlands Reciprocity for GLn]]
+- [[Annelies Gamble - What AI Needs Next]]

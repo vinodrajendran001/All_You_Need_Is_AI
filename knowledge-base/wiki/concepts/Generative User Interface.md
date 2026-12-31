@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-16
-updated: 2026-12-24
+updated: 2026-12-31
 tags: [concept, software-architecture, extensibility, state]
 source_ids:
   - src-2026-08-20-jeremy-morrell-extensible-software
@@ -14,6 +14,7 @@ source_ids:
   - src-2026-12-22-chen-kay-chatgpt-intelligent-ui
   - src-2026-12-17-georgios-konstantopoulos-liquid-software
   - src-2026-12-21-alphasignal-engineering-digital-twins
+  - src-2026-12-23-gechev-cognitive-adaptive-uis
 status: active
 ---
 
@@ -162,6 +163,17 @@ The distillation twin places observed and inferred quantities in synchronized vi
 by uncertainty. The interface must preserve where each value came from, or a convincing rendering can
 make an estimate look like a sensor reading.
 
+## A user can slow down for more than one reason
+
+[[Minko Gechev - Cognitive-Adaptive UIs]] describes a prototype that changes an interface using signals such as cursor movement,
+scrolling, selection and navigation loops. A pause might mean careful comparison, confusion or an
+interruption. The displayed confidence values are illustrations; no user study establishes that the
+classifier can tell those cases apart.
+
+A useful test would compare an inferred change with a user-selected mode and record how often people
+immediately undo it. That would measure the cost of a wrong inference, not just the speed of a
+redraw.
+
 ## Open questions
 
 - Which state must survive a revision, a failed worker, and a new session?
@@ -186,3 +198,4 @@ make an estimate look like a sensor reading.
 - [[Philipp Schmid - Why I'm Bullish on MCP for 2027]]
 - [[Stratechery - AI Computers]]
 - [[Apple]]
+- [[Minko Gechev - Cognitive-Adaptive UIs]]

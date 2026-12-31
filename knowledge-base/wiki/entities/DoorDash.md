@@ -2,7 +2,7 @@
 type: entity
 entity_kind: organization
 created: 2026-05-29
-updated: 2026-11-27
+updated: 2026-12-31
 tags:
   - entity
   - organization
@@ -15,6 +15,7 @@ source_ids:
   - src-2026-06-02-bytebytego-doordash-testing-system
   - src-2026-09-30-bytebytego-doordash-agent-gateway
   - src-2026-11-24-bytebytego-doordash-dispatch
+  - src-2026-12-31-bytebytego-doordash-store-ranking-transformer
 status: active
 ---
 
@@ -62,6 +63,17 @@ by ByteByteGo, with no quantified baselines, decision-quality metrics or switchb
 pattern matches the one [[ML Systems at Scale]] records for LLM routing: replicas help only when the
 partition follows the workload's dependencies.
 
+## Ranking stores from ordered interactions
+
+[[ByteByteGo - How DoorDash Uses a Transformer to Decide Which Stores We See First]] describes a change upstream of the homepage ranker. Counts and recency buckets lose the order
+of events, so DoorDash rebuilt click and conversion histories as timestamped sequences. A
+Transformer encodes them; the existing multi-task layers still score stores. The later steps that
+order carousels are separate.
+
+ByteByteGo reports higher order rates in a global experiment of about three weeks, particularly
+among less frequent users. It supplies no online effect size or serving-latency measurement. The
+1.15% figure belongs to offline AUC relative to the previous ranker.
+
 ## Related pages
 
 - [[ByteByteGo - How DoorDash Built a Toolbox for AI Agents]]
@@ -79,3 +91,4 @@ partition follows the workload's dependencies.
 - [[AI Knowledge Base Overview]]
 - [[ByteByteGo - DoorDash Dispatch - Building a Lightning-Fast Delivery System]]
 - [[ByteByteGo]]
+- [[ByteByteGo - How DoorDash Uses a Transformer to Decide Which Stores We See First]]

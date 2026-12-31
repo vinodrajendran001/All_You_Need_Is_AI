@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-03
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - reasoning
@@ -27,6 +27,7 @@ source_ids:
   - src-2026-12-16-epoch-inference-scaling-research-math
   - src-2026-12-16-xinming-tu-compressing-the-world
   - src-2026-12-17-hugging-face-smolswarm
+  - src-2026-12-31-lukas-schwab-pass-at-k-frontier
 status: active
 ---
 
@@ -372,6 +373,17 @@ Training in groups of four changed the return to adding agents at inference. On 
 trained model's advantage over equal-sized base swarms widened from 7.8 points at four agents to 11.2 at
 sixteen. Easy problems approached saturation for both.
 
+## A retry helps only if a failure can turn into a success
+
+[[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]] reanalyses five attempts on each of 66 Terminal-Bench 4.1 tasks. Kimi K3.1 Pro trailed GPT-6.3
+Astra on pass@1, yet failed every attempt on ten tasks versus seventeen for Astra. Kimi had more
+tasks on which another draw could help. Its estimated pass@3 was 80.76% at $9.88 per task.
+
+That number asks whether the set contains a solution. An application normally returns one answer.
+Report how often the selector picks a passing candidate when one is present, then include its cost
+and delay. The essay's estimate based on a selector from another benchmark is not a measured
+deployment result.
+
 ## Open questions
 
 - **Sufficiency detection:** when has a model gathered/thought enough to answer, without a verifier? (CALM, DeepConf, DEER, early-exit methods.)
@@ -468,3 +480,4 @@ sixteen. Easy problems approached saturation for both.
 - [[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]]
 - [[Epoch AI]]
 - [[Xinming Tu - Compressing the World]]
+- [[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]]

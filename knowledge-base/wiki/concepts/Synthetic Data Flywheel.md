@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-11
-updated: 2026-12-18
+updated: 2026-12-31
 tags:
   - concept
   - training
@@ -16,6 +16,7 @@ source_ids:
   - src-2026-10-30-figma-fluent-editing-model
   - src-2026-11-30-commbank-sharp-decisions
   - src-2026-12-17-meta-anonymizing-unstructured-data
+  - src-2026-12-29-saucer-counterfactual-robot-data
 status: active
 ---
 
@@ -279,6 +280,17 @@ The full-synthetic tier is for the most sensitive data, where "Meta cannot and d
 the original content". It names the same distribution-shift risk this page tracks for generated
 corpora. The quality ratings are Meta's qualitative labels, not measurements.
 
+## Let the current policy choose what to vary
+
+[[Timothy Saucer - Finding the Training Data Your Robot Policy Is Missing]] compares predicted actions for an original frame and a version changed only in an ostensibly
+irrelevant way. Large changes in the predicted action identify candidates for fine-tuning. Keeping
+the demonstrated action fixed makes this a way to extend visual coverage, not to learn an unseen
+manoeuvre.
+
+The control is informative: twenty random variants already lifted the hardest simulated condition
+from 5% to 58%, and drift-based selection reached 70%. The author also caught distractors
+intersecting the target object. A synthetic change that alters the task invalidates the old label.
+
 ## Open questions
 
 - The survey documents five automated stages but never establishes that the loop **compounds**. Better
@@ -322,3 +334,4 @@ corpora. The quality ratings are Meta's qualitative labels, not measurements.
 - [[CommBank - Teaching Small Models to Make Sharp Decisions]]
 - [[Paul Rotilie and Sergey Volnov - A Framework for Anonymizing Unstructured Data]]
 - [[Meta]]
+- [[Timothy Saucer - Finding the Training Data Your Robot Policy Is Missing]]

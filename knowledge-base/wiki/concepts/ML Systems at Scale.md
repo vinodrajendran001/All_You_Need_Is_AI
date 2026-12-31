@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-21
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - machine-learning
@@ -30,6 +30,8 @@ source_ids:
   - src-2026-11-25-vinod-kv-cache-aware-routing-reproduction
   - src-2026-11-24-bytebytego-doordash-dispatch
   - src-2026-12-11-cruz-opik-trace-storage
+  - src-2026-12-31-bytebytego-doordash-store-ranking-transformer
+  - src-2026-12-25-deepseek-3fs
 status: active
 ---
 
@@ -321,6 +323,19 @@ solve different problems: local joins and SSD cost. About 99% of queries touchin
 entirely from SSD cache. Fewer than one in a thousand queries overall fetched data from object storage;
 that is a cache-miss measure, not the fraction of queries that needed older data.
 
+## Change the data path before comparing models
+
+[[ByteByteGo - How DoorDash Uses a Transformer to Decide Which Stores We See First]] describes DoorDash rebuilding attribution records as ordered click and conversion histories
+before adding a Transformer to the existing ranker. The historical aggregates had already discarded
+information the new layer needed. The reported serving optimizations include smaller embedding
+tables, but no latency figures.
+
+[[DeepSeek - Fire-Flyer File System 3FS]] illustrates how much the access pattern matters even within one company. DeepSeek's 240-node
+training-side cluster shows periodic checkpoint writes. A different 300-node installation serves
+inference KV data, with average aggregate reads of 6.3 TiB/s over a day. They are not
+before-and-after configurations. Sizing one from the other's peak would obscure the workload it has
+to serve.
+
 ## Related pages
 
 - [[Netflix - Reliable GPU Compute for Training and Inference]]
@@ -363,3 +378,5 @@ that is a cache-miss measure, not the fraction of queries that needed older data
 - [[Vinod - KV-Cache-Aware LLM Routing on Kubernetes]]
 - [[ByteByteGo - DoorDash Dispatch - Building a Lightning-Fast Delivery System]]
 - [[DoorDash]]
+- [[ByteByteGo - How DoorDash Uses a Transformer to Decide Which Stores We See First]]
+- [[DeepSeek - Fire-Flyer File System 3FS]]

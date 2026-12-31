@@ -1,11 +1,12 @@
 ---
 type: concept
 created: 2026-08-03
-updated: 2026-11-06
+updated: 2026-12-31
 tags: [concept, tabular-data, enterprise, foundation-models, in-context-learning]
 source_ids:
   - src-2026-08-03-alphasignal-tabular-foundation-models-enterprise-ai
   - src-2026-11-02-alphasignal-timestral
+  - src-2026-12-23-alphasignal-graft-graph-tsfm
 status: active
 ---
 
@@ -119,6 +120,17 @@ demand, TabPFN for stockout risk, Kumo Relational for supplier delays, Jev for c
 reasoning model to combine, application code to enforce rules) is an illustration, not a reported
 deployment; see [[Model Routing]].
 
+## A station is a time series and a node in a network
+
+[[Alpha Signal - Graft Adds Graph Awareness to Frozen Time-Series Models]] describes Graft adding a graph path to frozen Chronos-2 and Moirai-small forecasters. Traffic
+at an upstream station can inform a downstream forecast even if the downstream history alone looks
+ordinary. The adapter uses the network's adjacency information and needs training data; this is not
+zero-shot forecasting.
+
+The reported PEMS-BAY mean absolute error falls from 3.95 to 2.86 in one comparison. Without the
+precise baseline and forecast horizon, it cannot establish a general advantage over other ways of
+using neighbouring series.
+
 ## Open questions
 
 - **Every quantitative claim here rests on one promotional newsletter.** TabICL's 500,000-sample /
@@ -156,3 +168,4 @@ deployment; see [[Model Routing]].
 - [[ML Systems at Scale]]
 - [[Agent Security and Governance]]
 - [[NVIDIA]]
+- [[Alpha Signal - Graft Adds Graph Awareness to Frozen Time-Series Models]]

@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-09-04
-updated: 2026-12-24
+updated: 2026-12-31
 entity_kind: organization
 tags:
   - entity
@@ -22,6 +22,9 @@ source_ids:
   - src-2026-12-11-meta-psival
   - src-2026-12-17-meta-anonymizing-unstructured-data
   - src-2026-12-18-meta-muse-glimmer-1-5
+  - src-2026-12-17-kanjun-qiu-who-does-your-ai-serve
+  - src-2026-12-30-alphasignal-local-ai-breakout-2027
+  - src-2026-12-31-facebookresearch-stem-fission
 status: active
 ---
 
@@ -238,6 +241,17 @@ The Glimmer release adds a first-party model distribution to Meta's internal dep
 Shipping a local engine and drafters alongside the weights makes the serving setup inspectable, while
 the jump in Chartography with Python shows why the model alone cannot stand in for the complete agent.
 
+## Different products, different access to evidence
+
+[[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]] names Muse Wonder as a teacher for Glimmer 1.5. The newsletter attributes much of the gain to
+distillation without isolating it. [[Kanjun Qiu - Who Does Your AI Serve]] instead discusses the personal assistant Muse, its private
+model and limited access to a confidential mode. That is a founder's critique of the service, not an
+audit of the open weights.
+
+[[facebookresearch - Stem Fission]] documents an MIT-licensed music separation release with three checkpoints and reference
+inference code. Attribution rests on the `facebookresearch` and `facebook` namespaces. The README
+gives no listening protocol for its quality claim.
+
 ## Open questions
 
 - All three first-party Meta reports lean on text, code, or templates over model capability alone, and
@@ -287,3 +301,6 @@ the jump in Chartography with Python shows why the model alone cannot stand in f
 - [[AI Code Review]]
 - [[Multi-Turn Evaluation]]
 - [[Synthetic Data Flywheel]]
+- [[Kanjun Qiu - Who Does Your AI Serve]]
+- [[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]]
+- [[facebookresearch - Stem Fission]]

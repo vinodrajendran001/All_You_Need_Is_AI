@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-06
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - inference
@@ -29,6 +29,9 @@ source_ids:
   - src-2026-12-12-anand-dn-qwen4-gb10
   - src-2026-12-15-voyage-ai-ilogs
   - src-2026-12-18-meta-muse-glimmer-1-5
+  - src-2026-12-29-alphasignal-atomicchat-atomic-engine
+  - src-2026-12-23-fermion-research-neutrino-2
+  - src-2026-12-30-tencent-hy-hy4-1-flash
 status: active
 ---
 
@@ -435,6 +438,18 @@ Glimmer pairs one family of drafters with device-specific verification widths: e
 accepted drafts; batch-one trace averages
 without an otherwise matched non-speculative run cannot isolate the speedup.
 
+## What the drafter borrows from the target
+
+[[Alpha Signal - AtomicChat Atomic Engine Local Inference]] describes a Gemma head sharing the target tokenizer and KV cache, and a Qwen head reusing the
+loaded model. [[Tencent Hy Team - Hy4.1 Flash]] goes further for Hy4.1 Flash: DFly2.1 shares both the target cache and the sparse
+indexer's selection of up to 2,048 positions. The claim of no separate draft KV does not make the
+draft weights or their computation free.
+
+[[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]] reports a 131 MB draft head and up to 102.1 tokens per second sustained for structured output
+at temperature zero on a 16 GB M5 MacBook Air. The reported math rate is 80.5. Shared state can
+reduce the memory bill, but the output distribution still matters to how many proposed tokens
+survive verification.
+
 ## Open questions
 
 - How well do acceptance predictors such as DSpark's calibrate under traffic or target-model
@@ -490,3 +505,6 @@ without an otherwise matched non-speculative run cannot isolate the speedup.
 - [[Qwen]]
 - [[Anand D N - Beyond Tokens per Second - Qwen4-35B-A3B on a GB10]]
 - [[Voyage AI - ilogs - 26x Faster Lossless Compression with LLMs]]
+- [[Alpha Signal - AtomicChat Atomic Engine Local Inference]]
+- [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]]
+- [[Tencent Hy Team - Hy4.1 Flash]]

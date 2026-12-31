@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-02
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - ai-agents
@@ -39,6 +39,7 @@ source_ids:
   - src-2026-12-21-meister-et-al-in-scaling-we-trust
   - src-2026-12-22-ethan-mollick-machines-built-in-my-sleep
   - src-2026-12-22-mistral-discovery
+  - src-2026-12-30-annelies-gamble-what-ai-needs-next
 status: active
 ---
 
@@ -445,6 +446,16 @@ The hydrodynamics demonstration starts with a chosen problem, a paper and a coll
 Turning them into an interactive experiment illustrates assistance with implementation; the team still
 supplies the question and must establish that the new simulation preserves the original dynamics.
 
+## Measure the queue of untested ideas
+
+[[Annelies Gamble - What AI Needs Next]] relays a survey in which 41% of scientists reported a growing backlog of untested hypotheses.
+Among those saving time with AI, nearly half reportedly spent more than a quarter of the saved time
+checking outputs. The figures come from a caption, not a survey reproduced in the essay.
+
+Counting proposed hypotheses alone can therefore give the wrong sign for progress. Track the time
+from proposal to a discriminating test, and how many proposals receive one. Both distinguish faster
+generation from more completed research.
+
 ## Open questions
 
 - What evaluation signal best measures progress for research agents: paper quality, benchmark gains, reproducibility, or something else?
@@ -530,3 +541,4 @@ supplies the question and must establish that the new simulation preserves the o
 - [[David R. MacIver - Some Thoughts on AI and Mathematics]]
 - [[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]]
 - [[Romeo Dean - On Dwarkesh's Deployment Lag Proposal]]
+- [[Annelies Gamble - What AI Needs Next]]

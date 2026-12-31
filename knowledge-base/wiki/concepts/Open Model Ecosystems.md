@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-24
-updated: 2026-12-24
+updated: 2026-12-31
 tags: [concept, open-models, ecosystems, inference]
 source_ids:
   - src-2026-08-18-hugging-face-state-open-models-summer-2026
@@ -21,6 +21,11 @@ source_ids:
   - src-2026-12-08-weightspacelabs-theta
   - src-2026-12-17-ghosh-solaiman-evaluation-ecosystem
   - src-2026-12-22-mistral-discovery
+  - src-2026-12-26-inclusionai-ling-3-3-flash
+  - src-2026-12-30-tencent-hy-hy4-1-flash
+  - src-2026-12-29-kekalainen-three-levels-ai-independence
+  - src-2026-12-31-facebookresearch-stem-fission
+  - src-2026-12-25-google-gnm
 status: active
 ---
 
@@ -263,6 +268,20 @@ Scientific reuse requires more than local weights: researchers also need the met
 generated a result. Mistral's proposed collaborative mathematics dataset is a test of that commitment,
 distinct from whether Nano can run on a laptop.
 
+## Check what the release actually lets a user run
+
+[[inclusionAI - Open-sourcing Ling-3.3-flash]] links model weights and an agent harness. [[Tencent Hy Team - Hy4.1 Flash]] adds quantized variants and serving recipes
+under the Tencent Hy License, whose terms are not in the capture. The presence of a download does
+not settle redistribution rights.
+
+The scope can also vary within a project. [[facebookresearch - Stem Fission]] ships MIT-licensed code and weights for music
+separation, but its listening study is not in the README. [[google - GNM]] supplies a head model, a fitting
+stack and a body preview under Apache 2.0. The preview is not the entire planned release.
+
+[[Otto Kekäläinen - Three Levels of AI Independence]] describes a further dependency: even with weights and source, getting a model running on his
+chosen hardware required local patches. The license, the artifacts, the evidence for quality and the
+cost of running the stack are separate entries in a release inventory.
+
 ## Open questions
 
 - Which metrics distinguish genuine deployment from automated download noise?
@@ -322,3 +341,8 @@ distinct from whether Nano can run on a laptop.
 - [[Hugging Face]]
 - [[Context Engineering]]
 - [[Weight-Space Programming]]
+- [[inclusionAI - Open-sourcing Ling-3.3-flash]]
+- [[Tencent Hy Team - Hy4.1 Flash]]
+- [[Otto Kekäläinen - Three Levels of AI Independence]]
+- [[facebookresearch - Stem Fission]]
+- [[google - GNM]]

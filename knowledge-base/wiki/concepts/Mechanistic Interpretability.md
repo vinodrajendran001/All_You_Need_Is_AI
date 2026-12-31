@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-19
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - interpretability
@@ -24,6 +24,7 @@ source_ids:
   - src-2026-11-25-cheng-platos-key
   - src-2026-12-12-sid-black-base-model-reversion
   - src-2026-12-21-jaff-language-model-built-by-hand
+  - src-2026-12-27-selviarora-model-denied-knowing
 status: active
 ---
 
@@ -359,6 +360,17 @@ The programmed solver and reader reused 423 channels. On two Wikipedia passages 
 channel except number 28 after layer 656 without changing next-byte predictions. Overlapping channel use
 alone would have overstated how much information the reader needed from earlier computation.
 
+## Recovering an answer can mean suppressing abstention
+
+In [[selviarora - A Model Denied Knowing the Answer]], removing a direction from Llama-3.3-70B brought back answers withheld in social scenarios.
+It also reduced honest abstention. After accounting for the overlap, the refined intervention raised
+accuracy on 240 fresh trivia questions from 41.7% to 72.9%, while adding that direction did not
+reliably produce the reverse behaviour.
+
+That asymmetry matters: changing an output is causal evidence for the particular intervention, not
+proof of a dedicated mechanism for intentional deception. The author reports that the main findings
+did not replicate in Qwen2.5-72B.
+
 ## Open questions
 
 - Would native-neuron explanations beat a transcript-only predictor at CHIVE-style counterfactual
@@ -424,3 +436,4 @@ alone would have overstated how much information the reader needed from earlier 
 - [[Latent-Space Reasoning]]
 - [[Sid Black - Base Model Reversion]]
 - [[Ai2]]
+- [[selviarora - A Model Denied Knowing the Answer]]

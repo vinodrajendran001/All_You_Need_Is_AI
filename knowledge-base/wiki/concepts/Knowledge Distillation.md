@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-12
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - model-training
@@ -27,6 +27,8 @@ source_ids:
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
   - src-2026-12-02-shipps-workspace-models-robot-memory
   - src-2026-12-17-hugging-face-smolswarm
+  - src-2026-12-28-watkins-robot-billion-tokens
+  - src-2026-12-30-alphasignal-local-ai-breakout-2027
 status: active
 ---
 
@@ -323,6 +325,16 @@ Here the teacher is the same model acting in a successful group. Each example ke
 treats messages from peers as observations and supervises only that agent's responses. Requiring answer
 sharing alone removed about a third of otherwise correct trajectories.
 
+## The teacher may disappear from the runtime bill
+
+[[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]] attributes much of Glimmer 1.5's improvement to distillation from Muse Wonder. Its newsletter
+account does not isolate the teacher from the other changes in the release.
+
+[[David Watkins - What a Robot Does with a Billion Tokens a Day]] extends the cost question to robots. A developer could use a large model during policy
+development and ship a fixed controller with no frontier calls in the control loop. A compiled
+policy need not be a distilled model, but either design can shift spending to development. Counting
+deployed devices alone cannot predict recurring teacher inference.
+
 ## Open questions
 
 - How can generated training data be audited for hidden behavioral transfer?
@@ -375,3 +387,5 @@ sharing alone removed about a third of otherwise correct trajectories.
 - [[Alex Shipps - A New Form of Memory Helps Robots Learn Complex Skills]]
 - [[Agent Memory]]
 - [[Robot Training Data]]
+- [[David Watkins - What a Robot Does with a Billion Tokens a Day]]
+- [[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]]

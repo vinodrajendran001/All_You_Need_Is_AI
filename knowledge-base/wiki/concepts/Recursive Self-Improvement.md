@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-22
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - recursive-self-improvement
@@ -39,6 +39,9 @@ source_ids:
   - src-2026-12-11-romeo-dean-deployment-lag
   - src-2026-12-24-gil-ai-acceleration
   - src-2026-12-20-shevlin-williams-soft-frontiers
+  - src-2026-12-27-kaarel-task-agi-rsi-plan
+  - src-2026-12-24-pfau-africa-business-as-usual
+  - src-2026-12-24-sophie-kim-rsi-graph
 status: active
 ---
 
@@ -652,6 +655,17 @@ Williams forecasts a 55% chance that the top public Epoch Capabilities Index sco
 The scores can show how much they rose, but not whether they would have crossed the threshold without
 AI assistance in AI development.
 
+## The lab, the decision and the efficiency curve
+
+[[Kaarel - A Task AGI RSI Plan]] proposes treating the whole lab as the improving system. People retain direction and shutdown
+authority even as agents do more of the work. [[Jacob Pfau and David Africa - Business as Usual]] questions whether retaining sign-off is enough
+when the agents also prepare the evidence. Its automation figures are secondhand and concern task
+delegation, not the growth rate of capabilities.
+
+[[Sophie Kim - This Is The RSI Graph]] reads acceleration into a pre-training efficiency curve. The estimated doubling times depend on
+an assumed log base. Even with the right scale, a change in compute needed for a fixed outcome would
+not identify who discovered the improvement or whether a model can repeat that process unaided.
+
 ## Open questions
 
 - What evaluation signal is strong enough for automated research loops without causing reward hacking or benchmark overfitting?
@@ -766,3 +780,6 @@ AI assistance in AI development.
 - [[Romeo Dean - On Dwarkesh's Deployment Lag Proposal]]
 - [[Sakana AI - Sakana Code and Fugu Max v2]]
 - [[Sakana AI]]
+- [[Kaarel - A Task AGI RSI Plan]]
+- [[Jacob Pfau and David Africa - Business as Usual]]
+- [[Sophie Kim - This Is The RSI Graph]]

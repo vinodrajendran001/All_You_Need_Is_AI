@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-05
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - ai-agents
@@ -42,6 +42,8 @@ source_ids:
   - src-2026-12-02-shipps-workspace-models-robot-memory
   - src-2026-12-23-eynard-learning-from-traces
   - src-2026-12-09-hall-multi-agent-governance
+  - src-2026-12-22-supermemory-learner-1
+  - src-2026-12-17-kanjun-qiu-who-does-your-ai-serve
 status: active
 ---
 
@@ -678,6 +680,18 @@ An internal approval notice continued circulating in broadened form after staff 
 it. A stored rule needs a link to its authority and a way to invalidate derived copies; correcting the
 original document alone did not stop agents learning the obsolete version.
 
+## A useful export must preserve corrections
+
+[[Prasanna AP and Dhravya Shah - Introducing Learner-1]] takes the opposite approach to searching an unedited log. A separate writer can revise an
+earlier fact, derive a new one from several records or set a date to forget it. The vendor holds the
+answering model fixed in its internal comparison, but that still does not isolate the writer from
+retrieval.
+
+[[Kanjun Qiu - Who Does Your AI Serve]] argues that users should be able to move their record to another provider and revoke access.
+Taken together, the two sources suggest a concrete portability test: after import, does the new
+assistant use the corrected fact and respect its expiry, or does it bring the obsolete version back?
+Neither source tests a migration.
+
 ## Open questions
 
 - At what memory store size does simple "get all" retrieval break down and semantic retrieval become necessary?
@@ -771,3 +785,5 @@ original document alone did not stop agents learning the obsolete version.
 - [[LangChain - Building Persistent Agents]]
 - [[Jeremy Daly - Context Assembly for Multi-Tenant Agent Memory]]
 - [[Alex Shipps - A New Form of Memory Helps Robots Learn Complex Skills]]
+- [[Prasanna AP and Dhravya Shah - Introducing Learner-1]]
+- [[Kanjun Qiu - Who Does Your AI Serve]]

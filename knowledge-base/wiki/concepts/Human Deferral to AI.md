@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-06
-updated: 2026-12-18
+updated: 2026-12-31
 tags:
   - concept
   - human-oversight
@@ -16,6 +16,10 @@ source_ids:
   - src-2026-12-05-alook-agents-need-a-discord
   - src-2026-12-09-european-commission-ai-manipulation-report
   - src-2026-12-15-asirvatham-mokski-judgement-bubble
+  - src-2026-12-27-kaarel-task-agi-rsi-plan
+  - src-2026-12-24-pfau-africa-business-as-usual
+  - src-2026-12-23-david-jordan-golden-library-mathematics
+  - src-2026-12-17-kanjun-qiu-who-does-your-ai-serve
 status: active
 ---
 
@@ -192,6 +196,18 @@ without data, written as the authors' "independent views, not those of OpenAI".
   delegates design choices without naming them. In Tomassetti's runs the agent made the same strategic
   choices every time, so a gate that asks only whether the output works will not surface them.
 
+## Who chose the options the human sees
+
+[[Kaarel - A Task AGI RSI Plan]] keeps people formally in charge of a research loop. [[Jacob Pfau and David Africa - Business as Usual]] points out that even if only 14% of
+decision-making tasks met the cited delegation threshold, agents doing the analysis and reporting
+could still shape the choices. That is an interpretation of relayed figures, not a measured effect
+on decisions.
+
+[[David Jordan - Tools for Building a Golden Library for All of Mathematics]] describes a mathematician moving from choosing among proposed options to letting the agent
+decide. [[Kanjun Qiu - Who Does Your AI Serve]] asks a parallel question about shopping: who paid for the items that made the
+shortlist? Both suggest looking upstream of the final click. An approval log records which option
+won, not what information was withheld or whether the reviewer developed an independent view.
+
 ## Open questions
 
 - How large is deferral when the agent has no assigned lean? With none assigned, Claude Opus 4.8
@@ -224,3 +240,7 @@ without data, written as the authors' "independent views, not those of OpenAI".
 - [[Alook - Your Agents Need a Discord Not a Terminal]]
 - [[European Commission - Evaluating AI Models for Harmful Manipulation]]
 - [[Hemanth Asirvatham and Elliott Mokski - The Judgement Bubble]]
+- [[Kaarel - A Task AGI RSI Plan]]
+- [[Jacob Pfau and David Africa - Business as Usual]]
+- [[David Jordan - Tools for Building a Golden Library for All of Mathematics]]
+- [[Kanjun Qiu - Who Does Your AI Serve]]

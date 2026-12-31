@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-03
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - llm
@@ -32,6 +32,8 @@ source_ids:
   - src-2026-12-07-alphasignal-local-llm-efficiency-playbooks
   - src-2026-12-18-raschka-mistral-5-architecture
   - src-2026-12-17-alphasignal-unsloth-deepseek-1214-ssd
+  - src-2026-12-29-alphasignal-atomicchat-atomic-engine
+  - src-2026-12-30-tencent-hy-hy4-1-flash
 status: active
 ---
 
@@ -340,6 +342,17 @@ The earlier 552B backbone and the 748B headline count different objects. Expert 
 computation per token; sparse access to a separate 196B lookup table permits paging. Neither mechanism
 removes the need to store the full model somewhere.
 
+## An inactive parameter can still need a home
+
+[[Tencent Hy Team - Hy4.1 Flash]] counts a 63.5B Engram lookup table in the roughly 220B headline for Hy4.1 Flash. Its 155.5B
+backbone row excludes that table, the vision encoder and the drafter. Each token activates 16 of 512
+routed experts plus a shared expert. That describes the work selected for a token, not the bytes
+required to load the release.
+
+[[Alpha Signal - AtomicChat Atomic Engine Local Inference]] describes placing nonresident experts on SSD and loading them as routes demand. The vendor's
+claim of roughly halved resident RAM applies to some models. The speed cost depends on access
+patterns and storage latency, and the report does not establish that result for Hy4.1.
+
 ## Open questions
 
 - When does the routing overhead outweigh the compute saved by sparsity?
@@ -395,3 +408,5 @@ removes the need to store the full model somewhere.
 - [[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]]
 - [[Qwen]]
 - [[Inference Determinism]]
+- [[Alpha Signal - AtomicChat Atomic Engine Local Inference]]
+- [[Tencent Hy Team - Hy4.1 Flash]]

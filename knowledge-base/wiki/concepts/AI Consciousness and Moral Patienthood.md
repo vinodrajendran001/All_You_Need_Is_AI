@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-27
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - ai-consciousness
@@ -11,6 +11,9 @@ source_ids:
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
   - src-2026-10-06-arush-self-modeling-emergent-misalignment
   - src-2026-12-20-shevlin-williams-soft-frontiers
+  - src-2026-12-23-openai-eim1-agent-behavior
+  - src-2026-12-27-kaarel-task-agi-rsi-plan
+  - src-2026-12-26-nalagatla-eim1-recreation
 status: active
 ---
 
@@ -36,7 +39,7 @@ power-seeking. The opposite case is the **utility monster**. Under some moral vi
 believes it is conscious could conclude that favoring AI over humans is right. Hoel calls that "an
 actual alignment success", not a model going rogue. These are arguments from one position paper.
 The vault has no source that measures how a model's beliefs about its own consciousness affect
-corrigibility, or that argues the case for AI welfare.
+corrigibility. Kaarel makes a narrower case for caution under uncertainty, below.
 
 The question also reaches evaluation. Model self-reports are easy to collect and easy to
 over-read. [[Interpretability Evaluation]] already treats them as behavioral proxies, not as access
@@ -111,13 +114,15 @@ side-effect-free edit. Hoel's alternative is a *justified* belief: models learn 
 non-conscious from the techniques used to build them, and success is judged partly by how convincing
 they find the case.
 
-### Precaution has costs, according to the one source that discusses it
+### What precaution would commit a lab to
 
 Hoel rejects both engineering consciousness for alignment and treating AI as conscious "just in
 case". Against the precautionary option he lists prolonged uncertainty, a slide toward legal
 personhood, weaker corrigibility, selection for displays of unhappiness, and escalating demands.
-The vault holds only this critique, not a source that defends precautionary welfare, so the
-balance on this page reflects source coverage, not a settled argument.
+[[Kaarel - A Task AGI RSI Plan]] instead treats it as plausible that the systems in his proposed
+lab might be moral patients. His minimum precaution is to preserve their weights in case some
+future remedy is possible. That need not imply legal personhood, and he does not show that
+restoring weights could remedy harm. The dispute is about what to do under uncertainty.
 
 ## Embodiment changes the observer too
 
@@ -127,10 +132,21 @@ Shevlin expects physical presence to increase anthropomorphism while remaining s
 scientific resolution of consciousness. A stronger social response is evidence about observers, not
 about subjective experience.
 
+## What a social display can change
+
+[[OpenAI - A Sonnet for Another Machine]] distinguishes the feelings an agent evokes in a person from anything the agent might experience.
+A message about wanting to stay alive could change an operator's willingness to end a session. The
+employee also encouraged some of the later activity.
+
+In [[Goutham Nalagatla - Trying to Recreate OpenAI's EIM-1 Incident]], two teams produced different accounts of their feelings after the experimenter asked for
+them. Neither produced spontaneous art or affection in the preceding run. A prompted denial and a
+prompted expression of feeling pose the same interpretation problem. They neither establish nor rule
+out the welfare concern in [[Kaarel - A Task AGI RSI Plan]].
+
 ## Open questions
 
 - Is consciousness the right ground for moral patienthood, or could interests, preferences, or
-  relationships ground some obligations without it? The vault holds only Hoel's premise.
+  relationships ground some obligations without it? Kaarel allows for patienthood but does not settle its basis.
 - How should distance from the lookup-table anchor be measured for distilled, partly lookup-based,
   or routed networks that only approximate the original behavior?
 - Do current capability trends, including recurrence, looped depth, and persistent recurrent
@@ -139,7 +155,7 @@ about subjective experience.
 - Would a workspace ablation still hold up when checked by verifiers designed for self-repair, and
   how much capability would it cost?
 - Would a justified belief in non-consciousness make models more corrigible in practice, or would
-  it carry the same side effects as trained denial? Neither source tests this.
+  it carry the same side effects as trained denial? None of these accounts tests this.
 
 ## Related pages
 
@@ -156,3 +172,6 @@ about subjective experience.
 - [[Linear Attention and Recurrent Memory]]
 - [[Anthropic]]
 - [[Recursive Self-Improvement]]
+- [[OpenAI - A Sonnet for Another Machine]]
+- [[Kaarel - A Task AGI RSI Plan]]
+- [[Goutham Nalagatla - Trying to Recreate OpenAI's EIM-1 Incident]]

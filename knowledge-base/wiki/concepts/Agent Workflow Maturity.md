@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-25
-updated: 2026-12-18
+updated: 2026-12-31
 tags:
   - concept
   - ai-agents
@@ -27,6 +27,7 @@ source_ids:
   - src-2026-12-04-domanic-messy-data-agents
   - src-2026-12-03-greg-isenberg-dangerously-good-agents
   - src-2026-12-16-gergely-orosz-angie-jones
+  - src-2026-12-24-flavio-copes-your-job-is-to-automate
 status: active
 ---
 
@@ -306,6 +307,14 @@ proves a system works, while the ledger asks whether it was worth building. The 
 constructed figures, and it gives no method for attributing improvement to a deployment. See
 [[Enterprise AI Adoption]].
 
+## Repetition can justify automation before it justifies autonomy
+
+[[Flavio Copes - Your Job Is to Automate]] suggests doing the work manually first and treating three repetitions in a week as a reason to
+consider automation. A routine that drafts a customer email and one that sends it may run equally
+often. Only the second makes an external commitment. Copes would keep human approval there. His
+frequency threshold is a personal rule, not a measured point at which an agent becomes cheaper or
+safer.
+
 ## Open questions
 
 - **The anchor ladder has not been validated.** Its source is entirely prescriptive: no evaluation, baseline, or reported deployment outcome. Later observations and software-factory case reports add context, not a controlled test of these rungs.
@@ -355,3 +364,4 @@ constructed figures, and it gives no method for attributing improvement to a dep
 - [[Greg Isenberg - How to Get Dangerously Good with AI Agents]]
 - [[Enterprise AI Adoption]]
 - [[Gergely Orosz - Building AI Agents with Angie Jones]]
+- [[Flavio Copes - Your Job Is to Automate]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-12-18
+updated: 2026-12-31
 tags:
   - concept
   - ai-agents
@@ -27,6 +27,7 @@ source_ids:
   - src-2026-12-03-greg-isenberg-dangerously-good-agents
   - src-2026-12-07-swyx-ai-systems-engineering
   - src-2026-12-07-arun-patro-browser-automation-code
+  - src-2026-12-22-alphasignal-acumen-skills
 status: active
 ---
 
@@ -454,6 +455,16 @@ came from tools, middleware and long-term memory, not from the system prompt". T
 authors, or baseline details, and the paper is not in the vault, so the figures stay unverified until it
 is captured. If they hold, they fit this page's one-patch-per-round and editable-surface sections.
 
+## Evaluation can cost more than writing the change
+
+[[Alpha Signal - Acumen Turns Coding Agents Into Skill Writers]] reports that Acumen revised a skill using agent traces and selected a version on validation
+tasks. Fable 5.1 as the writer reached 93% mean held-out exact match across seven readers; GPT-6
+Astra as writer reached 62%. Inputs changed across splits, not the underlying workflows.
+
+The reported optimization runs cost about $200 to $440, with 86% to 98% spent evaluating candidates.
+If the test panel is the expensive part, changing only the writer's token budget misses most of the
+bill. This is a secondhand result on one package.
+
 ## Open questions
 
 - Does climbing the ladder add capability, or only variance that a strong model can exploit and a weak
@@ -532,3 +543,4 @@ is captured. If they hold, they fit this page's one-patch-per-round and editable
 - [[Greg Isenberg - How to Get Dangerously Good with AI Agents]]
 - [[swyx - The Case for AI Systems Engineering]]
 - [[Arun Patro et al - Browser Automation as a Code Optimization Problem]]
+- [[Alpha Signal - Acumen Turns Coding Agents Into Skill Writers]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-18
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - architecture
@@ -18,6 +18,7 @@ source_ids:
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
   - src-2026-11-26-shiwei-liu-compression-to-looped-transformers
   - src-2026-12-24-alpha-signal-looped-transformers-local-ai
+  - src-2026-12-23-fermion-research-neutrino-2
 status: active
 ---
 
@@ -209,6 +210,13 @@ The loop count need not be baked into a checkpoint. Dory exposes one, two or fou
 while Inkling 2 Mini fixes three passes over only its middle twelve layers. Effective depth therefore
 needs both a loop span and a pass count.
 
+## A shared block also reuses its quantization error
+
+[[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]] argues that approximation error in Inkling-2-Mini's repeated core can feed back into the next
+pass. Fermion reports no repetition loops over 11,689 evaluation prompts after compression. That is
+a useful behavioural check, but an output getting stuck is different from a layer being reused by
+design. The report does not isolate the effect of recurrence at matched precision and depth.
+
 ## Related pages
 
 - [[Latent-Space Reasoning]]
@@ -232,3 +240,4 @@ needs both a loop span and a pass count.
 - [[Transformer Architecture]]
 - [[Model Quantization and Efficiency]]
 - [[Mixture of Experts]]
+- [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-08
-updated: 2026-12-18
+updated: 2026-12-31
 tags:
   - concept
   - reinforcement-learning
@@ -21,6 +21,7 @@ source_ids:
   - src-2026-11-08-alex-wang-reasoning-pathfinding
   - src-2026-12-04-lin-ie-commitment-tuning
   - src-2026-12-16-cai-roberts-malladi-end-to-end-scaling-laws
+  - src-2026-12-31-lukas-schwab-pass-at-k-frontier
 status: active
 ---
 
@@ -204,6 +205,16 @@ Results are first-party, text QA only, mostly single runs. The cold-start compar
 [[Group Relative Policy Optimization]], and the SFT-then-RL ordering argument on
 [[LLM Training Pipeline]].
 
+## Rewarding a set of attempts can trade away first-try accuracy
+
+[[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]] relays a CodeContests comparison in which a pass@k-oriented objective scored 22.6% at one
+attempt and 56.3% at 100, against 24.9% and 41.1% for the conventional objective. The ordering
+reverses as the sample budget grows.
+
+The training choice therefore depends on whether multiple solutions can actually be checked at
+deployment. This is a cited experiment, not a description of the training recipes behind the essay's
+separate Terminal-Bench results.
+
 ## Open questions
 
 - Which RL branches deserve their own pages first as more sources are ingested?
@@ -254,3 +265,4 @@ Results are first-party, text QA only, mostly single runs. The cold-start compar
 - [[Chu-Cheng Lin and Eugene Ie - Commitment Tuning]]
 - [[Ziyang Jack Cai et al - How to Fit End-to-End Scaling Laws]]
 - [[Scaling Laws]]
+- [[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]]

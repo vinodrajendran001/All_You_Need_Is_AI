@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-13
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - attention
@@ -15,6 +15,8 @@ source_ids:
   - src-2026-12-04-huggingface-welcome-qwen4
   - src-2026-12-07-siddhant-khare-nine-strange-things-qwen4
   - src-2026-12-18-raschka-mistral-5-architecture
+  - src-2026-12-26-inclusionai-ling-3-3-flash
+  - src-2026-12-30-tencent-hy-hy4-1-flash
 status: active
 ---
 
@@ -155,6 +157,16 @@ Mistral 5 combines sharing across heads with selection across positions. Nano's 
 weight the same selected positions differently, but attending to roughly 0.2% of a full million-token
 context does not mean the remaining 99.8% can be evicted.
 
+## Compressing the index and capping the selected positions
+
+[[inclusionAI - Open-sourcing Ling-3.3-flash]] describes a four-to-one sequence compression in Ling's sparse indexer. That ratio concerns what
+is indexed. It does not say how many positions survive a query.
+
+[[Tencent Hy Team - Hy4.1 Flash]] gives a different quantity: up to 2,048 positions via group selection in Hy4.1 Flash's sparse
+layers, interleaved with sliding-window layers. Its drafter reuses the selected indices. A
+compression ratio, a per-query selection budget and a window length describe different costs even
+when both releases advertise a million-token context.
+
 ## Open questions
 
 - Does sparse selection keep its quality at 10 million tokens across model families? The one
@@ -190,3 +202,5 @@ context does not mean the remaining 99.8% can be evicted.
 - [[Qwen]]
 - [[Inference Determinism]]
 - [[Mixture of Experts]]
+- [[inclusionAI - Open-sourcing Ling-3.3-flash]]
+- [[Tencent Hy Team - Hy4.1 Flash]]

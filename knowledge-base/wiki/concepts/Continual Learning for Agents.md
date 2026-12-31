@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-07
-updated: 2026-12-18
+updated: 2026-12-31
 tags:
   - concept
   - ai-agents
@@ -19,6 +19,7 @@ source_ids:
   - src-2026-11-25-frank-rousseau-agentic-coding-open-source
   - src-2026-12-02-arjun-kumar-bitter-lesson-agent-memory
   - src-2026-12-11-romeo-dean-deployment-lag
+  - src-2026-12-22-supermemory-learner-1
 status: active
 ---
 
@@ -221,6 +222,14 @@ choice between weight updates and memory files could carry regulatory as well as
 consequences. It is a policy proposal, not an enacted rule, and Dean marks the "what counts as a new
 model" line as a low-confidence best guess.
 
+## A version history is only part of a rollback path
+
+[[Prasanna AP and Dhravya Shah - Introducing Learner-1]] describes a writer that keeps the previous version on update and can attach an expiry date to a
+memory. The team checks its training reward by deliberately corrupting reference writes before a
+run. That checks the grader, not each later production update. Rolling back a wrong fact may also
+require finding conclusions derived from it; the post does not show whether those conclusions are
+withdrawn.
+
 ## Open questions
 
 - How should rewards be normalized across tasks with different difficulty and value?
@@ -266,3 +275,4 @@ model" line as a low-confidence best guess.
 - [[Frank Rousseau - Agentic Coding on an Open-Source Project]]
 - [[Arjun Kumar - The Bitter Lesson for Agent Memory]]
 - [[Romeo Dean - On Dwarkesh's Deployment Lag Proposal]]
+- [[Prasanna AP and Dhravya Shah - Introducing Learner-1]]

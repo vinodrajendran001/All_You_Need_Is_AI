@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-04
-updated: 2026-10-16
+updated: 2026-12-31
 tags:
   - concept
   - reasoning
@@ -20,6 +20,7 @@ source_ids:
   - src-2026-07-02-arora-llm-reasoning-advances
   - src-2026-08-25-ibm-granite-4-2-how-they-are-built
   - src-2026-07-20-raschka-reasoning-effort
+  - src-2026-12-26-inclusionai-ling-3-3-flash
 status: active
 ---
 
@@ -96,6 +97,14 @@ from a fixed policy's trace. It neither proves zero accuracy cost nor identifies
 unnecessary original tokens. The October 16 lint restores that boundary; see
 [[Reasoning Effort Control]] for the per-model comparison.
 
+## Fewer generated tokens do not identify the mechanism
+
+[[inclusionAI - Open-sourcing Ling-3.3-flash]] reports a fall in average output per task from 267,000 to 195,000 tokens, a 27% reduction. The
+developer credits reinforcement learning and describes changes to architecture and serving in the
+same release. It does not provide the task mix behind the average, an explicit output cap or an
+ablation. This is evidence of shorter reported outputs, not a measurement of how much reasoning was
+removed or how much time a user saved.
+
 ## Open questions
 
 - What is the right balance between interpretability and efficiency once compressed traces become very short or entirely internal?
@@ -124,3 +133,4 @@ unnecessary original tokens. The October 16 lint restores that boundary; see
 - [[Akhil Arora et al - Current Advances in LLM Reasoning]]
 - [[Reasoning Effort Control]]
 - [[Sebastian Raschka - Controlling Reasoning Effort in LLMs]]
+- [[inclusionAI - Open-sourcing Ling-3.3-flash]]

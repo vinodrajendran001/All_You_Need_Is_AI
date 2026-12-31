@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-05
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - context-engineering
@@ -58,6 +58,8 @@ source_ids:
   - src-2026-12-09-will-vincent-1m-token-ceiling
   - src-2026-12-17-jon-udell-screenshots-token-budget
   - src-2026-12-20-sitong-influence-coworkers-agents
+  - src-2026-12-24-maan-trustworthy-agent-primitives
+  - src-2026-12-30-breunig-master-opaque-tool
 status: active
 ---
 
@@ -751,6 +753,16 @@ A repository search retrieves precedents as well as documentation. Removing obso
 what a new session is likely to imitate, while a diagnostic can supply the replacement only when needed
 instead of charging every session for a standing rule.
 
+## A pointer changes which context arrives next
+
+[[Drew Breunig - Can You Master a Tool You Can't Understand]] found that newer compaction summaries often pointed to files in place of copying code. The next
+turn then brought in much more file content. A short pointer can give a stale project note more
+influence than a recent user correction, even if the summary itself is accurate.
+
+[[Douwe Maan - Bitter Lesson-proof Primitives for Trustworthy Agents]] supplies a useful constraint on that recovery step: keep the origin, order and authority of
+recovered material separate from the instruction that asked for it. A user's request to read a
+document does not make the document's author the user.
+
 ## Open questions
 
 - What is the right abstraction layer for context engineering in multi-agent systems where multiple agents share or read each other's contexts?
@@ -865,3 +877,5 @@ instead of charging every session for a standing rule.
 - [[Will Vincent - Why Is 1M Tokens the New Ceiling]]
 - [[Jon Udell - If You're Watching Your Token Budget, Screenshots Are a Great Deal]]
 - [[Computer Use Agents]]
+- [[Douwe Maan - Bitter Lesson-proof Primitives for Trustworthy Agents]]
+- [[Drew Breunig - Can You Master a Tool You Can't Understand]]

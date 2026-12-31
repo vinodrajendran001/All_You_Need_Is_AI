@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-24
-updated: 2026-12-18
+updated: 2026-12-31
 tags: [concept, ai-agents, plugins, interoperability]
 source_ids:
   - src-2026-08-17-google-cloud-agent-plugins
@@ -14,6 +14,7 @@ source_ids:
   - src-2026-11-24-uber-agent-skill-evals
   - src-2026-12-09-alexander-osmonov-harness-plugins
   - src-2026-12-13-randal-olson-superpowers-plugin
+  - src-2026-12-28-krouse-fabric-malleable-software
 status: active
 ---
 
@@ -160,6 +161,14 @@ later, more specific layer cannot remove a plugin that an earlier layer added, a
 say how conflicting or unwanted plugins are handled. Uber also blocks `.mcp.json` files in skills
 and plugins. See [[Agent Skill]] and [[Agent Security and Governance]].
 
+## A small host can accept proposals instead of running extensions
+
+[[Steve Krouse - A Protocol for Malleable Software]] describes Fabric as a small core with features implemented as plugins. An outside contributor
+runs a fork on infrastructure they control and sends back a plain-language change request. The owner
+or an agent reviews the request before the host runs anything. This separates experimentation from
+host execution. It leaves an interface question: will two agents interpret the same request the same
+way? The prototype reports no acceptance or rejection data.
+
 ## Related pages
 
 - [[Sarthak Rastogi - Make Your Coding Assistant a 10x AI Engineer]]
@@ -183,3 +192,4 @@ and plugins. See [[Agent Skill]] and [[Agent Security and Governance]].
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
 - [[Alexander Osmonov - What Every Agent Harness Is Missing]]
 - [[Randal S. Olson - The Superpowers Plugin Is Probably Making Your AI Coding Agent Worse]]
+- [[Steve Krouse - A Protocol for Malleable Software]]

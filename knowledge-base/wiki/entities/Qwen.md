@@ -2,7 +2,7 @@
 type: entity
 entity_kind: model-family
 created: 2026-09-03
-updated: 2026-12-24
+updated: 2026-12-31
 tags: [entity, open-models, china, reasoning, architecture]
 source_ids:
   - src-2026-08-30-adlrocha-base-models-bottleneck
@@ -37,6 +37,8 @@ source_ids:
   - src-2026-12-14-alphasignal-qwen4-cloud-grade-local
   - src-2026-12-11-cloudflare-clef-2
   - src-2026-12-18-alphasignal-loyalai-6gb
+  - src-2026-12-24-troughton-smith-end-of-an-era
+  - src-2026-12-29-kekalainen-three-levels-ai-independence
 status: active
 ---
 
@@ -406,6 +408,15 @@ Loyal 6GB retains Qwen3.8-27B's hybrid attention but changes the weight represen
 interface. Its reported Tau3 improvement belongs to this derivative and its evaluation setup; it is not
 a result for the parent at a lower bit width.
 
+## Local use ranges from reusable tooling to an overnight benchmark
+
+[[Steve Troughton-Smith - End of an Era]] reports reusing workflows prepared with other models to run Qwen 4 locally on an RTX 5080. He
+gives no checkpoint size or controlled comparison.
+
+[[Otto Kekäläinen - Three Levels of AI Independence]] does name the model, Qwen4-35B-A3B, and reports about 10 tokens per second on a RISC-V board.
+His GPQA Diamond run with Q4_0 and high reasoning effort took a day. "Above 80%" is a lower bound;
+it cannot be ranked against a precise score from a different harness.
+
 ## Related pages
 
 - [[Divyansh Agrawal - Qwenputer - A Deterministic RISC-V CPU Inside Qwen3.5]]
@@ -469,3 +480,5 @@ a result for the parent at a lower bit width.
 - [[Alpha Signal - How Qwen4-35B Brings Cloud-Grade Intelligence to Your Device]]
 - [[Cloudflare - Introducing Clef 2 on Workers AI]]
 - [[Cloudflare]]
+- [[Steve Troughton-Smith - End of an Era]]
+- [[Otto Kekäläinen - Three Levels of AI Independence]]

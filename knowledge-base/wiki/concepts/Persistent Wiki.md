@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-08
-updated: 2026-12-04
+updated: 2026-12-31
 tags:
   - concept
   - wiki
@@ -15,6 +15,7 @@ source_ids:
   - src-2026-11-04-axjns-synthetic-membrane-paper
   - src-2026-11-04-bytebytego-netflix-performance-agents
   - src-2026-12-02-arjun-kumar-bitter-lesson-agent-memory
+  - src-2026-12-22-alphasignal-acumen-skills
 status: active
 ---
 
@@ -150,6 +151,18 @@ the raw log was always available underneath; this vault keeps raw captures too. 
 proposes retaining summaries as an index into the log rather than discarding them. The result is
 first-party and on one suite.
 
+## A test of structured notes against the transcripts they came from
+
+The earlier WikiSkill description did not isolate the contribution of a wiki. [[Alpha Signal - Acumen Turns Coding Agents Into Skill Writers]] reports a direct
+comparison during skill revision on one Python package. With Fable as the writer, held-out exact
+match went from 93% without notes to 91% with them; with Astra it went from 62% to 58%. The notes
+cost about $32 and $11 extra per optimization run, respectively.
+
+The authors report no statistically significant improvement. The lower point estimates do not
+establish harm either. All splits reused the same workflows, and the reviser could already inspect
+their traces. The experiment leaves open whether structured memory helps when the raw history spans
+many unrelated tasks.
+
 ## Open questions
 
 - When should a new idea extend an existing concept page versus creating a fresh one?
@@ -184,3 +197,4 @@ first-party and on one suite.
 - [[Context Engineering]]
 - [[ByteByteGo - How Netflix Uses AI Agents for Performance Engineering]]
 - [[Arjun Kumar - The Bitter Lesson for Agent Memory]]
+- [[Alpha Signal - Acumen Turns Coding Agents Into Skill Writers]]

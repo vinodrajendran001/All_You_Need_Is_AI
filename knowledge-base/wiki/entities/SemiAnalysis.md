@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-09-11
-updated: 2026-09-11
+updated: 2026-12-31
 entity_kind: organization
 tags:
   - entity
@@ -10,6 +10,8 @@ tags:
   - analysis
 source_ids:
   - src-2026-09-07-semianalysis-tpu-inferencex
+  - src-2026-12-28-vllm-router-agent-aware-scheduling
+  - src-2026-12-23-epoch-josh-you-nvidia-rubin
 status: active
 ---
 
@@ -51,6 +53,15 @@ popularity.
 - Results come from an Official Preview in which Google was presumably involved in tuning; the NVIDIA
   configurations may not have received equivalent attention.
 
+## What carries over from a trace or a benchmark
+
+[[vLLM-Router Team - Agent-Aware Scheduling in vLLM-Router]] studies prefix overlap on the AgentX 256k traces but benchmarks the scheduler on AgentX Full.
+The router team, not the trace publisher, reports the latency change.
+
+[[Epoch AI - What Nvidia's Rubin Means for AI Compute Growth]] converts InferenceX cost-normalized results to per-GPU throughput using estimated hourly costs.
+At 75 to 100 tokens per second per user, Epoch derives a 2.2 to 4.8 times Rubin advantage over GB300
+for DeepSeek-V4 Pro. Changing the target speed changes that ratio.
+
 ## Related pages
 
 - [[Accelerator Software Externalization]]
@@ -60,3 +71,5 @@ popularity.
 - [[Prefill-Decode Disaggregation]]
 - [[NVIDIA]]
 - [[SemiAnalysis - TPU Inference Externalization Full Steam Ahead]]
+- [[vLLM-Router Team - Agent-Aware Scheduling in vLLM-Router]]
+- [[Epoch AI - What Nvidia's Rubin Means for AI Compute Growth]]

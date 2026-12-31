@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-31
 entity_kind: product
 tags:
   - entity
@@ -10,6 +10,7 @@ tags:
   - ai-agents
 source_ids:
   - src-2026-11-10-nizzyabi-instinct-teardown
+  - src-2026-12-17-kanjun-qiu-who-does-your-ai-serve
 status: active
 ---
 
@@ -19,8 +20,8 @@ status: active
 
 A personal AI assistant that users reach by text message (the vault's account is iMessage), founded by
 Noah Shinn and available by invite. It runs errands such as buying insurance, drafting and sending
-email, booking, and shopping, and it texts users first with follow-ups and release notes. Everything
-the vault knows about it comes from a third-party teardown,
+email, booking, and shopping, and it texts users first with follow-ups and release notes. This account of the
+interaction design comes from a third-party teardown,
 [[@nizzyabi - I Reverse-Engineered Instinct - Here's the Whole Machine]], which measures one user's
 thread and relays other people's inspections; Instinct "hasn't confirmed most of it".
 
@@ -52,6 +53,14 @@ assistant's own action record can be trusted.
 - The teardown's author builds a competing platform (Keiki), so the account is both independent of
   Instinct and commercially interested.
 
+## Who pays for a recommendation
+
+[[Kanjun Qiu - Who Does Your AI Serve]] reports a refusal to disclose instructions and relays the founder's proposal to keep the
+service free by charging merchants. The hotel commission figure is an example, not a rate Instinct
+committed to. The founder says the agent should serve users. The account raises a question that
+checkout approval alone cannot settle: which alternatives did the assistant leave out before asking
+the user to pay?
+
 ## Related pages
 
 - [[@nizzyabi - I Reverse-Engineered Instinct - Here's the Whole Machine]]
@@ -63,3 +72,4 @@ assistant's own action record can be trusted.
 - [[E2B]]
 - [[Agent Observability]]
 - [[Computer Use Agents]]
+- [[Kanjun Qiu - Who Does Your AI Serve]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-16
-updated: 2026-12-24
+updated: 2026-12-31
 tags: [concept, evaluation, governance, assurance]
 source_ids:
   - src-2026-08-30-openai-hugging-face-incident
@@ -15,6 +15,7 @@ source_ids:
   - src-2026-12-04-kaplan-pacing-frontier-loss
   - src-2026-12-15-metr-conceal-detect-off-task-actions
   - src-2026-12-17-ghosh-solaiman-evaluation-ecosystem
+  - src-2026-12-25-thinking-machines-taming-reward-seeking
 status: active
 ---
 
@@ -178,6 +179,16 @@ The directory separates early testing from deep internal access: just three orga
 categories. A report that says only that an independent party tested the model before release leaves
 open what internal evidence it could inspect and whether it could publish or retest adverse findings.
 
+## Who selected the tasks and who could see the rollouts
+
+[[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]] describes an internal monitoring system that reads every rollout in high-risk environments and
+samples the rest. The developer also reports external evaluations. A result on a hosted suite cannot
+show what a reviewer would have seen in an intermediate checkpoint or an omitted rollout.
+
+Selection matters even within a release: the lab chose TML-SafeAgent tasks where Inkling 2 Small had
+passed at most half the screening runs. It explicitly warns that this biases comparisons against its
+model. Evaluator access and test-set selection belong next to the score.
+
 ## Open questions
 
 - How can access completeness be assessed when the developer controls the evidence surface?
@@ -216,3 +227,4 @@ open what internal evidence it could inspect and whether it could publish or ret
 - [[European Commission - Evaluating AI Models for Harmful Manipulation]]
 - [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]]
 - [[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]]
+- [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]]

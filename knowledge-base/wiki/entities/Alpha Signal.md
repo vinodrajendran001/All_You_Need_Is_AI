@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-05-18
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - entity
   - newsletter
@@ -31,6 +31,12 @@ source_ids:
   - src-2026-12-21-alphasignal-engineering-digital-twins
   - src-2026-12-17-alphasignal-unsloth-deepseek-1214-ssd
   - src-2026-12-20-acharya-nvidia-noca
+  - src-2026-12-29-alphasignal-atomicchat-atomic-engine
+  - src-2026-12-27-alphasignal-fermion-neutrino-2
+  - src-2026-12-23-alphasignal-graft-graph-tsfm
+  - src-2026-12-28-alphasignal-hashgrid-kvbits
+  - src-2026-12-22-alphasignal-acumen-skills
+  - src-2026-12-30-alphasignal-local-ai-breakout-2027
 status: active
 ---
 
@@ -240,6 +246,20 @@ Acharya distinguishes the native NOCA runtime from the controllers it uses. The 
 task scores measure whether the agent completed work, not whether the runtime prevented every
 unauthorised action. The account is secondary coverage of NVIDIA's results.
 
+## What was measured, and who ran it
+
+Three local-inference stories use different denominators. [[Alpha Signal - AtomicChat Atomic Engine Local Inference]] relays a runtime developer's decode
+rates and a separate claim about resident memory. [[Alpha Signal - Fermion Squeezes a 26B Reasoner Into 4.80 GB]] explains [[Fermion Research]]'s compressed
+checkpoint, without retesting it. [[Alpha Signal - Hashgrid KVBits Long-Context Streams]] reports a larger maximum batch; the gain for the same number
+of streams was much smaller.
+
+The same distinction matters for learning results. [[Alpha Signal - Graft Adds Graph Awareness to Frozen Time-Series Models]] gives one traffic-forecast error reduction
+without the horizon or exact baseline. [[Alpha Signal - Acumen Turns Coding Agents Into Skill Writers]] reports generalization to new inputs for familiar
+workflows on a single Python package.
+
+[[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]] is an unattributed newsletter forecast. Its proposed split between laptops, private servers and
+frontier APIs is a deployment idea, not an observed distribution of requests.
+
 ## Related pages
 
 - [[Alpha Signal - RAG Gets a 70-Year Upgrade with Meta's e-means Algorithm]]
@@ -290,3 +310,9 @@ unauthorised action. The account is secondary coverage of NVIDIA's results.
 - [[Speculative Decoding]]
 - [[Qwen]]
 - [[Alpha Signal - How Qwen4-35B Brings Cloud-Grade Intelligence to Your Device]]
+- [[Alpha Signal - AtomicChat Atomic Engine Local Inference]]
+- [[Alpha Signal - Fermion Squeezes a 26B Reasoner Into 4.80 GB]]
+- [[Alpha Signal - Graft Adds Graph Awareness to Frozen Time-Series Models]]
+- [[Alpha Signal - Hashgrid KVBits Long-Context Streams]]
+- [[Alpha Signal - Acumen Turns Coding Agents Into Skill Writers]]
+- [[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]]

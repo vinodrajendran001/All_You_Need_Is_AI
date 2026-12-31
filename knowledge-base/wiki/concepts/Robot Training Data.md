@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-19
-updated: 2026-12-11
+updated: 2026-12-31
 tags: [concept, robotics, training-data, simulation, scaling]
 source_ids:
   - src-2026-10-15-potter-how-to-train-your-robot
@@ -13,6 +13,9 @@ source_ids:
   - src-2026-11-03-nvidia-cosmos-interactive-world-models
   - src-2026-11-11-nvidia-gr00t-2
   - src-2026-12-09-muppidi-live-imitation
+  - src-2026-12-29-saucer-counterfactual-robot-data
+  - src-2026-12-30-annelies-gamble-what-ai-needs-next
+  - src-2026-12-28-watkins-robot-billion-tokens
 status: active
 ---
 
@@ -211,6 +214,18 @@ the authors call "short-lived on cutting paper". Unlike "Hours are not a common 
 is single-task learning with a skilled operator; it is a first-party project page, trial counts are
 not given, and the headline uses the best variant per task.
 
+## Which visual differences should leave the action unchanged?
+
+[[Timothy Saucer - Finding the Training Data Your Robot Policy Is Missing]] changes the image while keeping the demonstrated action fixed. In the hardest simulated
+cube-transfer condition, success rose from 5% to 58% with twenty random examples and to 70% with
+twenty selected by action drift. The random arm accounts for much of the gain. The real
+demonstrations yielded an offline error result on one seed, not a real-robot success rate.
+
+[[David Watkins - What a Robot Does with a Billion Tokens a Day]] describes the opposite risk: a simulator can give a controller cleaner vision and depth than a
+physical sensor provides. [[Annelies Gamble - What AI Needs Next]] relays the cost of getting reliable machines deployed before they can
+collect representative experience. Taken together, the sources argue for checking which differences
+in the training images a deployed policy will actually encounter.
+
 ## Open questions
 
 - Which route's hours transfer best to which task families? The vault now has two controlled
@@ -251,3 +266,6 @@ not given, and the headline uses the best variant per task.
 - [[NVIDIA]]
 - [[Neuralink]]
 - [[Aneesh Muppidi et al - Live Imitation - Robot Learning in Minutes]]
+- [[Timothy Saucer - Finding the Training Data Your Robot Policy Is Missing]]
+- [[Annelies Gamble - What AI Needs Next]]
+- [[David Watkins - What a Robot Does with a Billion Tokens a Day]]

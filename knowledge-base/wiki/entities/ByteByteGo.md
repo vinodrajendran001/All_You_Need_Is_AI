@@ -2,7 +2,7 @@
 type: entity
 entity_kind: publication
 created: 2026-05-13
-updated: 2026-11-27
+updated: 2026-12-31
 tags: [entity, newsletter, system-design, engineering]
 source_ids:
   - src-2026-05-04-bytebytego-llm-tool-use-mcp
@@ -48,6 +48,7 @@ source_ids:
   - src-2026-11-15-bytebytego-ep233-kubernetes
   - src-2026-11-18-bytebytego-thinking-more-dumb
   - src-2026-11-24-bytebytego-doordash-dispatch
+  - src-2026-12-31-bytebytego-doordash-store-ranking-transformer
 status: active
 ---
 
@@ -378,6 +379,13 @@ baseline. The article describes shadow testing and production switchback experim
 controlled comparisons by design, but reports no result from either. The issue opens with a
 sponsored CI-tooling block, which the vault's summary excludes.
 
+## DoorDash: a store ranker with a sequence input
+
+[[ByteByteGo - How DoorDash Uses a Transformer to Decide Which Stores We See First]] attributes its account to a DoorDash engineering post. The existing multi-task ranker gained a
+pooled history representation after the team rebuilt its event data. The reported 1.15% improvement
+after embedding optimization is relative offline AUC; the article gives the direction of the online
+order-rate change but not its magnitude.
+
 ## Open questions
 
 - **Does relaying a named deployment improve this source's evidence quality, or only relocate the
@@ -473,3 +481,4 @@ sponsored CI-tooling block, which the vault's summary excludes.
 - [[Test-Time Scaling]]
 - [[ByteByteGo - DoorDash Dispatch - Building a Lightning-Fast Delivery System]]
 - [[DoorDash]]
+- [[ByteByteGo - How DoorDash Uses a Transformer to Decide Which Stores We See First]]

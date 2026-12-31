@@ -1,7 +1,7 @@
 ---
 type: source-summary
 created: 2026-08-07
-updated: 2026-11-06
+updated: 2026-12-31
 source_id: src-2026-08-07-paul-iusztin-bare-bones-coding-agent-loop
 source_title: The Bare-Bones Coding Agent Loop
 source_author: Paul Iusztin
@@ -49,6 +49,7 @@ The source gives [[Coding Agent Harness]] a concrete reference architecture and 
 
 - [[Coding Agent Harness]]
 - [[Paul Iusztin]]
+- [[Pydantic]]
 
 ## Citations
 
@@ -69,4 +70,4 @@ The source gives [[Coding Agent Harness]] a concrete reference architecture and 
 - [[Agent Security and Governance]]
 - [[Agentic Loop]]
 - [[Context Engineering]]
-
+- [[Pydantic]]

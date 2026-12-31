@@ -2,7 +2,7 @@
 type: entity
 entity_kind: organization
 created: 2026-09-18
-updated: 2026-12-18
+updated: 2026-12-31
 tags: [entity, organization, ai-research]
 source_ids:
   - src-2026-09-14-li-long-context-latency
@@ -14,6 +14,8 @@ source_ids:
   - src-2026-12-17-hamel-husain-ai-benchmarks
   - src-2026-12-10-anthropic-ai-rd-risk-update
   - src-2026-12-16-epoch-inference-scaling-research-math
+  - src-2026-12-23-epoch-josh-you-nvidia-rubin
+  - src-2026-12-30-alphasignal-local-ai-breakout-2027
 status: active
 ---
 
@@ -121,6 +123,16 @@ The table is a snapshot as relayed by the post. The review documents themselves 
 
 Epoch criticizes developer scaling plots that "do not label the compute axis with units" and reports its budgets in dollars per problem. The code is public (LeanOpenProblems), and swarms ran on Meridian Labs' Inspect Swarm. Each method ran once per problem, so the comparisons rest on thin samples. Epoch reads its swarm results as "mostly contrasting" with [[METR]]'s Q4 2026 swarm experiments.
 
+## Hardware equivalence and model age use different indices
+
+[[Epoch AI - What Nvidia's Rubin Means for AI Compute Growth]] estimates Rubin shipments from revenue and prices, then asks how many GB300s a Rubin
+represents. Epoch's Inference Performance Index puts it around 2.2, while peak FP8 gives 3.5. The
+workload and per-user speed target matter to the inference comparison.
+
+[[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]] cites a different measure, the Epoch Capabilities Index, for an approximately eleven-month lag
+between sub-40B models and frontier scores. That newsletter interpretation says nothing about the
+speed of a particular laptop. The underlying analysis is not reproduced in the clipping.
+
 ## Related pages
 
 - [[Brian Potter - How to Train Your Robot]]
@@ -147,3 +159,5 @@ Epoch criticizes developer scaling plots that "do not label the compute axis wit
 - [[Product Evals]]
 - [[Benchmark Optimization]]
 - [[AI for Mathematical Discovery]]
+- [[Epoch AI - What Nvidia's Rubin Means for AI Compute Growth]]
+- [[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-24
-updated: 2026-12-18
+updated: 2026-12-31
 tags: [concept, inference, serving, llm-systems]
 source_ids:
   - src-2026-08-24-bytebytego-ollama-vllm-sglang
@@ -38,6 +38,7 @@ source_ids:
   - src-2026-12-07-oguz-yarimtepe-llm-inference-stack-laptop
   - src-2026-12-07-zhixin-huo-vllm-sleep-whole-gpu
   - src-2026-12-12-wenyao-gao-inference-advantage-half-life
+  - src-2026-12-28-vllm-router-agent-aware-scheduling
 status: active
 ---
 
@@ -571,6 +572,18 @@ finalize kernel costs 5.8–6.1% output throughput". DP+EP, cross-node IB/RoCE, 
 These are first-party results on one hardware family (GB300/Grace), and the slow-first-wake
 mechanism is specific to Grace page tables.
 
+## Reserve room for the next turn, not just the current request
+
+[[vLLM-Router Team - Agent-Aware Scheduling in vLLM-Router]] groups an agent's turns under a program ID. Admission includes estimated KV growth; a timeout
+learned from recent gaps releases the logical reservation while the engine still controls physical
+eviction. If the agent returns after a tool call, affinity gives it a preferred replica, not a
+guarantee that the blocks are still there.
+
+The distinction matters when several tools finish together. In the team's colocated H20-3e replay at
+128 sessions, both builds reported about 95% prefix hits. Clients received a first token 5.58
+seconds sooner on average with the new build, with effectively unchanged output throughput. More
+than one scheduling and frontend change went into that comparison.
+
 ## Open questions
 
 - The DeepInfer account supplies no measurement of any kind. Its benchmark configurations are reported
@@ -657,3 +670,4 @@ mechanism is specific to Grace page tables.
 - [[intelligentLearn]]
 - [[OpenRouter]]
 - [[Wenyao Gao - The Shrinking Half-Life of an Inference Advantage]]
+- [[vLLM-Router Team - Agent-Aware Scheduling in vLLM-Router]]

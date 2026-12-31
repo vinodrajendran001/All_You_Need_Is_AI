@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-03
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - coding-agents
@@ -64,6 +64,9 @@ source_ids:
   - src-2026-12-17-cognition-neon-vs-opus
   - src-2026-12-20-addy-osmani-testing-coding-agents
   - src-2026-12-24-dmtrkovalenko-fframes
+  - src-2026-12-24-maan-trustworthy-agent-primitives
+  - src-2026-12-30-breunig-master-opaque-tool
+  - src-2026-12-24-ahmed-sandboxes-permission-model
 status: active
 ---
 
@@ -717,6 +720,17 @@ In fframes, feedback is an event with a scene, frame and optional annotated imag
 accessing the image and initiating another model turn are three distinct responsibilities of the
 harness.
 
+## Three responsibilities that survive a model upgrade
+
+**Preserve who said what.** [[Douwe Maan - Bitter Lesson-proof Primitives for Trustworthy Agents]] attaches a source and authority to messages, skills and tool
+definitions before translating them to model-specific formats. **Observe what the model sees next.**
+[[Drew Breunig - Can You Master a Tool You Can't Understand]] finds a change in file rereads after compaction that a summary-length chart would miss. **Check
+what the runtime permits.** [[Dewan Ahmed - Sandboxes Are the New Permission Model]] treats a check that could not run as inconclusive rather than as an
+enforced restriction.
+
+The three reports have different evidence: a vendor design, personal session traces and individual
+runtime checks. None shows that more autonomous planning can replace these responsibilities.
+
 ## Open questions
 
 - How should local harness evaluation move beyond task-success rate to capture code quality and readability, which are hard to score automatically?
@@ -821,3 +835,6 @@ harness.
 - [[Yehuda Cohen - On Trying to Outrun AI]]
 - [[Anand D N - Beyond Tokens per Second - Qwen4-35B-A3B on a GB10]]
 - [[Reasoning Effort Control]]
+- [[Douwe Maan - Bitter Lesson-proof Primitives for Trustworthy Agents]]
+- [[Drew Breunig - Can You Master a Tool You Can't Understand]]
+- [[Dewan Ahmed - Sandboxes Are the New Permission Model]]

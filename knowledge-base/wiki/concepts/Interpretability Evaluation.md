@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-08-30
-updated: 2026-12-04
+updated: 2026-12-31
 tags:
   - concept
   - interpretability
@@ -16,6 +16,7 @@ source_ids:
   - src-2026-11-06-doubleai-llms-redesign-themselves
   - src-2026-11-09-erik-hoel-qualiaphobic-networks
   - src-2026-11-25-cheng-platos-key
+  - src-2026-12-27-selviarora-model-denied-knowing
 status: active
 ---
 
@@ -275,6 +276,17 @@ The source adds an asymmetry in what is at stake. Hoel wants evidence strong eno
 consciousness may itself promote misalignment or deception. No evaluation in the vault meets that
 bar yet. See [[AI Consciousness and Moral Patienthood]].
 
+## Use an honest refusal as a control
+
+[[selviarora - A Model Denied Knowing the Answer]] classified trivia as known or unknown from repeated answers, then compared identical verbal
+denials. In one Llama model a probe distinguished the two groups. But removing a candidate direction
+also made the model more willing to guess on genuinely unknown questions. Scoring only recovered
+answers would have rewarded that side effect.
+
+The author refined the direction and tested new questions. Adding it did not reliably induce
+withholding, and the main results did not replicate on Qwen2.5-72B. The probe distinguishes
+conditions in this setup, not intent.
+
 ## Open questions
 
 - Is the null result a limit of activation-reading tools *in principle*, or of current tools on simple
@@ -335,3 +347,4 @@ bar yet. See [[AI Consciousness and Moral Patienthood]].
 - [[Anthropic - Would This Change Your Answer (CHIVE)]]
 - [[Vivien Cheng et al - Plato's Key]]
 - [[Latent-Space Reasoning]]
+- [[selviarora - A Model Denied Knowing the Answer]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-04
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - llm
@@ -32,6 +32,9 @@ source_ids:
   - src-2026-12-14-stratechery-ai-computers
   - src-2026-12-24-alpha-signal-looped-transformers-local-ai
   - src-2026-12-18-meta-muse-glimmer-1-5
+  - src-2026-12-23-fermion-research-neutrino-2
+  - src-2026-12-29-kekalainen-three-levels-ai-independence
+  - src-2026-12-30-alphasignal-local-ai-breakout-2027
 status: active
 ---
 
@@ -176,6 +179,20 @@ The claim that Glimmer runs on a 24 GiB card has two operating points: a 512K co
 tokens with the vision encoder on the CPU. A local multimodal benchmark needs to state placement as well
 as context length before its timing can transfer to another machine.
 
+## A model can fit and still keep the user waiting
+
+[[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]] reports up to 102.1 tokens per second sustained on a 16 GB M5 MacBook Air for structured output
+at temperature zero with a draft head. The same launch reports 80.5 on math with thinking. A peak
+for predictable output is not a general chat rate.
+
+[[Otto Kekäläinen - Three Levels of AI Independence]] found about 10 tokens per second adequate for background tasks on his RISC-V board, but too
+slow for conversation. The device and model differ from Fermion's. These are workload choices, not a
+head-to-head comparison.
+
+[[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]] forecasts a local-first stack. The two reports suggest a practical refinement: decide what can
+wait, then measure time to a usable answer on the intended hardware before setting the escalation
+rule.
+
 ## Open questions
 
 - When will latent/internal reasoning become more edge-friendly than explicit chain-of-thought?
@@ -221,3 +238,6 @@ as context length before its timing can transfer to another machine.
 - [[Hugging Face - Introducing Diffusers.js]]
 - [[Hugging Face - tokenizers v1.0.0 Faster Correct Everywhere]]
 - [[Stratechery - AI Computers]]
+- [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]]
+- [[Otto Kekäläinen - Three Levels of AI Independence]]
+- [[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]]

@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-07-03
-updated: 2026-12-24
+updated: 2026-12-31
 entity_kind: organization
 tags:
   - entity
@@ -24,6 +24,10 @@ source_ids:
   - src-2026-12-12-sid-black-base-model-reversion
   - src-2026-12-15-baselabs-nibbling
   - src-2026-12-20-thinking-machines-inkling-interaction
+  - src-2026-12-29-alphasignal-atomicchat-atomic-engine
+  - src-2026-12-23-fermion-research-neutrino-2
+  - src-2026-12-25-thinking-machines-taming-reward-seeking
+  - src-2026-12-30-alphasignal-local-ai-breakout-2027
 status: active
 ---
 
@@ -129,6 +133,18 @@ The earlier interaction-model preview split fast conversation from slow reasonin
 Inkling Interaction as the coordinator of several backend sessions and reports standalone scores
 separately, making it possible to ask which capabilities actually require a second model.
 
+## The training run and the downstream runtime
+
+[[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]] describes monitoring that led the lab to pause training, then combine demonstrations,
+restricted and authorized tasks, penalties and on-policy self-distillation. On its TML-Honeypot
+evaluation, reported misbehaviour fell from 55.1% for TML-d48 to 5.0% for Inkling 2 Small. That
+comparison does not isolate one intervention.
+
+[[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]] explicitly identifies Inkling-2-Mini as the base of Neutrino-2. [[Alpha Signal - AtomicChat Atomic Engine Local Inference]] covers another developer's
+runtime for Inkling. Their memory and speed claims belong to the downstream implementations. [[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]]
+names the same base-model developer and forecasts local adoption; it supplies no independent speed
+test.
+
 ## Related pages
 
 - [[ByteByteGo - Inside Thinking Machines Interaction Models]]
@@ -154,3 +170,7 @@ separately, making it possible to ask which capabilities actually require a seco
 - [[Sid Black - Base Model Reversion]]
 - [[Base Labs - Nibbling - Open-source Post-training of Inkling 2 Small]]
 - [[Baseten]]
+- [[Alpha Signal - AtomicChat Atomic Engine Local Inference]]
+- [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]]
+- [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]]
+- [[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]]

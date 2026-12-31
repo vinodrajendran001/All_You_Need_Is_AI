@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-12-11
-updated: 2026-12-18
+updated: 2026-12-31
 entity_kind: organization
 tags:
   - entity
@@ -13,6 +13,7 @@ source_ids:
   - src-2026-12-08-daniel-kang-formally-verified-zdr
   - src-2026-12-04-paul-kinlan-in-browser-ai-router
   - src-2026-12-14-perplexity-collaboration-beats-routing
+  - src-2026-12-28-watkins-robot-billion-tokens
 status: active
 ---
 
@@ -57,6 +58,13 @@ The sources that discuss it directly give it three roles:
 - OpenRouter's own posts are vendor sources. Its routing-policy descriptions in the vault come from
   third parties relaying its blog.
 
+## When token volume and spending diverge
+
+[[David Watkins - What a Robot Does with a Billion Tokens a Day]] relays a fall in average price per paid token of 84% in 2026, attributing it to caching and
+efficiency. Raw token volume reportedly kept growing while paid spend was roughly flat through the
+fall. The periods and denominators differ. Without the paid share and workload mix, gross tokens
+processed cannot be converted directly to revenue.
+
 ## Related pages
 
 - [[Model Routing]]
@@ -67,3 +75,4 @@ The sources that discuss it directly give it three roles:
 - [[Model Context Protocol]]
 - [[Perplexity - Collaboration Beats Routing]]
 - [[Perplexity]]
+- [[David Watkins - What a Robot Does with a Billion Tokens a Day]]

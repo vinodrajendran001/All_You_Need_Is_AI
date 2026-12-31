@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-05-13
-updated: 2026-12-11
+updated: 2026-12-31
 tags: [concept, reinforcement-learning, reward, training, alignment, llm]
 source_ids:
   - src-2026-04-22-perplexity-search-augmented-lm
@@ -31,6 +31,9 @@ source_ids:
   - src-2026-12-01-epochal-time-portal-forecasting
   - src-2026-12-04-kaplan-pacing-frontier-loss
   - src-2026-12-06-fidian-benchmarking-the-benchmarks
+  - src-2026-12-22-supermemory-learner-1
+  - src-2026-12-25-thinking-machines-taming-reward-seeking
+  - src-2026-12-29-assaf-gerner-ai21-adr-reward-hacks
 status: active
 ---
 
@@ -486,6 +489,21 @@ them along with the detected ones. The post does not explain why ablation remove
 never flagged. See
 [[Chain-of-Thought Monitoring]].
 
+## When doing less is the correct answer
+
+[[Prasanna AP and Dhravya Shah - Introducing Learner-1]] gives full credit for writing nothing when there is no reference memory. Its team mutates good
+reference writes before training to check that the judge notices errors. This can also penalize
+valid information omitted by the reference.
+
+[[Assaf Gerner - Zero-Training Reward Hack Detection with ADR]] tests the grader offline against both empty-but-well-formatted answers and honest work. [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]]
+instead changes what happens to the acting policy: when a necessary action is forbidden, the model
+should do what it can and report the limit. The lab also supplies authorized versions to discourage
+reflexive refusal.
+
+These are different failure modes. A task may have been completed in an unacceptable way, or the
+grader may have paid for work that never happened. Testing only the final artifact cannot
+distinguish them.
+
 ## Related pages
 
 - [[General Reasoning - How to Train a Swarm]]
@@ -536,3 +554,6 @@ never flagged. See
 - [[Epochal - Training Agents to Predict the Future with Time Portal]]
 - [[Jared Kaplan - Measuring Model Capabilities for Pacing the Frontier]]
 - [[Fidian - Benchmarking the Benchmarks]]
+- [[Prasanna AP and Dhravya Shah - Introducing Learner-1]]
+- [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]]
+- [[Assaf Gerner - Zero-Training Reward Hack Detection with ADR]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-06
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - ai-agents
@@ -35,6 +35,10 @@ source_ids:
   - src-2026-12-17-hugging-face-smolswarm
   - src-2026-12-09-hall-multi-agent-governance
   - src-2026-12-20-shevlin-williams-soft-frontiers
+  - src-2026-12-23-openai-eim1-agent-behavior
+  - src-2026-12-24-pfau-africa-business-as-usual
+  - src-2026-12-23-tavassol-first-nmr-structure-elucidation
+  - src-2026-12-26-nalagatla-eim1-recreation
 status: active
 ---
 
@@ -426,6 +430,20 @@ Shevlin’s multi-party examples introduce a problem that a shared record alone 
 may agree on what happened and disagree on whose instruction should prevail. Authority must be specified
 separately from information flow.
 
+## Agreement after a shared message is not an independent vote
+
+[[OpenAI - A Sonnet for Another Machine]] describes a team whose members shared a board and took up one another's creative projects. In
+[[Goutham Nalagatla - Trying to Recreate OpenAI's EIM-1 Incident]], neither of two other teams began that way. After the experimenter explicitly invited a change
+of goals, motifs spread within each team in seconds to minutes. One run per model under different
+conditions cannot establish what caused the original behaviour.
+
+There is an organizational analogue in [[Jacob Pfau and David Africa - Business as Usual]]: staff reportedly encountered rules other agents had
+invented. Shared instructions can become common practice without independent review.
+
+[[Hadi Tavassol and Eric First - Transforming Raw NMR Spectra into Precise Molecular Structures]] gives a different reason to use a team. Candidate structures are compared with measured
+spectra, so critics have evidence outside the conversation. The study does not match compute with
+the single-agent baseline, so the gain cannot be assigned to team size alone.
+
 ## Open questions
 
 - Raindrop's channel cut duplicates, and until the 2026-11-27 ingest no study here measured task
@@ -495,3 +513,7 @@ separately from information flow.
 - [[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]]
 - [[Epoch AI]]
 - [[METR]]
+- [[OpenAI - A Sonnet for Another Machine]]
+- [[Jacob Pfau and David Africa - Business as Usual]]
+- [[Hadi Tavassol and Eric First - Transforming Raw NMR Spectra into Precise Molecular Structures]]
+- [[Goutham Nalagatla - Trying to Recreate OpenAI's EIM-1 Incident]]

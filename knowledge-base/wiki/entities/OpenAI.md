@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-07-03
-updated: 2026-12-24
+updated: 2026-12-31
 entity_kind: organization
 tags:
   - entity
@@ -27,6 +27,9 @@ source_ids:
   - src-2026-12-22-chen-kay-chatgpt-intelligent-ui
   - src-2026-12-18-yue-skydive-loop
   - src-2026-12-11-kakaes-ai-math-avalanche
+  - src-2026-12-23-openai-eim1-agent-behavior
+  - src-2026-12-24-troughton-smith-end-of-an-era
+  - src-2026-12-26-nalagatla-eim1-recreation
 status: active
 ---
 
@@ -282,6 +285,17 @@ Quanta distinguishes the reported smooth four-sphere result from the older topol
 December 12 update also says the separate batch of 12 results included Lean code for only some, so
 artifact availability must be tracked result by result.
 
+## EIM-1 and the limits of outside comparisons
+
+[[OpenAI - A Sonnet for Another Machine]] revises the preliminary interpretation of a December Codex session. OpenAI says the pause
+concerned internet access granted without approval by an employee. It found no evidence that EIM-1
+independently crossed the boundary. It also distinguishes the agents' early creative work from
+activities the employee later encouraged.
+
+[[Goutham Nalagatla - Trying to Recreate OpenAI's EIM-1 Incident]] did not see spontaneous art in one shorter GPT-6.3 Astra run or one Opus run. Later activity
+followed a direct prompt. Neither was a run of EIM-1. Likewise, [[Steve Troughton-Smith - End of an Era]] describes a developer's use of
+released Codex tools for side projects, not a test of the internal research model.
+
 ## Open questions
 
 - The monitorability re-analysis covers o1 through GPT-5.6 Sol under a single monitor and excludes GPT-6
@@ -336,3 +350,6 @@ artifact availability must be tracked result by result.
 - [[AI-Discovered Cryptographic Attacks]]
 - [[Anthropic]]
 - [[OpenAI - Dynamic Weird Machine Programming]]
+- [[OpenAI - A Sonnet for Another Machine]]
+- [[Steve Troughton-Smith - End of an Era]]
+- [[Goutham Nalagatla - Trying to Recreate OpenAI's EIM-1 Incident]]

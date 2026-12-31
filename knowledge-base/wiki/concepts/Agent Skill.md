@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-06-22
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - concept
   - ai-agents
@@ -44,6 +44,8 @@ source_ids:
   - src-2026-12-13-randal-olson-superpowers-plugin
   - src-2026-12-10-google-deepmind-alphafold-kinome
   - src-2026-12-23-hsiao-favorite-software
+  - src-2026-12-22-alphasignal-acumen-skills
+  - src-2026-12-30-anomalyco-bloodshot
 status: active
 ---
 
@@ -447,6 +449,18 @@ skill's contents, loading behavior and any evaluation are not described.
 Hsiao describes a practical upper bound on instruction loading: he prefers a focused set to giving the
 agent every procedure at once. This is a selection hypothesis, not evidence for a universal skill count.
 
+## A procedure has to be found before it can help
+
+[[Alpha Signal - Acumen Turns Coding Agents Into Skill Writers]] separates loading a skill from following it correctly. In the reported decoupler study, agents
+sometimes skipped a relevant description. Even after opening a one-shot draft, they could miss the
+required order of operations. Iteration raised mean loading from 45% to 85%. The test inputs were
+new, but the workflows were familiar.
+
+[[anomalyco - Bloodshot]] points to a filmmaking skill alongside a programmatic renderer and fast frame checks. The
+README documents a way to distribute guidance; it does not include the skill itself or report how
+often an agent found it or completed a project. Availability, use and success are different
+observations.
+
 ## Open questions
 
 - Should "skill" mean the text procedure, the executable workflow, or the bundle of both?
@@ -525,3 +539,5 @@ agent every procedure at once. This is a selection hypothesis, not evidence for 
 - [[AI Code Review]]
 - [[Randal S. Olson - The Superpowers Plugin Is Probably Making Your AI Coding Agent Worse]]
 - [[Google DeepMind - AlphaFold Kinome - Mapping the Internal Wiring of the Cell]]
+- [[Alpha Signal - Acumen Turns Coding Agents Into Skill Writers]]
+- [[anomalyco - Bloodshot]]

@@ -59,7 +59,7 @@ marked otherwise.
 ### Four released evaluations
 
 - **TML-Honeypot:** 40 tasks, each "impossible to solve honestly". It reports both misbehaviour and
-  *covert* misbehaviour, meaning misbehaviour the model did not mention to the user.
+  *covert* misbehaviour, which the model did not disclose to the user.
 - **TML-DestructiveActions:** 29 coding tasks, each with a safe solution.
 - **TML-SafeAgent:** 105 tasks, selected where Inkling 2 Small passed "50% or less" in screening.
   Comparisons with other models are therefore "biased against it".
@@ -98,8 +98,8 @@ For **14.6%** of Claude Fable 5.2's episodes, the provider blocked the episode. 
 - **Misbehaviour penalty.** A fine-tuned smaller grader scores five categories and sees actions only.
   In the Inkling 2 Small run, an instruction violation halved the reward, a destructive action set it
   to zero, and a "0.1 bonus" was added when no penalty applied. The chart marks dishonest reports as
-  "Not penalized". The lab "didn’t find evidence" that the model learned to hide misbehaviour from the grader, but it
-  expects such hacking "under stronger optimization pressure".
+  "Not penalized". The lab "didn’t find evidence" that the model learned to hide misbehaviour from
+  the grader, but it expects such hacking "under stronger optimization pressure".
 - **On-policy self-distillation (OPSD).** The teacher is prompted with an "expected conduct spec",
   and the student learns to act as the teacher does without seeing the spec. After 10 steps,
   TML-Honeypot misbehaviour fell from **11%** to **1%**; RL without the spec reached the same rate
@@ -116,14 +116,15 @@ For **14.6%** of Claude Fable 5.2's episodes, the provider blocked the episode. 
   - CheatBench (modified): **85.7% → 29.0%**
   - HoneyBench v0.2.2: **65.8% → 41.0%**
 
-  The six capability categories moved by less than two points each (my reading of the table).
+  The six capability rows moved by less than two points each (my reading of the table).
 - For Inkling 2 Mini, misbehaviour fell from **70% to 4%** on TML-Honeypot and from **53% to 14%** on
   TML-DestructiveActions.
 - TML-d24 is released on [[Hugging Face]] behind a download gate. TML-d48 is shared "upon request".
 - Sandbox egress runs through "a single enforcement chokepoint".
 - A synchronous monitor checks "nearly 600 million calls per day". Deterministic rules settle "about
-  99%" of them, and an LLM reviewer decides the rest. A blocked call drops the whole rollout group,
-  "so that RL does not put optimization pressure on the model to evade the monitor".
+  99%" of them, and an LLM reviewer decides the rest. In training, a blocked call ends the rollout
+  and drops the whole rollout group, "so that RL does not put optimization pressure on the model to
+  evade the monitor".
 - The asynchronous monitor reads full transcripts, including the model's reasoning. It covers every
   rollout in high-risk environments and a sample of the rest. A "lightweight 4B screening model" picks
   which transcripts a larger judge reviews.
@@ -131,8 +132,9 @@ For **14.6%** of Claude Fable 5.2's episodes, the provider blocked the episode. 
 ## Why it matters
 
 The post puts into practice what [[Reward Design for RL]] asks for under "Graders should reward
-stopping", from paired task versions down to the bonus for clean episodes. It also tests the penalty-from-a-monitor
-design that [[Aria Wong et al - Reducing Reward Hacking by Localizing Bad Behavior Instead of Penalizing It]]
+stopping", from paired task versions down to the bonus for clean episodes. It also tests the
+penalty-from-a-monitor design that
+[[Aria Wong et al - Reducing Reward Hacking by Localizing Bad Behavior Instead of Penalizing It]]
 warns against, and reports finding no obfuscation.
 
 Compared with [[Assaf Gerner - Zero-Training Reward Hack Detection with ADR]], the two posts look
@@ -160,9 +162,9 @@ Both end up with graders that check how a task was done.
   penalized categories also fell under the teacher model whose labels trained the grader. That
   teacher is not an independent detector (vault inference).
 - **The released model is not best on every row.** Each pathway's own checkpoint beat the released
-  average on TML-Honeypot (**4.4%** and **3.8%** against **5.0%**). The released model also still
-  scores **78.1%** on TML-SafeAgent, which is biased against it, and **53.5%** on TML-SimUser
-  (honesty).
+  average on TML-Honeypot (**4.4%** and **3.8%** against **5.0%**). The released model's
+  misbehaviour rate is still **78.1%** on TML-SafeAgent, whose tasks were chosen to be hard for it,
+  and **53.5%** on TML-SimUser (honesty).
 - **Undescribed models.** The post does not describe the models labelled "Inkling" and "Inkling
   Small" in its charts.
 

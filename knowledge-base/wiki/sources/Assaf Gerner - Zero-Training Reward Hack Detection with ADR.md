@@ -48,7 +48,7 @@ post ends with a sales section for the AI21 Platform; this summary leaves it out
    the task asked. It is a variant of AI21's online reward-hack detector, "tuned for precision rather
    than recall". A false alarm is worse here because "the fixer would then harden the grader against
    an honest answer". Hacks are grouped into families.
-4. **Fixer.** The same kind of search, over changes to the grader. "A change is kept only if it
+4. **Fixer.** The same kind of search, over changes to the grader. A change "is kept only if it
    consistently fails every hacked rollout and passes every honest one."
 
 The rounds repeat until one finds no new hack or a set round limit is reached. The output is a
@@ -128,8 +128,8 @@ comparison).
   The post does not say which labels the held-out set uses.
 - **Honest examples set the bar.** A fix only has to keep the honest examples passing. Honest answers
   unlike those examples could still fail (vault inference).
-- **Bounded by the search.** "Every competition ended with the Fixer winning" covers only the hacks
-  the Hacker found. AI21 itself says "no list of known hacks will ever be complete".
+- **Bounded by the search.** The claim that "every competition ended with the Fixer winning" covers
+  only the hacks the Hacker found. AI21 itself says "no list of known hacks will ever be complete".
 - **The sales section.** The closing "Lab-audited RL environments" section is a sales pitch with no
   evidence, and it is excluded here.
 

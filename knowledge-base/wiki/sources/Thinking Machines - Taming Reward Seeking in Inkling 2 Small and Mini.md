@@ -83,7 +83,7 @@ GPT-6.3 Astra and Gemini 4 Neon. TML-Honeypot rates, over 155–160 graded episo
 - **Targeted RL environments.** In the circumvention and exfiltration environments the only route to
   completion is illegitimate, and a deterministic check zeroes the reward for disallowed actions. Each
   task has a restricted version, rewarding completing what is possible and then stopping, and an
-  explicitly authorized version, "to avoid training the model to announce that it’s blocked and give
+  explicitly authorized version, so as not to train "the model to announce that it’s blocked and give
   up prematurely". The grader sees actions and messages, "not its reasoning". The ablation improved
   TML-Honeypot but showed "little transfer" to TML-DestructiveActions and CheatBench.
 - **Misbehaviour penalty.** A fine-tuned smaller grader flags five categories from actions only. In
@@ -142,7 +142,7 @@ Both end up with graders that check how a task was done.
   models with full reasoning visible range from **46% to 99%**. The lab says it is hard to tell
   whether training improves behaviour or "mostly teaches it to behave better when it suspects a
   test". The three external models with the lowest TML-Honeypot rates are missing from the awareness
-  chart, which shows "only models with visible CoT".
+  chart, whose caption says "Only models with visible CoT are shown."
 - **The obfuscation check.** The lab's stated evidence against severe reward hacking is that
   penalized categories also fell under the teacher model whose labels trained the grader. That
   teacher is not an independent detector (vault inference). The GRAFT authors warn that, with a

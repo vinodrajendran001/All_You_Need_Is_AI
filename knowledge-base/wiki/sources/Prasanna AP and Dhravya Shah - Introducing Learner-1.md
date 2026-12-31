@@ -140,9 +140,9 @@ its incident with a rollout monitor during the run.
 - **DolphinBench disagreement.** Here Supermemory reports 83.0%, "12.3 points ahead of Mem0". The
   Arjun Kumar post reports Supermemory at **59.2% at $345.64** and Mem0 at **70.7% at $96.21**, from
   leaderboard files with GPT-5.6 Luna. 83.0 minus 12.3 is 70.7, which matches that post's Mem0
-  figure (my arithmetic). "Next provider" leaves out Graphon V1's self-reported 84.0% and that post's
-  own 85.7%. Neither post says which Supermemory version or configuration it scored, so this stays
-  unresolved.
+  figure (my arithmetic). The phrase "the next provider" leaves out Graphon V1's self-reported 84.0%
+  and that post's own 85.7%. Neither post says which Supermemory version or configuration it scored,
+  so this stays unresolved.
 - **A cost claim, not top accuracy.** The benchmark is internal. The "results" labels and the way
   other models' notes were produced are not explained.
 - **System, not model.** The appendix scores Supermemory as a whole. No public benchmark compares

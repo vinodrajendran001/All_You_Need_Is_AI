@@ -34,12 +34,13 @@ likely answer is that it's not worth changing them".
 ### Layers solve one problem and create another
 
 The essay opens with David Wheeler's line that any problem in computer science "can be solved with
-another level of indirection", and its corollary "… except for the problem of too many levels of
-indirection." A small Kotlin/Spring Boot endpoint built around `findByCustomerIdAndPaidTrue` shows the
+another level of indirection", and "a popular corollary": "… except for the problem of too many levels
+of indirection." A small Kotlin/Spring Boot endpoint built around `findByCustomerIdAndPaidTrue` shows the
 stack. Fully understanding it means knowing how Spring Data JPA derives the query, how Hibernate maps
 it to SQL, how Spring MVC routes requests, and below that HTTP, the JVM and its JIT, system calls,
-JDBC and the database's query optimiser. An illustration, "a homage to 2347", draws this as the xkcd
-"Nebraska" tower.
+JDBC and the database's query optimiser. A diagram captioned as the "Nebraska" tower of abstractions,
+"a homage to 2347" (an xkcd comic), stacks libraries and frameworks on runtimes, operating systems,
+instruction sets and hardware.
 
 ### The costs of a generic layer
 
@@ -51,8 +52,8 @@ cross-platform runtime can limit access to OS-specific APIs.
 ### Agents change a stable trade-off
 
 Building from lower-level primitives "is nothing new. Exceptional engineers have been able to do it for
-a long time", but the cost for a typical project "would also be exceptionally high". Now "AI now allows
-us to skip it or build an alternative, tailored, abstraction very cheaply."
+a long time", but the cost for a typical project "would also be exceptionally high". With agents, the
+essay says, "AI now allows us to skip it or build an alternative, tailored, abstraction very cheaply."
 
 ### Examples offered
 
@@ -65,7 +66,8 @@ us to skip it or build an alternative, tailored, abstraction very cheaply."
   otherwise."
 
 The essay links these but does not give their details. Only for Redis does it say, in the update, that
-"the agents helped". It does not say what role AI played at Discord, Bazel or Amazon.
+"the agents helped". It does not describe AI's role in the GitHub, Discord, Bazel or Amazon cases,
+although the GitHub link's URL ends in `using-copilot`.
 
 ### A forecast, with a floor
 
@@ -104,11 +106,11 @@ licence cost: escaping a runtime or framework, as in the GitHub port the vault a
 - The examples are cited, not analysed. The essay gives no performance or maintenance figures for any
   of them.
 - Its own update cuts against the headline. If changing layers usually is not worth it, the claim
-  reduces to "sometimes, now, it is".
+  narrows to the minority of cases where the new economics flip the answer.
 - Maintenance is the unanswered cost. A tailored layer is code the team must now own, and the essay
   only says the cost "might or might not be worth it".
-- Removing a layer that agents understand well may also make the code harder for the next human, the
-  "limitations of our brains" the layers were built for. The essay does not discuss that trade.
+- Tailored code below a familiar abstraction may be harder for the next human to follow, which is the
+  "limitations of our brains" problem the layers were built to solve. The essay does not discuss that.
 
 ## Affected pages
 

@@ -34,10 +34,9 @@ release occupies **19.53 GB** and its 16-bit weights **52.14 GB**. Neutrino-2's 
 bits-per-weight figure. On my arithmetic (4,795,427,584 bytes × 8 ÷ 26.4B parameters), the file
 averages about 1.45 bits per parameter, with scales and metadata included.
 
-The post argues that looped models are "the hardest kind of model to compress". "Part of the network
-runs again and again on every token, so any error in that core is fed back into itself and compounds
-across long reasoning chains." It says community builds "fall back to 4-bit and 8-bit for large parts
-of the network and stall between 7 GB and 9 GB, still losing accuracy". The launch also ships
+The post argues looped models are "the hardest kind of model to compress", because error in the
+repeated core "is fed back into itself and compounds across long reasoning chains", and says
+community builds "stall between 7 GB and 9 GB, still losing accuracy". The launch also ships
 packed-weight kernels for Apple, ARM and NVIDIA hardware, a 131 MB speculative draft head, a KV-cache
 compressor called Fermion-KV and an Apache-2.0 agent CLI, Collider.
 
@@ -82,20 +81,17 @@ The differences between the two are recorded on that page.
 
 ### Speed
 
-- Single-stream decode on a fanless **16 GB M5 MacBook Air**:
-  - "up to **102.1 tok/s sustained**" with the draft head, on structured output at T=0.0;
-  - **80.5** on math with thinking;
-  - **44.4** without the head;
-  - **17.3** on CPU cores alone;
-  - single steps reach "150 tok/s".
+- Single-stream decode on a fanless **16 GB M5 MacBook Air** reaches "up to **102.1 tok/s
+  sustained**" with the draft head (structured output, T=0.0), **80.5** on math with thinking,
+  **44.4** without the head and **17.3** on CPU cores alone. Single steps reach "150 tok/s".
 - Rivals on the same laptop each ran on its native runtime: AtomicChat 26B **26.3**, Ministral-3 8B
   20.9, Unsloth 26B 20.7, LookAtMyQuant v4 19.0, Bonsai 2.5 27B **16.2**, Gemma 4 12B 14.0 and
   Loyal-Puli 30B 8.6. Liquid LFM2.5 24B Q4 ran out of memory. On these figures the post claims
   "over **6×**" Bonsai's speed and "nearly **4×**" that of "the fastest other 25B+ model".
 - The draft head is **131 MB**, "just **2.7%** of the model's size", trained "on over **165 million**
-  tokens" that Neutrino-2 generated itself. The pipeline "verifies up to 16 tokens in parallel", and
-  "Neutrino-2 checks every drafted token before it is emitted, so accuracy is unchanged". The only
-  drafting statistic is a τ the post does not define (8.28 on structured output, 4.97 on math).
+  tokens" that Neutrino-2 generated itself. "Neutrino-2 checks every drafted token before it is
+  emitted, so accuracy is unchanged". The only drafting statistic is a τ the post does not define
+  (8.28 on structured output, 4.97 on math).
 - One H100 serves "**2,073 tokens per second**" at batch 288, using **78 GiB**.
 
 ### Memory
@@ -107,15 +103,15 @@ The differences between the two are recorded on that page.
 - Figure 8 gives two comparison points. Neutrino-2 with standard FP16 KV needs **9.9 GB**. The official
   release with FP16 KV needs **24.0 GB** and fails against a "12.7 GB Metal working-set limit".
 - Beyond Neutrino-2, Fermion reports 1.1× to 2.2× the throughput of stock CUDA-graphed BF16 "across
-  **16 of 16** configurations" in a live H100 vLLM integration on Qwen3-8B. Over 40 held-out 16K
-  documents on four models, it reports an average KL of 0.0021, beating SealKV on all four.
+  **16 of 16** configurations" on Qwen3-8B in vLLM on an H100, and an average KL of 0.0021 over four
+  models, beating SealKV on "4 of 4".
 
 ### Distribution and licence
 
 - `pip install -U fermion-research` gives "local chat, a browser Studio, an OpenAI-compatible server,
-  our compiled kernels and **Fermion-KV**". NVIDIA GPUs from Turing onward are supported ("6 GB GPUs
-  run it with experts in system memory, 8 GB or more for full speed"), as are AMD and Intel GPUs via
-  `--backend vulkan` and CPUs via `--backend cpu`.
+  our compiled kernels and **Fermion-KV**". It runs on Apple silicon, on NVIDIA GPUs from Turing
+  onward ("6 GB GPUs run it with experts in system memory, 8 GB or more for full speed"), on AMD and
+  Intel GPUs via `--backend vulkan` and on CPUs via `--backend cpu`.
 - Collider is "open-source (**Apache-2.0**)", "runs 100% on your machine" and scores "**78.1% on
   BFCL**". It defaults to `medium` effort, `16,384` output tokens and a `4,096`-token thinking budget.
 - The weights are "open under the **Fermion Community License 1.1**": free for research, education and
@@ -144,10 +140,11 @@ model, not your fallback" on a base laptop, the question [[On-Device Reasoning]]
   strict; Fermion's run in Figure 5b gives **80.0**. The post validates its harness on GPQA-Diamond
   (87.1% against "86.9% on Qwen's official card") but not on IFEval. The MBPP+ margin is +5.3 in Figure
   5 and +5.6 in Figure 5b.
-- **The speed ratios set Neutrino-2's best workload against plain decode.** 102.1 tok/s is structured
-  output at T=0.0; the rival figures carry no workload label. PrismML's default MTP build of Bonsai ran
-  slower than the build plotted (10.3–11.5 tok/s in chat). The quality check behind the speed table is
-  five prompts at 1,024 maximum tokens.
+- **The speed ratios set Neutrino-2's best workload against rivals' native runtimes.** 102.1 tok/s is
+  drafted structured output at T=0.0; the rival figures carry no workload label. Drafting gains are
+  runtime-specific: PrismML's default MTP build of Bonsai ran 10.3–11.5 tok/s in chat, below the 16.2
+  tok/s build plotted. The quality check behind the speed table is five prompts at 1,024 maximum
+  tokens.
 - **"Roughly 9.7 GB free" counts the laptop's 16 GB, not the 12.7 GB limit drawn in the same figure.**
   Neutrino-2 with FP16 KV (9.9 GB) also fits, so on this laptop Fermion-KV saves memory rather than
   making 131K possible. Its source has not shipped: the post promises a standalone technical release

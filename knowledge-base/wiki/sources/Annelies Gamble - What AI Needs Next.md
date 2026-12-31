@@ -73,7 +73,8 @@ Several of its factual claims are unsourced or secondhand. The Erdős-problem co
 
 ### 5. Vertical integration
 
-- Zane Hengsperger of Nox Metals: "Software companies are important, but vertically integrated factories are 10x more important". In chemistry, "synthesis will unlock the learning loop".
+- Zane Hengsperger of Nox Metals: "Software companies are important, but vertically integrated factories are 10x more important".
+- Her own view on chemical synthesis: the data on what can and cannot be made must come from systems that actually try, so "synthesis will unlock the learning loop".
 - Her forecast: "More and more AI companies will look like manufacturers, suppliers and service businesses".
 
 ### 6. Power

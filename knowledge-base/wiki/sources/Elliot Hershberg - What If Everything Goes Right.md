@@ -144,10 +144,11 @@ company announcements that are not in the vault.
 
 ## Why it matters
 
-The vault's drug-discovery sources report lab methods and models, and all of them stop before the
-clinic. This essay looks at the same field from the capital side, and it agrees that the clinic is
-the limit. Ricks calls "randomized human proof" "the long pole in the tent". The author's preferred
-outlook says better tools make clinical development "even more acute" as a bottleneck.
+The vault's drug-discovery sources report lab methods and models, and [[AI Drug Discovery]] records
+that they stop short of the clinic. This essay looks at the same field from the capital side, and it
+agrees that the clinic is the limit. Ricks calls "randomized human proof" "the long pole in the
+tent". The author's preferred outlook says that with more new medicines, "the bottleneck of clinical
+development will become even more acute".
 
 Its data argument matches the vault's existing sources (*vault reading*):
 
@@ -157,32 +158,42 @@ Its data argument matches the vault's existing sources (*vault reading*):
 
 The essay is also the vault's only source on a reported Anthropic biomedicine programme. It covers
 acquisitions, a wet lab, results and a CEO claim that major diseases will be "relics of the past" in
-under a decade. Until now the vault's only mention of an Anthropic IPO was "likely IPO" in
-[[Ethan Mollick - Fable 5.2 and Jagged AGI]]. The AGI-pilled view, that biology will follow
-mathematics, ties the essay to [[AI for Mathematical Discovery]]. Whether the speed of AI mathematics
-carries over to drugs is exactly what the clinical bottleneck calls into question.
+under a decade. Before it, the vault mentioned an Anthropic IPO only in passing (*vault reading*):
+Mollick's "likely IPO" in [[Ethan Mollick - Fable 5.2 and Jagged AGI]], and a URL slug noted in
+[[Sophie Kim - This Is The RSI Graph]]. The AGI-pilled view, that biology will follow mathematics,
+ties the essay to [[AI for Mathematical Discovery]]. Whether the speed of AI mathematics carries
+over to drugs is exactly what the clinical bottleneck calls into question.
 
 ## Tensions / open questions
 
-- **Secondhand throughout.** The IPO size, revenue, acquisitions, wet lab and research results all
-  come from linked reports and posts that are not in the vault. None is first-party evidence.
-- **Disclosed interests.** The author invests in this sector through Amplify Bio. He discloses that:
+- **Secondhand throughout.** The IPO size, revenue, acquisitions, wet lab and research results are
+  all relayed from linked reports and posts, including Anthropic's own research posts. None of those
+  is in the vault, so the essay is the only evidence here.
+- **Disclosed interests.** The author invests in this sector through Amplify Bio, so an essay making
+  "the case for optimism" about this investment surge is not neutral. He discloses that:
   - Divergence Labs, Anthropic's food-allergy antibody partner, is a portfolio company;
   - he co-led Boltz's Seed round;
   - Waypoint Bio is in "our portfolio".
-  An essay making "the case for optimism" about this investment surge is not neutral.
-- **Speculative framing.** The bull cases end with "Never say never!", and none of the cases is given
-  a probability. They are scenarios, not forecasts.
-- **Unsupported asides.** "AI has basically solved coding" is asserted without evidence. The essay
-  also says AI "can be used to solve some of the biggest open problems in mathematics". It links a
-  Guardian article whose address refers to an Anthropic Riemann-hypothesis result, but the text names
-  no result. The vault holds no source for that article.
+- **Speculative framing.** Two bull cases end with "Never say never!". No case gets a numerical
+  probability; the likelihood words are qualitative, such as "incredibly unlikely" for the Anthropic
+  bear case. They are scenarios, not forecasts.
+- **Unsupported asides.** "AI has basically solved coding" is asserted, with only coding startups'
+  revenue growth as support. The essay also says AI "can be used to solve some of the biggest open
+  problems in mathematics". It links a Guardian article whose address refers to an Anthropic
+  Riemann-hypothesis result, but the text names no result. That article is not in the vault. The
+  vault's other reports are in the Riemann Hypothesis row of [[AI for Mathematical Discovery]], and
+  [[David Jordan - Tools for Building a Golden Library for All of Mathematics]] mentions the Lean
+  proof.
 - **Third-hand forecasts.** A footnote quotes Mackenzie Morehead: "Within a year we'll likely have
-  AGI", and Anthropic's internal modeling "now projects" much smarter models. The author says this
-  "underlies some of Dario's extreme enthusiasm". Both are relayed, not evidenced.
+  AGI." Morehead adds that "Anthropic's internal modeling now projects models smarter than today's
+  frontier models by the same amount as today's are relative to GPT-2". The link is to an Anthropic
+  working paper whose address names recursive self-improvement (see [[Recursive Self-Improvement]]).
+  The author says this "underlies some of Dario's extreme enthusiasm". Both are relayed, not
+  evidenced.
 - **Opposite answers to the same question.** The sceptics and the bull case answer it differently:
-  can AI-designed drugs that "look great at the bench" survive the clinic? No source in the vault
-  reports a clinical outcome for an AI-discovered drug.
+  can AI-designed drugs that "look great at the bench" survive the clinic? [[AI Drug Discovery]]
+  records no clinical outcome from its sources. Ricks's reply to a post relaying Dario's "less than
+  a decade" was "I think that would be amazing and I think it's not likely."
 
 ## Affected pages
 
@@ -200,8 +211,8 @@ carries over to drugs is exactly what the clinical bottleneck calls into questio
   Bio, per the essay.
 - Date: published 2026-12-28 (captured 2026-12-30); the ID uses the publication date. A
   `utm_source` tracking parameter was removed from the URL.
-- All company, market and Anthropic figures are the essay's relays of linked reports, not
-  first-party data.
+- All company, market and Anthropic figures are the essay's relays of linked reports and posts; none
+  of the linked material is in the vault.
 
 ## Related pages
 
@@ -214,5 +225,7 @@ carries over to drugs is exactly what the clinical bottleneck calls into questio
 - [[Xinming Tu - Compressing the World]]
 - [[Google DeepMind - AlphaFold Kinome - Mapping the Internal Wiring of the Cell]]
 - [[Hadi Tavassol and Eric First - Transforming Raw NMR Spectra into Precise Molecular Structures]]
+- [[David Jordan - Tools for Building a Golden Library for All of Mathematics]]
 - [[Ethan Mollick - Fable 5.2 and Jagged AGI]]
+- [[Sophie Kim - This Is The RSI Graph]]
 - [[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]]

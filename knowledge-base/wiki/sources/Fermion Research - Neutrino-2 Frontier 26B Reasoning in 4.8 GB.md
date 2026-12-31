@@ -67,20 +67,18 @@ The differences between the two are recorded on that page.
 - On the same suite, Majorana-1 (5.6 GB) retains 98.3% and LookAtMyQuant v4 (4.7 GB) 93.6%. The
   Bonsai 2.5, Majorana-1S and Loyal retention figures "are as reported by each vendor on its own
   benchmark suite".
-- "Intelligence density" is the mean of MMLU-Pro and GPQA-Diamond per GB. The post calls Neutrino-2's
-  **16.8** "the highest intelligence density of any open model available today". LookAtMyQuant v4
-  scores 16.3, Majorana-1 14.3 and the official release 4.3.
-- "At 4.8 GB it beats open models up to **142× its size**." Figure 5 takes one benchmark per rival,
-  from official cards. Examples:
-  - **+14.7** points on GPQA-Diamond over Mistral-Large-3 675B (682 GB), which a footnote calls "a
-    non-reasoning instruct model";
-  - **+2.7** on MATH-500 over Gemma 4 26B.
-- Qwen4-35B-A3B was run on Fermion's harness at 16-bit, as "113.6 GB ... 56.8B parameters in all".
-  "Neutrino-2 averages 87.0% to Qwen4's 86.4%." Figure 5b shows:
-  - leads on IFEval (+9.7), MBPP+ (+5.6), HumanEval+ (+2.4) and MATH-500 (+0.8);
-  - deficits on GPQA-Diamond (−8.3), MMLU-Pro (−3.4), BFCL (−0.9), MGSM (−0.5) and GSM8K (−0.1).
-
-  The prose names only the leads.
+- "Intelligence density" is Table 1's "MMLU-Pro + GPQA-Diamond Points per GB". Its values equal the
+  two scores' average divided by size (my arithmetic for Neutrino-2: 80.5 ÷ 4.8 ≈ 16.8). The post
+  calls Neutrino-2's **16.8** "the highest intelligence density of any open model available today",
+  ahead of LookAtMyQuant v4 (16.3), Majorana-1 (14.3) and the official release (4.3).
+- "At 4.8 GB it beats open models up to **142× its size**." Figure 5 takes one benchmark per rival
+  from official cards, for example **+14.7** points on GPQA-Diamond over Mistral-Large-3 675B (682
+  GB), which the figure's note calls "a non-reasoning instruct model", and **+2.7** on MATH-500 over
+  Gemma 4 26B.
+- Fermion ran Qwen4-35B-A3B ("**113.6 GB** in 16-bit", "56.8B parameters in all") on its own harness:
+  "Neutrino-2 averages **87.0%** to Qwen4's **86.4%**." Figure 5b shows leads on IFEval (+9.7), MBPP+
+  (+5.6), HumanEval+ (+2.4) and MATH-500 (+0.8), and deficits on GPQA-Diamond (−8.3), MMLU-Pro (−3.4),
+  BFCL (−0.9), MGSM (−0.5) and GSM8K (−0.1). The prose lists only the leads.
 
 ### Speed
 
@@ -152,11 +150,11 @@ model, not your fallback" on a base laptop, the question [[On-Device Reasoning]]
   five prompts at 1,024 maximum tokens.
 - **"Roughly 9.7 GB free" counts the laptop's 16 GB, not the 12.7 GB limit drawn in the same figure.**
   Neutrino-2 with FP16 KV (9.9 GB) also fits, so on this laptop Fermion-KV saves memory rather than
-  making 131K possible. Its source has not shipped: a "standalone open **Fermion-KV** technical
-  release" is due "in a couple of days".
+  making 131K possible. Its source has not shipped: the post promises a standalone technical release
+  "in a couple of days", "with the standalone open-source release following shortly".
 - **Defaults differ from the evaluation.** Collider thinks with a 4,096-token budget; the benchmarks
   used 30,000. The H100 figure is batch throughput with no per-request latency, and the "up to 90%"
-  saving has no stated basis.
+  saving against "frontier APIs or standard open-weight serving" comes with no method or workload.
 - **AtomicChat figures measure different things.** [[Alpha Signal - AtomicChat Atomic Engine Local Inference]]
   relays AtomicChat's claim of 122 tok/s for "its Inkling 2 Mini model" on an M5 Max with Atomic
   Engine, against 40 tok/s on stock llama.cpp. Fermion ran "AtomicChat 26B" in `llama.cpp` 1.2.0

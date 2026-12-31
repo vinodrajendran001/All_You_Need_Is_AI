@@ -83,7 +83,7 @@ comments "go from random English text into actual, formalized constructs".
 "if you know the user is building with Verus at each step, you could remove bounds checks, eliminate
 overflow checks, remove assertions, and so forth. This is a small win, but it's also the kind of small
 win that can unlock other *big wins*." The next sentence begins "Each, removing overflow checks may
-enable vectorization" (sic; probably "E.g."). No measurement is offered.
+enable vectorization" (sic; the first word is probably a typo for e.g.). No measurement is offered.
 
 ### Pick a winner, or bring your own prover
 
@@ -103,11 +103,11 @@ out a plan for this based on reflection work.
 
 ## Why it matters
 
-For [[AI Code Review]] the proposal scales the "review the proof, not the diff" idea to a whole
+For [[AI Code Review]] the proposal scales the "Review the proof, not the diff" idea to a whole
 ecosystem. Humans and agents review contracts, a prover checks the code against them, and CI keeps the
 proofs valid "for every PR". For [[Software Performance Engineering]] it is a rare argument that a
 correctness proof can pay for itself at runtime by deleting checks, though the essay measures nothing.
-It also adds a language designer's voice to the vault's verification thread, next to
+It also adds a first-person voice from Rust's design work to the vault's verification thread, next to
 [[Daniel Kang - Formally Verified ZDR AI Inference]] (also Verus) and
 [[Meta AI Research - Code Proof For Everybody]].
 

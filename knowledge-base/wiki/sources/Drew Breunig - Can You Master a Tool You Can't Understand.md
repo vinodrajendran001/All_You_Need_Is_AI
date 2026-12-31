@@ -122,15 +122,15 @@ These are his baseline figures for reading in general, not only after compaction
 
 ## Why it matters
 
-This is a rare outside look at the compaction step of a widely used harness. It combines the prompt's history, read from public source, with measurements of output from real sessions.
+This is an outside look at the compaction step of Claude Code, one of this vault's reference harnesses. It combines the prompt's history, read from public source, with measurements of output from real sessions.
 
-For [[Context Engineering]], the Opus 5.6 summary works as an index in his traces. The model rebuilds much of its context by reading files, which makes the state of the repository part of compaction. Editorial observation: this qualifies the page's view that a compaction summary can be the only path by which a task survives.
+For [[Context Engineering]], the Opus 5.6 summary works as an index in his traces. The model rebuilds much of its context by reading files, which makes the state of the repository part of compaction. Editorial observation: the page's Factory section concerns cases where the summary is the only path by which a task survives. Here the files are a second path, and in the first turn they carry more text than the summary.
 
-For [[Coding Agent Harness]], the harness's own prompt and the model have drifted apart. The template still asks for code snippets that the model now rarely writes, and only traces showed it.
+For [[Coding Agent Harness]], the harness's own prompt and the model have drifted apart. The template still asks for code snippets that the model now rarely writes, and only the traces showed it.
 
 The advice from [[Anthropic]] engineers to stay in distribution is reported secondhand. His Opus 5 example shows what it costs when defaults change.
 
-The investigation was possible only because he kept his traces, which is the practice that [[Agent Observability]] is about.
+The measurements depended on traces he had kept; see [[Agent Observability]].
 
 ## Tensions / open questions
 

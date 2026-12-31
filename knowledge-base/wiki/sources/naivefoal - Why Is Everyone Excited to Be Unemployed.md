@@ -140,8 +140,8 @@ complex to understand.
   "naivefoal", recovered by a read-only fetch of the canonical page (site title); the site's About page
   gives no real name. The author is referred to without pronouns.
 - Date: the capture has no `published` date, so the ID uses the capture `created` date, 2026-12-30.
-  The fetched page shows "Published 2026/12/24" and "Last modified: 2026/12/28"; these web-only dates
-  are noted for the integrator but not used for the ID.
+  The fetched page shows a published date of "2026/12/24" and "Last modified: 2026/12/28"; these
+  web-only dates are noted for the integrator but not used for the ID.
 - Footnoted sources not read: the fool.com retirement-savings page, the S.A.F.E. AI Act and TRACE Act
   drafts, the Anthropic safeguards post, DataReportal's device-trends report and the recommended
   reading list. The thanks to a test reader is excluded.

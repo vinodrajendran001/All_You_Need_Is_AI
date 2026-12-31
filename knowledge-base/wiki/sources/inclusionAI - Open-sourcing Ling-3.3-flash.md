@@ -145,8 +145,8 @@ sequence lengths rather than enlarged.
   - The post calls the model "open-source" but names no licence.
   - W4A8 was used "during post-training". The post does not say in what precision the downloadable
     weights ship.
-- **The 1M-token claims are untested in the post.** "Text output of up to 1M tokens" and the 1M
-  context are claims; no long-context accuracy result is given.
+- **The 1M-token claims are untested in the post.** The model is said to support "text output of up
+  to 1M tokens" and a 1M context, but no long-context accuracy result is given.
 - **Chip support has no numbers.** Zhenwu support comes without performance figures.
 
 ## Affected pages

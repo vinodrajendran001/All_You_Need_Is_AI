@@ -131,12 +131,12 @@ A built-in drafter, DFly2.1, reuses the main model's attention cache for specula
 
 ## Why it matters
 
-- **Parameter accounting.** Hy4.1 flash adds a second data point to the accounting problem on
+- **Parameter accounting.** Hy4.1 flash adds another data point to the accounting problem on
   [[Mixture of Experts]]. Its 220B headline includes a 63.5B lookup table, about 29% of the total on
   my arithmetic. The 155.5B "Total Parameters" row leaves that table out. DeepSeek's 1214 package
   likewise counts its Engram table outside the backbone.
-- **Attention.** For [[Sparse Attention]], it ships two selection styles the vault had kept apart:
-  fixed windows and indexer selection, in one released model. Its 2,048-token selection budget
+- **Attention.** For [[Sparse Attention]], it combines two selection styles that page lists
+  separately, fixed windows and indexer selection, in one released model. Its 2,048-token selection budget
   matches the figure recorded for Qwen4's sparse layer.
 - **Drafting.** For [[Speculative Decoding]], DFly2.1 claims a long-context drafter with no private
   cache. That is the cost the vault warns a drafter can reintroduce.

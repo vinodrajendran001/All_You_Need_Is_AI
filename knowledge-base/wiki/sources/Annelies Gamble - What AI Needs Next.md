@@ -96,7 +96,7 @@ The essay collects, in one place, practitioners' accounts of where AI's gains st
 
 ## Tensions / open questions
 
-- The Erdős claims are unattributed. "More than a dozen" problems solved or disproved is a year-level claim with no list. The caption's benchmark is unnamed. The vault's Epoch material describes FrontierMath Erdős (68 problems) and an experiment that solved six problems with no prior published solution. Whether the caption's benchmark is FrontierMath Erdős is not established, so the figures should not be combined.
+- The Erdős claims are unattributed. The "more than a dozen" problems solved or disproved is a year-level claim with no list. The caption's benchmark is unnamed. The vault's Epoch material describes a FrontierMath Erdős benchmark and a separate experiment on problems with no prior published solution. Whether the caption's benchmark is FrontierMath Erdős is not established, so figures from that material should not be combined with this essay's.
 - The survey percentages come from an image caption. The report itself is not captured, so sample size and question wording are unknown.
 - GPT-Ada is not described on any vault page. Its only other appearance is in the raw capture behind [[Geby Jaff - A Language Model Built by Hand]], as the model that Codex agents ran there. The claim about its value for robotics is relayed from unnamed researchers.
 - Tim Shi's claim that a grading rubric is "going to be the key component of RSI" is a founder's view, reported from an interview, not a result. It bears on the [[Recursive Self-Improvement]] question of what evaluation signal is strong enough for automated research loops.

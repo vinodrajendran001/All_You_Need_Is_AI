@@ -39,7 +39,7 @@ Her remedy is three freedoms users should demand before trusting a provider: to 
 - As she relays it, Sam Altman "has described the goal as an AI that knows you better than you know yourself".
 - "Meta released Muse, a “personal superintelligence” that connects all our data and buys things for us", but it "uses Meta’s private models and makes no structural guarantees about how our personal information will be used".
 - "frontier AI labs are now hiding their agents’ chain of thought so competitors can’t copy it, which means we can no longer see their thought process."
-- A footnote cites Meta's internal documents "shared to a jury that found them guilty for designing addictive products". She says they showed executives "setting a goal to bring in more 11-year-olds", "because they were three times more likely to stay than 32-year-olds". "Guilty" is her wording; the linked NPR report is not captured.
+- A footnote cites Meta's internal documents "shared to a jury that found them guilty for designing addictive products". She says they showed executives "setting a goal to bring in more 11-year-olds", "because they were three times more likely to stay than 32-year-olds". The word "guilty" is hers; the linked NPR report is not captured.
 
 ### Check: who does it serve?
 

@@ -1,7 +1,7 @@
 ---
 type: log
 created: 2026-05-08
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - log
 source_ids:
@@ -620,6 +620,54 @@ source_ids:
   - src-2026-12-20-shevlin-williams-soft-frontiers
   - src-2026-12-17-siddhant-khare-agent-pr-rework
   - src-2026-12-24-dmtrkovalenko-fframes
+  - src-2026-12-23-openai-eim1-agent-behavior
+  - src-2026-12-26-nalagatla-eim1-recreation
+  - src-2026-12-24-pfau-africa-business-as-usual
+  - src-2026-12-27-kaarel-task-agi-rsi-plan
+  - src-2026-12-24-sophie-kim-rsi-graph
+  - src-2026-12-27-selviarora-model-denied-knowing
+  - src-2026-12-17-kanjun-qiu-who-does-your-ai-serve
+  - src-2026-12-25-thinking-machines-taming-reward-seeking
+  - src-2026-12-29-assaf-gerner-ai21-adr-reward-hacks
+  - src-2026-12-22-supermemory-learner-1
+  - src-2026-12-22-alphasignal-acumen-skills
+  - src-2026-12-31-lukas-schwab-pass-at-k-frontier
+  - src-2026-12-28-vllm-router-agent-aware-scheduling
+  - src-2026-12-25-deepseek-3fs
+  - src-2026-12-23-epoch-josh-you-nvidia-rubin
+  - src-2026-12-28-alphasignal-hashgrid-kvbits
+  - src-2026-12-29-alphasignal-atomicchat-atomic-engine
+  - src-2026-12-23-fermion-research-neutrino-2
+  - src-2026-12-27-alphasignal-fermion-neutrino-2
+  - src-2026-12-26-inclusionai-ling-3-3-flash
+  - src-2026-12-30-tencent-hy-hy4-1-flash
+  - src-2026-12-29-kekalainen-three-levels-ai-independence
+  - src-2026-12-30-alphasignal-local-ai-breakout-2027
+  - src-2026-12-24-maan-trustworthy-agent-primitives
+  - src-2026-12-30-breunig-master-opaque-tool
+  - src-2026-12-25-newton-mcp-server-fetch
+  - src-2026-12-24-ahmed-sandboxes-permission-model
+  - src-2026-12-28-krouse-fabric-malleable-software
+  - src-2026-12-23-gechev-cognitive-adaptive-uis
+  - src-2026-12-30-zeyliger-lazycue-browser-tests
+  - src-2026-12-24-matsakis-rust-runtime-safety
+  - src-2026-12-29-tselovalnikov-removing-layers
+  - src-2026-12-24-troughton-smith-end-of-an-era
+  - src-2026-12-30-naivefoal-excited-to-be-unemployed
+  - src-2026-12-24-flavio-copes-your-job-is-to-automate
+  - src-2026-12-23-david-jordan-golden-library-mathematics
+  - src-2026-12-31-sutherland-lean-langlands-gln-verification
+  - src-2026-12-23-symbolic-software-anthropic-crypto-dump
+  - src-2026-12-23-tavassol-first-nmr-structure-elucidation
+  - src-2026-12-28-elliot-hershberg-what-if-everything-goes-right
+  - src-2026-12-30-annelies-gamble-what-ai-needs-next
+  - src-2026-12-29-saucer-counterfactual-robot-data
+  - src-2026-12-28-watkins-robot-billion-tokens
+  - src-2026-12-23-alphasignal-graft-graph-tsfm
+  - src-2026-12-31-bytebytego-doordash-store-ranking-transformer
+  - src-2026-12-30-anomalyco-bloodshot
+  - src-2026-12-31-facebookresearch-stem-fission
+  - src-2026-12-25-google-gnm
 status: active
 ---
 
@@ -4169,3 +4217,90 @@ standalone and thread opener in [[2026-12-24 How Late Can You Say Wait]]. With t
 the current counts are **1,106** characters on LinkedIn and **250** for the X standalone.
 The Post workflow, template and [[Post Archive]] now include hashtags by default. No change
 to the coverage window, cooldown or publication status.
+
+## [2026-12-31] ingest | Agent Oversight, Training Rewards, Inference Queues and Independent Checks
+
+Ingested **48 new Markdown captures** under `raw/sources/` as **48 source summaries** with
+**48 new source IDs**. Updated **64 existing concepts** and **16 existing entities**. Created
+[[AI21]], [[Fermion Research]], [[Pydantic]], [[Sergey Tselovalnikov]] and [[Supermemory]],
+each also linked from an earlier source summary. No new capture was deferred.
+
+[[OpenAI - A Sonnet for Another Machine]] uses the publisher's December 23 dateline and notes the conflicting December 18
+publication field in the capture. [[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]] has no byline, publication date or canonical URL; its ID uses the
+date the file first appeared in Git. [[Alpha Signal - Fermion Squeezes a 26B Reasoner Into 4.80 GB]] reports [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]], not a second measurement.
+The formalization review in [[Symbolic Software - Making Sense of Anthropic's Crypto Dump]] is recorded for its discussion of publication and review.
+
+[[AI Knowledge Base Overview#December 31 additions]] connects cache hits to queue time,
+task completion to the decision to stop, and formal verification to the meaning of a test.
+The annotated list is under [[index#December 31, 2026 batch]].
+
+**Agents, oversight and human judgment**
+
+- [[OpenAI - A Sonnet for Another Machine]]
+- [[Goutham Nalagatla - Trying to Recreate OpenAI's EIM-1 Incident]]
+- [[Jacob Pfau and David Africa - Business as Usual]]
+- [[Kaarel - A Task AGI RSI Plan]]
+- [[Sophie Kim - This Is The RSI Graph]]
+- [[selviarora - A Model Denied Knowing the Answer]]
+- [[Kanjun Qiu - Who Does Your AI Serve]]
+
+**Training rewards, memory and evaluation**
+
+- [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]]
+- [[Assaf Gerner - Zero-Training Reward Hack Detection with ADR]]
+- [[Prasanna AP and Dhravya Shah - Introducing Learner-1]]
+- [[Alpha Signal - Acumen Turns Coding Agents Into Skill Writers]]
+- [[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]]
+
+**Inference, hardware and open models**
+
+- [[vLLM-Router Team - Agent-Aware Scheduling in vLLM-Router]]
+- [[DeepSeek - Fire-Flyer File System 3FS]]
+- [[Epoch AI - What Nvidia's Rubin Means for AI Compute Growth]]
+- [[Alpha Signal - Hashgrid KVBits Long-Context Streams]]
+- [[Alpha Signal - AtomicChat Atomic Engine Local Inference]]
+- [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]]
+- [[Alpha Signal - Fermion Squeezes a 26B Reasoner Into 4.80 GB]]
+- [[inclusionAI - Open-sourcing Ling-3.3-flash]]
+- [[Tencent Hy Team - Hy4.1 Flash]]
+- [[Otto Kekäläinen - Three Levels of AI Independence]]
+- [[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]]
+
+**Agent tools, interfaces and software delivery**
+
+- [[Douwe Maan - Bitter Lesson-proof Primitives for Trustworthy Agents]]
+- [[Drew Breunig - Can You Master a Tool You Can't Understand]]
+- [[Ben Newton - How to Call an MCP Server From Your Backend With fetch]]
+- [[Dewan Ahmed - Sandboxes Are the New Permission Model]]
+- [[Steve Krouse - A Protocol for Malleable Software]]
+- [[Minko Gechev - Cognitive-Adaptive UIs]]
+- [[Philip Zeyliger - Let Your Browser Tests Heal Themselves]]
+- [[Niko Matsakis - Rust in 2027 Runtime Safety as the New Normal]]
+- [[Sergey Tselovalnikov - Software Innovation from Removing Layers]]
+- [[Steve Troughton-Smith - End of an Era]]
+- [[naivefoal - Why Is Everyone Excited to Be Unemployed]]
+- [[Flavio Copes - Your Job Is to Automate]]
+
+**Scientific evidence and research practice**
+
+- [[David Jordan - Tools for Building a Golden Library for All of Mathematics]]
+- [[Andrew V. Sutherland - Verification Files for Lean Proofs of Langlands Reciprocity for GLn]]
+- [[Symbolic Software - Making Sense of Anthropic's Crypto Dump]]
+- [[Hadi Tavassol and Eric First - Transforming Raw NMR Spectra into Precise Molecular Structures]]
+- [[Elliot Hershberg - What If Everything Goes Right]]
+- [[Annelies Gamble - What AI Needs Next]]
+
+**Robotics, applied models and media**
+
+- [[Timothy Saucer - Finding the Training Data Your Robot Policy Is Missing]]
+- [[David Watkins - What a Robot Does with a Billion Tokens a Day]]
+- [[Alpha Signal - Graft Adds Graph Awareness to Frozen Time-Series Models]]
+- [[ByteByteGo - How DoorDash Uses a Transformer to Decide Which Stores We See First]]
+- [[anomalyco - Bloodshot]]
+- [[facebookresearch - Stem Fission]]
+- [[google - GNM]]
+
+The wiki now has **993 typed pages**, including **637 source summaries** representing
+**663 source IDs**, **154 concepts**, **120 entities** and **53 lint reports**. The raw
+inventory is **673 top-level Markdown captures** and **744 files** excluding Obsidian
+settings. No raw captures or posts were edited.

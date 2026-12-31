@@ -1,7 +1,7 @@
 ---
 type: index
 created: 2026-05-08
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - index
 source_ids:
@@ -620,6 +620,54 @@ source_ids:
   - src-2026-12-20-shevlin-williams-soft-frontiers
   - src-2026-12-17-siddhant-khare-agent-pr-rework
   - src-2026-12-24-dmtrkovalenko-fframes
+  - src-2026-12-23-openai-eim1-agent-behavior
+  - src-2026-12-26-nalagatla-eim1-recreation
+  - src-2026-12-24-pfau-africa-business-as-usual
+  - src-2026-12-27-kaarel-task-agi-rsi-plan
+  - src-2026-12-24-sophie-kim-rsi-graph
+  - src-2026-12-27-selviarora-model-denied-knowing
+  - src-2026-12-17-kanjun-qiu-who-does-your-ai-serve
+  - src-2026-12-25-thinking-machines-taming-reward-seeking
+  - src-2026-12-29-assaf-gerner-ai21-adr-reward-hacks
+  - src-2026-12-22-supermemory-learner-1
+  - src-2026-12-22-alphasignal-acumen-skills
+  - src-2026-12-31-lukas-schwab-pass-at-k-frontier
+  - src-2026-12-28-vllm-router-agent-aware-scheduling
+  - src-2026-12-25-deepseek-3fs
+  - src-2026-12-23-epoch-josh-you-nvidia-rubin
+  - src-2026-12-28-alphasignal-hashgrid-kvbits
+  - src-2026-12-29-alphasignal-atomicchat-atomic-engine
+  - src-2026-12-23-fermion-research-neutrino-2
+  - src-2026-12-27-alphasignal-fermion-neutrino-2
+  - src-2026-12-26-inclusionai-ling-3-3-flash
+  - src-2026-12-30-tencent-hy-hy4-1-flash
+  - src-2026-12-29-kekalainen-three-levels-ai-independence
+  - src-2026-12-30-alphasignal-local-ai-breakout-2027
+  - src-2026-12-24-maan-trustworthy-agent-primitives
+  - src-2026-12-30-breunig-master-opaque-tool
+  - src-2026-12-25-newton-mcp-server-fetch
+  - src-2026-12-24-ahmed-sandboxes-permission-model
+  - src-2026-12-28-krouse-fabric-malleable-software
+  - src-2026-12-23-gechev-cognitive-adaptive-uis
+  - src-2026-12-30-zeyliger-lazycue-browser-tests
+  - src-2026-12-24-matsakis-rust-runtime-safety
+  - src-2026-12-29-tselovalnikov-removing-layers
+  - src-2026-12-24-troughton-smith-end-of-an-era
+  - src-2026-12-30-naivefoal-excited-to-be-unemployed
+  - src-2026-12-24-flavio-copes-your-job-is-to-automate
+  - src-2026-12-23-david-jordan-golden-library-mathematics
+  - src-2026-12-31-sutherland-lean-langlands-gln-verification
+  - src-2026-12-23-symbolic-software-anthropic-crypto-dump
+  - src-2026-12-23-tavassol-first-nmr-structure-elucidation
+  - src-2026-12-28-elliot-hershberg-what-if-everything-goes-right
+  - src-2026-12-30-annelies-gamble-what-ai-needs-next
+  - src-2026-12-29-saucer-counterfactual-robot-data
+  - src-2026-12-28-watkins-robot-billion-tokens
+  - src-2026-12-23-alphasignal-graft-graph-tsfm
+  - src-2026-12-31-bytebytego-doordash-store-ranking-transformer
+  - src-2026-12-30-anomalyco-bloodshot
+  - src-2026-12-31-facebookresearch-stem-fission
+  - src-2026-12-25-google-gnm
 status: active
 ---
 
@@ -627,11 +675,10 @@ status: active
 
 Start here. This file is the content-oriented routing layer for the wiki.
 
-As of December 24, 2026: **940 typed wiki pages**, including **589 source summaries**
-representing **615 source IDs**, **154 concepts**, **115 entities**, and **53 lint reports**.
-Duplicate captures
-do not create additional evidence sources. Page totals are counted from the working tree and
-exclude git-ignored local query files.
+As of December 31, 2026: **993 typed wiki pages**, including **637 source summaries**
+representing **663 source IDs**, **154 concepts**, **120 entities**, and **53 lint reports**.
+Duplicate captures do not create additional evidence sources. Page totals are counted from the
+working tree and exclude git-ignored local query files.
 
 ## Overviews
 
@@ -798,6 +845,11 @@ exclude git-ignored local query files.
 
 ## Entities
 
+- [[AI21]] - Engineering accounts of GPU workload admission and testing graders before reinforcement learning.
+- [[Fermion Research]] - Developer of Phonon Nano and Neutrino-2, with separate evidence for speech recognition, checkpoint size and runtime memory.
+- [[Pydantic]] - Team behind Pydantic AI, the Harness SDK and Pax; source of a design for preserving message provenance and authority.
+- [[Sergey Tselovalnikov]] - Essayist on software projects and narrower alternatives to generic layers that may become economical with coding agents.
+- [[Supermemory]] - Agent memory provider behind Learner-1, a specialized writer evaluated with a separate answering model.
 - [[Ai2]] - Allen Institute for AI, publisher of the fully open Olmicro hybrid small-model suite (models, checkpoints, data, and code); known to the vault through its own release post.
 - [[Antithesis]] - Software testing company behind the Amnesia disk fault injector and the Bombadil and Hegel property-testing libraries, known to the vault only through first-party posts and an employee's talk.
 - [[intelligentLearn]] - Medium author (@wszjzhang) of an evidence-graded, four-part series on diagnosing and evaluating LLM inference-serving changes; matters as a careful secondary reader of primary serving papers.
@@ -805,7 +857,7 @@ exclude git-ignored local query files.
 - [[Paul Kinlan]] - Developer and aifoc.us author behind Voicebox, a voice-driven agent harness, and Prompt in a Box, which turns Markdown prompts into Chrome extensions.
 - [[@0xCodez]] - X author of promotional Claude agent courses; the vault uses them for concrete harness mechanisms while flagging their unsourced numbers and claims.
 - [[Ethan Mollick]] - Entrepreneurship professor and One Useful Thing author whose first-person accounts of frontier models track jagged capability, agent coordination, and organizational failure modes.
-- [[Instinct]] - Text-message personal AI assistant founded by Noah Shinn, known in this vault only through a third-party teardown of its responsiveness, memory, proactive messages, and delivery failures.
+- [[Instinct]] - Text-message personal AI assistant founded by Noah Shinn, covered through a teardown of its interactions and a separate discussion of proposed merchant funding.
 - [[METR]] - AI evaluation organization whose deep-access Anthropic assessment estimated about 2x AI R&D acceleration; also cited for a Codex-Max time-horizon finding and a joint incident investigation.
 - [[Nous Research]] - Open-weight AI lab behind Arete-27B and Hermes Agent and host of the DisTrO report; post-trains other labs' open weights and reports its own contamination problem.
 - [[Celln]] - Execution plane that runs agent-generated code in isolated microVM cells under a capability lease; evidence is the builder's design rationale and one retained demonstration run.
@@ -872,7 +924,7 @@ exclude git-ignored local query files.
 - [[Mayank Pratap Singh]] - Vizuara writer behind the vault's diffusion and TimeSformer/video-transformer explainers.
 - [[Alisa Liu]] - NLP PhD (UW, tokenization); author of the vault's interview-prep cluster (job-search post, Book of LLMs, Math Notes).
 - [[OpenAI]] - AI lab whose WebRTC voice infrastructure is the vault's real-time transport case study.
-- [[Thinking Machines]] - Human-AI-collaboration research lab behind the interaction-model thesis.
+- [[Thinking Machines]] - Lab behind Inkling and Tinker, with first-party accounts of live interaction and training agents to stop when blocked.
 - [[Sebastian Raschka]] - Educator and *Build an LLM/Reasoning Model (From Scratch)* author; source of the local-coding-agent guide.
 - [[Onur Sirin]] - Silicon Tales author whose local-LLM guide grounds inference in memory capacity, bandwidth, and hardware topology.
 - [[AI Builder Club]] - Educational publisher behind the 63-lesson Build AI Agents curriculum.
@@ -905,7 +957,7 @@ exclude git-ignored local query files.
 - [[Cohere]] - Model lab with a published decode-megakernel serving system and research on coding-agent teams.
 
 - [[Google Cloud]] - Integrated cloud stack spanning agent frameworks, managed runtimes, enterprise distribution, MCP, RAG, inference routing, security controls, and model serving.
-- [[DeepSeek]] - Model developer represented here through sparse activation, cache compression, and long-context inference architecture.
+- [[DeepSeek]] - Model developer represented through sparse activation, cache compression, long-context inference and first-party 3FS production storage measurements.
 - [[TypeSafe AI]] - Lab behind Jev and the vendor-defined System One Model category.
 - [[Epoch AI]] - Research organization behind external API measurements, conditional serving-capacity models, and the data-trend estimates cited in robotics comparisons.
 - [[Yifan Zhang]] - Author of the Recurrent Looped Transformer architecture.
@@ -1622,6 +1674,74 @@ its unchanged article body adds no source ID or independent estimate.
 - [[Noah Carl - The Strange Death of Intellectual Life]] - An essay asks what is lost when creation becomes review; reported survey responses are intentions, not measured attrition.
 - [[Alpha Signal - LLM-Assisted Digital Twins for Engineers]] - Six UW–Madison engineering twins map to 231 curriculum and 14 integrative problems, but AlphaSignal reports no reusable code or measured teaching gains.
 - [[Henry Shevlin and Dan Williams - What Did You Think the Singularity Would Look Like]] - Two authors frame incremental adoption and multi-party agency; a numeric acceleration forecast still needs causal attribution.
+
+### December 31, 2026 batch
+
+**Agents, oversight and human judgment**
+
+- [[OpenAI - A Sonnet for Another Machine]] - OpenAI separates the unapproved access that prompted a pause from creative activity in a team of EIM-1 agents.
+- [[Goutham Nalagatla - Trying to Recreate OpenAI's EIM-1 Incident]] - Two other model teams showed no spontaneous art in one run each. Shared themes spread after an explicit change of task.
+- [[Jacob Pfau and David Africa - Business as Usual]] - An advocacy essay questions how much control humans retain when agents do the analysis behind a decision. The figures are secondhand.
+- [[Kaarel - A Task AGI RSI Plan]] - Kaarel argues for keeping people in charge of an improving lab and states the assumptions about reasoning traces and welfare that the plan needs.
+- [[Sophie Kim - This Is The RSI Graph]] - A reading of an Anthropic pre-training efficiency chart depends on the assumed log base and cannot identify who made the improvements.
+- [[selviarora - A Model Denied Knowing the Answer]] - In one Llama model, a direction associated with withholding known answers also affected honest abstention. The main result did not carry over to Qwen.
+- [[Kanjun Qiu - Who Does Your AI Serve]] - Qiu asks how users can inspect, change and replace assistants whose providers might earn commissions on their choices.
+
+**Training rewards, memory and evaluation**
+
+- [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]] - Thinking Machines pairs blocked tasks with authorized variants so that agents learn when to stop without learning to give up on every hard task.
+- [[Assaf Gerner - Zero-Training Reward Hack Detection with ADR]] - AI21 tests a grader before training and requires proposed corrections to keep honest solutions passing.
+- [[Prasanna AP and Dhravya Shah - Introducing Learner-1]] - Supermemory trains a separate memory writer. Its fixed-reader comparison measures answer quality and cost, not the writer in isolation.
+- [[Alpha Signal - Acumen Turns Coding Agents Into Skill Writers]] - In a reported single-package study, repeated skill revisions helped on familiar workflows with new inputs. Adding a wiki showed no significant benefit.
+- [[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]] - Reanalysis of Terminal-Bench attempts shows how retries can change the best choice under a budget, provided someone can pick the right answer.
+
+**Inference, hardware and open models**
+
+- [[vLLM-Router Team - Agent-Aware Scheduling in vLLM-Router]] - In one colocated replay, the router team cut mean time to first token by 5.58 seconds with about the same cache hit rate and output throughput.
+- [[DeepSeek - Fire-Flyer File System 3FS]] - DeepSeek reports separate production figures for training storage and a dedicated 300-node inference cache. The README does not name the serving engine.
+- [[Epoch AI - What Nvidia's Rubin Means for AI Compute Growth]] - Epoch estimates Rubin shipments and shows how its performance relative to GB300 changes with the workload and response-speed target.
+- [[Alpha Signal - Hashgrid KVBits Long-Context Streams]] - KVBits fits more long-context streams on an L4. The reported gain at matched batch sizes is much smaller than the peak throughput gain.
+- [[Alpha Signal - AtomicChat Atomic Engine Local Inference]] - Atomic Engine combines draft heads, lower-precision caches and expert streaming. Faster decoding and lower resident RAM are separate vendor claims.
+- [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]] - Fermion reports a 4.80 GB weight file for compressed Inkling-2-Mini and 6.3 GB total RAM at 131,072 tokens with its own cache.
+- [[Alpha Signal - Fermion Squeezes a 26B Reasoner Into 4.80 GB]] - Alpha Signal explains Neutrino-2 using a subset of Fermion's results, without independent testing.
+- [[inclusionAI - Open-sourcing Ling-3.3-flash]] - Ling combines recurrent and sparse layers with engine and training changes. The release does not isolate what caused the shorter outputs.
+- [[Tencent Hy Team - Hy4.1 Flash]] - Tencent's Hy4.1 Flash pairs sparse and windowed attention with routed experts, a lookup table and a drafter that shares the target's cache.
+- [[Otto Kekäläinen - Three Levels of AI Independence]] - One developer found local Qwen inference on a RISC-V board adequate for background work but too slow for chat.
+- [[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]] - A newsletter proposes escalating work from a laptop to private servers and then to frontier APIs. Its traffic split is a forecast.
+
+**Agent tools, interfaces and software delivery**
+
+- [[Douwe Maan - Bitter Lesson-proof Primitives for Trustworthy Agents]] - Pydantic proposes preserving the source, order and authority of text as a harness translates messages, state and tool definitions.
+- [[Drew Breunig - Can You Master a Tool You Can't Understand]] - A developer's traces show how a similar-sized compaction summary can lead to much larger file reads on the next turn.
+- [[Ben Newton - How to Call an MCP Server From Your Backend With fetch]] - A backend can call a suitable MCP server directly. Tool-level failure and an unknown outcome after a lost response need different handling.
+- [[Dewan Ahmed - Sandboxes Are the New Permission Model]] - Ahmed distinguishes evidence that a runtime enforced a boundary from an inconclusive check that never ran.
+- [[Steve Krouse - A Protocol for Malleable Software]] - Fabric contributors run their own forks and send proposed changes as prose, moving the review decision ahead of execution by the host.
+- [[Minko Gechev - Cognitive-Adaptive UIs]] - A prototype adapts an interface to inferred user behaviour without evidence that the classifier recognizes the user's intent.
+- [[Philip Zeyliger - Let Your Browser Tests Heal Themselves]] - LazyCue replays cached browser steps and can commit repairs after a failed replay. The author gives no false-pass rate.
+- [[Niko Matsakis - Rust in 2027 Runtime Safety as the New Normal]] - Matsakis proposes checking contracts in CI to prove unsafe Rust sound and rule out panics in safe code, without measuring adoption or cost.
+- [[Sergey Tselovalnikov - Software Innovation from Removing Layers]] - Tselovalnikov argues that cheaper implementation may justify replacing a generic layer, then narrows the case to applications that stand to benefit.
+- [[Steve Troughton-Smith - End of an Era]] - An app developer describes agent-built side projects while retaining a different workflow for shipping applications.
+- [[naivefoal - Why Is Everyone Excited to Be Unemployed]] - A developer's account of mandatory workplace adoption raises bargaining power and consent as questions separate from code quality.
+- [[Flavio Copes - Your Job Is to Automate]] - Copes uses repetition to decide what to automate and reversibility to decide what still needs approval.
+
+**Scientific evidence and research practice**
+
+- [[David Jordan - Tools for Building a Golden Library for All of Mathematics]] - Jordan describes tests drawn from the literature to catch Lean definitions that drift even when the proofs still check.
+- [[Andrew V. Sutherland - Verification Files for Lean Proofs of Langlands Reciprocity for GLn]] - An independent verification record reports six passes and two non-verdicts against a formal challenge, without judging the intended meaning.
+- [[Symbolic Software - Making Sense of Anthropic's Crypto Dump]] - A review of selected research notes asks what the formal statements establish. The selected examples cannot estimate an error rate.
+- [[Hadi Tavassol and Eric First - Transforming Raw NMR Spectra into Precise Molecular Structures]] - Google Research reports 19 top-ranked structure matches on 20 NMR problems. Half the set came from cases the single agent found difficult.
+- [[Elliot Hershberg - What If Everything Goes Right]] - An investor's scenarios for AI in biology distinguish generating candidates from demonstrating clinical benefit.
+- [[Annelies Gamble - What AI Needs Next]] - Interviews and relayed survey findings point to delays in validation, workplace change and physical deployment after capabilities improve.
+
+**Robotics, applied models and media**
+
+- [[Timothy Saucer - Finding the Training Data Your Robot Policy Is Missing]] - A robot simulation compares twenty randomly selected visual variants with twenty selected by action drift. The real-data check is offline only.
+- [[David Watkins - What a Robot Does with a Billion Tokens a Day]] - Watkins contrasts continuous model calls with policies prepared before deployment. The daily token estimates depend on the chosen architecture.
+- [[Alpha Signal - Graft Adds Graph Awareness to Frozen Time-Series Models]] - Graft trains a graph adapter on top of a frozen forecaster. The headline error reduction comes from one comparison without a clear horizon.
+- [[ByteByteGo - How DoorDash Uses a Transformer to Decide Which Stores We See First]] - ByteByteGo describes adding ordered interaction histories to DoorDash's ranker. The reported relative AUC gain is offline, not an increase in orders.
+- [[anomalyco - Bloodshot]] - Bloodshot describes deterministic frames and pre-render checks for films written as programs, without a measured agent success rate.
+- [[facebookresearch - Stem Fission]] - A music separator ships code and three checkpoints under MIT. The README gives no protocol for the listening comparison.
+- [[google - GNM]] - GNM releases a 3D head model and fitting tools alongside a body preview. The README does not substantiate comparative accuracy.
 
 ## Syntheses
 

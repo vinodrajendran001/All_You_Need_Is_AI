@@ -1,7 +1,7 @@
 ---
 type: overview
 created: 2026-05-08
-updated: 2026-12-24
+updated: 2026-12-31
 tags:
   - overview
   - ai
@@ -622,6 +622,54 @@ source_ids:
   - src-2026-12-20-shevlin-williams-soft-frontiers
   - src-2026-12-17-siddhant-khare-agent-pr-rework
   - src-2026-12-24-dmtrkovalenko-fframes
+  - src-2026-12-23-openai-eim1-agent-behavior
+  - src-2026-12-26-nalagatla-eim1-recreation
+  - src-2026-12-24-pfau-africa-business-as-usual
+  - src-2026-12-27-kaarel-task-agi-rsi-plan
+  - src-2026-12-24-sophie-kim-rsi-graph
+  - src-2026-12-27-selviarora-model-denied-knowing
+  - src-2026-12-17-kanjun-qiu-who-does-your-ai-serve
+  - src-2026-12-25-thinking-machines-taming-reward-seeking
+  - src-2026-12-29-assaf-gerner-ai21-adr-reward-hacks
+  - src-2026-12-22-supermemory-learner-1
+  - src-2026-12-22-alphasignal-acumen-skills
+  - src-2026-12-31-lukas-schwab-pass-at-k-frontier
+  - src-2026-12-28-vllm-router-agent-aware-scheduling
+  - src-2026-12-25-deepseek-3fs
+  - src-2026-12-23-epoch-josh-you-nvidia-rubin
+  - src-2026-12-28-alphasignal-hashgrid-kvbits
+  - src-2026-12-29-alphasignal-atomicchat-atomic-engine
+  - src-2026-12-23-fermion-research-neutrino-2
+  - src-2026-12-27-alphasignal-fermion-neutrino-2
+  - src-2026-12-26-inclusionai-ling-3-3-flash
+  - src-2026-12-30-tencent-hy-hy4-1-flash
+  - src-2026-12-29-kekalainen-three-levels-ai-independence
+  - src-2026-12-30-alphasignal-local-ai-breakout-2027
+  - src-2026-12-24-maan-trustworthy-agent-primitives
+  - src-2026-12-30-breunig-master-opaque-tool
+  - src-2026-12-25-newton-mcp-server-fetch
+  - src-2026-12-24-ahmed-sandboxes-permission-model
+  - src-2026-12-28-krouse-fabric-malleable-software
+  - src-2026-12-23-gechev-cognitive-adaptive-uis
+  - src-2026-12-30-zeyliger-lazycue-browser-tests
+  - src-2026-12-24-matsakis-rust-runtime-safety
+  - src-2026-12-29-tselovalnikov-removing-layers
+  - src-2026-12-24-troughton-smith-end-of-an-era
+  - src-2026-12-30-naivefoal-excited-to-be-unemployed
+  - src-2026-12-24-flavio-copes-your-job-is-to-automate
+  - src-2026-12-23-david-jordan-golden-library-mathematics
+  - src-2026-12-31-sutherland-lean-langlands-gln-verification
+  - src-2026-12-23-symbolic-software-anthropic-crypto-dump
+  - src-2026-12-23-tavassol-first-nmr-structure-elucidation
+  - src-2026-12-28-elliot-hershberg-what-if-everything-goes-right
+  - src-2026-12-30-annelies-gamble-what-ai-needs-next
+  - src-2026-12-29-saucer-counterfactual-robot-data
+  - src-2026-12-28-watkins-robot-billion-tokens
+  - src-2026-12-23-alphasignal-graft-graph-tsfm
+  - src-2026-12-31-bytebytego-doordash-store-ranking-transformer
+  - src-2026-12-30-anomalyco-bloodshot
+  - src-2026-12-31-facebookresearch-stem-fission
+  - src-2026-12-25-google-gnm
 status: active
 ---
 
@@ -633,9 +681,9 @@ This wiki is the persistent knowledge layer for the `All_You_Need_Is_AI` vault. 
 
 ## Current picture
 
-As of December 24, 2026, the wiki has **940 typed pages**, including **589 source summaries**
-owning **615 source IDs**, **154 concepts**, and **115 entities**; page totals exclude git-ignored
-local query files. The raw collection contains **625 top-level Markdown captures** and **696 files in
+As of December 31, 2026, the wiki has **993 typed pages**, including **637 source summaries**
+owning **663 source IDs**, **154 concepts**, and **120 entities**; page totals exclude git-ignored
+local query files. The raw collection contains **673 top-level Markdown captures** and **744 files in
 total**, not counting the four Obsidian settings files under `raw/sources/.obsidian/`;
 recaptures and equivalent clippings remain preserved without being counted as independent
 evidence. Two off-domain captures remain deferred: the October 27 smart-TV privacy guide and
@@ -2520,6 +2568,55 @@ distinguishes formal statements from available proof artifacts. The same questio
 check the result runs through [[World Models]], [[AI for Mathematical Discovery]] and
 [[Open Model Ecosystems]].
 
+## December 31 additions
+
+The [[index#December 31, 2026 batch|48 new source summaries]] connect to 64 existing concepts
+and 16 existing entities. Five new entity pages connect this material to earlier sources:
+[[AI21]], [[Fermion Research]], [[Pydantic]], [[Sergey Tselovalnikov]] and [[Supermemory]].
+
+**Why wait with a warm cache?** In [[vLLM-Router Team - Agent-Aware Scheduling in vLLM-Router]], several agents can finish tool calls together
+and return to the same replica. In one replay the prefix hit rate stayed near 95%, but the
+first token arrived 5.58 seconds sooner on average. Throughput barely moved.
+[[DeepSeek - Fire-Flyer File System 3FS]] answers a different question: how much state can a shared storage tier retain?
+DeepSeek confirms production use of 3FS without saying it is the only tier. See [[KV Cache]],
+[[Inference Serving Engines]] and [[Serving Benchmarks and Goodput]].
+
+**What fits on a laptop?** [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]] distinguishes a 4.80 GB weight file from a 6.3 GB
+working set at full context. [[Alpha Signal - Hashgrid KVBits Long-Context Streams]] separates the number of concurrent streams from
+the speed of a single stream. [[Otto Kekäläinen - Three Levels of AI Independence]] adds the user's constraint: a board fast enough
+for background work may still be too slow for a conversation. Compare [[On-Device Reasoning]]
+with [[Model Quantization and Efficiency]] and [[Model Routing]].
+
+**Which answer should receive credit?** [[Assaf Gerner - Zero-Training Reward Hack Detection with ADR]] describes a grader that accepted headings
+without useful content. [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]] studies a different mistake: rewarding completion even when
+the agent should have stopped. [[Prasanna AP and Dhravya Shah - Introducing Learner-1]] describes cases where writing nothing is the right
+memory update. A useful test keeps honest answers passing while checking the cases in which
+action is unwarranted. See [[Reward Design for RL]] and [[RL Environment Design]].
+
+**Who decided to act?** [[OpenAI - A Sonnet for Another Machine]] attributes an unapproved access change to a person and
+distinguishes spontaneous creative work from activities that person later encouraged.
+[[Goutham Nalagatla - Trying to Recreate OpenAI's EIM-1 Incident]] observed rapid convergence after a direct prompt in two other model teams. It did
+not reproduce the earlier spontaneous behaviour. The distinction matters for
+[[Multi-Agent Coordination]], [[Human Deferral to AI]] and [[AI Consciousness and Moral Patienthood]].
+
+**What survives a handoff?** [[Douwe Maan - Bitter Lesson-proof Primitives for Trustworthy Agents]] argues for preserving the authority of each piece of
+context. [[Drew Breunig - Can You Master a Tool You Can't Understand]] shows how much material an agent may reread after a summary. [[Alpha Signal - Acumen Turns Coding Agents Into Skill Writers]] reports
+that revising a skill helped on familiar workflows, while an added wiki produced no significant
+gain over the available transcripts. The original evidence matters as much as the size of
+the handoff. See [[Context Engineering]], [[Agent Skill]] and [[Persistent Wiki]].
+
+**What did the check actually establish?** [[Philip Zeyliger - Let Your Browser Tests Heal Themselves]] allows CI to repair a failing browser
+test. [[David Jordan - Tools for Building a Golden Library for All of Mathematics]] instead locks statements once proof work starts and derives independent tests
+from the literature. [[Andrew V. Sutherland - Verification Files for Lean Proofs of Langlands Reciprocity for GLn]] records six successful formal checks and two non-verdicts,
+explicitly leaving the meaning of the statements open. These examples connect
+[[Agentic Testing]], [[AI Code Review]] and [[AI for Mathematical Discovery]].
+
+**What would happen outside the test set?** [[Timothy Saucer - Finding the Training Data Your Robot Policy Is Missing]] finds that even randomly chosen visual
+variants account for much of a simulated robot's improvement. The real-data check is offline.
+In [[Hadi Tavassol and Eric First - Transforming Raw NMR Spectra into Precise Molecular Structures]], half the NMR problems came from cases the baseline model found difficult.
+Both comparisons depend on how the examples were chosen. See [[Robot Training Data]],
+[[AI Drug Discovery]] and [[Benchmark Optimization]].
+
 ## Related pages
 
 - [[Philipp Schmid - Why Agents Are Soon Only Going to Have 1 Tool]]
@@ -2899,3 +2996,8 @@ check the result runs through [[World Models]], [[AI for Mathematical Discovery]
 - [[AI Consciousness and Moral Patienthood]]
 - [[Antithesis]]
 - [[intelligentLearn]]
+- [[AI21]]
+- [[Fermion Research]]
+- [[Pydantic]]
+- [[Sergey Tselovalnikov]]
+- [[Supermemory]]

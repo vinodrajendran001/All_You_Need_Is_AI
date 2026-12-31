@@ -675,7 +675,7 @@ status: active
 
 Start here. This file is the content-oriented routing layer for the wiki.
 
-As of December 31, 2026: **994 typed wiki pages**, including **637 source summaries**
+As of December 31, 2026: **995 typed wiki pages**, including **637 source summaries**
 representing **663 source IDs**, **154 concepts**, **120 entities**, and **54 lint reports**.
 Duplicate captures do not create additional evidence sources. Page totals are counted from the
 working tree and exclude git-ignored local query files.
@@ -1749,7 +1749,7 @@ its unchanged article body adds no source ID or independent estimate.
 
 ## Posts
 
-- [[Post Archive]] - LinkedIn and X drafts, covered windows, source exclusions, and spine cooldowns; latest active draft: [[2026-12-24 How Late Can You Say Wait]].
+- [[Post Archive]] - LinkedIn and X drafts, covered windows, source exclusions, and spine cooldowns; latest active draft: [[2026-12-31 The Robot Wants a Lighting Crew]].
 
 ## Queries
 

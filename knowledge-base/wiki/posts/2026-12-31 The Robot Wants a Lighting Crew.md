@@ -25,7 +25,7 @@ topics:
   - timed pickup tests
 covers_from: 2026-12-24
 covers_through: 2026-12-31
-status: draft
+status: ready
 ---
 
 # The Robot Wants a Lighting Crew

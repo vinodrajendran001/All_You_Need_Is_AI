@@ -4316,3 +4316,20 @@ and estimated model spend from a guaranteed per-task budget.
 All **994 typed pages** are reachable, including **54 lint reports**. The **637 source summaries**
 own **663 source IDs**, matching the index, overview and log. Two local heading links resolve;
 three older captures remain deferred. All 744 raw files and all earlier log entries are unchanged.
+
+## [2026-12-31] post | The Robot Wants a Lighting Crew
+
+Prepared [[2026-12-31 The Robot Wants a Lighting Crew]] as `ready`, not published, after
+[[2026-12-31 Lint Pass]]. The inclusive December 24-31 window covers 45 and 48 new summaries.
+[[Timothy Saucer - Finding the Training Data Your Robot Policy Is Missing]] supplies the
+simulated grasp predictions. [[David Watkins - What a Robot Does with a Billion Tokens a Day]]
+reports a separate mismatch between simulated and real sensor inputs. The robot interview
+is fictional. The proposed test scores timed holds separately under different lighting.
+
+The same file contains a 1,213-character LinkedIn post, a 253-character X standalone and a
+seven-post X thread. The original black-and-white comic shows what the robot is holding at
+the bell with the blinds shut and open. [[Post Archive]] records the six-week cooldown for
+[[Robot Training Data]] through February 11, 2027.
+
+The draft brings the wiki to **995 typed pages**. The **637 source summaries** and
+**663 source IDs** are unchanged.

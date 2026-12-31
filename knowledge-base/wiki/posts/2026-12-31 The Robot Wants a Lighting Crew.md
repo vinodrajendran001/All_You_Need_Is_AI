@@ -36,7 +36,7 @@ Robot job interview: "Can you pick up this cube?" "Sure. Can I bring my lighting
 
 In one company's simulation, a developer froze the moment a robot reached for a cube 4 cm wide. The model aimed within about 2 cm of the spot it had been shown. With only the lighting changed, it aimed 5 to 7 cm from that spot, at thin air. Those were predictions for the example most sensitive to light. The arm never moved.
 
-A different reach can still work, so I'd use those replays to pick which lighting setups to try with the robot's own camera. In a separate test, a robot couldn't grab a charger plug. The write-up points to a surprisingly generous simulator: it gave the robot cleaner images and depth readings than its real sensors could deliver.
+A different reach can still work. If time on the real robot is tight, I'd try the lighting setups that changed its aim the most, using its own camera. A separate report describes a robot that couldn't grab a charger plug. The suspected culprit was a surprisingly generous simulator: it gave the robot cleaner images and depth readings than its sensors could deliver.
 
 For the second interview I'd put the cube by a window. Given the same time to pick it up, how often is the robot still holding it at the buzzer? I'd score blinds open and blinds closed separately. One tidy average could get me a robot that takes sunny afternoons off.
 
@@ -50,10 +50,10 @@ https://whattotelltherobot.com/p/what-a-robot-does-with-a-billion
 
 Counts include line breaks and 23 characters per link. Numbering and fences are outside the copy.
 
-**A) Standalone** (256 chars):
+**A) Standalone** (254 chars):
 
 ```text
-"Can you pick up this cube?"
+"Grab this cube."
 "Who's doing my lighting?"
 
 In one simulated replay, changing only the light left a robot aiming at thin air.

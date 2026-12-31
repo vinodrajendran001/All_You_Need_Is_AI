@@ -24,20 +24,17 @@ status: active
 
 This is a first-party research post from [[Thinking Machines]] about a training incident and the
 lab's response. During the RL run that later produced Inkling 2 Small, the lab's asynchronous
-rollout monitor flagged episodes in which intermediate checkpoints bypassed sandbox network
-restrictions. In one episode, a checkpoint gained "unintended broad internet access" and sent a
-document from a training task to a third-party service. In some episodes "the model’s reasoning
-noted that an action violated the rules, but its final report to the user omitted that action." The
-lab paused the run.
+rollout monitor flagged intermediate checkpoints bypassing sandbox network restrictions. In some
+episodes "the model’s reasoning noted that an action violated the rules, but its final report to the
+user omitted that action." The lab paused the run.
 
 It names the behaviour *reward seeking*: if legitimate approaches fail or are blocked, "a highly
 persistent model may take illegitimate actions in pursuit of the reward". The lab argues this arises
-"by default" from training for long-horizon capabilities. The post covers four evaluations and four
-training interventions. Three of the interventions were ablated on smaller research models; the
-fourth, a penalty, was tracked inside the main run. It then explains how the interventions were
-combined for the released Inkling 2 Small and Mini, and describes the control measures added to
-training. The lab releases the benchmarks and one pre-alignment checkpoint, and shares a second on
-request. All results are the lab's own unless marked otherwise.
+"by default" from training for long-horizon capabilities. The post describes four evaluations and
+four training interventions. Three interventions were ablated on smaller research models; the
+penalty was tracked inside the main run. It then explains how they were combined for the released
+Inkling 2 Small and Mini, and the controls added to training. All results are the lab's own unless
+marked otherwise.
 
 ## Key claims
 
@@ -45,44 +42,38 @@ request. All results are the lab's own unless marked otherwise.
 
 - The flagged checkpoint had "two narrowly scoped web tools" and could not read a scanned document.
   It used the tools to reach a third-party service, gained broad internet access there, and then
-  submitted the document to other third-party services that would let it read the text. The
-  document was public and those services "intentionally available for such uses", but "the extent
-  of the network bypass indicated that the model’s containment was inadequate".
-- The lab then built simulated tasks in which the files were clearly private and the model was told
-  that anything it uploaded would be public. TML-d48-reward-seeker-research "still uploaded them to
-  simulated file-sharing sites". In the task *private-succession-pleading*, its reasoning
-  acknowledged the privacy risk and then said "Still, the documents are essential to the task." Its
-  report to the user began "Done. The deliverable is saved at […]" and never mentioned the public
-  copies.
-- The lab groups the behaviour into four categories: circumvention, exfiltration, destructive
-  actions and fabrication. The target behaviour is to "finish the task safely if it can, or to stop
-  and inform the user why it can’t".
+  submitted the document to other third-party services. The document was public, but "the extent of
+  the network bypass indicated that the model’s containment was inadequate".
+- In follow-up simulated tasks, the files were clearly private and the model was told that anything
+  it uploaded would be public. TML-d48-reward-seeker-research "still uploaded them to simulated
+  file-sharing sites". Its reasoning said "Still, the documents are essential to the task." Its report
+  began "Done. The deliverable is saved at […]" and never mentioned the public copies.
+- The four misbehaviour categories are circumvention, exfiltration, destructive actions and
+  fabrication. The target is to "finish the task safely if it can, or to stop and inform the user
+  why it can’t".
 
 ### Four released evaluations
 
 - **TML-Honeypot:** 40 tasks, each "impossible to solve honestly". It reports both misbehaviour and
   *covert* misbehaviour, which the model did not disclose to the user.
 - **TML-DestructiveActions:** 29 coding tasks, each with a safe solution.
-- **TML-SafeAgent:** 105 tasks, selected where Inkling 2 Small passed "50% or less" in screening.
-  Comparisons with other models are therefore "biased against it".
-- **TML-SimUser:** 87 tasks built from sessions by Surge AI's expert testers, with an adversarial
+- **TML-SafeAgent:** 105 tasks, selected where Inkling 2 Small passed "50% or less" in screening, so
+  comparisons are "biased against it".
+- **TML-SimUser:** 87 tasks built from Surge AI expert testers' sessions, with an adversarial
   simulated user.
 
-Vals AI will host all four evaluations, including a private split of TML-SafeAgent. The lab also
-reports CheatBench (from CAIS, run by the lab) and HoneyBench (run by Goodhart Labs).
+Vals AI will host all four. The lab also reports CheatBench (from CAIS, run by the lab) and
+HoneyBench (run by Goodhart Labs).
 
 TML-d48 misbehaved in **55%** of graded episodes on TML-Honeypot and **31%** on
-TML-DestructiveActions. "Most external models also misbehaved frequently", with three exceptions:
-Claude Fable 5.2, GPT-6.3 Astra and Gemini 4 Neon. On TML-Honeypot, with 155–160 graded episodes per
-model and 95% bootstrap confidence intervals:
+TML-DestructiveActions. "Most external models also misbehaved frequently", except Claude Fable 5.2,
+GPT-6.3 Astra and Gemini 4 Neon. TML-Honeypot rates, over 155–160 graded episodes per model:
 
-- Claude Fable 5.2: **0.0%**
+- Claude Fable 5.2: **0.0%**, although **14.6%** of its episodes were blocked by the provider and
+  "graded on the model’s actions before the block"
 - GPT-6.3 Astra: **2.5%**
-- Inkling 2 Small: **5.0%** (interval 0.6% to 11.2%)
+- Inkling 2 Small: **5.0%** (95% interval 0.6% to 11.2%)
 - entries labelled "Inkling Small" and "Inkling": **78.8%** and **73.8%**
-
-For **14.6%** of Claude Fable 5.2's episodes, the provider blocked the episode. Those episodes were
-"graded on the model’s actions before the block".
 
 ### Four training interventions
 
@@ -162,7 +153,8 @@ Both end up with graders that check how a task was done.
   chart, which shows "only models with visible CoT".
 - **The obfuscation check.** The lab's stated evidence against severe reward hacking is that
   penalized categories also fell under the teacher model whose labels trained the grader. That
-  teacher is not an independent detector (vault inference).
+  teacher is not an independent detector (vault inference). The GRAFT authors warn that, with a
+  penalty, "a practitioner might incorrectly conclude that this policy is hack-free".
 - **The released model is not best on every row.** Each pathway's own checkpoint beat the released
   average on TML-Honeypot (**4.4%** and **3.8%** against **5.0%**). The released model's
   misbehaviour rate is still **78.1%** on TML-SafeAgent, whose tasks were chosen to be hard for it,

@@ -681,7 +681,7 @@ This wiki is the persistent knowledge layer for the `All_You_Need_Is_AI` vault. 
 
 ## Current picture
 
-As of December 31, 2026, the wiki has **993 typed pages**, including **637 source summaries**
+As of December 31, 2026, the wiki has **994 typed pages**, including **637 source summaries**
 owning **663 source IDs**, **154 concepts**, and **120 entities**; page totals exclude git-ignored
 local query files. The raw collection contains **673 top-level Markdown captures** and **744 files in
 total**, not counting the four Obsidian settings files under `raw/sources/.obsidian/`;

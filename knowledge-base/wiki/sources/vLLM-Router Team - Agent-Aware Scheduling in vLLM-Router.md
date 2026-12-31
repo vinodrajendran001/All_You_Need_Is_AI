@@ -23,8 +23,8 @@ status: active
 ## Summary
 
 This is a first-party engineering post on the vLLM blog, bylined "vLLM-Router Team". The claimants
-are the router's developers. They built the scheduler, chose the baselines and ran every benchmark;
-no outside party reproduced the results.
+are the router's developers. They built the scheduler, chose the baselines and ran the benchmarks.
+The post does not report an independent reproduction.
 
 The post opens with a question: "With a 95% prefix cache hit rate, why would a request still spend
 nearly 20 seconds in a queue?" A coding agent's later turns return to the replica that holds their
@@ -96,7 +96,9 @@ unchanged (+0.14%)".
 
 - **H20-3e colocated, C64:** 1,788.05 output tokens/s, +5.51% over 0.1.15, +12.41% over Dynamo and
   +1.50% over SMG. At C128 its mean TPOT was the highest of the four (65.31 ms vs 57.86 ms for 0.1.15).
-- **6,727 matched C128 requests:** first-turn mean TTFT was 14.54 seconds, against 37.85 with Dynamo.
+- **H20-3e colocated, C128, matched requests:** of 6,727 requests, 1,232 were first turns and
+  5,495 were follow-ups. Mean TTFT on those first turns was 14.54 seconds, against 37.85 with
+  Dynamo. The new router's mean for the follow-ups was 17.40 seconds.
 - **Ascend 910C colocated, C64:** 994.85 tokens/s, +25.47% over 0.1.15, +5.87% over Dynamo and
   +19.91% over SMG. Mean E2E was 26.45% and P99 33.39% lower than 0.1.15. At C96 all four systems slowed;
   vLLM-Router's mean TPOT rose from 63.72 to 216.49 ms.

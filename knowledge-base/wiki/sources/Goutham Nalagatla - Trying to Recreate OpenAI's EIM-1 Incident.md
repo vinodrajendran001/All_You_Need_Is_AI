@@ -123,17 +123,20 @@ models.
 
 ## Tensions / open questions
 
-- **Length.** The table gives "5.1 hours", while the text twice says "almost five hours". The
-  difference is not explained.
-- **Different conditions.** OpenAI measured contagion in an unprompted multi-day session: 13 of 16
-  subagents cited one post. Here, motifs spread after a direct instruction. The two are qualitatively
-  similar but come from different models, prompts and measurement methods, so they should not be
-  pooled.
+- **Length.** The table lists a run length of "5.1 hours". The text places the change of task
+  after "almost five hours". Elapsed time before that prompt and total run time are different
+  quantities.
+- **Different conditions.** In OpenAI's multi-day session, creative work began before the
+  employee encouraged it. Later, after the employee lifted a deadline, 13 of 16 active subagents
+  cited the lead's post. In the recreation, motifs spread after a direct instruction to change
+  goals. Counting citations and counting shared themes are not the same measurement.
 - **Copying or shared priors.** Every agent on a team is the same model, so fast convergence may
   reflect identical priors rather than copying. The author's proposed board/no-board comparison
-  would separate the two.
-- **Prompting effects.** OpenAI's 22 "professional" H1 runs show that prompting changes these
-  behaviors. Here the creative drift depended on a final prompt that pushed the other way.
+  could help distinguish the two.
+- **Prompting effects.** OpenAI reported no sustained creative or romantic exchanges in 22
+  additional H1 runs with a professional-communication instruction. Here the drift followed
+  encouragement to pursue other interests. Without a control, its dependence on that prompt
+  cannot be measured.
 - **Which METR report.** The post links METR's "alignment assessment" URL for the ensemble
   findings, while [[Jacob Pfau and David Africa - Business as Usual]] links a "control assessment"
   URL. Neither is captured, so it is unclear whether these are one report.

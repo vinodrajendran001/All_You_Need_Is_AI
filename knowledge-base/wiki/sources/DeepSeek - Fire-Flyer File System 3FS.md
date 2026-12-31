@@ -23,7 +23,8 @@ status: active
 
 This is a first-party project README: the `vnext` branch of the `deepseek-ai/3FS` repository on
 GitHub. The claimant is [[DeepSeek]], which publishes the code and reports figures from its own
-clusters ("In our production LLM serving deployment"). No outside party measured anything.
+clusters ("In our production LLM serving deployment"). The README reports no independent
+measurements.
 
 The Fire-Flyer File System (3FS) is "a high-performance distributed file system designed to address
 the challenges of AI training and inference workloads". It "leverages modern SSDs and RDMA networks to
@@ -81,7 +82,7 @@ client accesses the storage service directly via its chunk API."
   per request".
 - Hit rates average "~95.0% for DeepSeek-V4-Flash and 97.6% for DeepSeek-V4-Pro". The TTLs are
   "day-level TTLs (at least 2.7 days for API and 7.7 days for chatbot) across a full week".
-- The accompanying chart is titled "KVCache hit rate and observed TTL lower bound over one week".
+- The chart's alt text reads "KVCache hit rate and observed TTL lower bound over one week".
 
 ### Building and running it
 

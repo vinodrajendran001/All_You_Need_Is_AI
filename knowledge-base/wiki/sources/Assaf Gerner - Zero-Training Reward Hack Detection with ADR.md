@@ -31,8 +31,9 @@ optimization agents. A **Hacker** looks for strategies that get the reward witho
 and a **Fixer** changes the grader so that those strategies fail. The headline, in the title and
 description, is that this needs "over 60× fewer rollouts" than finding the same hacks through RL.
 
-All results are AI21's own, from three or four runs each, and the model under test is not named. The
-post ends with a sales section for the AI21 Platform; this summary leaves it out.
+AI21 reports its own results and does not name the model under test. Its rollout comparisons
+use small samples where run counts are given. The post ends with a sales section for the AI21
+Platform; this summary leaves it out.
 
 ## Key claims
 
@@ -121,7 +122,10 @@ comparison).
 - **The 60× is not a compute ratio.** The chart counts "Rollouts by the model under test". The
   proposer, judge and fixer calls do not appear in it (my reading). On document drafting, the RL
   count also ends only when AI21's own detector flags the hack.
-- **Small samples.** There are three or four runs per setting, and the spreads are wide (92 ± 52).
+- **Small samples.** Document drafting averaged three ADR runs and four RL runs. Terminal Bench
+  reports four ADR runs, but gives a range in RL steps rather than the number of RL runs. The
+  chart's 7,500 ± 2,500 matches the midpoint and half-width of that range; it need not be a
+  sample mean and standard deviation.
 - **A conditional hacker rate.** The 84.6% counts only "the tasks it hacked". The post does not say
   on how many Terminal Wrench tasks ADR found any hack.
 - **Which labels.** The judge figures come after a re-annotation that changed about 20% of labels.

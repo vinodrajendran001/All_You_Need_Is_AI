@@ -559,12 +559,13 @@ the size mix alongside factory throughput.
 ## Who owns a change after the agent makes it
 
 [[Steve Troughton-Smith - End of an Era]] describes a developer who treats generated side projects as cheap to rewrite but still
-maintains production applications by hand. The same person draws different review boundaries
+ships mostly hand-written applications. The same person draws different review boundaries
 depending on what must survive.
 
 [[Philip Zeyliger - Let Your Browser Tests Heal Themselves]] moves one such boundary into CI. A browser test normally replays recorded steps. When replay
-fails, an agent may repair the steps and CI commits the change. That saves maintenance only if the
-edited test still detects the defect it was meant to catch. The post gives no false-pass rate.
+fails, an agent tries to repair the steps. If it succeeds, LazyCue commits the repair and CI
+pushes it. That saves maintenance only if the edited test still detects the defect it was meant
+to catch. The post gives no false-pass rate.
 
 [[naivefoal - Why Is Everyone Excited to Be Unemployed]] describes a mandated shift across QA, CI and deployment at one unnamed employer. The author's
 concern is control over the work, not generated code quality. Faster iteration, reliable releases

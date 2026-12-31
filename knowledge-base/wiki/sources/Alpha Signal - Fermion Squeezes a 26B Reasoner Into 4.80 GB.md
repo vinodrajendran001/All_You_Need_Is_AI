@@ -23,10 +23,10 @@ status: active
 
 This is a newsroom report by [[Alpha Signal]], credited to the "AlphaSignal newsroom", on
 [[Fermion Research]]'s Neutrino-2 launch. It appeared four days after Fermion's own post, summarized
-at [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]]. The report ran no tests. Every
-number in it is attributed to Fermion. What it adds is plain-language explanation of quantization,
-looped models, speculative decoding and the KV cache, plus its own caveats and a verdict on where the
-model fits.
+at [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]]. It relays Fermion's
+performance figures without reporting an independent test. It explains quantization, looped
+models, speculative decoding and the KV cache, and adds its own caveats and a verdict on where
+the model fits.
 
 It describes Neutrino-2 as "a sub-2-bit compression of Thinking Machines Lab’s Inkling-2-Mini" (see
 [[Thinking Machines]]). "Its 4.80 GB checkpoint is 10.87 times smaller than the 52.14 GB 16-bit

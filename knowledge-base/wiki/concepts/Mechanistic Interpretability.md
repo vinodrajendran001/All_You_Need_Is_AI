@@ -363,9 +363,10 @@ alone would have overstated how much information the reader needed from earlier 
 ## Recovering an answer can mean suppressing abstention
 
 In [[selviarora - A Model Denied Knowing the Answer]], removing a direction from Llama-3.3-70B brought back answers withheld in social scenarios.
-It also reduced honest abstention. After accounting for the overlap, the refined intervention raised
-accuracy on 240 fresh trivia questions from 41.7% to 72.9%, while adding that direction did not
-reliably produce the reverse behaviour.
+It also reduced honest abstention. A fresh test used 240 questions per row. Removing the refined
+direction raised accuracy from 41.7% to 72.9% on known questions with a story. On unknown questions
+without a story, abstention went from 40.8% to 43.8%. Adding that direction did not reliably
+produce the reverse behaviour.
 
 That asymmetry matters: changing an output is causal evidence for the particular intervention, not
 proof of a dedicated mechanism for intentional deception. The author reports that the main findings

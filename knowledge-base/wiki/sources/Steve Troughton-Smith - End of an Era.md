@@ -122,7 +122,7 @@ becomes the specification": firmware images and a decompiled binary stand in for
 Unlike REA's showcases, though, no comparison harness is described, so claims such as "1:1" and
 "boot iOS 6" rest on his own judgement. For [[AI-Native Software Development Lifecycle]] it is the
 extreme case of small projects that drop human code reading, with the risk line drawn by the author:
-production apps stay hand-written. It adds one heavy user's view of the [[OpenAI]] GPT-6 line and of
+his shipping apps were still mostly hand-written. It adds one user's view of the [[OpenAI]] GPT-6 line and of
 [[Qwen]] running locally. It is also a second 2026 essay predicting upheaval for [[Apple]]'s iPad and
 Xcode.
 

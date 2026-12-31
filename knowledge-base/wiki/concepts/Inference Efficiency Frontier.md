@@ -388,9 +388,9 @@ with bf16. At maximum batch the reported throughput ratio was 2.01. With the sam
 streams, decode improved by only 1.09 to 1.13 times.
 
 Extra capacity could serve more users or buy more attempts for one user. In [[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]], three Kimi attempts
-fit a $10 budget on Terminal-Bench 4.1, but the statistic counts any successful attempt. A cost per
-accepted answer also needs the expense and error rate of selecting one. Neither study measures the
-combined system.
+cost $9.88 per task on average on Terminal-Bench 4.1. That is not a $10 cap on each task. The
+statistic counts any successful attempt. Cost per accepted answer also depends on the expense and
+error rate of selecting one. Neither study measures the combined system.
 
 ## Open questions
 

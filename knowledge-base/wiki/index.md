@@ -675,8 +675,8 @@ status: active
 
 Start here. This file is the content-oriented routing layer for the wiki.
 
-As of December 31, 2026: **993 typed wiki pages**, including **637 source summaries**
-representing **663 source IDs**, **154 concepts**, **120 entities**, and **53 lint reports**.
+As of December 31, 2026: **994 typed wiki pages**, including **637 source summaries**
+representing **663 source IDs**, **154 concepts**, **120 entities**, and **54 lint reports**.
 Duplicate captures do not create additional evidence sources. Page totals are counted from the
 working tree and exclude git-ignored local query files.
 
@@ -1812,6 +1812,7 @@ its unchanged article body adds no source ID or independent estimate.
 - [[2026-12-11 Lint Pass]] - Fifty-first pass: fixed 65 of 66 confirmed claims across the 46 December 11 chains and four new pages, including non-verbatim DeepInfer and Zhang quotations, Kaplan's metrics read as replacing loss, the lattice papers credited with changing deployed systems, an Oh My Pi result that belonged to the Pi adapter, and Theta-3B's pretraining cost charged to Theta-200M; adds the missing NVIDIA backlink and records one log correction.
 - [[2026-12-18 Lint Pass]] - Fifty-second pass: fixed all 44 confirmed claims across the 42 December 18 chains and four new pages, including non-verbatim Hallie, Lyria, and Husain-Saha quotations, METR's dropped hedges, Product Evals' missing confidence intervals, ilogs' one-way llama-zip and LLMZip times, a misread Clef 2 workflow claim, and Epoch's plateau stripped of its independent-attempts qualifier; graph, parity, and publisher checks unchanged.
 - [[2026-12-24 Lint Pass]] - Fifty-third pass: corrected 33 findings across 28 source chains, including post-merge comparisons, storage estimates and decoding widths. Restored the NOCA publisher link and removed four obsolete proposed-page labels.
+- [[2026-12-31 Lint Pass]] - Fifty-fourth pass: corrected 24 findings across 19 December 31 source chains and two stale source counts. Distinguished supplied denials from model replies, first turns from follow-ups, and average spend from a hard budget.
 
 ## Control files
 

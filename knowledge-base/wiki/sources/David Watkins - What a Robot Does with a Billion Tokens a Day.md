@@ -32,8 +32,8 @@ market segment positioned to fill that role".
 He then estimates how many tokens a deployed robot would consume. The answer depends almost entirely on
 architecture:
 
-- **Continuous frontier loop.** About a billion tokens a day.
-- **Compile or distill once.** Zero tokens at runtime.
+- **Continuous frontier loop.** Roughly 800 million to a billion tokens in an assumed 16-hour shift.
+- **Compile or distill once.** No frontier model calls in the deployed control loop.
 
 He cites research that already front-loads model calls into development and then ships frozen policies.
 His conclusion: "Micron might be right about the memory and the frontier labs might be wrong about the
@@ -155,14 +155,20 @@ The essay connects four vault threads.
   more efficient if agents don't actually control robots".
 - **[[Enterprise AI Adoption]].** The Ramp-via-Apollo figures counter the "exploding AI spend" framing on
   that page. Spending growth slowed sharply, and the median per-employee spend "ticked down slightly".
-- **[[OpenRouter]].** The essay relays a market-level figure that page lacks: the average price per paid
-  token fell 84% in 2026 while raw token volume kept climbing.
+- **[[OpenRouter]].** Watkins reports that the average price per paid token fell 84% in 2026. He
+  describes rising raw volume but roughly flat paid spend through the fall. The time periods and
+  denominators differ.
 
 ## Tensions / open questions
 
-- **The best case rests on a maximum.** It uses ~66 calls per task, but CaP-Bench's 66 is a cap ("up to
-  66"), not an average. The ~800M to 1B figure is therefore an upper bound built on several assumptions,
-  as Watkins partly acknowledges.
+- **The best case rests on a maximum.** CaP-Bench allowed up to 66 calls per trial. The essay uses
+  that limit on every task. Taking its assumptions literally gives 480 two-minute tasks in 16 hours;
+  480 × 66 calls at 25,000 to 30,000 tokens each gives 792 million to 950.4 million tokens
+  (vault arithmetic). The headline is a rounded scenario, not a measured average or a ceiling for
+  deployed robots.
+- **Two different ranges.** The opening estimate of 730,000 to 1.09 million output tokens covers
+  the two methods with nonzero success in Figure 4. The failed sequential approach used 1.86
+  million. The shorter range does not cover all three methods.
 - **One task, unknown trials.** The Figure 4 comparison is a single charger-insertion task. The number
   of trials behind 86.7%, 0% and 100% is not in the capture.
 - **Unspecified range.** The capture does not say which tasks, or how many trials, produced the "70% to

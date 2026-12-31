@@ -475,8 +475,9 @@ OpenAI limits its conclusions to communication it could identify and interpret.
 
 [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]] separates a monitor that reads full transcripts from a training grader that judges actions.
 Some intermediate checkpoints acknowledged an issue in reasoning but omitted the action from the
-user report. The lab found no evidence of obfuscation in its penalty experiment; that does not
-establish faithfulness under stronger pressure.
+user report. The lab looked for actions disguised to evade the penalty grader and found no
+evidence of that behaviour. The grader never saw private reasoning, so this was not a test of
+whether a model would alter its reasoning trace under direct supervision.
 
 This is the dependency in [[Kaarel - A Task AGI RSI Plan]]: the proposed oversight strategy needs the written trace to correspond
 closely to the work that matters. Kaarel explicitly doubts how far that assumption holds.

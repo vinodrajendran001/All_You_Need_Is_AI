@@ -29,8 +29,9 @@ no test which we can run on a memory".
 
 The headline is a cost claim on an internal benchmark: "Supermemory achieving 94.3% accuracy at a
 fraction of frontier cost". Three frontier models score higher in the same chart. An appendix adds
-five public benchmarks run on the whole Supermemory system. Every figure is Supermemory's own, the
-base model is never named, and no result separates Learner-1 from the rest of the system.
+five public benchmarks run on the whole Supermemory system. The team measured its own system
+and used publicly available scores for competitors where available. It does not name the writer's
+base model or isolate Learner-1's contribution to these results.
 
 ## Key claims
 

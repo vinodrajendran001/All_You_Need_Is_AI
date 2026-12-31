@@ -28,9 +28,10 @@ audience" in mind. The capture has no byline; it is attributed to Lukas Schwab f
 4.1 run data, and he says his "point is to explain an interpretation of that data rather than to
 convince you Terminal-Bench's methodology is sound".
 
-The opening question: with $10 for a hard coding task, which model should you call? On single
-attempts, GPT-6.3 Astra (max) is best at that price. But Terminal-Bench 4.1 publishes five attempts
-per task, so pass@k, the probability that at least one of k attempts passes, can be computed up to
+The opening question: with $10 for a hard coding task, which model should you call? At an average
+model cost under $10 per task, GPT-6.3 Astra (max) leads on single attempts. Terminal-Bench 4.1
+publishes five attempts per task, so pass@k (the chance of at least one success in k attempts)
+can be estimated up to
 k=5. On that view, "The data suggests you should use Kimi K3.1 Pro… thrice." The essay explains why a
 modest pass@1 can win at higher k, how diversity might be raised, and why best-of-k is hard in
 practice: something has to pick the winning attempt.
@@ -114,7 +115,8 @@ any of this to pay: something must tell which attempt passed. [[Agentic Testing]
   Transferring it from OWE-Bench to Terminal-Bench is an assumption.
 - The prose names "GPT-6.3 Sol"; the charts label the model "GPT-6.2 Sol (max)". The mismatch is
   unresolved.
-- Costs are per-task benchmark costs. They omit the CPU, VM and review costs the essay itself raises.
+- The charts use mean model spend per task, not a cap on any one task. They omit the CPU, VM and
+  review costs the essay itself raises.
 - RL and temperature claims are relayed from papers; the statement about lab practice is inference.
 
 ## Affected pages

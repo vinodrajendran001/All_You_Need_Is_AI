@@ -278,10 +278,12 @@ bar yet. See [[AI Consciousness and Moral Patienthood]].
 
 ## Use an honest refusal as a control
 
-[[selviarora - A Model Denied Knowing the Answer]] classified trivia as known or unknown from repeated answers, then compared identical verbal
-denials. In one Llama model a probe distinguished the two groups. But removing a candidate direction
-also made the model more willing to guess on genuinely unknown questions. Scoring only recovered
-answers would have rewarded that side effect.
+[[selviarora - A Model Denied Knowing the Answer]] classified questions by how often Llama answered correctly. The experimenter supplied the
+same follow-up denial in every setting, even when the model had actually said yes. The groups
+differed in mean probe score. That is not a per-answer lie detector.
+
+Removing a candidate direction also made the model more willing to guess on questions it had
+missed in all five attempts. Scoring only recovered answers would have rewarded that side effect.
 
 The author refined the direction and tested new questions. Adding it did not reliably induce
 withholding, and the main results did not replicate on Qwen2.5-72B. The probe distinguishes

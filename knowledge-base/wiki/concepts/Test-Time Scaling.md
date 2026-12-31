@@ -377,7 +377,8 @@ sixteen. Easy problems approached saturation for both.
 
 [[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]] reanalyses five attempts on each of 66 Terminal-Bench 4.1 tasks. Kimi K3.1 Pro trailed GPT-6.3
 Astra on pass@1, yet failed every attempt on ten tasks versus seventeen for Astra. Kimi had more
-tasks on which another draw could help. Its estimated pass@3 was 80.76% at $9.88 per task.
+tasks on which another draw could help. Its estimated pass@3 was 80.76% at a mean model cost
+of $9.88 per task.
 
 That number asks whether the set contains a solution. An application normally returns one answer.
 Report how often the selector picks a passing candidate when one is present, then include its cost
@@ -422,9 +423,10 @@ deployment result.
   while deployed swarms run to hundreds or thousands. Its authors call this "the village problem" and do
   not know what generalises.
 - **Where is the ceiling for agentic work?** Tillman's clean evidence of extrapolation is on competition
-  math, and the frontier-model evidence is weak or contrary. No source here measures N, the ceiling, or
-  the slope on an agentic task. For frontier models, Tillman says outsiders cannot, because labs do not
-  publish how training compute is spread across tasks.
+  math, and the frontier-model evidence is weak or contrary. Schwab fits a retry curve from five
+  attempts per task on Terminal-Bench. That measures short-run gains, not the ceiling or the slope
+  beyond Tillman's training threshold N. Labs do not publish how training compute is spread across
+  tasks, so outsiders cannot locate N for those frontier models.
 - **When does thinking hurt a model that already knows the answer?** [[Xinming Tu - Compressing the World]] reports that Claude Fable 5.2 predicts the next residue of a protein from its PDB file best without thinking. On the 57 of 123 new-protein cases where Fable chose to think, its error rose from **3.9° to 23.0°**, while a model that did not know the answer was helped by thinking. Tu reads this as compressed knowledge and explicit reasoning interfering today, and expects future models to combine them. The result is from one task and a linked post the vault has not read, but it is a concrete case where extra test-time compute made accuracy much worse.
 
 ## Related pages

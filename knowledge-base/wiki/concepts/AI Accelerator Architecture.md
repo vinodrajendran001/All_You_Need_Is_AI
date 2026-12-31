@@ -347,8 +347,9 @@ the FPGA bullet in the current synthesis on four points.
 ## Which resource does a new accelerator multiply?
 
 [[Epoch AI - What Nvidia's Rubin Means for AI Compute Growth]] compares Rubin with GB300 per GPU. Peak FP8 rises by a factor of 3.5, HBM bandwidth by 2.4, and
-HBM capacity stays at 288 GB. A workload constrained by how many sequences fit on a device therefore
-gets no extra capacity from the change alone.
+HBM capacity stays at 288 GB. If weights, runtime overhead and bytes per sequence stay fixed,
+there is no extra space for resident sequences. That is a memory-budget inference, not a measured
+limit on concurrent requests.
 
 Epoch's rack comparison also depends on assumed purchase prices and counts rack power only. It shows
 better FP8 per dollar but less memory capacity per dollar. For a serving decision, first identify

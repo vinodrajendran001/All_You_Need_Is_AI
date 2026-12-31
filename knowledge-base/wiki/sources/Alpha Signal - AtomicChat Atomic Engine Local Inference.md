@@ -96,8 +96,9 @@ resident weight memory.
 
 ## Tensions / open questions
 
-- Every figure is project-published and unreplicated. The article lists sensitivity to "prompt
-  length, generation length, sampling settings, thermals, and backend versions."
+- The article relays the project's benchmarks without reporting an independent replication. It
+  lists sensitivity to "prompt length, generation length, sampling settings, thermals, and backend
+  versions."
 - The 122 tokens-per-second result comes with no quantization, context length, prompt or output
   length, or list of enabled features. The capture does not say which of the three techniques produced
   it, or which llama.cpp version served as the baseline.

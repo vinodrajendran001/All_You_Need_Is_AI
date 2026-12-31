@@ -66,10 +66,9 @@ Cloud Compute stack described above. See [[Generative User Interface]].
 
 ## An app developer separates experiments from shipping work
 
-[[Steve Troughton-Smith - End of an Era]] describes moving new side projects out of a hand-written Xcode workflow and using coding agents
-for Swift applications and emulation. The developer still works by hand on his production apps. His
-call for an agent-driven Xcode is a prediction about tooling, not an Apple announcement or evidence
-that the experiments could ship unchanged.
+[[Steve Troughton-Smith - End of an Era]] describes using agents to write Swift side projects that still build in Xcode. The developer
+calls the apps he shipped mostly hand-written. His call for an agent-driven Xcode is a prediction
+about tooling, not an Apple announcement or evidence that the experiments could ship unchanged.
 
 ## Evidence boundary
 

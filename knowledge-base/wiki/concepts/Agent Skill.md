@@ -453,8 +453,9 @@ agent every procedure at once. This is a selection hypothesis, not evidence for 
 
 [[Alpha Signal - Acumen Turns Coding Agents Into Skill Writers]] separates loading a skill from following it correctly. In the reported decoupler study, agents
 sometimes skipped a relevant description. Even after opening a one-shot draft, they could miss the
-required order of operations. Iteration raised mean loading from 45% to 85%. The test inputs were
-new, but the workflows were familiar.
+required order of operations. Mean loading rose from 45% to 85%. The report does not identify
+the starting condition, even though 45% also appears for one-shot Fable drafts. The test inputs
+were new, but the workflows were familiar.
 
 [[anomalyco - Bloodshot]] points to a filmmaking skill alongside a programmatic renderer and fast frame checks. The
 README documents a way to distribute guidance; it does not include the skill itself or report how

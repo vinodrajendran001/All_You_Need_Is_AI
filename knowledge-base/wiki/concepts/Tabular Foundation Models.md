@@ -54,15 +54,16 @@ recurring inference cost — applied to a non-LLM model class.
 
 ## Current synthesis
 
-**The defensible claim is phase-dependence, not replacement.** The single source the vault holds argues
-for a **dual stack**: use a TFM during prototyping, discovery, cold-start and fast-moving schemas, where
+**The defensible claim is phase-dependence, not replacement.**
+[[Alpha Signal - Why Tabular Foundation Models Are a Huge Unlock]] argues for a **dual stack**:
+use a TFM during prototyping, discovery, cold-start and fast-moving schemas, where
 the alternative is weeks of ETL and retraining per schema change; switch to a trained XGBoost-class model
 once the problem and schema stabilise and the workload becomes high-volume, millisecond-latency scoring.
 Named cases where a TFM does not fit: real-time card-fraud APIs and high-frequency trading.
 
-**Notably, accuracy is never the argument.** The source challenges gradient-boosted trees on *iteration
-speed*, and offers no benchmark comparison against them. Any claim that TFMs beat XGBoost on predictive
-quality is unsupported by anything in this vault.
+**The original argument concerns iteration speed.** The first article offers no benchmark against
+gradient-boosted trees. The later claims below do not establish an accuracy advantage over XGBoost
+on the same tabular tasks.
 
 **In an agent architecture a TFM is a tool, not a backbone.** An LLM plans, explains and routes; when a
 structured prediction is required it calls the TFM and consumes the result. This is an ordinary instance
@@ -133,12 +134,10 @@ using neighbouring series.
 
 ## Open questions
 
-- **Every quantitative claim here rests on one promotional newsletter.** TabICL's 500,000-sample /
-  500-feature envelope and its 10× speed advantage over TabPFNv2 are source-reported and untraced to
-  primary papers. The vault has no second source on this topic and no independent corroboration.
-  **Updated 2026-11-06:** a second Alpha Signal article now covers the topic, but it is from the same
-  publisher, relays vendor-reported results without benchmark names, and adds no independent
-  corroboration.
+- **Which results replicate independently?** All three articles come from Alpha Signal. The
+  November 6 addition widened the topic; the December 31 Graft report names forecasting benchmarks.
+  Neither tests the original TabICL claims of a 500,000-sample / 500-feature envelope and a 10×
+  speed advantage over TabPFNv2. A matched comparison would need the same tables and hardware.
 - **How do time-series and relational variants fail under distribution shift?** Timestral was
   pretrained first on synthetic sequences, and Kumo Relational is presented as a foundation model
   for relational databases in general; no source here tests either on data unlike its training mix.

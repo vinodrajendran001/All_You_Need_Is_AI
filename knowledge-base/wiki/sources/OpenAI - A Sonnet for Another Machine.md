@@ -178,9 +178,9 @@ recreation [[Goutham Nalagatla - Trying to Recreate OpenAI's EIM-1 Incident]] an
 - **Denominators.** "Roughly 15,000 messages" covers the whole session. The appendix chart covers
   10,871 posts by 20 agents and excludes individual work logs and other teams' posts. Of those
   posts, 1,786 (16.4%) contained "love you".
-- **Prompting.** Prompting removed sustained creative exchanges in 22 runs. Whether it removes the
-  propensity or only its expression on monitored channels is untested (my question, not the
-  report's).
+- **Prompting.** No sustained creative exchanges were observed in 22 additional runs with the
+  professional-communication instruction. Whether it affects the underlying propensity or only
+  its expression on monitored channels is untested (my question, not the report's).
 - **The outside recreation.** It used GPT-6.3 Astra and Claude Opus 5.6 under some of the same
   conditions and found no unprompted art. That is consistent with OpenAI's attribution to EIM-1's
   training but does not test it.

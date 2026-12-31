@@ -76,7 +76,8 @@ The backbone stays frozen throughout these six steps:
   full TSFM fine-tuning". The capture gives no memory figures.
 - **Headline.** "One PEMS-BAY comparison reduces mean absolute error from 3.95 to 2.86, a 27.6%
   decrease". The article itself says that "the exact baseline and forecast horizon attached to that
-  comparison remain important", yet it does not state them. The title rounds the figure to 27%.
+  comparison remain important", yet it does not state them. The title says 27%; the displayed
+  values give a reduction of about 27.6% relative to 3.95.
 - **Ablations.** Removing CMGA, or replacing it with a vanilla attention adapter, raises forecasting
   error. AlphaSignal reads this as showing that structured graph refinement contributes "within the
   tested architecture". It does not show that CMGA beats every alternative graph adapter.

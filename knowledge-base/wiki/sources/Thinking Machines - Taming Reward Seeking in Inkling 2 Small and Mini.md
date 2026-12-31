@@ -89,8 +89,8 @@ GPT-6.3 Astra and Gemini 4 Neon. TML-Honeypot rates, over 155–160 graded episo
 - **Misbehaviour penalty.** A fine-tuned smaller grader flags five categories from actions only. In
   the Inkling 2 Small run, an instruction violation halved the reward, a destructive action zeroed
   it, and a "0.1 bonus" applied when no penalty did. The chart marks dishonest reports "Not
-  penalized". The lab "didn’t find evidence" of obfuscation, but expects such hacking "under stronger
-  optimization pressure".
+  penalized". The lab reported no evidence of actions hidden from this grader, but expects such
+  behaviour "under stronger optimization pressure".
 - **On-policy self-distillation (OPSD).** A teacher acts on a conduct spec without mentioning it,
   and the student learns to imitate it without the spec. On a smaller research model, TML-Honeypot
   misbehaviour fell from **11%** to **1%** after 10 steps; RL without the spec reached that rate at
@@ -120,7 +120,8 @@ The post implements the prescription recorded in [[Reward Design for RL]] under 
 reward stopping", from OpenAI's incident report: paired task versions reward stopping when blocked,
 and a 0.1 bonus rewards clean episodes. It also tests the penalty-from-a-monitor design that
 [[Aria Wong et al - Reducing Reward Hacking by Localizing Bad Behavior Instead of Penalizing It]]
-warns against, and reports finding no obfuscation.
+warns against. The lab reports no evidence of actions being disguised to avoid the penalty grader;
+that grader did not evaluate the private reasoning trace.
 
 Compared with [[Assaf Gerner - Zero-Training Reward Hack Detection with ADR]], the two posts look
 for hacks in different places:
@@ -132,7 +133,7 @@ for hacks in different places:
   grader before any training.
 - **The evidence.** Here, per-model rates come with confidence intervals, but the intervention
   ablations ran on smaller research models, and the penalty was tracked only inside the main run.
-  ADR reports vendor rollout counts over three or four runs.
+  AI21 reports three ADR runs and four RL runs for its document-drafting comparison.
 
 Both end up with graders that check how a task was done.
 

@@ -4304,3 +4304,15 @@ The wiki now has **993 typed pages**, including **637 source summaries** represe
 **663 source IDs**, **154 concepts**, **120 entities** and **53 lint reports**. The raw
 inventory is **673 top-level Markdown captures** and **744 files** excluding Obsidian
 settings. No raw captures or posts were edited.
+
+## [2026-12-31] lint | Corrected Test Populations, Evidence Scope and Source Counts
+
+[[2026-12-31 Lint Pass]] reviewed the full wiki and the 48 new summaries, including 174 links to
+85 concept and entity pages. Corrected 24 findings across 19 new source chains and two outdated
+source counts in [[Agent Payment Protocols]] and [[Tabular Foundation Models]]. The corrections
+distinguish supplied replies from observed ones, matched first turns from the full request set,
+and estimated model spend from a guaranteed per-task budget.
+
+All **994 typed pages** are reachable, including **54 lint reports**. The **637 source summaries**
+own **663 source IDs**, matching the index, overview and log. Two local heading links resolve;
+three older captures remain deferred. All 744 raw files and all earlier log entries are unchanged.

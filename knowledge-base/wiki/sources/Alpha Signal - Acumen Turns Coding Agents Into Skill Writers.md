@@ -73,7 +73,7 @@ This is a secondhand report: [[Alpha Signal]]'s newsroom relays a paper about Ac
 
 ## Why it matters
 
-The study splits a skill's value into two measurable steps: being loaded, and being right once loaded. The one-shot results show both steps failing. Some models rarely opened the files, and loaded drafts still missed a required step order. The description acts as a retrieval key: if it does not match the task, the procedure is never read, however good it is. That is a measured version of the progressive-disclosure step described on [[Agent Skill]]. For [[Harness Optimization]], the writing model mattered a great deal: 93% against 62% on the same loop. The cost also sits in evaluating candidates, not in writing them. For [[Persistent Wiki]], the memory comparison is the first isolated result in the vault for a WikiSkill-style layer, and it is a null: lower point estimates at a higher cost, on one package.
+The study splits a skill's value into two measurable steps: being loaded, and being right once loaded. The one-shot results show both steps failing. Some models rarely opened the files, and loaded drafts still missed a required step order. The description acts as a retrieval key: a poor match can leave a useful procedure unread. That is a measured version of the progressive-disclosure step described on [[Agent Skill]]. For [[Harness Optimization]], the writing model mattered a great deal: 93% against 62% on the same loop. The cost also sits in evaluating candidates, not in writing them. For [[Persistent Wiki]], the memory comparison is the first isolated result in the vault for a WikiSkill-style layer, and it is a null: lower point estimates at a higher cost, on one package.
 
 ## Tensions / open questions
 

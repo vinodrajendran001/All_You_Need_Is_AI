@@ -414,7 +414,7 @@ a result for the parent at a lower bit width.
 gives no checkpoint size or controlled comparison.
 
 [[Otto Kekäläinen - Three Levels of AI Independence]] does name the model, Qwen4-35B-A3B, and reports about 10 tokens per second on a RISC-V board.
-His GPQA Diamond run with Q4_0 and high reasoning effort took a day. "Above 80%" is a lower bound;
+His GPQA Diamond run with `Q4_0` and `xhigh` reasoning took a day. "Above 80%" is a lower bound;
 it cannot be ranked against a precise score from a different harness.
 
 ## Related pages

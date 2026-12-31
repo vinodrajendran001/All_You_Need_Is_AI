@@ -48,7 +48,7 @@ if somewhat optimistic". Holding the revenue and product assumptions fixed, Epoc
   - Analysts put NVL72 racks at "$7.5 to $7.8 million, or over $100,000 per GPU", which "overstates
     costs" for most buyers. The GPU itself costs $55,000.
   - Epoch takes "roughly $75,000 in Nvidia compute revenue per Rubin GPU (likely between $65,000 and
-    $86,500)". $16 billion divided by $75,000 gives 210,000.
+    $86,500)". Epoch rounds $16 billion divided by $75,000 to roughly 210,000 GPUs.
 - Nvidia sells to intermediaries, so Rubins in final owners' hands by October 25 were "significantly
   lower than the 200,000 sold during the quarter".
 - Rubin was "less than 20% of the company's total data center revenue". Its volumes are "likely to grow
@@ -87,9 +87,9 @@ if somewhat optimistic". Holding the revenue and product assumptions fixed, Epoc
   results may understate the mature figure.
 - **Inference (InferenceX).** Rubin produced "2.2× to 4.8× as many tokens per GPU when serving
   DeepSeek-V4 Pro at 75 to 100 tokens per second per user". Footnote 19 derives this from per-TCO
-  advantages of 1.4× at 75 tps/user and 3.1× at 100 tps/user, multiplied by SemiAnalysis's TCO
-  estimates of $3.61 and $2.31 per GPU-hour. At 170 tps/user Rubin is ">60x better", read as "Rubin
-  makes a higher interactivity level viable".
+  advantages of 1.4× at 75 tps/user and 3.1× at 100 tps/user. Each is multiplied by the ratio of
+  SemiAnalysis's hourly costs per GPU: $3.61 for Rubin divided by $2.31 for GB300. At 170 tps/user
+  Rubin is ">60x better", read as "Rubin makes a higher interactivity level viable".
 - **IPI.** The index "equates the Rubin to around 2.2 GB300s", averaged from 1.8× to 6.9× between 50
   and 400 tokens/second/user. That is equal to "around 18 H200s and 50 H100s", but "only about 20%
   more IPI per dollar".

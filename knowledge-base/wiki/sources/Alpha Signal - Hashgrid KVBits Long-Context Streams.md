@@ -23,7 +23,7 @@ status: active
 
 This is a newsroom report by [[Alpha Signal]] on a research paper (arXiv 2612.40502v1). The claimant
 is the paper's author: "Lucian Bicsi of Hashgrid and the University of Bucharest proposes KVBits".
-AlphaSignal relays the paper's results and runs no tests of its own.
+AlphaSignal relays the paper's results and reports no tests of its own.
 
 KVBits is a Hugging Face cache backend. It compresses one token's post-RoPE keys and values from every
 layer into a single shared 2 KB int4 code. A fused Triton kernel attends directly on those codes. The

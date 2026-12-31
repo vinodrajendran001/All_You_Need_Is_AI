@@ -42,8 +42,8 @@ authorizes and retries with a credential; the server returns the resource plus a
 verification returns another 402 with a fresh challenge and a structured reason, not a 401, which
 keeps the failure inside the payment conversation instead of escalating it to authentication.
 
-Everything here is as described by a **secondary explainer**, not a protocol audit or production
-measurement. The article reports as specification properties that unpaid requests must not cause side
+The protocol account comes from a **secondary explainer**, not an audit or a production measurement.
+The article reports as specification properties that unpaid requests must not cause side
 effects, so a request that fails to pay cannot have already changed state, and that **a credential
 sent a second time is rejected**. Credentials remain **bearer instruments authorizing real money**,
 which is why the specification tells servers and intermediaries never to log them or echo them into
@@ -107,19 +107,15 @@ and commercial relationships behind the recommendation.
 
 ## Tensions and limits
 
-- The sole source is a **secondary explainer**, not a protocol audit or an independent measurement, so
-  every mechanism on this page is reported specification rather than observed behaviour.
+- The original source describes the protocol. [[Georgios Konstantopoulos - Introducing Nanocode 1.0]]
+  adds an implementer's account from a team close to the protocol. Neither independently verifies
+  the payment guarantees. Qiu discusses potential conflicts in recommendations, not MPP itself.
 - Adoption is small: **about 30,000 MPP transactions as of August 2026**, against a launch in March
   2026.
 - MPP defines **no refund flow at all** - unclaimed session reserve returns by itself, but money
   already claimed, and any one-off charge, has no defined path back.
 - Payment proves **control of a key, not customer identity**, so reputation, abuse prevention, and
   disputes are out of scope by construction rather than by omission.
-
-- The "sole source" limit above no longer holds strictly: a second source,
-  [[Georgios Konstantopoulos - Introducing Nanocode 1.0]], describes a harness integration of MPP.
-  It is a party close to the protocol, not an independent audit or measurement, so the mechanisms
-  remain reported rather than observed.
 
 ## Related pages
 

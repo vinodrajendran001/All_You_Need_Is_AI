@@ -21,7 +21,7 @@ status: active
 
 ## Summary
 
-This is a short product post on the exe.dev blog by Philip Zeyliger, and partly tongue-in-cheek. It opens: "The deterministic test lobby has taken us for fools". It introduces LazyCue, a browser-testing tool kept in the Shelley Git repository. A LazyCue test is plain English. An embedded agent turns it into cached browser steps. CI replays the cache. When a replay fails, the agent tries to repair the cache, and CI commits and pushes the repair. The post gives one example run with timings and a token cost. Otherwise it reports only the author's experience that "It works" and that cache churn has been minimal. It has no failure, heal-rate or false-pass data.
+This is a short product post on the exe.dev blog by Philip Zeyliger, and partly tongue-in-cheek. It opens: "The deterministic test lobby has taken us for fools". It introduces LazyCue, a browser-testing tool kept in the Shelley Git repository. A LazyCue test is plain English. An embedded agent turns it into cached browser steps. CI replays the cache. If replay fails, the agent tries to repair the cache. If the repair succeeds, LazyCue commits it and CI pushes the modified tree. The post gives one example run with timings and a token cost. Otherwise it reports only the author's experience that "It works" and that cache churn has been minimal. It has no failure, heal-rate or false-pass data.
 
 ## Key claims
 

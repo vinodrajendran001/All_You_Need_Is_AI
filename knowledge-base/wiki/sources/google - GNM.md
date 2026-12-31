@@ -95,7 +95,8 @@ framed as an ecosystem rather than a single checkpoint. Several of that page's f
   contributions.
 - **Deployability across runtimes.** The same shape models are offered in four numerical frameworks.
 - **A stack beyond the weights.** The perception part depends on a renderer, Mitsuba with Dr.Jit and
-  LLVM, plus `ffmpeg`. The license does not cover these, and they differ by platform.
+  LLVM, plus `ffmpeg`. These are runtime prerequisites installed separately, with different steps
+  per platform.
 
 It also shows that openness can arrive in stages. A technical report came first, in July. The fitting
 suite and a body-model preview followed in mid-December, and the roadmap promises more. What is "open"

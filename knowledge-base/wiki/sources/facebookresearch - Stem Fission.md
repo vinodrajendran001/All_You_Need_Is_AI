@@ -121,8 +121,7 @@ For [[Open Model Ecosystems]], the release does several things that page cares a
 - **It leaves speed to others.** The tuned kernels that would make inference fast are left to
   downstream users. Practical speed therefore depends on the ecosystem, not the release.
 - **It discloses a derivative.** It states that part of its weights derives from a third-party MIT
-  project. That is a derivative relationship disclosed in the license section rather than in model
-  metadata.
+  project. The derivative relationship is disclosed in the README's license section.
 
 For [[Neural Text-to-Speech]], the link is the watermark question. That page records that Google gives no
 evidence SynthID survives "re-recording, stem extraction or remixing". A freely licensed, locally runnable

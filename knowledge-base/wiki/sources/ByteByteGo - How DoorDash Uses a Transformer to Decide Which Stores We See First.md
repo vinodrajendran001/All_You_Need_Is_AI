@@ -94,8 +94,8 @@ The work described is on stage 2, whose predictions "provide the primary persona
 
 ### Fitting it into production
 
-- **Serving budget.** The model "had to run on its existing serving infrastructure", within strict limits
-  on processing time and compute.
+- **Serving budget.** The model "had to run on its existing serving infrastructure", within "strict limits
+  on processing time and computational cost".
 - **Embedding table.** With "millions of distinct store IDs", the store-ID embedding table was a
   surprisingly expensive part of the design.
   - Frequency-based hashing plus shared embedding tables "reduced the model from approximately 160

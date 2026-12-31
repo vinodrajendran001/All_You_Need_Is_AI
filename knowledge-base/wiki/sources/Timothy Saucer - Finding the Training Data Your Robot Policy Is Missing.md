@@ -148,9 +148,9 @@ Much of the post covers three measurement problems he found along the way:
 
 [[Robot Training Data]] records that generative augmentation "multiplies pixels, not actions" and that
 its vendor evidence had no policy-transfer results. This post supplies policy-level numbers for the
-fixed-action form of that idea. The gain comes from choosing *which* variants to train on, using the
-policy's own sensitivity, rather than from generating more of them. Twenty selected examples (800 frame
-samples) carry the result.
+fixed-action form of that idea. A small set carries the result: twenty examples (800 frame samples). On
+the hardest condition, random picks supplied most of the gain (5% to 58%), and choosing *which* variants
+to train on, by the policy's own sensitivity, added the rest (to 70%).
 
 It is also a case study in measurement hygiene. Each of the three problems would have skewed results
 silently:

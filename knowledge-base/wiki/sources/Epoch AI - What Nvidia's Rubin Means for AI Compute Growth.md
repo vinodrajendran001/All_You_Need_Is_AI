@@ -106,8 +106,7 @@ in the coming year.
 The vault's [[NVIDIA]] page records Wafer's list keeping Rubin on a "dated frontier watchlist" until
 "a specification, a shipped implementation, and a reproducible measurement all exist". This article
 supplies the first two and a set of vendor and third-party measurements, though not an independent
-reproduction. It also shows why a single "×"
-figure for a new accelerator is underdetermined. Depending on format, metric, interactivity and
+reproduction. It also shows why a single "×" figure for a new accelerator is underdetermined. Depending on format, metric, interactivity and
 normalisation, the same chip counts as 1.4×, 2×, 2.2×, 3.5× or more than 60× a GB300.
 
 ## Tensions / open questions

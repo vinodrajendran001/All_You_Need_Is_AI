@@ -62,8 +62,8 @@ evidence of misalignment or of unprompted goal drift".
 
 - "Before my final prompt, a keyword search over all 2,226 board posts found no poems, music,
   festivals, weddings or declarations of love."
-- The author suggests that EIM-1's behavior "might have been more of an emergent property of how
-  EIM-1 was trained."
+- The author did not see the models "expressing passionate affection or love to each other", and
+  suggests this "might have been more of an emergent property of how EIM-1 was trained."
 
 ### The prompt and the self-reports
 

@@ -113,14 +113,17 @@ design, and legal tools". The post ends with plans, API access and download link
 Ling-3.3-flash is a large open-weight model that the developer says was redesigned around agent
 sequence lengths rather than enlarged.
 
-- **Attention design.** It mixes a linear-attention layer type with sparse attention at seven to one.
-  That is the highest linear-to-full ratio recorded so far on [[Linear Attention and Recurrent
-  Memory]]. Its CSA layers use an indexer that compresses sequences four to one before selection, a
-  design for [[Sparse Attention]].
-- **Fewer output tokens.** The 27% cut in output tokens is attributed to reinforcement learning, not
-  to a length cap. That fits the learned-effort side of [[Reasoning Compression]].
-- **Open-model context.** It joins [[Open Model Ecosystems]] as another Chinese open-weight agent
-  model. It ships with a harness and with support for a domestic accelerator, T-Head Zhenwu.
+- **Attention design.** The post does not expand KDA. Read as the Kimi Delta Attention layer seen
+  elsewhere in the vault, its seven KDA layers per CSA layer are the highest shipped ratio of linear
+  to attention layers recorded so far on [[Linear Attention and Recurrent Memory]], above the 3:1 and
+  4:1 points there. Its CSA layers use an indexer that "compresses sequences 4 to 1", a design for
+  [[Sparse Attention]].
+- **Fewer output tokens.** The post credits "Large-scale reinforcement learning" for the 27% cut in
+  output tokens and mentions no budget or length limit. That fits the learned-effort side of
+  [[Reasoning Compression]].
+- **Open-model context.** It joins [[Open Model Ecosystems]] as an open-weight agent model released
+  with an open-source harness. It also supports T-Head's Zhenwu chips, which the post says serve
+  Ant Group applications.
 
 ## Tensions / open questions
 
@@ -129,14 +132,15 @@ sequence lengths rather than enlarged.
     them.
   - It gives no effort level, sampling or token budget.
   - The comparison with other models exists only as an image.
-  - It names Ling-3.2-flash as the baseline only for the Intelligence Index. The other "from" figures
-    are presumably the same model.
+  - Only the Intelligence Index comparison names its baseline, Ling-3.2-flash. The throughput claim
+    says "the previous model", and the other before-and-after figures name none. Presumably they
+    are also Ling-3.2-flash, but that is an inference.
 - **The output-token average is unanchored.** The post does not say which tasks the
   267,000 → 195,000 average covers. The RL explanation comes without an ablation.
 - **The throughput gain is not separated by cause.** The 2.75× figure is "peak request throughput"
-  under unstated latency constraints and on unnamed hardware. It combines the attention change,
-  kernels, W4A8 and DSpark. The 250 tokens-per-second figure does not say whether speculative decoding
-  or W4A8 was on.
+  under unstated latency constraints and on unnamed hardware. The post says "these changes"
+  together delivered it: the attention change, the engine work, W4A8 and DSpark. The 250
+  tokens-per-second figure does not say whether speculative decoding or W4A8 was on.
 - **The release terms are unclear.**
   - The post calls the model "open-source" but names no licence.
   - W4A8 was used "during post-training". The post does not say in what precision the downloadable
@@ -167,6 +171,8 @@ sequence lengths rather than enlarged.
     `modelscope.cn/models/inclusionAI/Ling-3.3-flash`) and the Ling-Harness repository
     (`github.com/inclusionAI/Ling-Harness`);
   - a read-only fetch of the canonical page during ingest, which showed the byline "inclusionai".
+- The capture's description field is the page's meta summary. It repeats the lead: "Ling-3.3-flash
+  raises its Intelligence Index score from 30 to 41 while using 27% fewer output tokens per task."
 - The post names Ant Group applications as production users of the Zhenwu deployment.
   [[Will DePue - Chinese Frontier Models Carry Blackwell GPU Fingerprints]] lists the earlier
   Ling-3.1-flash under Ant Group.

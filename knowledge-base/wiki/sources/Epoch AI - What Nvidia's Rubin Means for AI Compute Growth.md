@@ -28,11 +28,12 @@ Epoch's Inference Performance Index (IPI). No new measurement is reported.
 
 The article answers two questions. First, how many Rubin GPUs did Nvidia sell in its first quarter on
 sale? The estimate is roughly 200,000, "almost 1.8 million" H100-equivalents (H100e) in FP8 terms.
-Second, how much does one Rubin count for in practice? On paper it is 3.5 GB300s. Benchmarks and
-models give a lower, interactivity-dependent multiplier. The author concludes that "one Rubin is worth
+Second, how much does one Rubin count for in practice? The peak FP8 ratio is 3.5 GB300s. Benchmark
+ratios fall on either side of that value depending on the workload and required response speed.
+The author concludes that "one Rubin is worth
 roughly more than two GB300s for most practical purposes, and equating one to 3.5 GB300s is plausible
-if somewhat optimistic". That multiplier decides whether Nvidia's compute shipments grow 2× or 3.5×
-in the coming year.
+if somewhat optimistic". Holding the revenue and product assumptions fixed, Epoch projects 2× or
+3.5× growth in compute shipped between the July 2026 and July 2027 quarters.
 
 ## Key claims
 
@@ -114,8 +115,8 @@ normalisation, the same chip counts as 1.4×, 2×, 2.2×, 3.5× or more than 60�
 - The unit count stacks assumptions: the 20% networking share, analyst rack prices and the
   $65,000–$86,500 range. Revenue is "system-level", and Nvidia's fiscal quarters straddle two calendar
   quarters.
-- H100e here are spec-sheet FP8 equivalents. The practical multipliers (1.4×–2× MLPerf, 2.2× IPI,
-  2.2×–4.8× InferenceX) are all below the 3.5× used for the default.
+- H100e here are spec-sheet FP8 equivalents. MLPerf's 1.4×–2× and the IPI estimate of 2.2× are
+  below the 3.5× FP8 ratio to GB300. The 2.2×–4.8× InferenceX range spans it.
 - Interactivity decides the inference figure. "Blackwell and Rubin may have different economically
   optimal serving speeds", which the author calls "an empirical economic question" that "cannot be
   settled here".

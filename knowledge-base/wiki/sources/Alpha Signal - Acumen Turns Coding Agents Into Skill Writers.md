@@ -114,3 +114,4 @@ The study splits a skill's value into two measurable steps: being loaded, and be
 - [[Alpha Signal - How your agents can write and optimize their own skills]]
 - [[Uber Engineering - How Uber Evals 1 Million Agent Skill Invocations a Month]]
 - [[Drew Breunig - Can You Master a Tool You Can't Understand]]
+- [[anomalyco - Bloodshot]]

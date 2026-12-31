@@ -95,8 +95,8 @@ client accesses the storage service directly via its chunk API."
 
 ## Why it matters
 
-The vault's [[DeepSeek]] page says it "holds no first-party DeepSeek technical document". Its KV cache
-material arrived secondhand. [[Eric Zhang - Inference Routing]] says DeepSeek's DeepInfer engine "is
+Earlier accounts of [[DeepSeek]]'s cache reached the vault secondhand.
+[[Eric Zhang - Inference Routing]] says DeepSeek's DeepInfer engine "is
 known to solely keep KV cache in 3FS". [[Mehul Gupta - What is DeepSeek DeepInfer]] reports that the
 released DeepInfer repository lacks a complete KV cache system.
 
@@ -109,8 +109,8 @@ for days. It also publishes the client that talks to that tier.
 - The README never mentions DeepInfer. It confirms 3FS as a KV cache store in "our production LLM
   serving deployment", but not that DeepInfer is that engine, nor that the cache lives "solely" in 3FS.
   "alternative to DRAM-based caching" is suggestive, not a statement that no DRAM tier exists.
-- The KV Cache page reconciles Zhang and Gupta with the reading that "the 3FS cache layer is
-  unreleased". The storage-side KVCache client is now public on `vnext`. Whether the engine-side cache
+- One way to reconcile Zhang and Gupta was to suppose the 3FS cache layer was private.
+  The storage-side KVCache client is public on `vnext`. Whether the engine-side cache
   management that Gupta found missing is also public is not shown.
 - The hit rate is not defined (token or request level). The TTL figures are a lower bound. The models
   are DeepSeek-V4-Flash and V4-Pro, not the V4.1 checkpoints other vault sources discuss.

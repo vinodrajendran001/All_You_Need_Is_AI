@@ -189,3 +189,5 @@ Both end up with graders that check how a task was done.
 - [[Emergent Misalignment]]
 - [[Benchmark Optimization]]
 - [[Hugging Face]]
+- [[Alpha Signal - AtomicChat Atomic Engine Local Inference]]
+- [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]]

@@ -126,17 +126,15 @@ It is also a multi-agent design in which the roles separate generation from chec
 domain has the kind of definite test the vault associates with fast AI progress.
 
 The evaluation design is also a useful case for [[Benchmark Optimization]]. The post discloses that
-half the problems were picked from the subset the single-agent baseline found difficult. On the
-vault's reading, that choice lowers the baseline by construction, so "nearly doubling" it partly
-reflects how the test was built.
+half the problems were picked from the subset the single-agent baseline found difficult. A comparison
+on this set need not predict the difference on a representative sample of new problems.
 
 ## Tensions / open questions
 
 - **Small and first-party.** The benchmark has 20 problems, so the 95.0% top-1 figure rests on a
   single miss. The post reports no variance, repeated runs or confidence intervals.
-- **A selection effect favours the team.** Half the problems were chosen from those that "proved
-  difficult" for the single agent the team is compared against. *Vault reading:* this likely widens
-  the team-versus-single-agent gap. It does not explain the team's own 19 of 20.
+- **Selection effect.** The report does not quantify how much sampling by baseline difficulty
+  changed either score. Results by sampling group would help separate the two effects.
 - **No matched-compute control.** The post reports no token or time budget for the team or the
   baselines, and no single agent given the team's budget or restarted in fresh sessions. In
   [[Niccolò Zanichelli - Swarms Do Not Yet Raise the Roof]], such a restarted agent erased an apparent

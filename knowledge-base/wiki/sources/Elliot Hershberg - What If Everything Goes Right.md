@@ -218,3 +218,4 @@ over to drugs is exactly what the clinical bottleneck calls into question.
 - [[Ethan Mollick - Fable 5.2 and Jagged AGI]]
 - [[Sophie Kim - This Is The RSI Graph]]
 - [[Benjamin Todd - AI Isn't Only Getting Better at Maths and Coding]]
+- [[Annelies Gamble - What AI Needs Next]]

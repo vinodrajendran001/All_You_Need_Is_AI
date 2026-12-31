@@ -196,3 +196,4 @@ Inkling 2 Mini, matching Fermion's launch post. It gives Meta's Muse Wonder as G
 - [[Knowledge Distillation]]
 - [[Recursive Architectures]]
 - [[KV Cache]]
+- [[David Watkins - What a Robot Does with a Billion Tokens a Day]]

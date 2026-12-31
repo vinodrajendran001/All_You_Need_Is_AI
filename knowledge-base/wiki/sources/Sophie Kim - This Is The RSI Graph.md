@@ -211,3 +211,4 @@ replicate" and predicts that Claude will find them by itself.
 - [[SemiAnalysis]]
 - [[Scaling Laws]]
 - [[Automated AI Research]]
+- [[Jacob Pfau and David Africa - Business as Usual]]

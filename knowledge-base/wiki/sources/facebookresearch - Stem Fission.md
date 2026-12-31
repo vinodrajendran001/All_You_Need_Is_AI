@@ -173,3 +173,4 @@ untested in the vault.
 - [[Neural Text-to-Speech]]
 - [[Google DeepMind - Lyria 4 - Evolving Music Generation into Co-Production]]
 - [[Hugging Face]]
+- [[google - GNM]]

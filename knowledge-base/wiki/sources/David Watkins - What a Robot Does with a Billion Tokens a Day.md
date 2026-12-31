@@ -217,3 +217,4 @@ The essay connects four vault threads.
 - [[Ali Zahid Raja - Your Model Doesn't Have to Fit in Your GPU Anymore]]
 - [[Inference Efficiency Frontier]]
 - [[Timothy Saucer - Finding the Training Data Your Robot Policy Is Missing]]
+- [[Alpha Signal - Why 2027 Can Be the Breakout Year for Local AI]]

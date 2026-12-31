@@ -230,3 +230,4 @@ recreation [[Goutham Nalagatla - Trying to Recreate OpenAI's EIM-1 Incident]] an
 - [[Agent Security and Governance]]
 - [[Self-Replicating Agents]]
 - [[AI Consciousness and Moral Patienthood]]
+- [[Kaarel - A Task AGI RSI Plan]]

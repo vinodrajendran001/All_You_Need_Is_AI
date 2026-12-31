@@ -45,12 +45,9 @@ subscription pricing". Then "GPT-6.3 Astra hit like an atomic bomb in December",
 
 ### "But then, software started to break" (uncited)
 
-He describes a wave of "game decompiles/recompiles": native Switch games "like Tears of the Kingdom,
-on Macs and iPads", "A Grand Theft Auto V port for iPad", iOS running on Android phones, Switch and
-3DS, and macOS on Android tablets and Raspberry Pi. He adds that "FairPlay, the cornerstone of the App
-Store's encryption model, was suddenly trivial to defeat". None of this is sourced. His conclusion is
-that "very little, software-wise, was now impossible to the current generation of models, given
-enough time".
+He describes a wave of games and operating systems running on hardware they were not designed
+for. He gives no sources for this wider claim. His examples motivate his optimism about porting
+software, but they do not establish the completeness or maintainability of any port.
 
 ### Emulators booted from original firmware
 
@@ -137,8 +134,8 @@ Xcode.
   [[Epoch AI - Testing the Limits of Inference Scaling for Research Mathematics]] records GPT-6 Astra
   as "released September 3, 2026". His vague phrase may cover several releases, so the conflict is
   recorded, not resolved.
-- He does not discuss the legality of decompiling commercial games or defeating FairPlay, though he
-  calls the SimCity port unreleasable.
+- He calls the SimCity port unreleasable. A personal demonstration does not establish distribution
+  rights.
 - He picks Swift so that a human could read the code, yet says reading it is "inconsequential".
 - "Qwen 4" names a family, not a size. The Mac OS X port has no stated test or completeness.
 
@@ -179,3 +176,4 @@ Xcode.
 - [[Stratechery - AI Computers]]
 - [[Hugging Face - Welcome Qwen 4 - Cutting-Edge Intelligence On-Device]]
 - [[Sergey Tselovalnikov - Software Innovation from Removing Layers]]
+- [[naivefoal - Why Is Everyone Excited to Be Unemployed]]

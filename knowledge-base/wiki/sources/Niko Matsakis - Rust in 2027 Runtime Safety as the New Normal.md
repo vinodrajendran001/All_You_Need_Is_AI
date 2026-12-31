@@ -157,3 +157,5 @@ It also adds a first-person voice from Rust's design work to the vault's verific
 - [[Sergey Tselovalnikov - Software Innovation from Removing Layers]]
 - [[Cloudflare]]
 - [[Anthropic]]
+- [[Philip Zeyliger - Let Your Browser Tests Heal Themselves]]
+- [[David Jordan - Tools for Building a Golden Library for All of Mathematics]]

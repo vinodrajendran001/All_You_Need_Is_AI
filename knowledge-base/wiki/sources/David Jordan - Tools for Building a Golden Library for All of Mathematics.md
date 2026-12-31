@@ -33,7 +33,7 @@ The central argument is that recent AI-produced Lean proofs of famous results "t
 an essential challenge to formalizing mathematics writ large—getting the definitions right." His
 examples are Claude's formalization of a proof of Fermat's Last Theorem (FLT) and a Lean proof of
 the Riemann Hypothesis (RH) by Levent Alpöge, "a mathematician working at Anthropic". The Lean
-kernel checks proofs mechanically, but nothing mechanical checks that a definition or theorem
+kernel checks proofs mechanically. That check alone cannot tell whether a definition or theorem
 statement says what the source paper says.
 
 The post covers five things:
@@ -176,10 +176,10 @@ Orchestration adds more roles:
 
 ## Why it matters
 
-The post moves the trust question in AI mathematics from proofs to statements. A kernel-checked
-proof of the wrong statement certifies nothing. If the audit figures hold up, statement and
-definition errors are present in several prominent AI-generated Lean libraries, including the Lean
-FLT and RH proofs. The figures are not yet confirmed by humans.
+The post moves the trust question in AI mathematics from proofs to statements. A valid proof
+establishes the formal statement, even if the statement misses the intended claim. The audit
+tools flagged possible mismatches with the literature. The aggregate figures do not establish
+that any particular named theorem is wrong.
 
 The toolkit is a concrete design for checking fidelity at scale:
 
@@ -231,8 +231,8 @@ can miss.
   checked in
   [[Andrew V. Sutherland - Verification Files for Lean Proofs of Langlands Reciprocity for GLn]],
   which shows multi-kernel checking in practice.
-- **A related critique.** A separate Anthropic release of Claude-written cryptography notes with Lean
-  proofs drew a critique on the same theme: the proofs do not establish what the titles advertise.
+- **A related critique.** A review of a separate Anthropic release asks how closely titles match
+  the statements checked in Lean.
   See [[Symbolic Software - Making Sense of Anthropic's Crypto Dump]]. Neither post mentions the
   other.
 
@@ -278,3 +278,4 @@ can miss.
 - [[Ethan Mollick - Fable 5.2 and Jagged AGI]]
 - [[Reward Design for RL]]
 - [[LLM-as-a-Judge]]
+- [[Niko Matsakis - Rust in 2027 Runtime Safety as the New Normal]]

@@ -182,3 +182,4 @@ The measurements depended on traces he had kept; see [[Agent Observability]].
 - [[Addy Osmani - Audit your Agent files]]
 - [[@sitong - How to Influence Your Coworker’s Agents]]
 - [[Alpha Signal - Acumen Turns Coding Agents Into Skill Writers]]
+- [[Douwe Maan - Bitter Lesson-proof Primitives for Trustworthy Agents]]

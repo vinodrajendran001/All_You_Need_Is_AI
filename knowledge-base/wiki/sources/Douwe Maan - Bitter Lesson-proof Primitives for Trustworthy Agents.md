@@ -129,3 +129,4 @@ The essay moves the harness's lasting job from adding capabilities to keeping pr
 - [[Zezi Zeng et al. - Freehand - The Bitter Lesson Comes to Agent Harnesses]]
 - [[Dewan Ahmed - Sandboxes Are the New Permission Model]]
 - [[Ben Newton - How to Call an MCP Server From Your Backend With fetch]]
+- [[Drew Breunig - Can You Master a Tool You Can't Understand]]

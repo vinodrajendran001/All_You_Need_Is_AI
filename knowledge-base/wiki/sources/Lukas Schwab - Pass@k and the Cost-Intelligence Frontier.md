@@ -82,11 +82,11 @@ practice: something has to pick the winning attempt.
 
 ### The catch
 
-- **Oracles.** Every figure assumes a perfect selector; "Pass@k benchmarks don't predict how best-of-k
-  performs in practice because they assume a perfect oracle." Citing Cole et al.'s OWE-Bench, "Mercor
-  (Nov. 2026) measured that auto-oracle gain at 55% for long-horizon engineering work" ("52–57% for
-  every k from 2 to 8"). With that discount, Kimi's estimated k=5 score is 73.53% (chart label), and
-  "the multi-model $-Planner still dominates in theory".
+- **Selection.** Pass@k counts a success anywhere in the set. To turn that into the success rate
+  of a single submitted answer, a selector would have to identify a winner whenever one exists.
+  Schwab cites OWE-Bench for an automated selector that captured 55% of the possible gain on
+  long-horizon engineering work. Applying that fraction of the gain to a different benchmark gives
+  an estimated 73.53% for Kimi at k=5 (chart label), not an observed deployment result.
 - **Infrastructure.** The compute to scale includes "the conventional compute that hosts agents".
   "Harness engineering is a dismal science", but best-of-k harness work is "comparatively concrete".
 - **Benchmarks.** Copilot Fusion tops Terminal-Bench 4.1 in its new router category, and "outer
@@ -110,8 +110,8 @@ any of this to pay: something must tell which attempt passed. [[Agentic Testing]
   Terminal-Bench 4.0/4.1" and a third analysis calling the pattern "contamination". "You can discount
   this post's claims about specific models' effectiveness."
 - k-Planner and $-Planner are chosen and scored on the same 66 tasks, with n=5. Nothing is held out.
-- The 55% oracle discount comes from a different benchmark (long-horizon engineering on OWE-Bench) and
-  is applied to Terminal-Bench by assumption.
+- The 55% figure is a share of the improvement over one attempt, not a 55% reduction in the score.
+  Transferring it from OWE-Bench to Terminal-Bench is an assumption.
 - The prose names "GPT-6.3 Sol"; the charts label the model "GPT-6.2 Sol (max)". The mismatch is
   unresolved.
 - Costs are per-task benchmark costs. They omit the CPU, VM and review costs the essay itself raises.
@@ -157,3 +157,4 @@ any of this to pay: something must tell which attempt passed. [[Agentic Testing]
 - [[Hamel Husain and Antaripa Saha - Lies, Damned Lies, and AI Benchmarks]]
 - [[Alex Wang - What Objective Is Reasoning Solving]]
 - [[Replit - Free the Models - Harness Design at the Frontier]]
+- [[Philip Zeyliger - Let Your Browser Tests Heal Themselves]]

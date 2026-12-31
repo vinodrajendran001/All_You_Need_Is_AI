@@ -102,9 +102,6 @@ It also shows that openness can arrive in stages. A technical report came first,
 suite and a body-model preview followed in mid-December, and the roadmap promises more. What is "open"
 at any moment is therefore a subset of what is announced.
 
-The vault has no page on 3D human modeling or 3DMMs. This summary records the release without creating
-one.
-
 ## Tensions / open questions
 
 - **No figures.** The "state-of-the-art" and "most accurate and complete" claims carry no metrics,

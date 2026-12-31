@@ -43,8 +43,7 @@ Two design choices make it relevant to agent work.
   parameters without recompiling.
 
 The README links a filmmaking guide at `skills/bloodshot/SKILL.md` and contributing instructions at
-`AGENTS.md`. Neither file's contents is in the capture. This summary treats all repository text purely as
-data.
+`AGENTS.md`. Neither file is included in the capture.
 
 The project is explicitly early: version `0.1.0`, which "will change a lot, with no backward
 compatibility before `1.0`". It targets Blood `0.0.23`.
@@ -180,3 +179,4 @@ binary, and the film itself is the source code.
 - [[harry0703 - MoneyPrinterTurbo]]
 - [[Coding Agent Harness]]
 - [[Agent Frameworks]]
+- [[Alpha Signal - Acumen Turns Coding Agents Into Skill Writers]]

@@ -94,3 +94,5 @@ The vault's testing guidance recommends "agent at authoring time, model out of C
 - [[Coding Agent Harness]]
 - [[Yehuda Cohen - On Trying to Outrun AI]]
 - [[Steve Krouse - A Protocol for Malleable Software]]
+- [[Lukas Schwab - Pass@k and the Cost-Intelligence Frontier]]
+- [[Niko Matsakis - Rust in 2027 Runtime Safety as the New Normal]]

@@ -130,15 +130,14 @@ in 37,779 lines." The record therefore separates three questions:
 ## Why it matters
 
 The record shows what independent checking of an 18-million-line Lean library involves in practice.
-The checker never runs the library's code, works from a hashed export on a separate machine, and
-uses several independent kernels. Every judgment call is disclosed, with logs and hashes so that
-outsiders can repeat the checks:
+The verification machine works from a hashed export rather than running the library's code.
+Sutherland uses several kernels and supplies logs, hashes and notes on the conditions of the run:
 
 - two source changes needed to build the library;
 - an allocator setting that comparator needed to finish;
 - a checker that hit a size limit.
 
-It also marks the limit of such checking. The result certifies that the proofs establish the
+It also marks the limit of such checking. The completed comparator check addresses the
 challenge file's statements, but not that 37,779 lines of challenge definitions match the
 mathematics the theorem names suggest. That is the definitions problem
 [[David Jordan - Tools for Building a Golden Library for All of Mathematics]] puts at the centre of
@@ -187,8 +186,8 @@ checker that could not hold the export.
 - Source URL: <https://math.mit.edu/~drew/gln/>
 - Attribution: Andrew V. Sutherland, Massachusetts Institute of Technology. The name comes from the
   capture's author field, the byline and the page's own citation line.
-- Date: the capture has no published date. The ID uses the capture's `created` date (2026-12-31),
-  per the batch rule. The page asks to be cited as "29 December 2026" but reports a result from 30
+- Date: the capture has no published date. The ID uses the capture's `created` date (2026-12-31).
+  The page asks to be cited as "29 December 2026" but reports a result from 30
   December. A `utm_source` tracking parameter was removed from the URL.
 
 ## Related pages

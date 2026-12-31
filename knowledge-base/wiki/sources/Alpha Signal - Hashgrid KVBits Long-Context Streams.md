@@ -99,10 +99,9 @@ example. That makes the runtime-memory axis, which weight compression leaves ope
 
 ## Tensions / open questions
 
-- Units. The 2.01× and 5.25× figures are "Peak throughput gain" at very different batch sizes, and
-  the capture does not define throughput. If it means aggregate decode tokens per second, each of the
-  64 Qwen streams runs at roughly a tenth of a bf16 stream's speed at batch 3. That is reviewer
-  arithmetic (2.01 × 3 / 64 ≈ 0.09); the capture gives no per-stream speed at maximum batch.
+- **Units.** The 2.01× and 5.25× figures compare peak throughput at very different batch sizes.
+  The capture gives no per-stream speed at maximum batch. Only the matched-batch comparison
+  addresses how fast the same number of requests decode.
 - The takeaway says "losslessly", but the body supports only the narrower point that reordering adds
   no approximation beyond the learned codec. LongBench retention is 99.32% and 98.83%, not 100%.
 - Prefill latency "remains comparable to bf16", and prompts below roughly 3,000 tokens gain nothing.
@@ -149,3 +148,4 @@ example. That makes the runtime-memory axis, which weight compression leaves ope
 - [[Prateek Singh - KV Cache and TurboQuant]]
 - [[Alpha Signal - How DeepSeek Made a Bigger Model Cheaper to Run]]
 - [[Alpha Signal - AtomicChat Atomic Engine Local Inference]]
+- [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]]

@@ -83,10 +83,9 @@ evaluated separately, since one measures decoding speed and the other measures c
 
 ## Why it matters
 
-The vault's earlier local drafting reports gave no acceptance rates. This one reports acceptance and
-says how it decays. It also shows a drafter that borrows the target's loaded weights and KV cache
-rather than loading a second model. That matters because a separate drafter's memory comes out of the
-cache budget (see [[KV Cache]]).
+The report gives acceptance rates for some configurations and describes how they decline. Gemma's
+assistant shares the target's KV cache, whereas the Qwen example reuses a loaded model. Either
+choice can leave more room for context than loading a separate draft model (see [[KV Cache]]).
 
 The dense-versus-MoE gap puts numbers on a mechanism. Drafting pays when a target step is expensive
 relative to a draft step. A sparse model with about 3 billion active parameters per token gains
@@ -107,11 +106,11 @@ resident weight memory.
 - The vault describes TurboQuant as rotation, scalar quantization and QJL bias correction
   ([[Prateek Singh - KV Cache and TurboQuant]]). This capture names a Walsh-Hadamard rotation and
   Lloyd-Max for weights but never mentions QJL. Whether the fork implements that stage is not stated.
-- The capture attributes the model to AtomicChat ("its Inkling 2 Mini model") without saying who
-  trained it. The vault's [[Thinking Machines]] page records Inkling-2-Mini from
-  [[Nikhil - Playing with Inkling-2-Mini]], whose capture names no maker; the attribution there rests
-  on Tinker. Whether "its" means AtomicChat built the model or only packaged and benchmarked it is not
-  stated, so neither source settles who made it.
+- The wording "its Inkling 2 Mini model" is ambiguous. [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]]
+  describes training Mini. AtomicChat reports a runtime result; the article does not identify the
+  exact model build. The "AtomicChat 26B" comparison in
+  [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]] used a different machine and
+  runtime and does not establish that it tested the same weights.
 - SSD streaming "can reduce throughput when storage reads enter the critical path", and no throughput
   is reported for a streamed configuration. Because Atomic Engine is a fork, adopters must track its
   compatibility and update cadence relative to upstream llama.cpp.
@@ -153,3 +152,6 @@ resident weight memory.
 - [[Nikhil - Playing with Inkling-2-Mini]]
 - [[Alpha Signal - Three New Efficiency Playbooks for AI Agents on Local LLMs]]
 - [[Alpha Signal - Unsloth Runs DeepSeek Flash 1214 From SSD]]
+- [[Fermion Research - Neutrino-2 Frontier 26B Reasoning in 4.8 GB]]
+- [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]]
+- [[Alpha Signal - Hashgrid KVBits Long-Context Streams]]

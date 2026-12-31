@@ -158,9 +158,9 @@ public". SpacemiT does publish a user manual, a hardware design guide and refere
   - He does not name the GPQA harness.
   - His GPQA comparison with Claude Opus 4.1 gives no figure for Opus 4.1.
   - The 10 tokens a second has no prompt length, context or workload. The screenshot shows 11.2.
-- **The cause of the GPQA gap is unknown.** His "above 80%" sits below the 86.9% on Qwen's card and
-  the 87.1% Fermion measured with its own harness at 16-bit. The essay cannot say whether
-  quantization, the harness, the reasoning setting or chance accounts for the gap.
+- **The GPQA results cannot be ranked.** "Above 80%" is a lower bound, not an exact score. It
+  cannot establish a gap from the 86.9% on Qwen's card or the 87.1% Fermion measured at 16-bit.
+  The different harnesses and reasoning settings also prevent attributing a difference to quantization.
 - **How it fits is unexplained.** The post does not give the Q4_0 file size or say how the model fits
   beside the system in 32 GB of RAM.
   - Elsewhere, Fermion puts Qwen4 at "56.8B parameters in all".

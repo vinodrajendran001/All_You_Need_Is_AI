@@ -189,3 +189,4 @@ preliminary report, not the final report in [[OpenAI - A Sonnet for Another Mach
 - [[Recursive Self-Improvement]]
 - [[Multi-Agent Coordination]]
 - [[Automated AI Research]]
+- [[Sophie Kim - This Is The RSI Graph]]

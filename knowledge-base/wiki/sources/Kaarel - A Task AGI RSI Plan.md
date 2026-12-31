@@ -274,3 +274,4 @@ the plan itself and proposes a minimal precaution, preserving the weights.
 - [[Zvi Mowshowitz - AI R&D Is Accelerating Towards Potential RSI in 2027]]
 - [[Erik Hoel - Qualiaphobic Artificial Neural Networks]]
 - [[Agent Security and Governance]]
+- [[OpenAI - A Sonnet for Another Machine]]

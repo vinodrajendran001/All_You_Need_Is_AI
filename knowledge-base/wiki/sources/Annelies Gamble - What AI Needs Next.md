@@ -225,3 +225,4 @@ get: reliability must be paid for before revenue arrives.
 - [[Reward Design for RL]]
 - [[Google Cloud]]
 - [[Databricks]]
+- [[Elliot Hershberg - What If Everything Goes Right]]

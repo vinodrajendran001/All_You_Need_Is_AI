@@ -27,9 +27,10 @@ investment". He signs off calling it "this essay on the case for optimism about 
 investments for biology".
 
 He has done computational biology research since 2015 and has been "actively investing in startups
-at this intersection for over five years now". His firm is Amplify Bio, and he discloses ties to
-several companies he discusses. He calls himself "a pragmatic optimist". The essay's closing notes
-say "Not everything needs to be a massive research project. Today's essay was an example of this."
+at this intersection for over five years now". He has been "busy building Amplify Bio", and he
+discloses portfolio ties to several companies he discusses. He calls himself "a pragmatic
+optimist". The closing notes say "Not everything needs to be a massive research project. Today's
+essay was an example of this."
 
 The essay sets tech investors' enthusiasm against biotech's scepticism. It calls the gap "the
 biggest disconnect between these groups that I've ever seen". It then gives bear, base and bull
@@ -60,9 +61,9 @@ company announcements that are not in the vault.
 - **Life-sciences moves.** Over the past year, per the essay:
   - Anthropic acquired two startups, Coefficient Bio and Mithril Medicine;
   - it grew a life-sciences team and "established a wet lab";
-  - it announced "a novel enzyme system" and early results for "an antibody for food allergy",
-    developed with Divergence Labs. The essay notes: "Divergence is an Amplify Bio portfolio
-    company."
+  - it announced results such as "the discovery of a novel enzyme system" and "early results for an
+    antibody for food allergy developed in collaboration with Divergence Labs". The essay adds:
+    "Divergence is an Amplify Bio portfolio company."
 - **Dario's claim.** In the IPO roadshow video, Dario says "if today we look at things like cancer,
   Alzheimer's, heart disease, mental illness, these will be relics of the past in I think less than
   a decade."
@@ -70,53 +71,60 @@ company announcements that are not in the vault.
   - *Bear:* "Their biology efforts are just hype and marketing." The author calls this "incredibly
     unlikely", citing a report that biology is "one of Anthropic's biggest investment areas by
     headcount and resources".
-  - *Base:* it "could become one of the largest R&D efforts in all of the life sciences".
+  - *Base:* "they stick around and even keep growing". If they ramp up further, it "could become
+    one of the largest R&D efforts in all of the life sciences".
   - *Bull:* "Dario knows something we don't. Internal breakthroughs are making it clear that biology
     will be no different than math." He adds "Never say never!"
 
 ### The sceptics
 
-- Matt Gline, CEO of Roivant, said "biotech is a wood chipper that is built to ingest souls and shred
-  them."
-- Bruce Booth's metaphor is "indigestion". AI tools will speed up the output of "me-too drugs" rather
-  than cure the biggest diseases, so "Things might get *worse* before they get better."
+- Asked about Dario's claims at the STAT Summit, Matt Gline, the CEO of Roivant, said "biotech is a
+  wood chipper that is built to ingest souls and shred them."
+- Bruce Booth's metaphor is "indigestion": AI tools will speed up the output of "me-too drugs" rather
+  than cure the biggest diseases. The essay sums up: "Things might get *worse* before they get
+  better."
 
 ### Capital, Isomorphic and infrastructure (secondhand)
 
-- **Isomorphic Labs.** Its $5 billion Series C "reportedly priced at $50 billion", above the
-  market caps of Revolution Medicines (~$35 billion) and Hengrui (~$46 billion).
+- **Isomorphic Labs.** Its $5 billion Series C, co-led by Greenoaks and Sequoia Capital,
+  "reportedly priced at $50 billion". People "have been quick to point out" that this is higher than
+  the market caps of Revolution Medicines (~$35 billion) and Hengrui (~$46 billion).
   - *Bear:* it is "Calico-shaped".
   - *Base:* "Betting against Demis Hassabis is an unsettling proposition."
   - *Bull:* "solving all disease."
   - A footnote warns about time: a $150 billion valuation in fifteen years would mean "an
     underwhelming single-digit IRR".
 - **Infrastructure vendors.** "Having co-led the Seed round for Boltz", he cites its $110M Series A
-  and argues "Compute is a new research reagent like a sequencing kit." The bear case is that selling
-  tools into biopharma "remains a crappy business model".
+  and argues "Compute is a new research reagent like a sequencing kit." The bear case, citing Zach
+  Weinberg, is that "selling tools and software into biopharma remains a crappy business model".
 - **Coding as the template.** Investors are looking for markets "primed for the same type of boom"
   as AI coding. Cursor "grew from $100 million in revenue to $1 *billion* in revenue in only ten
   months".
 
 ### Pharma, one-person pipelines and frontier biology
 
-- **Lilly.** The base case follows Lilly CEO Dave Ricks, who posted:
+- **Lilly.** The base case follows Lilly CEO Dave Ricks. In posts embedded in the essay, he wrote:
   - "AI will help us conquer disease, but this will take time, effort and lots and lots of data that
     doesn't exist, yet."
-  - "The map of biology is still largely a blank page and randomized human proof is the long pole in
-    the tent. I am excited about the use of AI in our sector but progress will likely be steady and
-    incremental."
+  - Quoting a post that relayed Dario's "relics of the past" line: "I think that would be amazing
+    and I think it's not likely. The map of biology is still largely a blank page and randomized
+    human proof is the long pole in the tent. I am excited about the use of AI in our sector but
+    progress will likely be steady and incremental."
   - In the essay's words: "We won't magically cure some of the biggest diseases, but the technology
     is real and justifies the investment."
 - **Pipeline-in-a-Person.** The idea, coined by Cody Tranbarger, is that one operator, "+ a bunch of
   Claude (+ a stellar bench of part-time consultants)", might oversee a pipeline.
   - *Bear:* "virtual biotechs" have existed since the 2000s.
-  - *Base:* AI drives "a *qualitative* difference in efficiency".
+  - *Base:* AI drives "a *qualitative* difference in efficiency". Citing the "jagged frontier", he
+    finds running a virtual biotech "a lot like coding".
   - *Bull:* "a bit tricky", because faster virtual companies could flood the market with
     undifferentiated drugs.
 - **Frontier digital biology.** These companies build "proprietary assays, data, and AI models".
   - His example from "our portfolio at Amplify Bio" is Waypoint Bio, "who we were proud to partner
-    with". It aims at "out-of-distribution medicines", because "AI models are fundamentally grounded
-    in the distribution of the training data they're exposed to."
+    with". Its spatial pooled screening data let it build what its CEO, Xinchen Wang, calls
+    "out-of-distribution medicines". The rationale: "AI models are fundamentally grounded in the
+    distribution of the training data they're exposed to." The essay calls the resulting
+    preclinical data "stunning".
   - *Bear:* "All of the new designs look great at the bench before tanking in the clinic."
   - His own view: "I'm not 'of the view that it all works' here. Biology is unforgiving. But the base
     case is that *some* of these new ideas work."

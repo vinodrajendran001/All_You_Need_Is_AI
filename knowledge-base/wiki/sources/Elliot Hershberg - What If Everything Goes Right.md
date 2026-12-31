@@ -23,8 +23,7 @@ status: active
 This is an investor's optimistic opinion essay from Elliot Hershberg's newsletter, The Century of
 Biology. He describes it as "my attempt to synthesize some of the latest developments in AI for
 biology, and to consider what the best-case scenario looks like for all of this new activity and
-investment". He signs off calling it "this essay on the case for optimism about the surge in AI
-investments for biology".
+investment".
 
 He has done computational biology research since 2015 and has been "actively investing in startups
 at this intersection for over five years now". He has been "busy building Amplify Bio", and he
@@ -44,8 +43,7 @@ cases for six bets:
 - "frontier digital biology" startups.
 
 It ends with three outlooks: a bubble, pragmatic optimism, and an "AGI-pilled" view that "biology
-isn't different from math". Nearly every figure in the essay is relayed from news reports, posts or
-company announcements that are not in the vault.
+isn't different from math".
 
 ## Key claims
 
@@ -97,19 +95,15 @@ company announcements that are not in the vault.
 - **Infrastructure vendors.** "Having co-led the Seed round for Boltz", he cites its $110M Series A
   and argues "Compute is a new research reagent like a sequencing kit." The bear case, citing Zach
   Weinberg, is that "selling tools and software into biopharma remains a crappy business model".
-- **Coding as the template.** Investors are looking for markets "primed for the same type of boom"
-  as AI coding. Cursor "grew from $100 million in revenue to $1 *billion* in revenue in only ten
-  months".
 
 ### Pharma, one-person pipelines and frontier biology
 
 - **Lilly.** The base case follows Lilly CEO Dave Ricks. In posts embedded in the essay, he wrote:
   - "AI will help us conquer disease, but this will take time, effort and lots and lots of data that
     doesn't exist, yet."
-  - Quoting a post that relayed Dario's "relics of the past" line: "I think that would be amazing
-    and I think it's not likely. The map of biology is still largely a blank page and randomized
-    human proof is the long pole in the tent. I am excited about the use of AI in our sector but
-    progress will likely be steady and incremental."
+  - "The map of biology is still largely a blank page and randomized human proof is the long pole in
+    the tent. I am excited about the use of AI in our sector but progress will likely be steady and
+    incremental." This replied to a post relaying Dario's "relics of the past" claim.
   - In the essay's words: "We won't magically cure some of the biggest diseases, but the technology
     is real and justifies the investment."
 - **Pipeline-in-a-Person.** The idea, coined by Cody Tranbarger, is that one operator, "+ a bunch of
@@ -119,12 +113,12 @@ company announcements that are not in the vault.
     finds running a virtual biotech "a lot like coding".
   - *Bull:* "a bit tricky", because faster virtual companies could flood the market with
     undifferentiated drugs.
-- **Frontier digital biology.** These companies build "proprietary assays, data, and AI models".
-  - His example from "our portfolio at Amplify Bio" is Waypoint Bio, "who we were proud to partner
-    with". Its spatial pooled screening data let it build what its CEO, Xinchen Wang, calls
-    "out-of-distribution medicines". The rationale: "AI models are fundamentally grounded in the
-    distribution of the training data they're exposed to." The essay calls the resulting
-    preclinical data "stunning".
+- **Frontier digital biology.** In "our portfolio at Amplify Bio", he says, most companies develop
+  "proprietary assays, data, and AI models".
+  - His example is Waypoint Bio, "who we were proud to partner with". Its spatial pooled screening
+    data let it build what its CEO, Xinchen Wang, calls "out-of-distribution medicines". The
+    rationale: "AI models are fundamentally grounded in the distribution of the training data
+    they're exposed to."
   - *Bear:* "All of the new designs look great at the bench before tanking in the clinic."
   - His own view: "I'm not 'of the view that it all works' here. Biology is unforgiving. But the base
     case is that *some* of these new ideas work."
@@ -156,10 +150,9 @@ Its data argument matches the vault's existing sources (*vault reading*):
 - Waypoint's "out-of-distribution medicines" echoes [[Xinming Tu - Compressing the World]], which
   argues that compressing data "can only find what is in the data".
 
-The essay is also the vault's only source on a reported Anthropic biomedicine programme. It covers
-acquisitions, a wet lab, results and a CEO claim that major diseases will be "relics of the past" in
-under a decade. Before it, the vault mentioned an Anthropic IPO only in passing (*vault reading*):
-Mollick's "likely IPO" in [[Ethan Mollick - Fable 5.2 and Jagged AGI]], and a URL slug noted in
+It is also the vault's only source on a reported Anthropic biomedicine programme (*vault reading*).
+Before it, the vault mentioned an Anthropic IPO only in passing: Mollick's "likely IPO" in
+[[Ethan Mollick - Fable 5.2 and Jagged AGI]], and a URL slug noted in
 [[Sophie Kim - This Is The RSI Graph]]. The AGI-pilled view, that biology will follow mathematics,
 ties the essay to [[AI for Mathematical Discovery]]. Whether the speed of AI mathematics carries
 over to drugs is exactly what the clinical bottleneck calls into question.
@@ -173,27 +166,23 @@ over to drugs is exactly what the clinical bottleneck calls into question.
   "the case for optimism" about this investment surge is not neutral. He discloses that:
   - Divergence Labs, Anthropic's food-allergy antibody partner, is a portfolio company;
   - he co-led Boltz's Seed round;
-  - Waypoint Bio is in "our portfolio".
+  - his firm was "proud to partner with" Waypoint Bio.
 - **Speculative framing.** Two bull cases end with "Never say never!". No case gets a numerical
   probability; the likelihood words are qualitative, such as "incredibly unlikely" for the Anthropic
   bear case. They are scenarios, not forecasts.
 - **Unsupported asides.** "AI has basically solved coding" is asserted, with only coding startups'
-  revenue growth as support. The essay also says AI "can be used to solve some of the biggest open
-  problems in mathematics". It links a Guardian article whose address refers to an Anthropic
-  Riemann-hypothesis result, but the text names no result. That article is not in the vault. The
-  vault's other reports are in the Riemann Hypothesis row of [[AI for Mathematical Discovery]], and
-  [[David Jordan - Tools for Building a Golden Library for All of Mathematics]] mentions the Lean
-  proof.
+  revenue growth as support. A link on solving "some of the biggest open problems in mathematics"
+  goes to a Guardian article whose address refers to an Anthropic Riemann-hypothesis result. The
+  text names no result, and the article is not in the vault. For the vault's other reports, see the
+  Riemann Hypothesis row of [[AI for Mathematical Discovery]].
 - **Third-hand forecasts.** A footnote quotes Mackenzie Morehead: "Within a year we'll likely have
-  AGI." Morehead adds that "Anthropic's internal modeling now projects models smarter than today's
-  frontier models by the same amount as today's are relative to GPT-2". The link is to an Anthropic
-  working paper whose address names recursive self-improvement (see [[Recursive Self-Improvement]]).
-  The author says this "underlies some of Dario's extreme enthusiasm". Both are relayed, not
-  evidenced.
+  AGI." Morehead cites Anthropic's internal modeling, linking a working paper whose address names
+  recursive self-improvement (see [[Recursive Self-Improvement]]). The author says this "underlies
+  some of Dario's extreme enthusiasm". None of it is evidenced here.
 - **Opposite answers to the same question.** The sceptics and the bull case answer it differently:
   can AI-designed drugs that "look great at the bench" survive the clinic? [[AI Drug Discovery]]
   records no clinical outcome from its sources. Ricks's reply to a post relaying Dario's "less than
-  a decade" was "I think that would be amazing and I think it's not likely."
+  a decade" began "I think that would be amazing and I think it's not likely."
 
 ## Affected pages
 

@@ -89,12 +89,12 @@ Her remedy is three freedoms users should demand before trusting a provider: to 
 
 ## Tensions / open questions
 
-- She has a commercial stake. Imbue Studio is her product, and her footnotes say so: she uses Claude and Codex from inside Studio, and leaving is easy, "Speaking from inside Imbue, that's a little stressful!" Her acknowledgments add: "It is hard to speak (or even think) against one's incentives". Her description of Studio's protection is a design intent ("intended"), and she concedes data still reaches outside model providers.
+- She has a commercial stake. Imbue Studio is her product, and her footnotes say so: she uses Claude and Codex from inside Studio, and of building products that make leaving easy she writes, "Speaking from inside Imbue, that's a little stressful!" Her acknowledgments add: "It is hard to speak (or even think) against one's incentives". Her description of Studio's protection is a design intent ("intended"), and she concedes data still reaches outside model providers.
 - The two Muse footnotes describe the confidential option differently: "only available to a select few paying subscribers" in one, "Muse now offers" in the other. Both link the same Meta help page. The vault does not resolve the difference.
 - The manipulation figure, the jury claim, the Altman goal, Instinct's commission plan and OpenAI's statement about fees are all relayed from sources the vault has not captured. The commission figure is explicitly not a committed rate.
-- Her claim that labs hide chains of thought "so competitors can’t copy it" matches the commercial motive recorded in [[Reasoning Trace Privacy]]. The vault's safety pages give other reasons for hiding traces as well.
+- Her claim that labs hide chains of thought "so competitors can’t copy it" matches the commercial motive recorded in [[Reasoning Trace Privacy]], which also records a safety motive for withholding traces.
 - A spending cap and a conflict of interest are different risks. Nothing in this essay tests whether any shipped agent actually steers purchases.
-- Her own objection is unresolved: users may not choose products for these freedoms, and lock-in may grow faster.
+- The objection she relays from Michael Nielsen stays open: most people may not pick products for these freedoms, and the company that hides its export button may grow faster.
 
 ## Affected pages
 

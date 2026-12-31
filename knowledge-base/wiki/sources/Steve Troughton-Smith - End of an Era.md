@@ -43,7 +43,7 @@ daily workhorse model, as it went a long way with the usage quotas on the lower 
 subscription pricing". Then "GPT-6.3 Astra hit like an atomic bomb in December", which he calls
 "OpenAI's first killer model offering for game dev".
 
-### "Software started to break" (uncited)
+### "But then, software started to break" (uncited)
 
 He describes a wave of "game decompiles/recompiles": native Switch games "like Tears of the Kingdom,
 on Macs and iPads", "A Grand Theft Auto V port for iPad", iOS running on Android phones, Switch and
@@ -122,11 +122,12 @@ App Store categories, and anything he open-sources "is just going straight into 
 
 For [[Legacy Code Modernization with AI Agents]] this is the hobbyist end of "recovered behavior
 becomes the specification": firmware images and a decompiled binary stand in for missing source.
-Unlike REA's showcases, though, no comparison harness is described, so "1:1" and "boots" rest on his
-own judgement. For [[AI-Native Software Development Lifecycle]] it is the extreme case of small
-projects that drop human code reading, with the risk line drawn by the author: production apps stay
-hand-written. It adds one heavy user's view of the [[OpenAI]] GPT-6 line and of [[Qwen]] running
-locally. It is also a second 2026 essay predicting upheaval for [[Apple]]'s iPad and Xcode.
+Unlike REA's showcases, though, no comparison harness is described, so claims such as "1:1" and
+"boot iOS 6" rest on his own judgement. For [[AI-Native Software Development Lifecycle]] it is the
+extreme case of small projects that drop human code reading, with the risk line drawn by the author:
+production apps stay hand-written. It adds one heavy user's view of the [[OpenAI]] GPT-6 line and of
+[[Qwen]] running locally. It is also a second 2026 essay predicting upheaval for [[Apple]]'s iPad and
+Xcode.
 
 ## Tensions / open questions
 

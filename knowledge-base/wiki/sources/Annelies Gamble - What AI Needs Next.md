@@ -25,7 +25,7 @@ status: active
 
 This is a year-end newsletter essay from Mixture of Experts by Annelies Gamble, described as "Seven reflections after a year of speaking to a mixture of experts." It is built mostly from short quotes taken from her own interviews over the year, plus four chart captions and her own forecasts for 2027. It runs no study of its own.
 
-Its thesis is in the closing section: "Right now, the models are ahead of everything around them. Checking their work, reorganizing companies, deploying AI in the physical world, building power, and patching new security threats all move slower than the models improve." The seven sections cover seven bottlenecks:
+Its thesis is in the closing section: "Right now, the models are ahead of everything around them. Checking their work, reorganizing companies, deploying AI in the physical world, building power, and patching new security threats all move slower than the models improve." The seven numbered sections name what she thinks AI needs next:
 
 1. more efficient learning;
 2. faster verification;
@@ -46,14 +46,14 @@ Several of its factual claims are unsourced or secondhand. The Erdős-problem co
 - "AI solved or disproved more than a dozen open Erdős problems but still can’t reliably fold laundry." She frames this as Moravec's paradox.
 - A chart caption: "Every math benchmark built to stump AI has been solved in turn, each faster than the last. The newest one, made of open Erdős problems, started 2026 at zero and is already above a third." Its only source line is epoch.ai/benchmarks.
 - Yann LeCun: "We’re never going to get to human-level AI by just training on text". His alternative is JEPA, which predicts in an abstract representation rather than pixels.
-- Adam Marblestone thinks the missing piece is the objective rather than the architecture: the field "has neglected the role of specific reward functions".
+- Adam Marblestone thinks the missing piece is the objective rather than the architecture. On the Dwarkesh Patel podcast he argued that the field "has neglected the role of specific reward functions".
 - Greg Kamradt of the ARC Prize Foundation: "Once AI is able to learn at the efficiency of a human, then we have AGI".
 
 ### 2. Verification
 
-- Her forecast: progress in more fields "is going to suddenly start flipping in the way coding did a couple years ago and math did this year". In biology it will be "bottlenecked by downstream verification, which depends on things AI doesn’t directly impact, like experimental capacity and, for clinical applications, regulatory review".
+- Her forecast: progress in more fields "is going to suddenly start flipping in the way coding did a couple years ago and math did this year". In fields like biology, she expects it to be "bottlenecked by downstream verification, which depends on things AI doesn’t directly impact, like experimental capacity and, for clinical applications, regulatory review".
 - In September, Google, Google DeepMind and MIT FutureTech published "AI in Science: Early Insights". Its co-lead Mihai Codreanu told her: "Even if models get very good, we’ll still need humans to validate them". The caption reports: "Among surveyed scientists, 44% report that their main bottleneck has moved downstream, and 41% report a growing backlog of untested hypotheses. Among those saving time with AI, nearly half spend more than a quarter of that saved time verifying its outputs."
-- Tim Shi, co-founder of Recursive, explains why it starts with AI research, "where experiments run on computers and scale with compute". Elsewhere, "validation is expensive and you have to pick and choose which idea to validate." He wants many directions, "That’s why you want to simulate a community of scientists", but more freedom makes evaluation harder. He concludes that "defining [a grading] rubric is going to be the key component of RSI."
+- The author gives this as one reason Recursive is starting with AI research, "where experiments run on computers and scale with compute". Its co-founder Tim Shi told her that in fields like biology or physics, "validation is expensive and you have to pick and choose which idea to validate." He wants many directions: "That’s why you want to simulate a community of scientists". In her words, giving agents more freedom to experiment makes evaluation harder, which is why Shi believes that "defining [a grading] rubric is going to be the key component of RSI."
 - Anna Marie Wagner of Transfyr describes a serial-dilution exercise in which most participants, "including experienced scientists, miss a 5% window for accuracy and precision". Her example of what goes wrong: "we would get data sets where the model was better at recognizing what lab did an experiment than what the experiment was designed to measure in the first place."
 
 ### 3. Organisations

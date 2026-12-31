@@ -37,7 +37,7 @@ Its thesis is in the closing section: "Right now, the models are ahead of everyt
 
 She ends on optimism about the companies that will be built in these slower areas.
 
-Several of its factual claims are unsourced or secondhand. The Erdős-problem counts come with a chart caption that cites only epoch.ai/benchmarks and does not name the benchmark. The survey percentages are in an image caption from a report the vault has not captured. The robotics model "GPT-Ada" appears only as what unnamed researchers told her. An author's note says "An LLM was used for light copy editing only (spelling, grammar, and clarity)."
+Several of its factual claims are unsourced or secondhand. The claim about "more than a dozen" Erdős problems has no source, and the chart caption beside it cites only epoch.ai/benchmarks without naming the benchmark. The survey percentages are in an image caption from a report the vault has not captured. The claim about "GPT-Ada" for robotics rests only on what unnamed researchers told her. An author's note says "An LLM was used for light copy editing only (spelling, grammar, and clarity)."
 
 ## Key claims
 
@@ -58,7 +58,7 @@ Several of its factual claims are unsourced or secondhand. The Erdős-problem co
 
 ### 3. Organisations
 
-- In Pablo Lubroth's interview of Jack Scannell, Scannell cites an analogy from David Shaywitz: decades after electric power arrived, many factories kept layouts built for steam, "simply bolted on the electric motor, and saw almost no improvement" until they redesigned the whole floor. Her application: "We’ve invented the AI equivalent of the electric motor, but we’re still bolting it onto layouts built for steam."
+- In Pablo Lubroth's interview of Jack Scannell, Scannell references an analogy from David Shaywitz to the early electrification of factories. As she retells it, many factories kept their steam-era layouts for decades, "simply bolted on the electric motor, and saw almost no improvement" until they redesigned the whole floor. Her application: "We’ve invented the AI equivalent of the electric motor, but we’re still bolting it onto layouts built for steam."
 - Praveen Rao (Google Cloud) describes a progression toward "systems of action". He calls the arrangement "a contract between the AI tool and the systems of record that’s providing this input", and says "You empower your people to have the kill switch".
 - Shiv Trisal (Databricks) calls the people who bridge disparate systems "human middleware". He warns: "Your productivity actually drops before it goes back up", and asks "The question is how many places in the organization can you afford that to happen?"
 - John Hart (MIT) says good-enough tools exist for many workflow steps, "but I don’t know if we’re fully absorbing that potential yet". He now thinks of workflows "decomposed into the different operations represented by tailored models and agents, and orchestrated at scale".
@@ -98,7 +98,7 @@ The essay collects, in one place, practitioners' accounts of where AI's gains st
 
 - The Erdős claims are unattributed. "More than a dozen" problems solved or disproved is a year-level claim with no list. The caption's benchmark is unnamed. The vault's Epoch material describes FrontierMath Erdős (68 problems) and an experiment that solved six problems with no prior published solution. Whether the caption's benchmark is FrontierMath Erdős is not established, so the figures should not be combined.
 - The survey percentages come from an image caption. The report itself is not captured, so sample size and question wording are unknown.
-- GPT-Ada appears nowhere else in the vault; the only claim about it is relayed from unnamed researchers.
+- GPT-Ada is not described on any vault page. Its only other appearance is in the raw capture behind [[Geby Jaff - A Language Model Built by Hand]], as the model that Codex agents ran there. The claim about its value for robotics is relayed from unnamed researchers.
 - Tim Shi's claim that a grading rubric is "going to be the key component of RSI" is a founder's view, reported from an interview, not a result. It bears on the [[Recursive Self-Improvement]] question of what evaluation signal is strong enough for automated research loops.
 - The CVE caption counts published flaws, not breaches. The breach forecast is her opinion.
 - Hart's decomposition into tailored models and agents, and Trisal's productivity dip, are interview remarks, not measured outcomes.

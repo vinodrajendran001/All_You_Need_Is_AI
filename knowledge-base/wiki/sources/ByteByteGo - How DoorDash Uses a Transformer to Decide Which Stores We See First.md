@@ -147,9 +147,10 @@ the downstream multi-task architecture stays in place:
 - learned buckets instead of raw values;
 - attribution across the whole app instead of only the homepage.
 
-It also shows that adding a Transformer to a high-traffic ranker is largely a systems problem. The
-expensive part was the store embedding table, not the attention layers, and compressing it went with
-better offline quality.
+In the vault's reading, it also shows how much of adding a Transformer to a high-traffic ranker is
+systems work, under "strict limits on processing time and computational cost". A "surprisingly
+expensive part of the architecture" was the store embedding table, and compressing it went with better
+offline quality.
 
 For the [[ByteByteGo]] relay pattern, the article reports a quantified comparison against a baseline:
 offline AUC relative to the previous ranker. The figures are DoorDash's, though, and the online result

@@ -61,8 +61,8 @@ scripts replacing manual server setup and CI replacing manual builds.
 "You should not automate something the first time you do it." Doing it "by hand 3 or 4 times" surfaces
 the real-world details a plan misses. His examples: one API returns dates in a different timezone, "A
 folder sometimes has spaces.", and "A server takes 10 seconds to flush the cache before a check
-passes." Automating too early "just turn[s] a vague process into a fast way to produce broken output".
-Once the surprises stop, "write the script, wire the hook, or hand the routine to an agent."
+passes." Automating too early means "you just turn a vague process into a fast way to produce broken
+output". Once the surprises stop, "write the script, wire the hook, or hand the routine to an agent."
 
 ### Know where to stop
 
@@ -84,16 +84,16 @@ cases. For [[Agent Security and Governance]] it states an approval rule in plain
 reversibility: discardable output runs unattended, while money, customer email and live data without
 rollback need "a human gate". That matches the reversibility logic already on the page, but as one
 practitioner's rule with no enforcement mechanism. Its "stays quiet" line also matches the advice in
-[[William Hu - Building Always-On Agents]] to "start quiet" with background agents.
+[[William Hu - Building Always-On Agents]] that an always-on agent should "start quiet".
 
 ## Tensions / open questions
 
 - The arithmetic is illustrative ("eighty times", "almost seven hours"), and the 10-minute script and
   "10x more often" figures are personal estimates.
-- Cheaper automation shifts cost to review and maintenance. The essay's answer is the person who
-  "checks its output", but it gives no estimate of that checking time.
-- "Do it by hand first" pulls against the "3 times in a week" trigger only mildly, since both wait for
-  repetition. Neither says how to handle the rare but costly case that never repeats.
+- Cheaper automation shifts cost to review. The essay's answer is the person who "checks its output",
+  but it gives no estimate of that checking time.
+- Many small generated automations are also code to maintain. The quirks the essay lists (a timezone,
+  a cache delay) can change, and it does not say who notices when a quiet automation starts failing.
 - A human gate is only as good as its enforcement. The essay does not say whether the gate is a
   permission system, a hook or a habit.
 

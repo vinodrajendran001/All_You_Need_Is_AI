@@ -143,17 +143,18 @@ training runs, not what the model writes in production.
 For [[Reward Design for RL]], this is an RL reward for a task with no test, built from a judge
 against a frontier model's reference writes. Its mutation check is a third way to harden a grader
 before training. [[Assaf Gerner - Zero-Training Reward Hack Detection with ADR]] searches for hacks
-with an optimizer. [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]] reports
-a hack that only showed up in a live run. Here, hand-written corruptions of the reference must score
-lower.
+with an optimizer. [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]] caught
+its incident with a rollout monitor during the run itself. Here, hand-written corruptions of the
+reference must score lower before a run may start.
 
 ## Tensions / open questions
 
 - **DolphinBench disagreement.** Here Supermemory reports 83.0%, "12.3 points ahead of Mem0". The
   Arjun Kumar post reports Supermemory at **59.2% at $345.64** and Mem0 at **70.7% at $96.21**, from
-  leaderboard files with GPT-5.6 Luna. 83.0 minus 12.3 is 70.7 (my arithmetic), so both posts use
-  the same Mem0 figure. "Next provider" leaves out Graphon V1's self-reported 84.0% and that post's
-  own 85.7%. Neither post says which Supermemory version it ran, so this stays unresolved.
+  leaderboard files with GPT-5.6 Luna. 83.0 minus 12.3 is 70.7, which matches that post's Mem0
+  figure (my arithmetic). "Next provider" leaves out Graphon V1's self-reported 84.0% and that post's
+  own 85.7%. Neither post says which Supermemory version or configuration it scored, so this stays
+  unresolved.
 - **A cost claim, not top accuracy.** The benchmark is internal. The "results" labels and the way
   other models' notes were produced are not explained.
 - **System, not model.** The appendix scores Supermemory as a whole. No public benchmark compares

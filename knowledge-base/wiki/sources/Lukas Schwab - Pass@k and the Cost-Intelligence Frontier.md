@@ -66,10 +66,10 @@ practice: something has to pick the winning attempt.
 - **RL.** Tang et al. (Meta, 2025) post-trained with a pass@k-biased objective. On CodeContests it
   scored 22.6%, 45.1% and 56.3% at pass@1, pass@10 and pass@100, against 24.9%, 34.6% and 41.1% for the
   conventional objective. The essay also cites PKPO (Walder & Karkanis, Google DeepMind) and Tuyls et
-  al. (Microsoft, 2025), who reward unusual attempts. For a task "simply too hard in training" (pass@1
-  ≈ 0), "there is simply no gradient available" under either objective. On the labs, he writes "I have no insider information about the
-  foundation labs' RL recipes", but "we can be pretty confident they aren't running these niche pass@k
-  approaches".
+  al. (Microsoft, 2025), who reward unusual attempts. For a task too hard in training (pass@1 ≈ 0),
+  "there is simply no gradient available" under either objective. On the labs, he writes "I have no
+  insider information about the foundation labs' RL recipes", but "we can be pretty confident they
+  aren't running these niche pass@k approaches".
 - **Temperature.** Following Chen et al. (2021), the best temperature rises with k. But "Temperature
   is a dead end in practice if you rely on hosted inference", because labs are removing the control.
 - **Mixing models.** Astra solved four tasks that stumped Kimi, "leaving only six problems
@@ -135,9 +135,9 @@ any of this to pay: something must tell which attempt passed. [[Agentic Testing]
 - Source URL: <https://lukasschwab.me/blog/gen/pass-at-k.html> (the capture's `utm_source` parameter
   removed).
 - Author: the capture's author field is empty and the text never names its writer. The site is the
-  personal domain lukasschwab.me, and the essay's first-person links point to the same site ("my post"
-  to `blog/gen/dont-pay-claude-api-rates.html`; "my recent investment in linters" to
-  `lukasschwab.me/glint`). It is attributed to Lukas Schwab on that basis.
+  personal domain lukasschwab.me, and the essay's first-person references link to the same site: its
+  earlier post on LLM pricing (`blog/gen/dont-pay-claude-api-rates.html`) and the author's linters
+  (`lukasschwab.me/glint/`). It is attributed to Lukas Schwab on that basis.
 - Date: no publication date was captured and the URL carries none. The source ID uses the capture
   `created` date, December 31, 2026. The essay dates its data to December 17, 2026.
 - Figures marked as chart labels come from the capture's SVG data labels. The interactive widgets'

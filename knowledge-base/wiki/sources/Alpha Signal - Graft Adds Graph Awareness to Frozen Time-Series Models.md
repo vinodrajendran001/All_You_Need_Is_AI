@@ -106,9 +106,10 @@ The backbone stays frozen throughout these six steps:
 
 Graft applies the frozen-backbone adapter pattern of [[Parameter-Efficient Fine-Tuning]] outside
 language models. A general pretrained model and its output head are kept, and a small domain-specific
-path is trained. The added path carries information the backbone cannot see, a graph, rather than only a
-change of task or style. The memory account is the same as the PEFT page's QLoRA point: optimizer state
-and gradients are dropped, but the forward pass is still paid.
+path is trained. The added path supplies a graph of the relationships that "processing each sensor
+independently discards", rather than only a change of task or style. The memory account is the same as
+the PEFT page's QLoRA point: optimizer state and gradients are dropped, but the forward pass is still
+paid.
 
 It also widens the time-series branch of [[Tabular Foundation Models]].
 

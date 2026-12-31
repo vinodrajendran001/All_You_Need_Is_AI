@@ -154,7 +154,7 @@ public". SpacemiT does publish a user manual, a hardware design guide and refere
 ## Tensions / open questions
 
 - **The measurements are informal.**
-  - There is one device and one run, with no exact score.
+  - There is one device and, as described, one GPQA run, with no exact score.
   - He does not name the GPQA harness or the run count.
   - His GPQA comparison with Claude Opus 4.1 gives no figure for Opus 4.1.
   - The 10 tokens a second has no prompt length, context or workload. The screenshot shows 11.2.

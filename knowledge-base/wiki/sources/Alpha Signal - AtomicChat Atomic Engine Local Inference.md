@@ -50,8 +50,8 @@ evaluated separately, since one measures decoding speed and the other measures c
 - For Qwen 3.6, NextN head weights sit inside a combined `*_MTP.gguf` file, and the drafter reuses the
   loaded `llama_model`. Qwen 3.6 35B-A3B MoE gains 28% to 36% with acceptance of at least 78%. The
   dense 27B gains 5% to 7% "because draft computation consumes a larger share of its runtime."
-- Acceptance falls "from acceptance in the mid-80% range at `n=128` to the high-60% range at
-  `n=512`." The capture does not define `n`.
+- Speculative gains decline as acceptance falls. AtomicChat's results "move from acceptance in the
+  mid-80% range at `n=128` to the high-60% range at `n=512`." The capture does not define `n`.
 
 ### TurboQuant for the cache and the weights
 
@@ -69,8 +69,8 @@ evaluated separately, since one measures decoding speed and the other measures c
 
 ### Experts on SSD, and the stack
 
-- Nonresident experts stay on SSD and are loaded as routing requires them. AtomicChat says this lets
-  "some models" run with roughly half the resident RAM. Throughput then depends on "SSD bandwidth,
+- Atomic Engine "can leave nonresident experts on SSD and load them as routing decisions require
+  them". AtomicChat says this allows "some models" to run with roughly half the resident RAM. Throughput then depends on "SSD bandwidth,
   access latency, expert size, and routing patterns". A model that already fits in RAM "will generally
   obtain little benefit".
 - On Qwen 3.6 35B-A3B MoE, NextN drafting with `turbo3` raises throughput from 61.8 to 82.7 tokens per
@@ -107,11 +107,14 @@ resident weight memory.
 - The vault describes TurboQuant as rotation, scalar quantization and QJL bias correction
   ([[Prateek Singh - KV Cache and TurboQuant]]). This capture names a Walsh-Hadamard rotation and
   Lloyd-Max for weights but never mentions QJL. Whether the fork implements that stage is not stated.
-- The capture calls Inkling 2 Mini "its" model, meaning AtomicChat's. The vault's [[Thinking Machines]]
-  page records Inkling-2-Mini from [[Nikhil - Playing with Inkling-2-Mini]], whose capture names no
-  maker. The AlphaSignal wording may be loose; neither source settles who made the model.
+- The capture attributes the model to AtomicChat ("its Inkling 2 Mini model") without saying who
+  trained it. The vault's [[Thinking Machines]] page records Inkling-2-Mini from
+  [[Nikhil - Playing with Inkling-2-Mini]], whose capture names no maker; the attribution there rests
+  on Tinker. Whether "its" means AtomicChat built the model or only packaged and benchmarked it is not
+  stated, so neither source settles who made it.
 - SSD streaming "can reduce throughput when storage reads enter the critical path", and no throughput
-  is reported for a streamed configuration. The fork must also track upstream llama.cpp.
+  is reported for a streamed configuration. Because Atomic Engine is a fork, adopters must track its
+  compatibility and update cadence relative to upstream llama.cpp.
 
 ## Affected pages
 
@@ -131,8 +134,8 @@ resident weight memory.
 - Source URL: <https://alphasignal.ai/repo/atomicchat-s-atomic-engine-hits-122-tokens-per-second-on-local-ai-inference>
   (the captured link carried `utm_campaign` and `utm_source` tracking parameters, removed here).
 - Attribution: AlphaSignal newsroom (capture `author` field, brackets stripped). The underlying claims
-  are AtomicChat's, from the repository's MTP and TurboQuant design notes and its Hugging Face
-  collections; the article links them, but none was captured or followed.
+  are AtomicChat's. The article links the repository's MTP and TurboQuant design notes and AtomicChat's
+  Hugging Face collections; none of them was captured or followed.
 - Dates: published December 29, 2026 (capture frontmatter), used for the source ID; captured December
   30, 2026. A paywall banner at the top of the capture is excluded.
 

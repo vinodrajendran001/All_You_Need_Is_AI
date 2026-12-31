@@ -23,10 +23,9 @@ status: active
 
 This is a vendor launch post with a training write-up, from Supermemory. It introduces Learner-1,
 "our most advanced dreamer model yet". Learner-1 is a separate model that writes an agent's memory,
-built so that "the model which does the task is not the one which writes its memory". It reads each
-new source together with the memories already stored, and its output is a set of operations on that
-store. Supermemory trained it with supervised fine-tuning and then GRPO, against a verifier it built
-because "there is no test which we can run on a memory".
+built so that "the model which does the task is not the one which writes its memory". Supermemory
+trained it with supervised fine-tuning and then GRPO, against a verifier it built because "there is
+no test which we can run on a memory".
 
 The headline is a cost claim on an internal benchmark: "Supermemory achieving 94.3% accuracy at a
 fraction of frontier cost". Three frontier models score higher in the same chart. An appendix adds
@@ -45,9 +44,8 @@ base model is never named, and no result separates Learner-1 from the rest of th
   ones". It relays OpenAI and Anthropic posts as converging on this idea, and argues that "dreaming
   is expensive, and it does not scale well".
 - **Self-attribution bias.** "A model is up to 5x more likely to accept a bad patch if it reviews it
-  in the same thread" (Khullar et al., relayed). For Learner-1, every session is another model's
-  work. "It is trained only to write memory", and "Learner-1 is at the frontier of memory without
-  being a frontier model."
+  in the same thread" (Khullar et al., relayed). Learner-1 "is trained only to write memory", and
+  "Learner-1 is at the frontier of memory without being a frontier model."
 
 ### The headline chart
 
@@ -73,11 +71,10 @@ much per task.
 - **Reasoning as a state machine.** The sample trace steps through nine labelled states, from
   SOURCE to LEAVE, keeping only each step's result. Reasoning comes to "about 120 words, plus 50 more
   for every memory it writes". Across 291 traces its rank correlation was 0.91 with memories written
-  and 0.59 with source length. The longest quarter of sources is "56 times longer" than the shortest
-  quarter, while their reasoning is "only 2.4 times longer".
-- **Five operations.** These are new, update, extend, derive and forget. An update keeps the old
-  memory as the previous version. Derive merges several memories into one inferred from them. Forget
-  carries a date after which the memory goes.
+  and 0.59 with source length.
+- **Five operations.** New, update, extend, derive and forget. An update keeps the old memory as the
+  previous version, derive merges several memories into one inferred from them, and forget carries a
+  date after which the memory goes.
 - **Three forms.** These are memories (facts and preferences), learnings ("the intrinsic behavior of
   a tool, a system or a game"), and computed reasoning, an instruction to later agents.
 
@@ -85,10 +82,9 @@ much per task.
 
 - **Data.** Supermemory built its own post-training platform, Dojo, and "a large-scale data
   flywheel" that generates worlds. Training used "hundreds of millions of tokens of synthetic and
-  real data". Hand-curated seeds expand into worlds across 47 categories, and real sources are
-  replayed through the same pipeline. A frontier model writes the reference operations for each
-  step. The team also removed "propaganda and censorship on politically sensitive topics" that "the
-  base model comes with".
+  real data". Hand-curated seeds expand into worlds in 47 categories, and real sources are replayed
+  too. A frontier model writes the reference operations for each step. The team also removed
+  "propaganda and censorship on politically sensitive topics" that "the base model comes with".
 - **Density over length.** Following Trajectory's "intelligence density", the team optimizes cost
   per task. It reports "the reward going up, while the tokens per write came down", with no figure.
 - **The verifier.** An LLM judge compares each written memory with the reference and the source. A
@@ -103,8 +99,8 @@ much per task.
   lower. This turned up a false positive: a write that only added "may have" or "reportedly" to every
   fact got the same reward as the reference. "A small version of this check runs before every run,
   and the run does not start if it fails."
-- **GRPO changes.** Training was off-policy, with a KL penalty to the SFT model. The team removed
-  GRPO's length and standard-deviation normalization and clipped importance-sampling weights.
+- **GRPO changes.** Training was off-policy with a KL penalty to the SFT model, without GRPO's
+  length and standard-deviation normalization, and with clipped importance-sampling weights.
   Derives, inferred memories and profile memories are needed by "only about a third of the sources",
   so those sources were sampled more often.
 
@@ -124,20 +120,20 @@ much per task.
 ## Why it matters
 
 [[Agent Memory]] keeps finding that the writer is the weak point, and MemoryTax found that the writing
-model "dictates the final quality of the answer". There are two opposite responses.
-[[Arjun Kumar - The Bitter Lesson for Agent Memory]] removes the writer and searches raw logs.
-Learner-1 trains a dedicated writer, and its chart holds the reader fixed while the writer varies.
+model "dictates the final quality of the answer".
+[[Arjun Kumar - The Bitter Lesson for Agent Memory]] responds by removing the writer and searching raw
+logs. Learner-1 trains a dedicated writer, and its chart holds the reader fixed while the writer
+varies.
 
 For [[Continual Learning for Agents]], versioned updates and dated forgetting give model-written
 memory part of a rollback path. No held-out gate on writes is described. The pre-run check gates
 training runs, not what the model writes in production.
 
-For [[Reward Design for RL]], this is an RL reward for a task with no test, built from a judge
-against a frontier model's reference writes. Its mutation check is a third way to harden a grader
-before training. [[Assaf Gerner - Zero-Training Reward Hack Detection with ADR]] searches for hacks
-with an optimizer. [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]] caught
-its incident with a rollout monitor during the run itself. Here, hand-written corruptions of the
-reference must score lower before a run may start.
+For [[Reward Design for RL]], this is a reward for a task with no test, built from a judge and a
+frontier model's reference writes. Its mutation check hardens the grader before training, as
+[[Assaf Gerner - Zero-Training Reward Hack Detection with ADR]] does with an optimizer that searches
+for hacks. [[Thinking Machines - Taming Reward Seeking in Inkling 2 Small and Mini]] instead caught
+its incident with a rollout monitor during the run.
 
 ## Tensions / open questions
 
@@ -156,8 +152,9 @@ reference must score lower before a run may start.
   other systems retain their published scores."
 - **Imitating the reference writer.** True claims that go beyond the frontier model's reference
   lower the reward, so on what the judge checks the reference may act as a ceiling (vault inference).
-- **Model names.** The prose names "(Fable 5.2, GPT Astra 6.2)" as the expensive models, while the
-  chart shows GPT-6.3 Astra. The chart's reader is Sonnet 5.6, and the appendix uses Sonnet 5.5.
+- **Model names.** The prose calls "(Fable 5.2, GPT Astra 6.2)" the most expensive models, while the
+  chart's costliest labelled point is GPT-6.3 Astra. The reader is Sonnet 5.6 in the chart and Sonnet
+  5.5 in the appendix.
 
 ## Affected pages
 

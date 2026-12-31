@@ -76,8 +76,8 @@ HMM with 3 states (System 1, Balanced, System 2), and Flash Live. Five design de
   the current mode, so showing System 2 detail does not feed more System 2 evidence back in.
 - Missing signals stay neutral: they "contribute `[0, 0, 0]` log-likelihood ratios", so absent sensors
   never skew the result.
-- Time-aware state: rhythmic scrolling preserves System 2 belief while the user reads, while "20+
-  seconds of true inactivity diffuses gently toward `Balanced`".
+- Time-aware state: rhythmic scrolling preserves System 2 belief as the user reads, and "20+ seconds
+  of true inactivity diffuses gently toward `Balanced`".
 - Confusion is not analysis: hesitation, rage-scrolling and repeated edits feed "a separate friction
   score". A stuck user gets simpler copy, not denser specs.
 

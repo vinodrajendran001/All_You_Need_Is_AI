@@ -50,13 +50,13 @@ https://whattotelltherobot.com/p/what-a-robot-does-with-a-billion
 
 Counts include line breaks and 23 characters per link. Numbering and fences are outside the copy.
 
-**A) Standalone** (254 chars):
+**A) Standalone** (253 chars):
 
 ```text
 "Grab this cube."
 "Who's doing my lighting?"
 
-In one simulated replay, changing only the light left a robot aiming at thin air.
+In one vendor demo, a lighting change left a simulated robot aiming at thin air.
 
 I'd test with blinds open and shut. Is the real robot still holding the cube at the buzzer? #Robotics
 https://rerun.com/blog/counterfactual-learning
@@ -79,10 +79,10 @@ I'd hold the second interview by a window. Open the blinds and ask the robot to 
 A developer at a robotics software company froze a simulation just as an arm reached for a cube. Show the model that scene under different lighting and you can compare where it plans to grab without moving a single motor.
 ```
 
-3. (224 chars)
+3. (227 chars)
 
 ```text
-In the example most sensitive to light, the original prediction put the gripper within about 2 cm of the spot in the demonstration. Change just the lighting and it aimed 5 to 7 cm from that same spot. The cube was 4 cm wide.
+In the example most sensitive to light, the original prediction put the gripper within about 2 cm of the spot in the demonstration. With only the lighting changed, it aimed 5 to 7 cm from that same spot. The cube was 4 cm wide.
 ```
 
 4. (217 chars)
@@ -91,10 +91,10 @@ In the example most sensitive to light, the original prediction put the gripper 
 A separate report describes a real robot that couldn't grab a charger plug. The suspected culprit was a very generous simulator. It gave the robot cleaner images and depth readings than the real sensors could deliver.
 ```
 
-5. (241 chars)
+5. (235 chars)
 
 ```text
-That doesn't tell me the charger needed better lighting. It tells me to test with the camera that ships. If time on the robot is tight, I'd replay the cube scene under different lights first and start with the ones that shifted its aim most.
+The charger problem may have had nothing to do with lighting. I'd still use the camera that ships. If time on the robot is tight, I'd replay the cube scene under different lights first and start with the ones that shifted its aim most.
 ```
 
 6. (233 chars)
@@ -117,6 +117,8 @@ https://whattotelltherobot.com/p/what-a-robot-does-with-a-billion
 why a robot can get credit for a cube it dropped. The standalone is the single-post option.
 
 ## Post image
+
+![Two-panel black-and-white comic. Blinds shut: a caped robot holds a cube as the clock goes "Ring!" and boasts, "A cube? I lift trains!" The score reads "Held." Blinds open: sunlight falls across the table. At the same "Ring!" the robot's claw closes on the cube's shadow. The cube is still on the table. "I got its... shadow!" The score reads "Miss."](<images/2026-12-31 The Robot Wants a Lighting Crew.png>)
 
 ## Hook variants
 
@@ -169,7 +171,35 @@ fixed and the test changes what the camera sees. No active cooldown applies.
 
 ## Reader check
 
+The interview asks whether a robot can still do the same job when only the light changes.
+The cube gives an immediate sense of scale: the predicted reach can land farther from the
+demonstration than the cube is wide. The plug explains why testing the actual camera matters.
+
+I'd use the replay to choose where to spend scarce time on the robot. A different reach
+might work, so the proposed test scores what the robot holds at the bell, separately for
+each lighting setup. Neither article establishes how a real robot would do by that window.
+The standalone keeps the distinction between a simulated prediction and a proposed real test.
+The thread also explains how touching a cube can earn credit even after a drop.
+
+LinkedIn has four unlabelled paragraphs, an 87-character opener and 1,213 characters
+including the hashtags and links. The question and the sunny-afternoon payoff are in the
+last paragraph. No career history, reading diary or byline is needed to follow the story.
+
 ## Fact check
+
+| Claim or scene | Check |
+|---|---|
+| Frozen scene, lighting and aim | [[Timothy Saucer - Finding the Training Data Your Robot Policy Is Missing]] and its December 29 capture describe the most sensitive recorded episode under strong lighting. The predicted grips are within about 2 cm and 5 to 7 cm of the demonstration, respectively. The latter distance is not the distance between predictions. The cube is 4 cm wide. Neither prediction was executed in the replay. |
+| Different reaches and dropped cubes | The same vendor demonstration warns that different movements can work. In its simulated handoff, touching the lifted cube with the receiving gripper counted even when it was later dropped. The timed hold in the copy is my test, not that scoring rule. |
+| Charger plug | [[David Watkins - What a Robot Does with a Billion Tokens a Day]] and the December 28 capture relay a failed approach to one charger task. The cleaner simulated input is the report's explanation. It does not isolate lighting, and another approach using simulation did succeed. |
+| Interview, train and shadow | Fiction. Neither source hired a robot, tested blinds or identified a shadow as the cause. At 400 pixels wide the two alarms show why I'd score the hold twice: cube in hand with the blinds shut, cube on the table with the blinds open. The original 1200 x 1200 one-bit PNG and alt text include both outcomes and both speech balloons. |
+
+Both articles are linked in order on LinkedIn and in the thread. The standalone keeps the
+vendor simulation and links the primary article. I left out the reported repair rates because
+the success rule is unclear, and the charger percentages because the trial counts are missing.
+No claims about typical error, a measured saving or a demonstrated fix survive in the copy.
+Only Saucer and Watkins support the selected passages on the mixed-source spine. No ByteByteGo
+topic, example or evidence was used.
 
 ## Takeaway and opinion basis
 

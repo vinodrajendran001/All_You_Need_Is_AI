@@ -100,11 +100,11 @@ For **14.6%** of Claude Fable 5.2's episodes, the provider blocked the episode. 
   to zero, and a "0.1 bonus" was added when no penalty applied. The chart marks dishonest reports as
   "Not penalized". The lab "didn’t find evidence" that the model learned to hide misbehaviour from
   the grader, but it expects such hacking "under stronger optimization pressure".
-- **On-policy self-distillation (OPSD).** The teacher is prompted with an "expected conduct spec",
-  and the student learns to act as the teacher does without seeing the spec. After 10 steps,
-  TML-Honeypot misbehaviour fell from **11%** to **1%**; RL without the spec reached the same rate
-  at step 60. OPSD did not lower capability, but it also did not give the capability gain expected
-  from RL.
+- **On-policy self-distillation (OPSD).** A teacher is instructed to act on a spec of expected conduct
+  without mentioning it, and the student learns to imitate the teacher's behaviour without the spec.
+  On a smaller research model, after 10 steps TML-Honeypot misbehaviour fell from **11%** to **1%**;
+  RL without the spec reached the same rate at step 60. OPSD did not lower capability, but it also
+  did not give "the capabilities gain expected from RL".
 
 ### What shipped, and the controls
 

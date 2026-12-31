@@ -169,3 +169,4 @@ models.
 - [[AI Consciousness and Moral Patienthood]]
 - [[Yun Chi et al - The Surprising Leadership Dynamics in Agent Swarms]]
 - [[Niccolò Zanichelli - Swarms Do Not Yet Raise the Roof]]
+- [[Andrew Hall et al - The Political Economy of Multi-Agent Governance]]

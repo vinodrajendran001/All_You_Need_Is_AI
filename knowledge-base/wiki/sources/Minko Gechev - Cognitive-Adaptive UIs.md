@@ -28,9 +28,9 @@ signals are "pointer kinematics, scroll rhythm, text selections, navigation loop
 `getUserMedia` facial cues", and the classifier is paired "with Gemini Flash Live to adapt the interface
 over multiple interactions". The frame is Kahneman's System 1 (fast, intuitive) and System 2 (slow,
 analytical). The author flags the risk at once: "Needless to say, this can quickly get very creepy.
-This article explains an idea and shares a prototype." The essay reports **no accuracy, user-study or
-latency evaluation** of the classifier. Its percentages are illustrative UI states, and its timings are
-design figures.
+This article explains an idea and shares a prototype." The essay reports **no accuracy or user-study
+evaluation** of the classifier. Its percentages are illustrative UI states, and its timings (`1 ms`,
+"~220 ms", `200-400 ms`) are stated without a measurement method.
 
 ## Key claims
 
@@ -39,7 +39,8 @@ design figures.
 The essay draws on *Thinking, Fast and Slow* (2011). System 1 "never turns off", producing "instant
 aesthetic trust and perceptual fluency in under 50 milliseconds" even when System 2 is engaged. The
 author notes that "several flashy priming effects and the claim that hard-to-read fonts improve
-reasoning failed large-scale replications", and builds only on three ideas he says have held up:
+reasoning failed large-scale replications". It builds only on three ideas that, the author says, "have
+held up strongly":
 
 - **Evaluability**: a lone figure such as `0.18%` THD or `-42 dB` noise cancellation means little, but
   side-by-side on a shared scale it becomes meaningful.
@@ -75,8 +76,8 @@ HMM with 3 states (System 1, Balanced, System 2), and Flash Live. Five design de
   the current mode, so showing System 2 detail does not feed more System 2 evidence back in.
 - Missing signals stay neutral: they "contribute `[0, 0, 0]` log-likelihood ratios", so absent sensors
   never skew the result.
-- Time-aware state: steady scrolling keeps System 2 belief, while "20+ seconds of true inactivity
-  diffuses gently toward `Balanced`".
+- Time-aware state: rhythmic scrolling preserves System 2 belief while the user reads, while "20+
+  seconds of true inactivity diffuses gently toward `Balanced`".
 - Confusion is not analysis: hesitation, rage-scrolling and repeated edits feed "a separate friction
   score". A stuck user gets simpler copy, not denser specs.
 
@@ -85,7 +86,7 @@ HMM with 3 states (System 1, Balanced, System 2), and Flash Live. Five design de
 Gemini Flash Live is pre-warmed "as soon as the HMM crosses threshold", using route prediction like
 Guess.js's Markov-chain prefetching, so the next view renders from a cached directive. The sequence
 diagram labels the threshold "P(S2) ≥ 0.65" and the reply "Cached UI directive (~220 ms)". Demo and
-diagram readouts such as "S1 81%" are illustrative states, not results.
+diagram readouts, such as the opening demo's System 1 at 81%, are illustrative states, not results.
 
 ### Where it fits, and its limits
 
@@ -95,8 +96,8 @@ layout is almost always better". Limits:
 
 - Latency: "even a fast Flash-class model adds `200-400 ms` per generation", hence pre-warming,
   deterministic local fallbacks and locked layout slots.
-- Privacy: sensing "should remain 100% on-device", with camera strictly opt-in and "only compact,
-  non-identifying state and route metadata sent to the LLM".
+- Privacy: sensing and classification "should remain 100% on-device", with camera strictly opt-in and
+  "only compact, non-identifying state and route metadata sent to the LLM".
 - Cold start and noise: new visitors have no baseline and mobile exposes fewer signals. Hysteresis and
   "an easy manual view toggle" keep misclassifications harmless.
 - Spatial stability: a few discrete modes applied at navigation boundaries.
@@ -106,12 +107,12 @@ manual overrides to learn which signals actually track intent.
 
 ## Why it matters
 
-[[Generative User Interface]] has so far treated the generated view as a response to what the user
-asks. This prototype adapts it to an inferred state of mind, which raises a different consent
-question: the user never asked for the change. Its safeguards line up with the page's concern for what
-generated interfaces must preserve: honest totals in every mode, no mid-read layout shifts, brand
-consistency, and a manual override. The pre-warming design is also a concrete answer to generation
-latency, keeping the model off the navigation path.
+For [[Generative User Interface]] this prototype adapts the generated view to an inferred state of mind
+rather than to an explicit request. That raises a consent question: the user never asked for the
+change. Its safeguards line up with the page's concern for what generated interfaces must preserve:
+honest totals in every mode, no mid-read layout shifts, brand consistency, and a manual override. The
+pre-warming design is also a concrete answer to generation latency, keeping the model off the
+navigation path.
 
 ## Tensions / open questions
 
@@ -122,8 +123,8 @@ latency, keeping the model off the navigation path.
   ethics".
 - Mode switches that change which details appear first could be used to steer users. The honest-total
   rule guards against hidden prices, but nothing enforces it beyond the design.
-- The Kahneman frame is applied selectively, with the author noting failed replications elsewhere in
-  the book.
+- The essay says its three Kahneman ideas "have held up strongly" but cites no replication evidence for
+  them, and mapping them onto pointer and scroll signals is the author's own step.
 
 ## Affected pages
 

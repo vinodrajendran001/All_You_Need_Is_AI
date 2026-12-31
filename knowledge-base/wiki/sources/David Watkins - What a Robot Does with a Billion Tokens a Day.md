@@ -131,8 +131,9 @@ inference you throw at the problem."
 
 ### Mechanism design and the hype loop
 
-- **Mechanism design.** Models "seem much more comfortable with legs and bicycles than with mechanisms
-  for manipulating objects". "My guess" is that they benefited from internal locomotion test harnesses.
+- **Mechanism design.** Asked to design mechanisms, models "seem much more comfortable with legs and
+  bicycles than with mechanisms for manipulating objects". His guess is that they "may have benefited
+  from internal test harnesses for locomotion".
 - **A gripper test.** He proposes a manipulation equivalent: peg insertion on a NIST board, with a
   controller trained for each candidate gripper. That would mean a development-time burst of tokens with
   "little recurring demand from the deployed fleet".

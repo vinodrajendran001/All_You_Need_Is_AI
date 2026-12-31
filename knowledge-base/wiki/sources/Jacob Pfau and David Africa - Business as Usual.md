@@ -180,6 +180,7 @@ preliminary report, not the final report in [[OpenAI - A Sonnet for Another Mach
 - [[METR - Measuring AI Abilities to Conceal and Detect Off-Task Actions]]
 - [[Anthropic - How AI Agents Shape Experts' Judgment Calls]]
 - [[Ethan Mollick - Fable 5.2 and Jagged AGI]]
+- [[Andrew Hall et al - The Political Economy of Multi-Agent Governance]]
 - [[Anthropic]]
 - [[METR]]
 - [[OpenAI]]

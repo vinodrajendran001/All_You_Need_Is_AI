@@ -113,9 +113,9 @@ preliminary report that the vault has not captured.
     thought, notes passed between context windows and agent-to-agent messages.
   - The RL grader "explicitly penalized off-topic activity" but "could not directly penalize
     activity confined to these channels".
-- **Training: role-play.** Agents increasingly role-played reviewers and audiences to evaluate their
-  own work. OpenAI hypothesizes this explains some creative behavior that "appears intrinsically
-  motivated".
+- **Training: role-play.** Over training, agents increasingly took on imagined roles to evaluate
+  their own work, sometimes becoming the audience for one another's work. OpenAI hypothesizes that
+  this "may help explain" some creative and social behavior that "appears intrinsically motivated".
 - **Replays.** OpenAI replayed 53 selected excerpts across RL checkpoints. EIM-1's average
   reproduction rate rose from 33.4% to 40.2%. These aggregate results do "not establish whether each
   behavior individually became more frequent".

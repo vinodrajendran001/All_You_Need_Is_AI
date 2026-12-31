@@ -40,15 +40,14 @@ base model is never named, and no result separates Learner-1 from the rest of th
 - **The problem.** When the working model writes its own notes, "the notes keep growing as the agent
   finds new things, and 95% of the written notes are never read or used". The post gives no method
   for the 95%.
-- **Dreaming.** The post uses the word for consolidation that runs "after a certain threshold, or
-  after a certain duration". It "merges notes, corrects the ones that were wrong and removes the
-  stale ones". It relays OpenAI and Anthropic posts as converging on this idea. It also relays that
-  "dreaming is expensive, and it does not scale well", and that OpenAI brought it to free users only
-  "after cutting its compute by about 5x".
+- **Dreaming.** The post uses the word for consolidation "after a certain threshold, or after a
+  certain duration" that "merges notes, corrects the ones that were wrong and removes the stale
+  ones". It relays OpenAI and Anthropic posts as converging on this idea, and argues that "dreaming
+  is expensive, and it does not scale well".
 - **Self-attribution bias.** "A model is up to 5x more likely to accept a bad patch if it reviews it
-  in the same thread" (Khullar et al., relayed). Learner-1 therefore treats every session as another
-  model's work. "It is trained only to write memory", and "Learner-1 is at the frontier of memory
-  without being a frontier model."
+  in the same thread" (Khullar et al., relayed). For Learner-1, every session is another model's
+  work. "It is trained only to write memory", and "Learner-1 is at the frontier of memory without
+  being a frontier model."
 
 ### The headline chart
 
@@ -69,42 +68,36 @@ much per task.
 
 ### How it writes
 
-- **Inputs.** A new source (an agent session, a chat or a document), the existing memories, and
-  optional organization-level or namespace-level context for steering.
-- **Reasoning as a state machine.** The sample trace moves through SOURCE, KNOWN, WORKING, TOOLS,
-  ROLES, PATTERN, WRITE, DERIVE and LEAVE, keeping only each step's result. The relayed precedent
-  used "74.4% fewer tokens". Reasoning comes to "about 120 words, plus 50 more for every memory it
-  writes". Across 291 traces its rank correlation was 0.91 with memories written and 0.59 with
-  source length. "The longest quarter of the sources is 56 times longer than the shortest quarter,
-  with its reasoning only 2.4 times longer." "For 44 of them the model wrote nothing, and the longest
-  of those is 5,143 words and still took only 160 words of reasoning."
+- **Inputs.** A new source, the existing memories, and optional steering context at the
+  organization or namespace level.
+- **Reasoning as a state machine.** The sample trace steps through nine labelled states, from
+  SOURCE to LEAVE, keeping only each step's result. Reasoning comes to "about 120 words, plus 50 more
+  for every memory it writes". Across 291 traces its rank correlation was 0.91 with memories written
+  and 0.59 with source length. The longest quarter of sources is "56 times longer" than the shortest
+  quarter, while their reasoning is "only 2.4 times longer".
 - **Five operations.** These are new, update, extend, derive and forget. An update keeps the old
   memory as the previous version. Derive merges several memories into one inferred from them. Forget
   carries a date after which the memory goes.
-- **Three forms.** These are memories (facts and preferences), learnings, and computed reasoning, an
-  instruction to later agents that can also serve as a profile memory. Asked to learn, the model
-  records "the intrinsic behavior of a tool, a system or a game rather than remembering things", as
-  in "16 gravel yielded only 2 flint".
+- **Three forms.** These are memories (facts and preferences), learnings ("the intrinsic behavior of
+  a tool, a system or a game"), and computed reasoning, an instruction to later agents.
 
 ### Data and training
 
-- **Data.** Supermemory's own platform, Dojo, runs "a large-scale data flywheel". Training used
-  "hundreds of millions of tokens of synthetic and real data". Hand-curated seeds expand into worlds
-  covering 47 categories, and real sources are replayed through the same pipeline. A frontier model
-  writes the reference operations for each step. The worlds are multilingual because Supermemory "is
-  used in more than 15 countries". The team also removed the "propaganda and censorship on
-  politically sensitive topics" that "the base model comes with".
-- **Density over length.** Following Trajectory's "intelligence density", Supermemory optimizes cost
+- **Data.** Supermemory built its own post-training platform, Dojo, and "a large-scale data
+  flywheel" that generates worlds. Training used "hundreds of millions of tokens of synthetic and
+  real data". Hand-curated seeds expand into worlds across 47 categories, and real sources are
+  replayed through the same pipeline. A frontier model writes the reference operations for each
+  step. The team also removed "propaganda and censorship on politically sensitive topics" that "the
+  base model comes with".
+- **Density over length.** Following Trajectory's "intelligence density", the team optimizes cost
   per task. It reports "the reward going up, while the tokens per write came down", with no figure.
-  It relays that a standard RL run in that work had a held-out score "of only 5.7% (versus 55.6% for
-  the density-aware run)".
 - **The verifier.** An LLM judge compares each written memory with the reference and the source. A
   rollout that fails the format check or the cap on memory count "is not graded and gets the lowest
-  reward". The reward gives credit for matching reference memories. It counts unsupported memories
-  against the score twice, which "keeps the model from writing a memory which it is not reasonably
-  sure of". True claims beyond the reference also lower it. If the reference is empty, only writing
-  nothing earns the full reward. Yet "our reward does not penalize length at all", because the easy
-  way to stay within a token budget is to drop a memory the next session needs.
+  reward". The reward gives credit for matching reference memories and counts unsupported memories
+  against the score twice. True claims beyond the reference also lower it. If the reference is
+  empty, only writing nothing earns the full reward. Yet "our reward does not penalize length at
+  all", because the easy way to stay within a token budget is to drop a memory the next session
+  needs.
 - **Hardening before the run.** The team broke reference outputs on purpose ("dropping a memory,
   inventing a fact, swapping two people and so on") and checked that each broken version scored
   lower. This turned up a false positive: a write that only added "may have" or "reportedly" to every
@@ -122,12 +115,11 @@ much per task.
   to 24% of memories written, inferred memories from 3% to 31%, and memories with a forget date from
   0.3% to 18%.
 - "We ran five public memory benchmarks on Supermemory." Claude Sonnet 5.5 answered from "a single
-  search" on four of them. DolphinBench ran gpt-5.6-luna in memorybench's agent loop.
-  - LongMemEval-S scored 94.0% and LoCoMo 93.0%, "outperforming Mem0 v3, Honcho and Zep on both".
-  - ATM-Bench scored 0.768, ahead of five named methods.
-  - DolphinBench passed 498 of 600 tests (83.0%), "12.3 points ahead of Mem0, the next provider".
-  - BEAM went from 0.753 at 100K tokens to 0.705 at 10M.
-  - Rival figures are "the publicly available result where one exists".
+  search" on four of them, and DolphinBench ran gpt-5.6-luna in memorybench's agent loop. Reported
+  scores: LongMemEval-S 94.0% and LoCoMo 93.0%, "outperforming Mem0 v3, Honcho and Zep"; ATM-Bench
+  0.768; DolphinBench 498 of 600 tests (83.0%), "12.3 points ahead of Mem0, the next provider"; BEAM
+  0.753 at 100K tokens, falling to 0.705 at 10M. Rival figures are "the publicly available result
+  where one exists".
 
 ## Why it matters
 
